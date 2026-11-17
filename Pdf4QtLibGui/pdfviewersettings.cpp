@@ -133,6 +133,8 @@ void PDFViewerSettings::readSettings(QSettings& settings, const pdf::PDFCMSSetti
     m_settings.m_customAuthorName = settings.value("customAuthorName", defaultSettings.m_customAuthorName).toString();
     settings.endGroup();
 
+    m_settings.m_ocrQuick.readSettings(settings);
+
     // Language
     m_settings.m_language = pdf::PDFApplicationTranslator::loadSettings(settings);
 
@@ -239,6 +241,8 @@ void PDFViewerSettings::writeSettings(QSettings& settings)
     settings.setValue("authorNameMode", int(m_settings.m_authorNameMode));
     settings.setValue("customAuthorName", m_settings.m_customAuthorName);
     settings.endGroup();
+
+    m_settings.m_ocrQuick.writeSettings(settings);
 
     pdf::PDFApplicationTranslator::saveSettings(settings, m_settings.m_language);
 }

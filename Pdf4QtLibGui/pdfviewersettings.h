@@ -31,6 +31,7 @@
 #include "pdfform.h"
 #include "pdfapplicationtranslator.h"
 #include "pdfutils.h"
+#include "pdfocrquicksettings.h"
 
 #include <QObject>
 #include <limits>
@@ -146,6 +147,9 @@ public:
 
         // Language
         pdf::PDFApplicationTranslator::ELanguage m_language;
+
+        // Default options of the simplified OCR (inkpage)
+        PDFOCRQuickSettings m_ocrQuick;
     };
 
     const Settings& getSettings() const { return m_settings; }

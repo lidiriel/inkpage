@@ -22,6 +22,7 @@
 
 #include "pdfocrdocumentdialog.h"
 #include "pdfocrbatchdialog.h"
+#include "pdfocrquicksettings.h"
 #include "pdfdocumentwriter.h"
 #include "pdfdocumentreader.h"
 #include "pdfocrengine.h"
@@ -313,6 +314,7 @@ private slots:
     void pageOverrideInDialog();
     void batchDialog();
     void batchDialogLanguageSuggestion();
+    void quickSettings();
 
 private:
     static PDFDocument createScanDocument(const QStringList& pageTexts, const QByteArray& digitalText = QByteArray());
@@ -2094,6 +2096,101 @@ void OCRDialogTest::batchDialogLanguageSuggestion()
         QCOMPARE(languagesEdit->text(), QStringLiteral("deu"));
     }
     QLocale::setDefault(previousLocale);
+}
+
+void OCRDialogTest::quickSettings()
+{
+    // Default options of the simplified OCR (Tools > Options > OCR)
+    using QuickSettings = pdfviewer::PDFOCRQuickSettings;
+
+    const QLocale previousLocale;
+    auto restoreLocale = qScopeGuard([&previousLocale]() { QLocale::setDefault(previousLocale); });
+    QLocale::setDefault(QLocale(QLocale::French, QLocale::France));
+
+    // Defaults: automatic first language, no second language, 300 DPI, closest page size
+    const QuickSettings defaults;
+    QCOMPARE(defaults.pageSize, QuickSettings::PageSize::Closest);
+    QCOMPARE(defaults.dpi, 300);
+    QCOMPARE(defaults.getLanguages(), QStringList({ QStringLiteral("fra") }));
+
+    // The automatic language falls back to English, when its model is not installed
+    QCOMPARE(defaults.getLanguages([](const QString& language) { return language == QStringLiteral("eng"); }), QStringList({ QStringLiteral("eng") }));
+
+    // Second language, without duplicates
+    QuickSettings custom;
+    custom.language2 = QStringLiteral("eng");
+    QCOMPARE(custom.getLanguages(), QStringList({ QStringLiteral("fra"), QStringLiteral("eng") }));
+    custom.language1 = QStringLiteral("eng");
+    QCOMPARE(custom.getLanguages(), QStringList({ QStringLiteral("eng") }));
+
+    // Conversion into the configuration of the recognition
+    custom.language1 = QStringLiteral("deu");
+    custom.dpi = 400;
+    custom.profile = PDFOCRModelProfile::Best;
+    custom.autoOrientation = false;
+    custom.deskew = false;
+    custom.compressImages = true;
+    const PDFOCRConfiguration configuration = custom.toConfiguration();
+    QCOMPARE(configuration.languages, QStringList({ QStringLiteral("deu"), QStringLiteral("eng") }));
+    QCOMPARE(configuration.dpi, 400.0);
+    QCOMPARE(configuration.profile, PDFOCRModelProfile::Best);
+    QVERIFY(!configuration.preprocessing.autoOrientation);
+    QVERIFY(!configuration.preprocessing.deskew);
+    QCOMPARE(configuration.existingTextPolicy, PDFOCRExistingTextPolicy::OnlyPagesWithoutText);
+    QCOMPARE(configuration.compression.mode, PDFOCRCompressionMode::Lossless);
+    QVERIFY(configuration.validate().isEmpty());
+
+    const PDFOCRConfiguration defaultConfiguration = defaults.toConfiguration();
+    QVERIFY(defaultConfiguration.preprocessing.autoOrientation);
+    QVERIFY(defaultConfiguration.preprocessing.deskew);
+    QCOMPARE(defaultConfiguration.compression.mode, PDFOCRCompressionMode::Off);
+
+    // Round trip through the settings file
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath(QStringLiteral("settings.ini"));
+    custom.pageSize = QuickSettings::PageSize::Letter;
+    custom.pages = QuickSettings::PageScope::CurrentPage;
+    {
+        QSettings settings(fileName, QSettings::IniFormat);
+        custom.writeSettings(settings);
+    }
+    {
+        QSettings settings(fileName, QSettings::IniFormat);
+        QuickSettings read;
+        read.readSettings(settings);
+        QCOMPARE(read, custom);
+    }
+
+    // Missing and invalid values give the defaults
+    {
+        QSettings settings(fileName, QSettings::IniFormat);
+        settings.clear();
+        settings.setValue(QStringLiteral("OCRQuick/language1"), QStringLiteral("../bad"));
+        settings.setValue(QStringLiteral("OCRQuick/dpi"), 20);
+        settings.setValue(QStringLiteral("OCRQuick/pageSize"), QStringLiteral("unknown"));
+        settings.setValue(QStringLiteral("OCRQuick/profile"), QStringLiteral("unknown"));
+        QuickSettings read;
+        read.readSettings(settings);
+        QCOMPARE(read, defaults);
+    }
+
+    // Page sizes: identifiers, names and sizes
+    for (const QuickSettings::PageSize pageSize : QuickSettings::getPageSizes())
+    {
+        QCOMPARE(QuickSettings::parsePageSizeIdentifier(QuickSettings::getPageSizeIdentifier(pageSize)), pageSize);
+        QVERIFY(!QuickSettings::getPageSizeName(pageSize).isEmpty());
+        const bool isFixed = pageSize != QuickSettings::PageSize::Closest && pageSize != QuickSettings::PageSize::Original;
+        QCOMPARE(QuickSettings::getPageSizeInPoints(pageSize).isValid(), isFixed);
+    }
+    QCOMPARE(qRound(QuickSettings::getPageSizeInPoints(QuickSettings::PageSize::A4).width()), 595);
+    QCOMPARE(qRound(QuickSettings::getPageSizeInPoints(QuickSettings::PageSize::A4).height()), 842);
+
+    // The resolutions are inside the limits of the configuration
+    for (const int dpi : QuickSettings::getResolutions())
+    {
+        QVERIFY(dpi >= PDFOCRConfiguration::MinimumDpi && dpi <= PDFOCRConfiguration::MaximumDpi);
+    }
 }
 
 void OCRDialogTest::batchDialog()
