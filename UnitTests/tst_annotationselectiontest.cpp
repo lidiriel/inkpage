@@ -34,6 +34,8 @@
 #include "pdffile.h"
 #include "pdfadvancedtools.h"
 #include "pdfitemmodels.h"
+#include "pdfdocumentreader.h"
+#include "pdfdocumentwriter.h"
 
 #include <QtTest>
 #include <QAction>
@@ -147,6 +149,9 @@ private slots:
     void layersAreRenamedPrintedMovedAndRemoved();
     void activeLayerGetsTheNewAnnotations();
     void layerModelShowsTheLayers();
+    void layerModelShowsTheLayersOfAnOpenedFile();
+    void layerModelShowsTheLayersOfAnOpenedFile_data();
+    void layerModelShowsTheLayersOfASavedFile();
     void colorOfInlineTextChangesItsText();
     void attachedFileIsReplaced();
     void pointSnapsToOtherAnnotation();
@@ -3758,6 +3763,102 @@ void AnnotationSelectionTest::activeLayerGetsTheNewAnnotations()
 
     tool.setActive(false);
     fixture.apply(PDFModifiedDocument());
+}
+
+void AnnotationSelectionTest::layerModelShowsTheLayersOfAnOpenedFile_data()
+{
+    QTest::addColumn<QByteArray>("properties");
+    QTest::addColumn<QStringList>("layers");
+
+    // The layers of a file written by another application: with the order of the
+    // layers, without it (the order is optional), with a group name, with an entry
+    // which is not a layer of the document
+    QTest::newRow("order") << QByteArray("<< /OCGs [4 0 R 5 0 R] /D << /Order [5 0 R 4 0 R] >> >>") << QStringList({ "Second", "First" });
+    QTest::newRow("without order") << QByteArray("<< /OCGs [4 0 R 5 0 R] /D << >> >>") << QStringList({ "First", "Second" });
+    QTest::newRow("group") << QByteArray("<< /OCGs [4 0 R 5 0 R] /D << /Order [(Group) 4 0 R 5 0 R] >> >>") << QStringList({ "First", "Second" });
+    QTest::newRow("unknown entry") << QByteArray("<< /OCGs [4 0 R 5 0 R] /D << /Order [4 0 R 9 0 R 5 0 R] >> >>") << QStringList({ "First", "Second" });
+    QTest::newRow("missing layer in order") << QByteArray("<< /OCGs [4 0 R 5 0 R] /D << /Order [4 0 R] >> >>") << QStringList({ "First", "Second" });
+}
+
+void AnnotationSelectionTest::layerModelShowsTheLayersOfAnOpenedFile()
+{
+    QFETCH(QByteArray, properties);
+    QFETCH(QStringList, layers);
+
+    // A small file with two layers, written by hand
+    const std::vector<QByteArray> objects = {
+        "<< /Type /Catalog /Pages 2 0 R /OCProperties " + properties + " >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>",
+        "<< /Type /OCG /Name (First) >>",
+        "<< /Type /OCG /Name (Second) >>",
+    };
+    QByteArray buffer = "%PDF-1.7\n";
+    std::vector<int> offsets;
+    for (size_t i = 0; i < objects.size(); ++i)
+    {
+        offsets.push_back(buffer.size());
+        buffer += QByteArray::number(int(i + 1)) + " 0 obj\n" + objects[i] + "\nendobj\n";
+    }
+    const int xrefOffset = buffer.size();
+    buffer += "xref\n0 " + QByteArray::number(int(objects.size() + 1)) + "\n0000000000 65535 f \n";
+    for (const int offset : offsets)
+    {
+        buffer += QByteArray::number(offset).rightJustified(10, '0') + " 00000 n \n";
+    }
+    buffer += "trailer\n<< /Size " + QByteArray::number(int(objects.size() + 1)) + " /Root 1 0 R >>\nstartxref\n" + QByteArray::number(xrefOffset) + "\n%%EOF\n";
+
+    PDFDocumentReader reader(nullptr, [](bool* ok) { *ok = false; return QString(); }, true, false);
+    PDFDocument document = reader.readFromBuffer(buffer);
+    QCOMPARE(reader.getReadingResult(), PDFDocumentReader::Result::OK);
+    QVERIFY(document.getCatalog()->getOptionalContentProperties()->isValid());
+    PDFOptionalContentActivity activity(&document, OCUsage::View, nullptr);
+
+    PDFOptionalContentTreeItemModel model(nullptr);
+    model.setDocument(PDFModifiedDocument(&document, &activity));
+    model.setActivity(&activity);
+    QVERIFY(!model.isEmpty());
+
+    // The layers are listed (in a group, if there is one)
+    QModelIndex parent;
+    if (model.rowCount(parent) == 1 && !model.getLayer(model.index(0, 0, parent)).isValid())
+    {
+        parent = model.index(0, 0, parent);
+    }
+    QStringList names;
+    for (int row = 0; row < model.rowCount(parent); ++row)
+    {
+        names << model.index(row, PDFOptionalContentTreeItemModel::NameColumn, parent).data(Qt::DisplayRole).toString();
+    }
+    QCOMPARE(names, layers);
+}
+
+void AnnotationSelectionTest::layerModelShowsTheLayersOfASavedFile()
+{
+    // The layers created in inkpage are shown again, when the saved file is opened
+    PDFDocumentBuilder builder;
+    builder.appendPage(QRectF(0, 0, 200, 200));
+    builder.createOptionalContentGroup("Notes");
+    builder.createOptionalContentGroup("Answers");
+    const PDFDocument document = builder.build();
+
+    QBuffer buffer;
+    QVERIFY(buffer.open(QBuffer::WriteOnly));
+    PDFDocumentWriter writer(nullptr);
+    QVERIFY(writer.write(&buffer, &document));
+    buffer.close();
+
+    PDFDocumentReader reader(nullptr, [](bool* ok) { *ok = false; return QString(); }, true, false);
+    PDFDocument readDocument = reader.readFromBuffer(buffer.data());
+    QCOMPARE(reader.getReadingResult(), PDFDocumentReader::Result::OK);
+    PDFOptionalContentActivity activity(&readDocument, OCUsage::View, nullptr);
+
+    PDFOptionalContentTreeItemModel model(nullptr);
+    model.setDocument(PDFModifiedDocument(&readDocument, &activity));
+    model.setActivity(&activity);
+    QCOMPARE(model.rowCount(QModelIndex()), 2);
+    QCOMPARE(model.index(0, PDFOptionalContentTreeItemModel::NameColumn, QModelIndex()).data(Qt::DisplayRole).toString(), QString("Answers"));
+    QCOMPARE(model.index(1, PDFOptionalContentTreeItemModel::NameColumn, QModelIndex()).data(Qt::DisplayRole).toString(), QString("Notes"));
 }
 
 void AnnotationSelectionTest::layerModelShowsTheLayers()

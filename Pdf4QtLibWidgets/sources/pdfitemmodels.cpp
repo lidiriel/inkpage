@@ -392,6 +392,7 @@ void PDFOptionalContentTreeItemModel::update()
             std::set<PDFObjectReference> lockedOptionalContentGroups(locked.cbegin(), locked.cend());
             std::set<PDFObjectReference> optionalContentGroups(ocgs.cbegin(), ocgs.cend());
             std::set<PDFObjectReference> processedReferences;
+            std::set<PDFObjectReference> shownOptionalContentGroups;
 
             PDFDocumentDataLoaderDecorator loader(m_document);
             std::function<PDFOptionalContentTreeItem*(const PDFObject&)> processObject = [&, this](const PDFObject& object) -> PDFOptionalContentTreeItem*
@@ -403,6 +404,7 @@ void PDFOptionalContentTreeItemModel::update()
                     if (optionalContentGroups.count(reference))
                     {
                         const PDFOptionalContentGroup& ocg = optionalContentProperties->getOptionalContentGroup(reference);
+                        shownOptionalContentGroups.insert(reference);
                         return new PDFOptionalContentTreeItem(nullptr, reference, ocg.getName(), lockedOptionalContentGroups.count(reference));
                     }
                     else if (!processedReferences.count(reference))
@@ -442,14 +444,11 @@ void PDFOptionalContentTreeItemModel::update()
                     std::unique_ptr<PDFOptionalContentTreeItem> parentItem(new PDFOptionalContentTreeItem(nullptr, PDFObjectReference(), text, false));
                     for (; i < arraySize; ++i)
                     {
+                        // inkpage: an item, which cannot be parsed properly (not a layer of
+                        // the document, empty array, cycle), is skipped, the other items are shown
                         if (PDFOptionalContentTreeItem* item = processObject(array->getItem(i)))
                         {
                             parentItem->addCreatedChild(item);
-                        }
-                        else
-                        {
-                            // Item cannot be parsed properly
-                            return nullptr;
                         }
                     }
 
@@ -459,7 +458,25 @@ void PDFOptionalContentTreeItemModel::update()
                 return nullptr;
             };
 
-            m_rootItem.reset(processObject(orderObject));
+            PDFOptionalContentTreeItem* orderRoot = processObject(orderObject);
+            if (orderRoot)
+            {
+                m_rootItem.reset(orderRoot);
+                root = orderRoot;
+            }
+
+            // inkpage: the order is optional and can omit layers (files of other applications).
+            // The layers of the document, which are not in the order, are shown after the others,
+            // so every layer can be seen and managed in the Layers page.
+            for (const PDFObjectReference& reference : ocgs)
+            {
+                if (!shownOptionalContentGroups.count(reference))
+                {
+                    shownOptionalContentGroups.insert(reference);
+                    const PDFOptionalContentGroup& ocg = optionalContentProperties->getOptionalContentGroup(reference);
+                    root->addCreatedChild(new PDFOptionalContentTreeItem(nullptr, reference, ocg.getName(), lockedOptionalContentGroups.count(reference)));
+                }
+            }
         }
     }
 
