@@ -38,6 +38,7 @@
 #include <QMouseEvent>
 #include <QWheelEvent>
 #include <QClipboard>
+#include <QScreen>
 #include <QApplication>
 #include <QStylePainter>
 #include <QStyleOptionTitleBar>
@@ -490,12 +491,22 @@ void PDFFindTextTool::setActiveImpl(bool active)
         layout->addWidget(m_nextButton, 4, 1);
         m_dialog->setFixedSize(m_dialog->sizeHint());
 
+        // inkpage: the dialog is a window (popup), its position is in global coordinates;
+        // the position relative to the main window put it outside the window (or outside
+        // the screen, with several screens), so the find seemed not to work
         PDFWidget* widget = getProxy()->getWidget();
-        QPoint topRight = widget->mapToGlobal(widget->rect().topRight());
-        QPoint topRightParent = m_parentDialog->mapFromGlobal(topRight);
-
         m_dialog->show();
-        m_dialog->move(topRightParent - QPoint(m_dialog->width() * 1.1, 0));
+
+        const QSize frameSize = m_dialog->frameGeometry().size();
+        const QPoint topRight = widget->mapToGlobal(widget->rect().topRight());
+        QPoint position = topRight - QPoint(frameSize.width() * 1.1, 0);
+        if (QScreen* screen = widget->screen())
+        {
+            const QRect available = screen->availableGeometry();
+            position.setX(qBound(available.left(), position.x(), qMax(available.left(), available.left() + available.width() - frameSize.width())));
+            position.setY(qBound(available.top(), position.y(), qMax(available.top(), available.top() + available.height() - frameSize.height())));
+        }
+        m_dialog->move(position);
         m_dialog->setFocus();
         m_findTextEdit->setFocus();
         m_findTextEdit->selectAll();

@@ -45,6 +45,9 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QPdfWriter>
+#include <QPainter>
+#include <QPageSize>
 #include <QListWidget>
 #include <QPushButton>
 
@@ -79,6 +82,7 @@ private slots:
     void pageBackgrounds();
     void layersPage();
     void openFromMenu();
+    void findText();
 
 private:
     static QSettings settings();
@@ -614,6 +618,66 @@ void EditorMainWindowTest::layersPage()
 
     // Without layers, the page stays available (a layer can be created)
     QVERIFY(!sidebar->isEmpty(PDFSidebarWidget::OptionalContent));
+}
+
+void EditorMainWindowTest::findText()
+{
+    // Edit > Find (Ctrl+F) shows the find box, the text typed in it is found
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("text.pdf");
+    {
+        QPdfWriter writer(fileName);
+        writer.setPageSize(QPageSize(QPageSize::A4));
+        writer.setResolution(72);
+        QPainter painter(&writer);
+        painter.drawText(QPointF(50, 50), "Hello inkpage");
+        painter.drawText(QPointF(50, 100), "Second inkpage line");
+        painter.end();
+    }
+
+    PDFEditorMainWindow window;
+    window.setGeometry(400, 300, 900, 600);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    QAction* find = window.findChild<QAction*>("actionFind");
+    QVERIFY(find);
+    QTRY_VERIFY(find->isEnabled());
+    find->trigger();
+
+    QDialog* dialog = nullptr;
+    QTRY_VERIFY((dialog = [&window]() -> QDialog* {
+        for (QDialog* candidate : window.findChildren<QDialog*>())
+        {
+            if (candidate->isVisible() && candidate->windowTitle().startsWith("Find"))
+            {
+                return candidate;
+            }
+        }
+        return nullptr;
+    }()));
+
+    // The box is in the window (top right of the page view), on the screen of the window (it was
+    // placed by coordinates relative to the window, outside the window, even outside the
+    // screen, when the window was not at the origin of the screens)
+    const QRect windowRect = window.frameGeometry();
+    QVERIFY2(windowRect.contains(dialog->frameGeometry().topLeft()), qPrintable(QString("window %1,%2 %3x%4, box %5,%6").arg(windowRect.x()).arg(windowRect.y()).arg(windowRect.width()).arg(windowRect.height()).arg(dialog->x()).arg(dialog->y())));
+    QVERIFY(window.screen()->availableGeometry().contains(dialog->frameGeometry()));
+
+    QLineEdit* edit = dialog->findChild<QLineEdit*>();
+    QVERIFY(edit);
+    edit->setText("inkpage");
+    Q_EMIT edit->editingFinished();
+    QTRY_COMPARE(dialog->windowTitle(), QString("Find (1/2)"));
+
+    window.findChild<QAction*>("actionFindNext")->trigger();
+    QTRY_COMPARE(dialog->windowTitle(), QString("Find (2/2)"));
+
+    window.close();
 }
 
 void EditorMainWindowTest::openFromMenu()
