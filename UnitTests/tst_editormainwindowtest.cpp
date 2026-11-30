@@ -25,6 +25,8 @@
 #include "pdfoptionalcontent.h"
 #include "pdftoolbarmanager.h"
 #include "pdftoolbarssettingswidget.h"
+#include "pdfocrquicksettingswidget.h"
+#include "pdfviewersettings.h"
 
 #include <QtTest>
 #include <QAction>
@@ -45,6 +47,7 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QCheckBox>
 #include <QPdfWriter>
 #include <QPainter>
 #include <QPageSize>
@@ -83,6 +86,8 @@ private slots:
     void layersPage();
     void openFromMenu();
     void findText();
+    void ocrQuickSettingsWidget();
+    void ocrPageOfOptions();
 
 private:
     static QSettings settings();
@@ -678,6 +683,99 @@ void EditorMainWindowTest::findText()
     QTRY_COMPARE(dialog->windowTitle(), QString("Find (2/2)"));
 
     window.close();
+}
+
+void EditorMainWindowTest::ocrQuickSettingsWidget()
+{
+    // Form of the default options of the simplified OCR
+    PDFOCRQuickSettingsWidget widget(nullptr);
+    QCOMPARE(widget.getSettings(), PDFOCRQuickSettings());
+
+    QComboBox* language1 = widget.findChild<QComboBox*>("ocrQuickLanguage1ComboBox");
+    QComboBox* language2 = widget.findChild<QComboBox*>("ocrQuickLanguage2ComboBox");
+    QVERIFY(language1 && language2);
+    QVERIFY(language1->itemText(0).startsWith("Automatic"));
+    QCOMPARE(language2->itemText(0), QString("None"));
+
+    // Settings in, the same settings out
+    PDFOCRQuickSettings settings;
+    settings.pageSize = PDFOCRQuickSettings::PageSize::A4;
+    settings.dpi = 400;
+    settings.pages = PDFOCRQuickSettings::PageScope::CurrentPage;
+    settings.deskew = false;
+    settings.compressImages = true;
+    widget.setSettings(settings);
+    QCOMPARE(widget.getSettings(), settings);
+
+    // A resolution outside of the offered ones is kept
+    settings.dpi = 350;
+    widget.setSettings(settings);
+    QCOMPARE(widget.getSettings().dpi, 350);
+
+    // A language whose model is not installed is kept, with a warning
+    settings.language2 = "xyz";
+    widget.setSettings(settings);
+    QCOMPARE(widget.getSettings().language2, QString("xyz"));
+    QVERIFY(language2->currentText().contains("not installed"));
+    QVERIFY(widget.getWarning().contains("xyz"));
+
+    // A change of the form is signalled, a change by setSettings is not
+    QSignalSpy changed(&widget, &PDFOCRQuickSettingsWidget::settingsChanged);
+    widget.setSettings(PDFOCRQuickSettings());
+    QCOMPARE(changed.count(), 0);
+    QVERIFY(!widget.getWarning().contains("xyz"));
+    QComboBox* resolution = widget.findChild<QComboBox*>("ocrQuickResolutionComboBox");
+    resolution->setCurrentIndex(resolution->findData(600));
+    QCOMPARE(changed.count(), 1);
+    QCOMPARE(widget.getSettings().dpi, 600);
+
+    // The languages offered depend on the model quality, the choice is kept
+    widget.setSettings(settings);
+    QComboBox* profile = widget.findChild<QComboBox*>("ocrQuickProfileComboBox");
+    profile->setCurrentIndex(profile->findData(int(pdf::PDFOCRModelProfile::Best)));
+    QCOMPARE(widget.getSettings().profile, pdf::PDFOCRModelProfile::Best);
+    QCOMPARE(widget.getSettings().language2, QString("xyz"));
+}
+
+void EditorMainWindowTest::ocrPageOfOptions()
+{
+    // Tools > Options > OCR: the default options of Recognize Text are applied and saved
+    PDFEditorMainWindow window;
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+    bool hasForm = false;
+    QTimer::singleShot(500, [&]()
+    {
+        QDialog* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        if (!dialog)
+        {
+            return;
+        }
+
+        PDFOCRQuickSettingsWidget* widget = dialog->findChild<PDFOCRQuickSettingsWidget*>();
+        hasForm = widget != nullptr;
+        if (widget)
+        {
+            QComboBox* resolution = widget->findChild<QComboBox*>("ocrQuickResolutionComboBox");
+            resolution->setCurrentIndex(resolution->findData(400));
+            widget->findChild<QCheckBox*>("ocrQuickDeskewCheckBox")->setChecked(false);
+        }
+        dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok)->click();
+    });
+    window.findChild<QAction*>("actionOptions")->trigger();
+    QVERIFY(hasForm);
+
+    const PDFOCRQuickSettings& quick = window.getProgramController()->getSettings()->getSettings().m_ocrQuick;
+    QCOMPARE(quick.dpi, 400);
+    QVERIFY(!quick.deskew);
+
+    window.close();
+
+    QSettings savedSettings = settings();
+    QCOMPARE(savedSettings.value("OCRQuick/dpi").toInt(), 400);
+    QCOMPARE(savedSettings.value("OCRQuick/deskew").toBool(), false);
+    savedSettings.remove("OCRQuick");
 }
 
 void EditorMainWindowTest::openFromMenu()

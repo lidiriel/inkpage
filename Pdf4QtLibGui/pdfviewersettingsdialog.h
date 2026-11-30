@@ -41,6 +41,7 @@ namespace pdfviewer
 
 class PDFToolBarManager;
 class PDFToolBarsSettingsWidget;
+class PDFOCRQuickSettingsWidget;
 
 class PDFViewerSettingsDialog : public QDialog
 {
@@ -150,6 +151,7 @@ private:
     pdf::PDFPluginInfos m_plugins;
     QWidget* m_toolBarsPage;
     PDFToolBarsSettingsWidget* m_toolBarsWidget;
+    PDFOCRQuickSettingsWidget* m_ocrQuickSettingsWidget;
 };
 
 }   // namespace pdfviewer

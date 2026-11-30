@@ -26,6 +26,7 @@
 #include "pdfocrlanguagesdialog.h"
 #include "ui_pdfviewersettingsdialog.h"
 #include "pdftoolbarssettingswidget.h"
+#include "pdfocrquicksettingswidget.h"
 
 #include "pdfglobal.h"
 #include "pdfutils.h"
@@ -43,6 +44,7 @@
 #include <QDomDocument>
 #include <QStyledItemDelegate>
 #include <QVBoxLayout>
+#include <QGroupBox>
 
 #include "pdfdbgheap.h"
 
@@ -108,7 +110,8 @@ PDFViewerSettingsDialog::PDFViewerSettingsDialog(const PDFViewerSettings::Settin
     m_enabledPlugins(enabledPlugins),
     m_plugins(plugins),
     m_toolBarsPage(nullptr),
-    m_toolBarsWidget(nullptr)
+    m_toolBarsWidget(nullptr),
+    m_ocrQuickSettingsWidget(nullptr)
 {
     ui->setupUi(this);
 
@@ -146,10 +149,30 @@ PDFViewerSettingsDialog::PDFViewerSettingsDialog(const PDFViewerSettings::Settin
         ocrInfo << tr("The recognition works locally. The network is used only for an explicitly requested download of language models; documents and recognized text are never sent anywhere.");
         ui->ocrInfoLabel->setText(ocrInfo.join(QStringLiteral("\n\n")));
     }
+    {
+        // inkpage: default options of the simplified OCR (Edit > Recognize Text)
+        QGroupBox* quickGroupBox = new QGroupBox(tr("Recognize Text - Default Options"), ui->ocrPage);
+        quickGroupBox->setObjectName("ocrQuickGroupBox");
+        QVBoxLayout* quickLayout = new QVBoxLayout(quickGroupBox);
+        m_ocrQuickSettingsWidget = new PDFOCRQuickSettingsWidget(quickGroupBox);
+        quickLayout->addWidget(m_ocrQuickSettingsWidget);
+        ui->ocrPageLayout->insertWidget(0, quickGroupBox);
+        connect(m_ocrQuickSettingsWidget, &PDFOCRQuickSettingsWidget::settingsChanged, this, [this]()
+        {
+            if (!m_isLoadingData)
+            {
+                m_settings.m_ocrQuick = m_ocrQuickSettingsWidget->getSettings();
+            }
+        });
+    }
     connect(ui->manageOCRLanguagesButton, &QPushButton::clicked, this, [this]()
     {
         PDFOCRLanguagesDialog dialog(nullptr, this);
         dialog.exec();
+
+        // The installed models can be changed
+        m_ocrQuickSettingsWidget->refreshModels();
+        m_settings.m_ocrQuick = m_ocrQuickSettingsWidget->getSettings();
     });
 
     ui->optionsPagesWidget->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -387,6 +410,9 @@ void PDFViewerSettingsDialog::loadData()
     ui->authorNameModeComboBox->setCurrentIndex(ui->authorNameModeComboBox->findData(static_cast<int>(m_settings.m_authorNameMode)));
     ui->customAuthorNameEdit->setText(m_settings.m_customAuthorName);
     updateAuthorSettingsUI();
+
+    // OCR (inkpage)
+    m_ocrQuickSettingsWidget->setSettings(m_settings.m_ocrQuick);
 
     // UI
     ui->maximumRecentFileCountEdit->setValue(m_otherSettings.maximumRecentFileCount);
