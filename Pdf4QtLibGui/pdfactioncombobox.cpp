@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 #include "pdfactioncombobox.h"
+#include "pdftoolbarssettingswidget.h"
 #include "pdfwidgetutils.h"
 
 #include <QLineEdit>
@@ -147,7 +148,8 @@ void PDFActionComboBox::performExecuteAction()
     QAction* action = nullptr;
     for (QAction* currentAction : m_actions)
     {
-        if (currentAction->text() == text)
+        // inkpage: the actions are listed by their text without the mnemonic ("&Find" -> "Find")
+        if (PDFToolBarsSettingsWidget::getDisplayText(currentAction) == text)
         {
             action = currentAction;
         }
@@ -174,7 +176,7 @@ void PDFActionComboBox::updateAction(QAction* action)
     {
         if (actionIndex == -1)
         {
-            QStandardItem* item = new QStandardItem(action->icon(), action->text());
+            QStandardItem* item = new QStandardItem(action->icon(), PDFToolBarsSettingsWidget::getDisplayText(action));
             item->setData(QVariant::fromValue(action), Qt::UserRole);
             m_model->appendRow(item);
         }
@@ -182,7 +184,7 @@ void PDFActionComboBox::updateAction(QAction* action)
         {
             QStandardItem* item = m_model->item(actionIndex);
             item->setIcon(action->icon());
-            item->setText(action->text());
+            item->setText(PDFToolBarsSettingsWidget::getDisplayText(action));
         }
     }
     else

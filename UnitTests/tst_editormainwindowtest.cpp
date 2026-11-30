@@ -26,6 +26,7 @@
 #include "pdftoolbarmanager.h"
 #include "pdftoolbarssettingswidget.h"
 #include "pdfocrquicksettingswidget.h"
+#include "pdfactioncombobox.h"
 #include "pdfviewersettings.h"
 
 #include <QtTest>
@@ -48,6 +49,7 @@
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QCheckBox>
+#include <QCompleter>
 #include <QPdfWriter>
 #include <QPainter>
 #include <QPageSize>
@@ -86,6 +88,7 @@ private slots:
     void layersPage();
     void openFromMenu();
     void findText();
+    void findActionWithoutMnemonics();
     void ocrQuickSettingsWidget();
     void ocrPageOfOptions();
 
@@ -697,6 +700,57 @@ void EditorMainWindowTest::findText()
 
     window.findChild<QAction*>("actionFindNext")->trigger();
     QTRY_COMPARE(dialog->windowTitle(), QString("Find (2/2)"));
+
+    window.close();
+}
+
+void EditorMainWindowTest::findActionWithoutMnemonics()
+{
+    // The box "Find action..." lists the actions without the mnemonic ("&Find" -> "Find"),
+    // the name typed in it runs the action
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("pages.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        for (int i = 0; i < 3; ++i)
+        {
+            builder.appendPage(QRectF(0, 0, 595, 842));
+        }
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    PDFActionComboBox* actionBox = window.findChild<PDFActionComboBox*>();
+    QVERIFY(actionBox);
+    QAbstractItemModel* model = actionBox->completer()->model();
+    QStringList names;
+    for (int row = 0; row < model->rowCount(); ++row)
+    {
+        names << model->index(row, 0).data(Qt::DisplayRole).toString();
+    }
+    QVERIFY(names.contains("Find"));
+    QVERIFY(names.contains("Go to document end"));
+    for (const QString& name : names)
+    {
+        QVERIFY2(!QString(name).remove("&&").contains('&'), qPrintable(name));
+    }
+
+    QSpinBox* pageSpinBox = window.findChild<QSpinBox*>("pageNumberSpinBox");
+    QVERIFY(pageSpinBox);
+    QTRY_COMPARE(pageSpinBox->value(), 1);
+    actionBox->setText("Go to document end");
+    Q_EMIT actionBox->editingFinished();
+    QTRY_COMPARE(pageSpinBox->value(), 3);
+    QVERIFY(actionBox->text().isEmpty());
 
     window.close();
 }
