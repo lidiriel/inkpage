@@ -446,7 +446,7 @@ void EditorMainWindowTest::ocrActionsInEditMenu()
     {
         names << action->objectName();
     }
-    const QStringList ocrActions{ "actionPrepareScannedPages", "actionRecognizeText", "actionPutOCRTextInLayer", "actionBatchRecognizeText", "actionManageOCRLanguages" };
+    const QStringList ocrActions{ "actionPrepareScannedPages", "actionRecognizeTextQuick", "actionRecognizeText", "actionPutOCRTextInLayer", "actionBatchRecognizeText", "actionManageOCRLanguages" };
     const qsizetype index = names.indexOf(ocrActions.front());
     QVERIFY(index >= 0);
     QCOMPARE(names.mid(index, ocrActions.size()), ocrActions);
@@ -460,6 +460,15 @@ void EditorMainWindowTest::ocrActionsInEditMenu()
     // Without a document, only the languages and the batch recognition can be used
     QVERIFY(!window.findChild<QAction*>("actionRecognizeText")->isEnabled());
     QVERIFY(!window.findChild<QAction*>("actionPutOCRTextInLayer")->isEnabled());
+    QVERIFY(!window.findChild<QAction*>("actionRecognizeTextQuick")->isEnabled());
+
+    // Recognize Text (simplified OCR): shortcut, icon, in the Standard toolbar; the dialog
+    // is Recognize Text (Advanced)
+    QAction* quick = window.findChild<QAction*>("actionRecognizeTextQuick");
+    QCOMPARE(quick->shortcut(), QKeySequence("Ctrl+Alt+R"));
+    QVERIFY(!quick->icon().isNull());
+    QVERIFY(window.findChild<QToolBar*>("mainToolBar")->actions().contains(quick));
+    QCOMPARE(window.findChild<QAction*>("actionRecognizeText")->text(), QString("Recognize Text (&Advanced)..."));
     QVERIFY(window.findChild<QAction*>("actionBatchRecognizeText")->isEnabled());
     QVERIFY(window.findChild<QAction*>("actionManageOCRLanguages")->isEnabled());
 }

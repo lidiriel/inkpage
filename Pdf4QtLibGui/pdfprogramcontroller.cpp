@@ -246,6 +246,7 @@ void PDFActionManager::initActions(QSize iconSize, bool initializeStampActions)
     setShortcut(BookmarkGoToPrevious, QKeySequence("Ctrl+,"));
     setShortcut(FullscreenMode, QKeySequence("Ctrl+L"));
     setShortcut(PageGeometry, QKeySequence("Ctrl+Shift+R"));
+    setShortcut(RecognizeTextQuick, QKeySequence("Ctrl+Alt+R"));
 
     if (hasActions({ CreateStickyNoteComment, CreateStickyNoteHelp, CreateStickyNoteNote }))
     {
@@ -615,6 +616,10 @@ void PDFProgramController::initialize(Features features,
     if (QAction* action = m_actionManager->getAction(PDFActionManager::RecognizeText))
     {
         connect(action, &QAction::triggered, this, &PDFProgramController::onActionRecognizeTextTriggered);
+    }
+    if (QAction* action = m_actionManager->getAction(PDFActionManager::RecognizeTextQuick))
+    {
+        connect(action, &QAction::triggered, this, &PDFProgramController::onActionRecognizeTextQuickTriggered);
     }
     if (QAction* action = m_actionManager->getAction(PDFActionManager::ManageOCRLanguages))
     {
@@ -2314,6 +2319,7 @@ void PDFProgramController::updateActionsAvailability()
     // OCR is available for a document with at least one page; the permissions are
     // evaluated in the dialog separately for the recognition/export and for the writing.
     m_actionManager->setEnabled(PDFActionManager::RecognizeText, hasValidDocument && m_pdfDocument->getCatalog()->getPageCount() > 0);
+    m_actionManager->setEnabled(PDFActionManager::RecognizeTextQuick, hasValidDocument && canModify && m_pdfDocument->getCatalog()->getPageCount() > 0);
     m_actionManager->setEnabled(PDFActionManager::PutOCRTextInLayer, hasValidDocument && canModify && m_pdfDocument->getCatalog()->getPageCount() > 0);
     m_actionManager->setEnabled(PDFActionManager::ManageOCRLanguages, !isBusy);
     m_actionManager->setEnabled(PDFActionManager::BatchRecognizeText, !isBusy);

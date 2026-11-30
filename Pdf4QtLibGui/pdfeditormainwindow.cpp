@@ -219,6 +219,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_actionManager->setAction(PDFActionManager::PageGeometry, ui->actionPageGeometry);
     m_actionManager->setAction(PDFActionManager::CreateBitonalDocument, ui->actionCreateBitonalDocument);
     m_actionManager->setAction(PDFActionManager::RecognizeText, ui->actionRecognizeText);
+    m_actionManager->setAction(PDFActionManager::RecognizeTextQuick, ui->actionRecognizeTextQuick);
     m_actionManager->setAction(PDFActionManager::PutOCRTextInLayer, ui->actionPutOCRTextInLayer);
     m_actionManager->setAction(PDFActionManager::ManageOCRLanguages, ui->actionManageOCRLanguages);
     m_actionManager->setAction(PDFActionManager::PrepareScannedPages, ui->actionPrepareScannedPages);
@@ -306,6 +307,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     ui->mainToolBar->addAction(ui->actionScreenshot);
     ui->mainToolBar->addAction(ui->actionExtractImage);
     ui->mainToolBar->addSeparator();
+    ui->mainToolBar->addAction(ui->actionRecognizeTextQuick);
 
     initializePageActions();
 

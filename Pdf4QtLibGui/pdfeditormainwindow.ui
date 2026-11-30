@@ -171,6 +171,7 @@
     <addaction name="actionCreateBitonalDocument"/>
     <addaction name="separator"/>
     <addaction name="actionPrepareScannedPages"/>
+    <addaction name="actionRecognizeTextQuick"/>
     <addaction name="actionRecognizeText"/>
     <addaction name="actionPutOCRTextInLayer"/>
     <addaction name="actionBatchRecognizeText"/>
@@ -1266,16 +1267,31 @@
     <string>Convert the colored images to monochromatic to create a bitonal document.</string>
    </property>
   </action>
+  <action name="actionRecognizeTextQuick">
+   <property name="icon">
+    <iconset resource="pdf4qtlibgui.qrc">
+     <normaloff>:/resources/ocr-quick.svg</normaloff>:/resources/ocr-quick.svg</iconset>
+   </property>
+   <property name="text">
+    <string>&amp;Recognize Text</string>
+   </property>
+   <property name="toolTip">
+    <string>Recognize Text (OCR) with the default options</string>
+   </property>
+   <property name="statusTip">
+    <string>Recognize the text of the scanned pages with the options of Tools &gt; Options &gt; OCR and make it searchable.</string>
+   </property>
+  </action>
   <action name="actionRecognizeText">
    <property name="icon">
     <iconset resource="pdf4qtlibgui.qrc">
      <normaloff>:/resources/ocr.svg</normaloff>:/resources/ocr.svg</iconset>
    </property>
    <property name="text">
-    <string>Recognize &amp;Text (OCR)...</string>
+    <string>Recognize Text (&amp;Advanced)...</string>
    </property>
    <property name="toolTip">
-    <string>Recognize Text (OCR)</string>
+    <string>Recognize Text (Advanced)</string>
    </property>
    <property name="statusTip">
     <string>Recognize the text of scanned pages, review it and insert an invisible searchable text layer.</string>

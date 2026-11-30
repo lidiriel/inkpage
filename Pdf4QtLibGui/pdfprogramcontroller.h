@@ -128,6 +128,7 @@ public:
         PageGeometry,
         CreateBitonalDocument,
         RecognizeText,
+        RecognizeTextQuick,
         PutOCRTextInLayer,
         ManageOCRLanguages,
         PrepareScannedPages,
