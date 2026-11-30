@@ -20,6 +20,7 @@
 #include <QSettings>
 
 #include <algorithm>
+#include <cmath>
 
 #include "pdfdbgheap.h"
 
@@ -169,6 +170,60 @@ QSizeF PDFOCRQuickSettings::getPageSizeInPoints(PageSize pageSize)
     }
 
     return QSizeF();
+}
+
+PDFOCRQuickSettings::PageSize PDFOCRQuickSettings::getEffectivePageSize(PageSize pageSize, QSizeF pageSizeInPoints)
+{
+    if (pageSize != PageSize::Closest)
+    {
+        return pageSize;
+    }
+
+    const double shortSide = qMin(pageSizeInPoints.width(), pageSizeInPoints.height());
+    const double longSide = qMax(pageSizeInPoints.width(), pageSizeInPoints.height());
+    if (!(shortSide > 0.0) || !std::isfinite(longSide))
+    {
+        return PageSize::Original;
+    }
+
+    // A page up to A3 has a plausible size: it is kept
+    const QSizeF a3 = getPageSizeInPoints(PageSize::A3);
+    if (shortSide <= a3.width() * 1.1 && longSide <= a3.height() * 1.1)
+    {
+        return PageSize::Original;
+    }
+
+    // A larger page is a scan saved as 1 pixel = 1 point: its paper is the standard
+    // paper with the nearest proportions (A4 stands for the whole A series)
+    const double ratio = longSide / shortSide;
+    PageSize closest = PageSize::Original;
+    double closestDifference = 0.05;
+    for (const PageSize candidate : { PageSize::A4, PageSize::Letter, PageSize::Legal })
+    {
+        const QSizeF size = getPageSizeInPoints(candidate);
+        const double difference = qAbs(ratio / (size.height() / size.width()) - 1.0);
+        if (difference < closestDifference)
+        {
+            closestDifference = difference;
+            closest = candidate;
+        }
+    }
+    return closest;
+}
+
+double PDFOCRQuickSettings::getResolutionScale(PageSize pageSize, QSizeF pageSizeInPoints)
+{
+    const QSizeF paper = getPageSizeInPoints(getEffectivePageSize(pageSize, pageSizeInPoints));
+    if (!paper.isValid() || !(pageSizeInPoints.width() > 0.0) || !(pageSizeInPoints.height() > 0.0))
+    {
+        return 1.0;
+    }
+
+    // The paper in the orientation of the page; the scale keeps the area of the paper
+    const bool isLandscape = pageSizeInPoints.width() > pageSizeInPoints.height();
+    const QSizeF orientedPaper = isLandscape ? paper.transposed() : paper;
+    const double scale = std::sqrt((orientedPaper.width() * orientedPaper.height()) / (pageSizeInPoints.width() * pageSizeInPoints.height()));
+    return std::isfinite(scale) && scale > 0.0 ? scale : 1.0;
 }
 
 QString PDFOCRQuickSettings::getPageSizeIdentifier(PageSize pageSize)

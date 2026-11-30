@@ -73,6 +73,10 @@ public:
         /// Selected pages (0-based), empty = all pages
         std::vector<PDFInteger> pages;
 
+        /// inkpage: exceptions of the configuration for some pages (for example their
+        /// resolution). An exception of the project for the same page is kept.
+        std::map<PDFInteger, PDFOCRPageOverride> pageOverrides;
+
         DecisionPolicy decisionPolicy = DecisionPolicy::Skip;
 
         /// Project with the results and the corrections of the previous work. The results

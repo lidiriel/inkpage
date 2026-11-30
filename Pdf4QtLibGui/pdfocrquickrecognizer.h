@@ -25,6 +25,9 @@
 #include <QCoreApplication>
 #include <QStringList>
 
+#include <map>
+#include <vector>
+
 namespace pdf
 {
 class PDFCMS;
@@ -84,6 +87,10 @@ public:
     /// Returns the configuration of the recognition: the options, with the orientation
     /// detection turned off when the orientation data are not installed (a warning is added)
     static pdf::PDFOCRConfiguration createConfiguration(const Input& input, QStringList* warnings);
+
+    /// Returns the resolution of the pages, whose resolution is corrected by the page size
+    /// of the options (rendered as their paper), clamped to the limits of the configuration
+    static std::map<pdf::PDFInteger, double> getPageResolutions(const Input& input, const std::vector<pdf::PDFInteger>& pages);
 
     /// Checks the engine, the language models and the document (signatures, permissions);
     /// returns the reason (translated), why the recognition cannot start, or an empty string

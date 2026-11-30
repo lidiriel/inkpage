@@ -114,6 +114,15 @@ public:
     /// Closest and Original
     static QSizeF getPageSizeInPoints(PageSize pageSize);
 
+    /// Returns the paper of a page of the given size (in points, user unit applied): the
+    /// fixed size, or for Closest the standard paper of a page larger than A3 (a scan
+    /// saved as 1 pixel = 1 point) with the nearest proportions. Original = no correction.
+    static PageSize getEffectivePageSize(PageSize pageSize, QSizeF pageSizeInPoints);
+
+    /// Returns the scale of the resolution, so the page is rendered as its paper
+    /// (1.0 = no correction)
+    static double getResolutionScale(PageSize pageSize, QSizeF pageSizeInPoints);
+
     /// Returns the identifier of the page size used in the settings
     static QString getPageSizeIdentifier(PageSize pageSize);
 

@@ -296,6 +296,15 @@ PDFOCRDocumentRunner::Result PDFOCRDocumentRunner::runImpl(const PDFDocument* do
         }
     }
 
+    // inkpage: exceptions of the configuration given by the caller (the project has priority)
+    for (const auto& [page, pageOverride] : settings.pageOverrides)
+    {
+        if (page >= 0 && page < pageCount && !session->getPageOverride(page).has_value())
+        {
+            session->setPageOverride(page, pageOverride);
+        }
+    }
+
     // Pages, which are recognized now
     std::vector<PDFInteger> candidates;
     std::vector<std::pair<PDFInteger, QString>> pagesToSkip;

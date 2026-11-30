@@ -19,6 +19,11 @@
 #include "pdfocrengine.h"
 #include "pdfocrmodelmanager.h"
 #include "pdfocrsession.h"
+#include "pdfpage.h"
+#include "pdfcatalog.h"
+
+#include <cmath>
+#include <numeric>
 
 #include "pdfdbgheap.h"
 
@@ -86,6 +91,38 @@ pdf::PDFOCRConfiguration PDFOCRQuickRecognizer::createConfiguration(const Input&
     }
 
     return configuration;
+}
+
+std::map<pdf::PDFInteger, double> PDFOCRQuickRecognizer::getPageResolutions(const Input& input, const std::vector<pdf::PDFInteger>& pages)
+{
+    std::map<pdf::PDFInteger, double> resolutions;
+    if (!input.document)
+    {
+        return resolutions;
+    }
+
+    const pdf::PDFCatalog* catalog = input.document->getCatalog();
+    const double dpi = input.settings.dpi;
+    for (const pdf::PDFInteger pageIndex : pages)
+    {
+        const pdf::PDFPage* page = catalog->getPage(pageIndex);
+        if (!page)
+        {
+            continue;
+        }
+
+        // Size of the page as it is rendered (rotation and user unit)
+        const double userUnit = page->getUserUnit() > 0.0 && std::isfinite(page->getUserUnit()) ? page->getUserUnit() : 1.0;
+        const QSizeF size = page->getRotatedCropBox().size() * userUnit;
+        const double scale = PDFOCRQuickSettings::getResolutionScale(input.settings.pageSize, size);
+        const double pageDpi = qBound(pdf::PDFOCRConfiguration::MinimumDpi, double(qRound(dpi * scale)), pdf::PDFOCRConfiguration::MaximumDpi);
+        if (qAbs(pageDpi - dpi) >= 1.0)
+        {
+            resolutions[pageIndex] = pageDpi;
+        }
+    }
+
+    return resolutions;
 }
 
 QString PDFOCRQuickRecognizer::checkPrerequisites(const Input& input)
@@ -157,6 +194,21 @@ PDFOCRQuickRecognizer::Output PDFOCRQuickRecognizer::run(const Input& input,
     {
         settings.pages = { qBound(pdf::PDFInteger(0), input.currentPage, pdf::PDFInteger(input.document->getCatalog()->getPageCount()) - 1) };
     }
+    // Resolution corrected by the page size of the options
+    std::vector<pdf::PDFInteger> pages = settings.pages;
+    if (pages.empty())
+    {
+        pages.resize(input.document->getCatalog()->getPageCount());
+        std::iota(pages.begin(), pages.end(), pdf::PDFInteger(0));
+    }
+    for (const auto& [pageIndex, pageDpi] : getPageResolutions(input, pages))
+    {
+        pdf::PDFOCRPageOverride pageOverride;
+        pageOverride.dpi = pageDpi;
+        settings.pageOverrides[pageIndex] = pageOverride;
+        output.details << tr("Page %1: recognized at %2 DPI, the page size of the options is used for the resolution.").arg(pageIndex + 1).arg(qRound(pageDpi));
+    }
+
     settings.decisionPolicy = pdf::PDFOCRDocumentRunner::DecisionPolicy::Skip;
     settings.allowReducedResolution = true;
     settings.modelManager = input.modelManager;

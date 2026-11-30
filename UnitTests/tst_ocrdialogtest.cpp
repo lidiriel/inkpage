@@ -2194,6 +2194,29 @@ void OCRDialogTest::quickSettings()
     {
         QVERIFY(dpi >= PDFOCRConfiguration::MinimumDpi && dpi <= PDFOCRConfiguration::MaximumDpi);
     }
+
+    // Paper of a page: Closest keeps a plausible size, a scan saved as 1 pixel = 1 point
+    // gets the standard paper with the nearest proportions
+    using PageSize = QuickSettings::PageSize;
+    auto near = [](double value, double expected) { return qAbs(value - expected) < 1e-3; };
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::Closest, QSizeF(595, 842)), PageSize::Original);
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::Closest, QSizeF(420, 595)), PageSize::Original);
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::Closest, QSizeF(842, 1191)), PageSize::Original);
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::Closest, QSizeF(2480, 3508)), PageSize::A4);
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::Closest, QSizeF(3508, 2480)), PageSize::A4);
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::Closest, QSizeF(2550, 3300)), PageSize::Letter);
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::Closest, QSizeF(2550, 4200)), PageSize::Legal);
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::Closest, QSizeF(1000, 3000)), PageSize::Original);
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::Closest, QSizeF()), PageSize::Original);
+    QCOMPARE(QuickSettings::getEffectivePageSize(PageSize::A5, QSizeF(595, 842)), PageSize::A5);
+
+    QVERIFY(near(QuickSettings::getResolutionScale(PageSize::Closest, QSizeF(595.28, 841.89)), 1.0));
+    QVERIFY(near(QuickSettings::getResolutionScale(PageSize::Original, QSizeF(2480, 3508)), 1.0));
+    QVERIFY(qAbs(QuickSettings::getResolutionScale(PageSize::Closest, QSizeF(2480, 3508)) - 0.24) < 0.001);
+    QVERIFY(qAbs(QuickSettings::getResolutionScale(PageSize::Closest, QSizeF(3508, 2480)) - 0.24) < 0.001);
+    QVERIFY(qAbs(QuickSettings::getResolutionScale(PageSize::A4, QSizeF(419.53, 595.28)) - std::sqrt(2.0)) < 0.01);
+    QVERIFY(near(QuickSettings::getResolutionScale(PageSize::Letter, QSizeF(612, 792)), 1.0));
+    QVERIFY(near(QuickSettings::getResolutionScale(PageSize::A4, QSizeF(0, 0)), 1.0));
 }
 
 void OCRDialogTest::quickRecognitionWithSystemFrench()
@@ -2270,6 +2293,42 @@ void OCRDialogTest::quickRecognitionWithSystemFrench()
     QVERIFY(!output.document);
     QCOMPARE(output.skippedPages, 1);
     QVERIFY(output.getSummary().contains(QStringLiteral("skipped")));
+
+    // Resolution from the page size: a scan saved as 1 pixel = 1 point is rendered as an A4
+    // page (the resolution is clamped to the limits), a page of the right size is unchanged
+    {
+        PDFDocumentBuilder builder;
+        builder.appendPage(QRectF(0, 0, 595.28, 841.89));
+        builder.appendPage(QRectF(0, 0, 2480, 3508));
+        builder.appendPage(QRectF(0, 0, 1240, 1754));
+        const PDFDocument sizes = builder.build();
+        pdfviewer::PDFOCRQuickRecognizer::Input sizesInput;
+        sizesInput.document = &sizes;
+        std::map<PDFInteger, double> resolutions = pdfviewer::PDFOCRQuickRecognizer::getPageResolutions(sizesInput, { 0, 1, 2 });
+        QCOMPARE(resolutions.size(), size_t(2));
+        QCOMPARE(resolutions[1], PDFOCRConfiguration::MinimumDpi);
+        QCOMPARE(resolutions[2], 150.0);
+        sizesInput.settings.dpi = 600;
+        resolutions = pdfviewer::PDFOCRQuickRecognizer::getPageResolutions(sizesInput, { 0, 1, 2 });
+        QCOMPARE(resolutions[1], 150.0);
+        QCOMPARE(resolutions[2], 288.0);
+        sizesInput.settings.pageSize = pdfviewer::PDFOCRQuickSettings::PageSize::Original;
+        QVERIFY(pdfviewer::PDFOCRQuickRecognizer::getPageResolutions(sizesInput, { 0, 1, 2 }).empty());
+        sizesInput.settings.pageSize = pdfviewer::PDFOCRQuickSettings::PageSize::A3;
+        sizesInput.settings.dpi = 300;
+        resolutions = pdfviewer::PDFOCRQuickRecognizer::getPageResolutions(sizesInput, { 0 });
+        QCOMPARE(resolutions[0], 424.0);
+    }
+
+    // The corrected resolution is used by the recognition (a fixed paper size)
+    input.document = &document;
+    input.settings.pageSize = pdfviewer::PDFOCRQuickSettings::PageSize::A5;
+    output = pdfviewer::PDFOCRQuickRecognizer::run(input, {}, nullptr);
+    QVERIFY2(output.errorMessage.isEmpty(), qPrintable(output.errorMessage));
+    QCOMPARE(output.writtenPages, 2);
+    QVERIFY2(output.details.join(QStringLiteral("\n")).contains(QStringLiteral("Page 1: recognized at 684 DPI")), qPrintable(output.details.join(QStringLiteral("\n"))));
+    QVERIFY(extractText(*output.document, 0).contains(QStringLiteral("Bonjour")));
+    input.settings.pageSize = pdfviewer::PDFOCRQuickSettings::PageSize::Closest;
 
     // Cancelled before the start: the document is not changed
     input.document = &document;
