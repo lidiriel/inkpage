@@ -1371,6 +1371,40 @@ bool PDFOCRTextLayerWriterHelper::removeLayerFromPage(PDFDocumentBuilder* builde
         resources.setEntry(PDFInplaceOrMemoryString("Font"), PDFObject::createDictionary(std::move(fonts)));
     }
 
+    // inkpage: the entry of the layer "text (OCR)" in the properties of the page is removed
+    // together with the own content stream (the layer itself is shared by the pages)
+    const PDFObjectReference optionalContentGroup = builder->findOptionalContentGroup(QString::fromLatin1(PDFOCRTextLayerWriter::OPTIONAL_CONTENT_NAME));
+    if (info.isContentOwn && optionalContentGroup.isValid())
+    {
+        PDFDictionaryBuilder properties = PDFObjectUtils::copyDictionary(builder->getStorage(), resources.get("Properties"));
+        std::vector<QByteArray> propertiesToRemove;
+        for (size_t i = 0; i < properties.getCount(); ++i)
+        {
+            const QByteArray key = properties.getKey(i).getString();
+            const PDFObject& value = properties.getValue(i);
+            if (key.startsWith(PDFOCRTextLayerWriter::PROPERTIES_RESOURCE_PREFIX) && value.isReference() && value.getReference() == optionalContentGroup)
+            {
+                propertiesToRemove.push_back(key);
+            }
+        }
+        for (const QByteArray& key : propertiesToRemove)
+        {
+            properties.removeEntry(key.constData());
+            removed = true;
+        }
+        if (!propertiesToRemove.empty())
+        {
+            if (properties.getCount() > 0)
+            {
+                resources.setEntry(PDFInplaceOrMemoryString("Properties"), PDFObject::createDictionary(std::move(properties)));
+            }
+            else
+            {
+                resources.removeEntry("Properties");
+            }
+        }
+    }
+
     // Piece info
     if (pieceInfo.hasKey(PDFOCRTextLayerWriter::PIECE_INFO_KEY))
     {
@@ -1527,6 +1561,11 @@ PDFOCRTextLayerWriter::Report PDFOCRTextLayerWriter::apply(PDFDocumentBuilder* b
     const PDFCatalog* catalog = originalDocument->getCatalog();
     PDFOCRSharedLayerObjects sharedObjects = PDFOCRTextLayerWriterHelper::findSharedLayerObjects(originalDocument);
 
+    // inkpage: the text is written in the layer "text (OCR)", shared by the pages
+    // (an existing one is reused, it is created with the first written page)
+    const QString optionalContentName = QString::fromLatin1(OPTIONAL_CONTENT_NAME);
+    PDFObjectReference optionalContentGroup = builder->findOptionalContentGroup(optionalContentName);
+
     for (const PageRequest& request : pages)
     {
         const PDFInteger pageIndex = request.pageIndex;
@@ -1607,7 +1646,26 @@ PDFOCRTextLayerWriter::Report PDFOCRTextLayerWriter::apply(PDFDocumentBuilder* b
         // Content stream
         int wordCount = 0;
         QStringList warnings;
-        const QByteArray content = createContentStream(result, fontKey, options.onlyReviewed, &wordCount, &warnings, options.markAsArtifact);
+        QByteArray content = createContentStream(result, fontKey, options.onlyReviewed, &wordCount, &warnings, options.markAsArtifact);
+
+        // inkpage: the text is marked as the content of the layer "text (OCR)". The key of
+        // the layer in the properties of the page can be occupied by a foreign object.
+        PDFDictionaryBuilder properties = PDFObjectUtils::copyDictionary(builder->getStorage(), resources.get("Properties"));
+        QByteArray propertiesKey = PROPERTIES_RESOURCE_PREFIX;
+        int propertiesSuffix = 1;
+        while (properties.hasKey(propertiesKey))
+        {
+            const PDFObject& value = properties.get(propertiesKey);
+            if (optionalContentGroup.isValid() && value.isReference() && value.getReference() == optionalContentGroup)
+            {
+                break;
+            }
+            propertiesKey = QByteArray(PROPERTIES_RESOURCE_PREFIX) + "_" + QByteArray::number(propertiesSuffix++);
+        }
+        if (wordCount > 0)
+        {
+            content = "/OC /" + propertiesKey + " BDC\n" + content + (content.endsWith('\n') ? "" : "\n") + "EMC\n";
+        }
         report.messages << warnings;
 
         if (wordCount == 0)
@@ -1672,6 +1730,16 @@ PDFOCRTextLayerWriter::Report PDFOCRTextLayerWriter::apply(PDFDocumentBuilder* b
         const PDFObjectReference fontReference = sharedObjects.fontReference;
         fonts.setEntry(PDFInplaceOrMemoryString(fontKey), PDFObject::createReference(fontReference));
         resources.setEntry(PDFInplaceOrMemoryString("Font"), PDFObject::createDictionary(std::move(fonts)));
+
+        // inkpage: layer "text (OCR)" (created at the bottom of the list of the layers,
+        // the drawings of the user stay above it), entry in the properties of the page
+        if (!optionalContentGroup.isValid())
+        {
+            optionalContentGroup = builder->createOptionalContentGroup(optionalContentName, true, true, false);
+        }
+        properties = PDFObjectUtils::copyDictionary(builder->getStorage(), resources.get("Properties"));
+        properties.setEntry(PDFInplaceOrMemoryString(propertiesKey), PDFObject::createReference(optionalContentGroup));
+        resources.setEntry(PDFInplaceOrMemoryString("Properties"), PDFObject::createDictionary(std::move(properties)));
 
         // Isolation of the graphic state (PDF-05): foreign content can leave a changed
         // transformation matrix, clipping path or text state behind (scanners often

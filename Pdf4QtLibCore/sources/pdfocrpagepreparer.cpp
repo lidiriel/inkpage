@@ -840,7 +840,7 @@ QByteArray PDFOCRPagePreparer::computePageFingerprint(const PDFDocument* documen
     const PDFObjectStorage* storage = &document->getStorage();
 
     QCryptographicHash hash(QCryptographicHash::Sha256);
-    hash.addData(QByteArrayLiteral("PDF4QT-OCR-PAGE-FINGERPRINT-2"));
+    hash.addData(QByteArrayLiteral("PDF4QT-OCR-PAGE-FINGERPRINT-3"));
 
     auto addRect = [&hash](const QRectF& rect)
     {
@@ -890,7 +890,7 @@ QByteArray PDFOCRPagePreparer::computePageFingerprint(const PDFDocument* documen
     std::set<PDFObjectReference> visited;
     auto skipKey = [](const QByteArray& key)
     {
-        return key.startsWith(PDFOCRTextLayerWriter::FONT_RESOURCE_PREFIX) || key == "Parent" || key == "P";
+        return key.startsWith(PDFOCRTextLayerWriter::FONT_RESOURCE_PREFIX) || key.startsWith(PDFOCRTextLayerWriter::PROPERTIES_RESOURCE_PREFIX) || key == "Parent" || key == "P";
     };
     constexpr int MaximumDepth = 64;
     hash.addData(QByteArrayLiteral("RES"));
@@ -905,13 +905,28 @@ QByteArray PDFOCRPagePreparer::computePageFingerprint(const PDFDocument* documen
         hash.addData(PDFOCRPagePreparerHelper::digestObject(PDFObject::createReference(annotationReference), storage, MaximumDepth, visited, skipKey, neutral));
     }
 
-    // Default configuration of the optional content (visibility of the layers, JOB-10)
+    // Default visibility of the layers (JOB-10). inkpage: the visibility of each layer is
+    // used, not the dictionary of the default configuration, so the layer "text (OCR)"
+    // added by the text layer writer (and its place in the list of the layers) does not
+    // change the fingerprint of the page.
     hash.addData(QByteArrayLiteral("OC"));
-    if (const PDFDictionary* catalogDictionary = document->getDictionaryFromObject(document->getTrailerDictionary()->get("Root")))
+    const PDFOptionalContentProperties* optionalContentProperties = catalog->getOptionalContentProperties();
+    if (optionalContentProperties && optionalContentProperties->isValid())
     {
-        if (const PDFDictionary* properties = document->getDictionaryFromObject(catalogDictionary->get("OCProperties")))
+        PDFOptionalContentActivity activity(document, OCUsage::View, nullptr);
+        std::vector<PDFObjectReference> groups = optionalContentProperties->getAllOptionalContentGroups();
+        std::sort(groups.begin(), groups.end());
+        for (const PDFObjectReference& group : groups)
         {
-            hash.addData(PDFOCRPagePreparerHelper::digestObject(properties->get("D"), storage, MaximumDepth, visited, skipKey, neutral));
+            if (optionalContentProperties->getOptionalContentGroup(group).getName() == QLatin1String(PDFOCRTextLayerWriter::OPTIONAL_CONTENT_NAME))
+            {
+                continue;
+            }
+
+            hash.addData(QByteArray::number(group.objectNumber));
+            hash.addData(QByteArrayLiteral(" "));
+            hash.addData(QByteArray::number(group.generation));
+            hash.addData(QByteArray::number(int(activity.getState(group))));
         }
     }
 

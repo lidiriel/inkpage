@@ -48,6 +48,7 @@
 #include "pdfcms.h"
 #include "pdfconstants.h"
 #include "pdfoptionalcontent.h"
+#include "pdfobjectutils.h"
 #include "pdfmeshqualitysettings.h"
 #include "pdfstreamfilters.h"
 #include "pdfexception.h"
@@ -320,6 +321,7 @@ private slots:
     void lineTextEditing();
     void replaceAllAndCandidates();
     void textLayerRoundTrip();
+    void textLayerInOptionalContent();
     void renderPreservation();
     void textLayerRobustness();
     void preprocessingPipeline();
@@ -977,6 +979,109 @@ void OCRTest::replaceAllAndCandidates()
 // -------------------------------------------------------------------------
 // AT-09: invisible text layer
 // -------------------------------------------------------------------------
+
+void OCRTest::textLayerInOptionalContent()
+{
+    // inkpage: the recognized text is in the layer "text (OCR)", shown in the Layers page
+    PageSpec spec;
+    spec.size = QSizeF(400, 300);
+    spec.content = "0 0 0 rg 20 200 100 30 re f";
+    PDFDocument document = createDocument({ spec, spec });
+
+    auto getOCRLayers = [](const PDFDocument& document)
+    {
+        std::vector<PDFObjectReference> layers;
+        const PDFOptionalContentProperties* properties = document.getCatalog()->getOptionalContentProperties();
+        for (const PDFObjectReference& group : properties->getAllOptionalContentGroups())
+        {
+            if (properties->getOptionalContentGroup(group).getName() == QStringLiteral("text (OCR)"))
+            {
+                layers.push_back(group);
+            }
+        }
+        return layers;
+    };
+
+    PDFOCRTextLayerWriter::Options options;
+    PDFOCRTextLayerWriter::Report report;
+    const PDFOCRPageResult result0 = createSampleResult(0, { { QStringLiteral("Layered"), QRectF(20, 200, 100, 30) } });
+    PDFDocumentPointer modified = applyResults(document, { result0 }, options, &report);
+    QVERIFY2(modified, qPrintable(report.error.message));
+    PDFDocument reopened = read(write(*modified));
+
+    // One layer, visible, and the text of the page is in it
+    std::vector<PDFObjectReference> layers = getOCRLayers(reopened);
+    QCOMPARE(layers.size(), size_t(1));
+    PDFOptionalContentActivity activity(&reopened, OCUsage::View, nullptr);
+    QCOMPARE(activity.getState(layers.front()), OCState::ON);
+
+    PDFOCRTextLayerWriter::LayerInfo info = PDFOCRTextLayerWriter::readLayerInfo(&reopened, 0);
+    QVERIFY(info.isPresent && info.isContentOwn && info.fingerprintMatches);
+    const QByteArray content = reopened.getDecodedStream(reopened.getObjectByReference(info.contentReference).getStream());
+    QVERIFY2(content.startsWith("/OC /InkpageOCR BDC"), content.left(40).constData());
+    QVERIFY(content.trimmed().endsWith("EMC"));
+    const PDFObject& propertiesObject = reopened.getObject(reopened.getStorage().getDictionaryFromObject(reopened.getCatalog()->getPage(0)->getResources())->get("Properties"));
+    const PDFDictionary* properties = reopened.getDictionaryFromObject(propertiesObject);
+    QVERIFY(properties);
+    QCOMPARE(properties->get("InkpageOCR").getReference(), layers.front());
+
+    // The text is still found
+    QVERIFY(extractText(reopened, 0).contains(QStringLiteral("Layered")));
+
+    // The second page reuses the layer, the same result is not written again
+    const PDFOCRPageResult result1 = createSampleResult(1, { { QStringLiteral("Second"), QRectF(20, 200, 100, 30) } });
+    PDFDocumentPointer modifiedTwice = applyResults(reopened, { result0, result1 }, options, &report);
+    QVERIFY2(modifiedTwice, qPrintable(report.error.message));
+    QCOMPARE(report.unchangedPages, (std::vector<PDFInteger>{ 0 }));
+    QCOMPARE(report.writtenPages, (std::vector<PDFInteger>{ 1 }));
+    PDFDocument reopenedTwice = read(write(*modifiedTwice));
+    QCOMPARE(getOCRLayers(reopenedTwice), layers);
+    QVERIFY(PDFOCRTextLayerWriter::readLayerInfo(&reopenedTwice, 1).fingerprintMatches);
+    QVERIFY(extractText(reopenedTwice, 1).contains(QStringLiteral("Second")));
+
+    // A key of the properties used by another object is not taken
+    {
+        PDFDocumentModifier modifier(&document);
+        PDFDocumentBuilder* builder = modifier.getBuilder();
+        const PDFObjectReference foreign = builder->createOptionalContentGroup(QStringLiteral("Foreign"));
+        const PDFPage* page = document.getCatalog()->getPage(0);
+        PDFDictionaryBuilder resources = PDFObjectUtils::copyDictionary(builder->getStorage(), page->getResources());
+        PDFDictionaryBuilder foreignProperties;
+        foreignProperties.addEntry(PDFInplaceOrMemoryString("InkpageOCR"), PDFObject::createReference(foreign));
+        resources.setEntry(PDFInplaceOrMemoryString("Properties"), PDFObject::createDictionary(std::move(foreignProperties)));
+        PDFDictionaryBuilder pageUpdate;
+        pageUpdate.setEntry(PDFInplaceOrMemoryString("Resources"), PDFObject::createDictionary(std::move(resources)));
+        builder->mergeTo(page->getPageReference(), PDFObject::createDictionary(std::move(pageUpdate)));
+        QVERIFY(modifier.finalize());
+        PDFDocument withForeign = *modifier.getDocument();
+
+        PDFDocumentPointer written = applyResults(withForeign, { result0 }, options, &report);
+        QVERIFY2(written, qPrintable(report.error.message));
+        PDFDocument reopenedForeign = read(write(*written));
+        const PDFOCRTextLayerWriter::LayerInfo foreignInfo = PDFOCRTextLayerWriter::readLayerInfo(&reopenedForeign, 0);
+        QVERIFY(foreignInfo.fingerprintMatches);
+        const QByteArray foreignContent = reopenedForeign.getDecodedStream(reopenedForeign.getObjectByReference(foreignInfo.contentReference).getStream());
+        QVERIFY2(foreignContent.startsWith("/OC /InkpageOCR_1 BDC"), foreignContent.left(40).constData());
+        const PDFDictionary* foreignResources = reopenedForeign.getDictionaryFromObject(reopenedForeign.getCatalog()->getPage(0)->getResources());
+        const PDFDictionary* writtenProperties = reopenedForeign.getDictionaryFromObject(foreignResources->get("Properties"));
+        QCOMPARE(writtenProperties->get("InkpageOCR").getReference(), foreign);
+        QCOMPARE(writtenProperties->get("InkpageOCR_1").getReference(), getOCRLayers(reopenedForeign).front());
+    }
+
+    // Removal of the layer of a page removes its entry in the properties
+    {
+        PDFDocumentModifier modifier(&reopened);
+        QVERIFY(PDFOCRTextLayerWriter::removeLayer(modifier.getBuilder(), &reopened, 0));
+        modifier.markPageContentsChanged();
+        QVERIFY(modifier.finalize());
+        const PDFDocument removed = *modifier.getDocument();
+        QVERIFY(!PDFOCRTextLayerWriter::readLayerInfo(&removed, 0).isPresent);
+        const PDFDictionary* removedResources = removed.getDictionaryFromObject(removed.getCatalog()->getPage(0)->getResources());
+        const PDFDictionary* removedProperties = removed.getDictionaryFromObject(removedResources->get("Properties"));
+        QVERIFY(!removedProperties || !removedProperties->hasKey("InkpageOCR"));
+        QVERIFY(!extractText(removed, 0).contains(QStringLiteral("Layered")));
+    }
+}
 
 void OCRTest::textLayerRoundTrip()
 {
@@ -3914,28 +4019,17 @@ void OCRTest::layerBindingAndFingerprint()
         const PDFDocument redacted = builder.build();
         QVERIFY(PDFOCRPagePreparer::computePageFingerprint(&firstDocument, 0) != PDFOCRPagePreparer::computePageFingerprint(&redacted, 0));
 
+        // A hidden layer changes the fingerprint (its content is not rendered), the
+        // layer "text (OCR)" of the text layer writer does not (inkpage)
         PDFDocumentBuilder ocBuilder(&firstDocument);
-        PDFObjectFactory ocFactory;
-        ocFactory.beginDictionary();
-        ocFactory.beginDictionaryItem("OCProperties");
-        ocFactory.beginDictionary();
-        ocFactory.beginDictionaryItem("OCGs");
-        ocFactory.beginArray();
-        ocFactory.endArray();
-        ocFactory.endDictionaryItem();
-        ocFactory.beginDictionaryItem("D");
-        ocFactory.beginDictionary();
-        ocFactory.beginDictionaryItem("BaseState");
-        ocFactory << WrapName("OFF");
-        ocFactory.endDictionaryItem();
-        ocFactory.endDictionary();
-        ocFactory.endDictionaryItem();
-        ocFactory.endDictionary();
-        ocFactory.endDictionaryItem();
-        ocFactory.endDictionary();
-        ocBuilder.mergeTo(ocBuilder.getCatalogReference(), ocFactory.takeObject());
+        ocBuilder.createOptionalContentGroup(QStringLiteral("Hidden"), false);
         const PDFDocument withOptionalContent = ocBuilder.build();
         QVERIFY(PDFOCRPagePreparer::computePageFingerprint(&firstDocument, 0) != PDFOCRPagePreparer::computePageFingerprint(&withOptionalContent, 0));
+
+        PDFDocumentBuilder ocrLayerBuilder(&firstDocument);
+        ocrLayerBuilder.createOptionalContentGroup(QStringLiteral("text (OCR)"), true, true, false);
+        const PDFDocument withOCRLayer = ocrLayerBuilder.build();
+        QCOMPARE(PDFOCRPagePreparer::computePageFingerprint(&firstDocument, 0), PDFOCRPagePreparer::computePageFingerprint(&withOCRLayer, 0));
     }
 
     QCOMPARE(PDFOCRPagePreparer::computePageFingerprint(applied.data(), 0), PDFOCRPagePreparer::computePageFingerprint(&document, 0));
@@ -4162,12 +4256,26 @@ void OCRTest::documentObjectsPreserved()
     PDFDocument savedOriginal = read(write(document));
 
     // Every object of the original is unchanged, except the dictionary of the written page
+    // and the catalog, which gets the layer "text (OCR)" (inkpage: only /OCProperties changes)
+    const PDFObjectReference catalogReference = document.getTrailerDictionary()->get("Root").getReference();
+    {
+        const PDFDictionary* originalCatalog = document.getDictionaryFromObject(document.getObjectByReference(catalogReference));
+        const PDFDictionary* appliedCatalog = applied->getDictionaryFromObject(applied->getObjectByReference(catalogReference));
+        QVERIFY(originalCatalog && appliedCatalog);
+        QVERIFY(!originalCatalog->hasKey("OCProperties"));
+        QVERIFY(appliedCatalog->hasKey("OCProperties"));
+        QCOMPARE(appliedCatalog->getCount(), originalCatalog->getCount() + 1);
+        for (size_t i = 0; i < originalCatalog->getCount(); ++i)
+        {
+            QVERIFY(appliedCatalog->get(originalCatalog->getKey(i).getString()) == originalCatalog->getValue(i));
+        }
+    }
     const PDFObjectStorage::PDFObjects& originalObjects = document.getStorage().getObjects();
     int changed = 0;
     for (size_t i = 0; i < originalObjects.size(); ++i)
     {
         const PDFObjectReference reference(PDFInteger(i), originalObjects[i].generation);
-        if (originalObjects[i].object.isNull() || reference == pageReference)
+        if (originalObjects[i].object.isNull() || reference == pageReference || reference == catalogReference)
         {
             continue;
         }

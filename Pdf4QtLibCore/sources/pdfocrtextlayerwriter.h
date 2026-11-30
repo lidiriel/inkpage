@@ -54,6 +54,13 @@ public:
     /// Version of the layer format
     static constexpr int LAYER_VERSION = 1;
 
+    /// inkpage: name of the layer (optional content group) of the recognized text,
+    /// shown in the Layers page. It is not translated, so the layer is found again.
+    static constexpr const char* OPTIONAL_CONTENT_NAME = "text (OCR)";
+
+    /// inkpage: prefix of the key of the layer in the /Properties resources of the page
+    static constexpr const char* PROPERTIES_RESOURCE_PREFIX = "InkpageOCR";
+
     /// Information about the own OCR layer of the page
     struct LayerInfo
     {
