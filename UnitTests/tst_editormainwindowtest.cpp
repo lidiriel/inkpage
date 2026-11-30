@@ -506,7 +506,7 @@ void EditorMainWindowTest::pageBackgrounds()
         return names;
     };
 
-    // Plain and Ruled of inkpage, then the backgrounds of Xournal++
+    // Plain and Ruled of inkpage, then the backgrounds taken from Xournal++
     const QStringList backgrounds = { "Plain", "Ruled", "Lines", "LinesMargin", "LinesRightMargin", "Graph", "GraphBorder",
                                       "GraphBorderBold", "Dotted", "IsometricDotted", "IsometricGraph", "Staves" };
     QStringList expectedNames;
@@ -519,6 +519,12 @@ void EditorMainWindowTest::pageBackgrounds()
     QCOMPARE(actionNames(backgroundMenu), expectedNames);
     QCOMPARE(actionNames(allPagesMenu), expectedAllPagesNames);
     QVERIFY(backgroundMenu->actions().contains(allPagesMenu->menuAction()));
+
+    // One list without a section; a single separator before the submenu of all pages
+    auto separatorCount = [](QMenu* menu) { return std::count_if(menu->actions().cbegin(), menu->actions().cend(), [](QAction* action) { return action->isSeparator(); }); };
+    QCOMPARE(separatorCount(allPagesMenu), 0);
+    QCOMPARE(separatorCount(backgroundMenu), 1);
+    QCOMPARE(backgroundMenu->actions().indexOf(allPagesMenu->menuAction()), backgroundMenu->actions().size() - 1);
 
     // Without a document, the backgrounds are disabled
     QAction* graph = window.findChild<QAction*>("actionPageBackgroundGraph");

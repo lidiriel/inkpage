@@ -679,12 +679,6 @@ void PDFEditorMainWindow::initializePageActions()
         allPagesBackgroundGroup->addAction(allPagesAction);
         backgroundMenu->addAction(action);
         allPagesBackgroundMenu->addAction(allPagesAction);
-
-        if (background == pdf::PDFPageOrganizer::Background::Ruled)
-        {
-            backgroundMenu->addSection(tr("Xournal++"));
-            allPagesBackgroundMenu->addSection(tr("Xournal++"));
-        }
     }
     backgroundMenu->addSeparator();
     backgroundMenu->addMenu(allPagesBackgroundMenu);
