@@ -199,6 +199,15 @@ public:
                                                   PDFOCRApplyProcessor::Plan* plan,
                                                   const PDFOperationControl* operationControl);
 
+    /// inkpage: writes the results of the pages into the document itself (a new document
+    /// is returned, the caller replaces the open document by it, as one undo step). The
+    /// checks are the same as for the copy; the output file name of the options is unused.
+    static PDFOCRApplyProcessor::Result writeDocument(const PDFDocument* document,
+                                                      const Result& result,
+                                                      const WriteOptions& options,
+                                                      PDFOCRApplyProcessor::Plan* plan,
+                                                      const PDFOperationControl* operationControl);
+
     /// Returns the results of the selected pages, which can be exported (the pages
     /// without a result are reported by the exporters as skipped pages)
     static std::vector<const PDFOCRPageResult*> getExportResults(const Result& result);
@@ -307,6 +316,13 @@ public:
     static QString getCurrentExceptionMessage();
 
 private:
+    static PDFOCRApplyProcessor::Result writeImpl(const PDFDocument* document,
+                                                  const Result& result,
+                                                  const WriteOptions& options,
+                                                  PDFOCRApplyProcessor::OutputMode outputMode,
+                                                  PDFOCRApplyProcessor::Plan* plan,
+                                                  const PDFOperationControl* operationControl);
+
     static Result runImpl(const PDFDocument* document,
                           const Settings& settings,
                           const ProgressCallback& progress,

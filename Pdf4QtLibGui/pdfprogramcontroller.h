@@ -425,6 +425,7 @@ private:
     void onActionPrepareScannedPagesTriggered();
     void onActionBatchRecognizeTextTriggered();
     void onActionPutOCRTextInLayerTriggered();
+    void onActionRecognizeTextQuickTriggered();
     void onActionManageOCRLanguagesTriggered();
     void onActionEncryptionTriggered();
     void onActionFitPageTriggered();

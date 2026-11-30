@@ -93,6 +93,8 @@ add_library(Pdf4QtLibGui SHARED
     pdfocrquicksettings.h
     pdfocrquicksettingswidget.cpp
     pdfocrquicksettingswidget.h
+    pdfocrquickrecognizer.cpp
+    pdfocrquickrecognizer.h
     pdfscanpreparationdialog.cpp
     pdfscanpreparationdialog.h
     pdf4qtlibgui.qrc

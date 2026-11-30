@@ -46,6 +46,9 @@
 #include "pdfocrlanguagesdialog.h"
 #include "pdfocrbatchdialog.h"
 #include "pdfocrexternaltextlayer.h"
+#include "pdfocrquickrecognizer.h"
+#include "pdfocrjobcontroller.h"
+#include "pdfocrmodelmanager.h"
 #include "pdfocrtextlayerwriter.h"
 
 #ifdef PDF4QT_OCR_TESSERACT
@@ -69,6 +72,8 @@
 #include <QPrinter>
 #include <QPrintDialog>
 #include <QMessageBox>
+#include <QProgressDialog>
+#include <QPushButton>
 #include <QDesktopServices>
 #include <QApplication>
 #include <QFileDialog>
@@ -1811,6 +1816,81 @@ void PDFProgramController::onActionBatchRecognizeTextTriggered()
     {
         openDocument(dialog.getDocumentToOpen());
     }
+}
+
+void PDFProgramController::onActionRecognizeTextQuickTriggered()
+{
+    // inkpage: simplified OCR, the options of Tools > Options > OCR are used without a dialog
+    if (!m_pdfDocument || m_pdfDocument->getCatalog()->getPageCount() == 0)
+    {
+        return;
+    }
+
+    const QString title = tr("Recognize Text");
+    pdf::PDFOCRModelManager modelManager(nullptr);
+    modelManager.refresh();
+    auto cms = m_CMSManager->getCurrentCMS();
+    const std::vector<pdf::PDFInteger> currentPages = m_pdfWidget->getDrawWidget()->getCurrentPages();
+
+    PDFOCRQuickRecognizer::Input input;
+    input.document = m_pdfDocument.data();
+    input.fileName = m_fileInfo.absoluteFilePath.isEmpty() ? m_fileInfo.originalFileName : m_fileInfo.absoluteFilePath;
+    input.settings = m_settings->getSettings().m_ocrQuick;
+    input.currentPage = currentPages.empty() ? 0 : currentPages.front();
+    input.cms = cms.data();
+    input.modelManager = &modelManager;
+
+    // The reason, why the recognition cannot start, offers the advanced dialog
+    const QString error = PDFOCRQuickRecognizer::checkPrerequisites(input);
+    if (!error.isEmpty())
+    {
+        QMessageBox messageBox(QMessageBox::Warning, title, error, QMessageBox::Close, m_mainWindow);
+        QPushButton* advancedButton = messageBox.addButton(tr("Recognize Text (Advanced)..."), QMessageBox::ActionRole);
+        messageBox.exec();
+        if (messageBox.clickedButton() == advancedButton)
+        {
+            onActionRecognizeTextTriggered();
+        }
+        return;
+    }
+
+    // Progress with cancel; the runner keeps the event loop running
+    pdf::PDFOCRCancelToken cancelToken;
+    QProgressDialog progressDialog(tr("Preparing the pages..."), tr("Cancel"), 0, 0, m_mainWindow);
+    progressDialog.setWindowTitle(title);
+    progressDialog.setWindowModality(Qt::WindowModal);
+    progressDialog.setMinimumDuration(0);
+    progressDialog.setAutoClose(false);
+    progressDialog.setAutoReset(false);
+    connect(&progressDialog, &QProgressDialog::canceled, &progressDialog, [&cancelToken]() { cancelToken.cancel(); });
+    progressDialog.show();
+
+    auto progress = [&progressDialog](int finished, int total, const pdf::PDFOCRPageResult*)
+    {
+        if (total > 0)
+        {
+            progressDialog.setMaximum(total);
+            progressDialog.setValue(finished);
+            progressDialog.setLabelText(tr("Recognizing the text: %1 of %n page(s)", nullptr, total).arg(finished));
+        }
+    };
+
+    const PDFOCRQuickRecognizer::Output output = PDFOCRQuickRecognizer::run(input, progress, &cancelToken);
+    progressDialog.close();
+
+    if (output.document)
+    {
+        // Single atomic change of the document and a single undo step
+        pdf::PDFModifiedDocument document(output.document, m_optionalContentActivity, pdf::PDFModifiedDocument::ModificationFlags(pdf::PDFModifiedDocument::PageContents));
+        onDocumentModified(qMove(document));
+    }
+
+    QMessageBox messageBox(output.errorMessage.isEmpty() ? QMessageBox::Information : QMessageBox::Warning, title, output.getSummary(), QMessageBox::Ok, m_mainWindow);
+    if (!output.details.isEmpty())
+    {
+        messageBox.setDetailedText(output.details.join(QChar('\n')));
+    }
+    messageBox.exec();
 }
 
 void PDFProgramController::onActionPutOCRTextInLayerTriggered()

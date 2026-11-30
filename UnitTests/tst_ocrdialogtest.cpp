@@ -23,6 +23,8 @@
 #include "pdfocrdocumentdialog.h"
 #include "pdfocrbatchdialog.h"
 #include "pdfocrquicksettings.h"
+#include "pdfocrquickrecognizer.h"
+#include "pdfocrjobcontroller.h"
 #include "pdfdocumentwriter.h"
 #include "pdfdocumentreader.h"
 #include "pdfocrengine.h"
@@ -315,6 +317,7 @@ private slots:
     void batchDialog();
     void batchDialogLanguageSuggestion();
     void quickSettings();
+    void quickRecognitionWithSystemFrench();
 
 private:
     static PDFDocument createScanDocument(const QStringList& pageTexts, const QByteArray& digitalText = QByteArray());
@@ -2191,6 +2194,98 @@ void OCRDialogTest::quickSettings()
     {
         QVERIFY(dpi >= PDFOCRConfiguration::MinimumDpi && dpi <= PDFOCRConfiguration::MaximumDpi);
     }
+}
+
+void OCRDialogTest::quickRecognitionWithSystemFrench()
+{
+    // Simplified OCR (Edit > Recognize Text): the open document is recognized with the
+    // default options and the text is written into it, in the layer "text (OCR)"
+#ifndef PDF4QT_OCR_TESSERACT
+    PDF4QT_OCR_SKIP("Tesseract engine is not compiled in.");
+#else
+    const QString systemDirectory = QStringLiteral("/usr/share/tesseract-ocr/5/tessdata");
+    if (!QFile::exists(systemDirectory + QStringLiteral("/fra.traineddata")))
+    {
+        QSKIP("The French model of the system is not installed (tesseract-ocr-fra).");
+    }
+
+    const QByteArray previousSystemDirectories = qgetenv("PDF4QT_OCR_SYSTEM_DIRECTORIES");
+    qputenv("PDF4QT_OCR_SYSTEM_DIRECTORIES", systemDirectory.toLocal8Bit());
+    auto restoreEnvironment = qScopeGuard([&previousSystemDirectories]() { qputenv("PDF4QT_OCR_SYSTEM_DIRECTORIES", previousSystemDirectories); });
+
+    PDFOCRModelManager modelManager(nullptr);
+    modelManager.refresh();
+
+    const PDFDocument document = createScanDocument({ QStringLiteral("Bonjour château"), QStringLiteral("Merci beaucoup") });
+    pdfviewer::PDFOCRQuickRecognizer::Input input;
+    input.document = &document;
+    input.settings.language1 = QStringLiteral("fra");
+    input.settings.autoOrientation = false;
+    input.modelManager = &modelManager;
+    QCOMPARE(pdfviewer::PDFOCRQuickRecognizer::checkPrerequisites(input), QString());
+
+    // All pages
+    int progressCalls = 0;
+    pdfviewer::PDFOCRQuickRecognizer::Output output = pdfviewer::PDFOCRQuickRecognizer::run(input, [&progressCalls](int, int, const PDFOCRPageResult*) { ++progressCalls; }, nullptr);
+    QVERIFY2(output.errorMessage.isEmpty(), qPrintable(output.errorMessage));
+    QVERIFY2(output.document, qPrintable(output.getSummary() + QStringLiteral("\n") + output.details.join(QStringLiteral("\n"))));
+    QCOMPARE(output.writtenPages, 2);
+    QCOMPARE(output.skippedPages, 0);
+    QCOMPARE(output.failedPages, 0);
+    QVERIFY(output.wordCount >= 4);
+    QVERIFY(progressCalls > 0);
+    QVERIFY(output.getSummary().contains(QStringLiteral("text (OCR)")));
+    QVERIFY2(extractText(*output.document, 0).contains(QStringLiteral("Bonjour")), qPrintable(extractText(*output.document, 0)));
+    QVERIFY2(extractText(*output.document, 1).contains(QStringLiteral("Merci")), qPrintable(extractText(*output.document, 1)));
+    QVERIFY(PDFOCRTextLayerWriter::readLayerInfo(output.document.data(), 0).fingerprintMatches);
+
+    const PDFOptionalContentProperties* properties = output.document->getCatalog()->getOptionalContentProperties();
+    QVERIFY(properties->isValid());
+    QCOMPARE(properties->getAllOptionalContentGroups().size(), size_t(1));
+    QCOMPARE(properties->getOptionalContentGroup(properties->getAllOptionalContentGroups().front()).getName(), QStringLiteral("text (OCR)"));
+
+    // A second run finds the text written: the pages are skipped, nothing changes
+    input.document = output.document.data();
+    const pdfviewer::PDFOCRQuickRecognizer::Output again = pdfviewer::PDFOCRQuickRecognizer::run(input, {}, nullptr);
+    QVERIFY2(again.errorMessage.isEmpty(), qPrintable(again.errorMessage));
+    QVERIFY(!again.document);
+    QCOMPARE(again.skippedPages, 2);
+
+    // Current page only
+    input.document = &document;
+    input.settings.pages = pdfviewer::PDFOCRQuickSettings::PageScope::CurrentPage;
+    input.currentPage = 1;
+    output = pdfviewer::PDFOCRQuickRecognizer::run(input, {}, nullptr);
+    QVERIFY(output.document);
+    QCOMPARE(output.writtenPages, 1);
+    QVERIFY(!PDFOCRTextLayerWriter::readLayerInfo(output.document.data(), 0).isPresent);
+    QVERIFY(extractText(*output.document, 1).contains(QStringLiteral("Merci")));
+    input.settings.pages = pdfviewer::PDFOCRQuickSettings::PageScope::AllPages;
+
+    // A page with a digital text needs a decision: it is skipped
+    const PDFDocument withText = createScanDocument({ QStringLiteral("Bonjour château") }, QByteArrayLiteral("12"));
+    input.document = &withText;
+    output = pdfviewer::PDFOCRQuickRecognizer::run(input, {}, nullptr);
+    QVERIFY2(output.errorMessage.isEmpty(), qPrintable(output.errorMessage));
+    QVERIFY(!output.document);
+    QCOMPARE(output.skippedPages, 1);
+    QVERIFY(output.getSummary().contains(QStringLiteral("skipped")));
+
+    // Cancelled before the start: the document is not changed
+    input.document = &document;
+    PDFOCRCancelToken cancelToken;
+    cancelToken.cancel();
+    output = pdfviewer::PDFOCRQuickRecognizer::run(input, {}, &cancelToken);
+    QVERIFY(output.cancelled);
+    QVERIFY(!output.document);
+
+    // A missing language model is reported before the recognition
+    input.settings.language2 = QStringLiteral("xyz");
+    QVERIFY(pdfviewer::PDFOCRQuickRecognizer::checkPrerequisites(input).contains(QStringLiteral("xyz")));
+    output = pdfviewer::PDFOCRQuickRecognizer::run(input, {}, nullptr);
+    QVERIFY(!output.errorMessage.isEmpty());
+    QVERIFY(!output.document);
+#endif
 }
 
 void OCRDialogTest::batchDialog()

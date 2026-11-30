@@ -769,6 +769,25 @@ PDFOCRApplyProcessor::Result PDFOCRDocumentRunner::writeCopy(const PDFDocument* 
                                                              PDFOCRApplyProcessor::Plan* plan,
                                                              const PDFOperationControl* operationControl)
 {
+    return writeImpl(document, result, options, PDFOCRApplyProcessor::OutputMode::CreateCopy, plan, operationControl);
+}
+
+PDFOCRApplyProcessor::Result PDFOCRDocumentRunner::writeDocument(const PDFDocument* document,
+                                                                 const Result& result,
+                                                                 const WriteOptions& options,
+                                                                 PDFOCRApplyProcessor::Plan* plan,
+                                                                 const PDFOperationControl* operationControl)
+{
+    return writeImpl(document, result, options, PDFOCRApplyProcessor::OutputMode::ModifyDocument, plan, operationControl);
+}
+
+PDFOCRApplyProcessor::Result PDFOCRDocumentRunner::writeImpl(const PDFDocument* document,
+                                                             const Result& result,
+                                                             const WriteOptions& options,
+                                                             PDFOCRApplyProcessor::OutputMode outputMode,
+                                                             PDFOCRApplyProcessor::Plan* plan,
+                                                             const PDFOperationControl* operationControl)
+{
     PDFOCRApplyProcessor::Result applyResult;
 
     auto fail = [&applyResult](const QString& message)
@@ -785,7 +804,7 @@ PDFOCRApplyProcessor::Result PDFOCRDocumentRunner::writeCopy(const PDFDocument* 
     const PDFOCRApplyProcessor::Context context = PDFOCRApplyProcessor::createContext(document, options.sourceFileName);
 
     // Permissions of the document and the certification (PDF-12), conformance declaration (PDF-15)
-    const QString permissionError = PDFOCRApplyProcessor::checkPermissions(context, PDFOCRApplyProcessor::OutputMode::CreateCopy);
+    const QString permissionError = PDFOCRApplyProcessor::checkPermissions(context, outputMode);
     if (!permissionError.isEmpty())
     {
         return fail(permissionError);
@@ -798,7 +817,7 @@ PDFOCRApplyProcessor::Result PDFOCRDocumentRunner::writeCopy(const PDFDocument* 
     }
 
     PDFOCRApplyProcessor::Request request;
-    request.outputMode = PDFOCRApplyProcessor::OutputMode::CreateCopy;
+    request.outputMode = outputMode;
     request.reviewCriteria = result.session->getReviewCriteria();
     request.writerOptions = options.writerOptions;
     request.compression = options.compression;
@@ -843,10 +862,13 @@ PDFOCRApplyProcessor::Result PDFOCRDocumentRunner::writeCopy(const PDFDocument* 
         return fail(message);
     }
 
-    const QString copyError = PDFOCRApplyProcessor::setCopyFileName(localPlan, context, options.outputFileName);
-    if (!copyError.isEmpty())
+    if (outputMode == PDFOCRApplyProcessor::OutputMode::CreateCopy)
     {
-        return fail(copyError);
+        const QString copyError = PDFOCRApplyProcessor::setCopyFileName(localPlan, context, options.outputFileName);
+        if (!copyError.isEmpty())
+        {
+            return fail(copyError);
+        }
     }
 
     if (plan)
