@@ -275,8 +275,14 @@ void PDFSidebarWidget::setDocument(const pdf::PDFModifiedDocument& document, con
     ui->attachmentsTreeView->expandAll();
     ui->attachmentsTreeView->resizeColumnToContents(0);
 
+    // inkpage: the page mode of the document chooses the page of a newly opened document;
+    // a modification of the document (page operations reset the document too, but they
+    // keep the undo steps) keeps the page chosen by the user
+    const bool isNewDocument = document.hasReset() && !document.hasFlag(pdf::PDFModifiedDocument::PreserveUndoRedo);
+    const bool keepCurrentPage = !isNewDocument && m_currentPage != Invalid && !isEmpty(m_currentPage);
+
     Page preferred = Invalid;
-    if (m_document)
+    if (m_document && !keepCurrentPage)
     {
         const pdf::PageMode pageMode = m_document->getCatalog()->getPageMode();
         switch (pageMode)
@@ -326,7 +332,7 @@ void PDFSidebarWidget::setDocument(const pdf::PDFModifiedDocument& document, con
         }
     }
 
-    if (!document.hasReset() && preferred == Invalid && m_currentPage != Invalid && !isEmpty(m_currentPage))
+    if (keepCurrentPage)
     {
         preferred = m_currentPage;
     }

@@ -18,6 +18,7 @@
 #include "pdfprogramcontroller.h"
 #include "pdfdocumentbuilder.h"
 #include "pdfdocumentwriter.h"
+#include "pdfoutline.h"
 #include "pdfpageorganizer.h"
 #include "pdfsidebarwidget.h"
 #include "pdfdrawwidget.h"
@@ -89,6 +90,7 @@ private slots:
     void openFromMenu();
     void findText();
     void findActionWithoutMnemonics();
+    void sidebarPageKeptByModification();
     void ocrQuickSettingsWidget();
     void ocrPageOfOptions();
 
@@ -702,6 +704,58 @@ void EditorMainWindowTest::findText()
     QTRY_COMPARE(dialog->windowTitle(), QString("Find (2/2)"));
 
     window.close();
+}
+
+void EditorMainWindowTest::sidebarPageKeptByModification()
+{
+    // The page mode of the document (here: outline) chooses the page of the sidebar when
+    // the document is opened; a change of the background keeps the page chosen by the user
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("outline.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        builder.appendPage(QRectF(0, 0, 595, 842));
+        builder.appendPage(QRectF(0, 0, 595, 842));
+        pdf::PDFOutlineItem root;
+        QSharedPointer<pdf::PDFOutlineItem> chapter = QSharedPointer<pdf::PDFOutlineItem>::create();
+        chapter->setTitle("Chapter");
+        root.addChild(chapter);
+        builder.setOutline(&root);
+        pdf::PDFObjectFactory factory;
+        factory.beginDictionary();
+        factory.beginDictionaryItem("PageMode");
+        factory << pdf::WrapName("UseOutlines");
+        factory.endDictionaryItem();
+        factory.endDictionary();
+        builder.mergeTo(builder.getCatalogReference(), factory.takeObject());
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    PDFSidebarWidget* sidebar = window.findChild<PDFSidebarWidget*>();
+    QVERIFY(sidebar);
+    QTRY_COMPARE(sidebar->getCurrentPage(), PDFSidebarWidget::Outline);
+
+    sidebar->selectPage(PDFSidebarWidget::Thumbnails);
+    QCOMPARE(sidebar->getCurrentPage(), PDFSidebarWidget::Thumbnails);
+
+    const pdf::PDFDocument* before = controller->getDocument();
+    QAction* graph = window.findChild<QAction*>("actionPageBackgroundGraph");
+    QVERIFY(graph && graph->isEnabled());
+    graph->trigger();
+    QTRY_VERIFY(controller->getDocument() != before);
+    QCOMPARE(sidebar->getCurrentPage(), PDFSidebarWidget::Thumbnails);
+
+    // The modified document is not closed (it would ask to save the changes)
 }
 
 void EditorMainWindowTest::findActionWithoutMnemonics()

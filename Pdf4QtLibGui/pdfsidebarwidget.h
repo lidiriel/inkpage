@@ -104,6 +104,9 @@ public:
     /// Selects current page
     void selectPage(Page page);
 
+    /// Returns the page shown in the sidebar
+    Page getCurrentPage() const { return m_currentPage; }
+
     /// Returns list of valid pages (nonempty pages)
     std::vector<Page> getValidPages() const;
 
