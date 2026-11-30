@@ -45,6 +45,8 @@
 #include "pdfscanpreparationdialog.h"
 #include "pdfocrlanguagesdialog.h"
 #include "pdfocrbatchdialog.h"
+#include "pdfocrexternaltextlayer.h"
+#include "pdfocrtextlayerwriter.h"
 
 #ifdef PDF4QT_OCR_TESSERACT
 #include "pdftesseractocrengine.h"
@@ -616,6 +618,10 @@ void PDFProgramController::initialize(Features features,
     if (QAction* action = m_actionManager->getAction(PDFActionManager::PrepareScannedPages))
     {
         connect(action, &QAction::triggered, this, &PDFProgramController::onActionPrepareScannedPagesTriggered);
+    }
+    if (QAction* action = m_actionManager->getAction(PDFActionManager::PutOCRTextInLayer))
+    {
+        connect(action, &QAction::triggered, this, &PDFProgramController::onActionPutOCRTextInLayerTriggered);
     }
     if (QAction* action = m_actionManager->getAction(PDFActionManager::BatchRecognizeText))
     {
@@ -1807,6 +1813,43 @@ void PDFProgramController::onActionBatchRecognizeTextTriggered()
     }
 }
 
+void PDFProgramController::onActionPutOCRTextInLayerTriggered()
+{
+    // inkpage: the invisible text of another application is put in the layer "text (OCR)"
+    if (!m_pdfDocument)
+    {
+        return;
+    }
+
+    const QString title = tr("Put OCR Text in a Layer");
+    const pdf::PDFOCRExternalTextLayer::Report analysis = pdf::PDFOCRExternalTextLayer::analyze(m_pdfDocument.data());
+    if (analysis.isEmpty())
+    {
+        QMessageBox::information(m_mainWindow, title, tr("No recognized text outside of a layer was found in the document."));
+        return;
+    }
+
+    if (!m_signatures.empty() &&
+        QMessageBox::question(m_mainWindow, title, tr("The document is signed. Changing it invalidates the signatures. Do you want to continue?")) != QMessageBox::Yes)
+    {
+        return;
+    }
+
+    pdf::PDFDocumentModifier modifier(m_pdfDocument.data());
+    const pdf::PDFOCRExternalTextLayer::Report report = pdf::PDFOCRExternalTextLayer::apply(modifier.getBuilder(), m_pdfDocument.data());
+    modifier.markPageContentsChanged();
+    if (report.isEmpty() || !modifier.finalize())
+    {
+        return;
+    }
+
+    // Single undo step
+    pdf::PDFModifiedDocument document(modifier.getDocument(), m_optionalContentActivity, modifier.getFlags());
+    onDocumentModified(qMove(document));
+    QMessageBox::information(m_mainWindow, title, tr("The recognized text of %n page(s) is now in the layer \"%1\" of the Layers page.", nullptr, int(report.pages.size()))
+                                                     .arg(QString::fromLatin1(pdf::PDFOCRTextLayerWriter::OPTIONAL_CONTENT_NAME)));
+}
+
 void PDFProgramController::onActionManageOCRLanguagesTriggered()
 {
     PDFOCRLanguagesDialog dialog(nullptr, m_mainWindow);
@@ -2191,6 +2234,7 @@ void PDFProgramController::updateActionsAvailability()
     // OCR is available for a document with at least one page; the permissions are
     // evaluated in the dialog separately for the recognition/export and for the writing.
     m_actionManager->setEnabled(PDFActionManager::RecognizeText, hasValidDocument && m_pdfDocument->getCatalog()->getPageCount() > 0);
+    m_actionManager->setEnabled(PDFActionManager::PutOCRTextInLayer, hasValidDocument && canModify && m_pdfDocument->getCatalog()->getPageCount() > 0);
     m_actionManager->setEnabled(PDFActionManager::ManageOCRLanguages, !isBusy);
     m_actionManager->setEnabled(PDFActionManager::BatchRecognizeText, !isBusy);
 

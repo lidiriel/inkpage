@@ -215,6 +215,8 @@ add_library(Pdf4QtLibCore SHARED
     sources/pdfscanpreparation.cpp
     sources/pdfocrtextlayerwriter.h
     sources/pdfocrtextlayerwriter.cpp
+    sources/pdfocrexternaltextlayer.h
+    sources/pdfocrexternaltextlayer.cpp
     sources/pdfocrmodelmanager.h
     sources/pdfocrmodelmanager.cpp
     sources/pdfocrjobcontroller.h

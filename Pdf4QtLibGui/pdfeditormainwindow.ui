@@ -172,6 +172,7 @@
     <addaction name="separator"/>
     <addaction name="actionPrepareScannedPages"/>
     <addaction name="actionRecognizeText"/>
+    <addaction name="actionPutOCRTextInLayer"/>
     <addaction name="actionBatchRecognizeText"/>
     <addaction name="actionManageOCRLanguages"/>
    </widget>
@@ -1300,6 +1301,17 @@
    </property>
    <property name="statusTip">
     <string>Recognize the text of several PDF files and write the copies with a searchable text layer and the exports.</string>
+   </property>
+  </action>
+  <action name="actionPutOCRTextInLayer">
+   <property name="text">
+    <string>Put OCR &amp;Text in a Layer</string>
+   </property>
+   <property name="toolTip">
+    <string>Put OCR Text in a Layer</string>
+   </property>
+   <property name="statusTip">
+    <string>Put the text recognized by another application (OCRmyPDF, scanner software) in the layer "text (OCR)" of the Layers page.</string>
    </property>
   </action>
   <action name="actionManageOCRLanguages">

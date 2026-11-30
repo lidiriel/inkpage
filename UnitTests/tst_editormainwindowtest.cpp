@@ -446,7 +446,7 @@ void EditorMainWindowTest::ocrActionsInEditMenu()
     {
         names << action->objectName();
     }
-    const QStringList ocrActions{ "actionPrepareScannedPages", "actionRecognizeText", "actionBatchRecognizeText", "actionManageOCRLanguages" };
+    const QStringList ocrActions{ "actionPrepareScannedPages", "actionRecognizeText", "actionPutOCRTextInLayer", "actionBatchRecognizeText", "actionManageOCRLanguages" };
     const qsizetype index = names.indexOf(ocrActions.front());
     QVERIFY(index >= 0);
     QCOMPARE(names.mid(index, ocrActions.size()), ocrActions);
@@ -459,6 +459,7 @@ void EditorMainWindowTest::ocrActionsInEditMenu()
 
     // Without a document, only the languages and the batch recognition can be used
     QVERIFY(!window.findChild<QAction*>("actionRecognizeText")->isEnabled());
+    QVERIFY(!window.findChild<QAction*>("actionPutOCRTextInLayer")->isEnabled());
     QVERIFY(window.findChild<QAction*>("actionBatchRecognizeText")->isEnabled());
     QVERIFY(window.findChild<QAction*>("actionManageOCRLanguages")->isEnabled());
 }

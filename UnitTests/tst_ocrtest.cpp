@@ -49,6 +49,7 @@
 #include "pdfconstants.h"
 #include "pdfoptionalcontent.h"
 #include "pdfobjectutils.h"
+#include "pdfocrexternaltextlayer.h"
 #include "pdfmeshqualitysettings.h"
 #include "pdfstreamfilters.h"
 #include "pdfexception.h"
@@ -322,6 +323,8 @@ private slots:
     void replaceAllAndCandidates();
     void textLayerRoundTrip();
     void textLayerInOptionalContent();
+    void externalTextLayer();
+    void externalTextLayerContent();
     void renderPreservation();
     void textLayerRobustness();
     void preprocessingPipeline();
@@ -1081,6 +1084,143 @@ void OCRTest::textLayerInOptionalContent()
         QVERIFY(!removedProperties || !removedProperties->hasKey("InkpageOCR"));
         QVERIFY(!extractText(removed, 0).contains(QStringLiteral("Layered")));
     }
+}
+
+void OCRTest::externalTextLayerContent()
+{
+    // Text objects of the content, which show only invisible text
+    int count = 0;
+    const QByteArray mixed = "BT /F1 12 Tf 3 Tr 10 10 Td (Hidden) Tj ET\nBT /F1 12 Tf 0 Tr 10 50 Td (Visible) Tj ET\n";
+    const QByteArray enclosed = PDFOCRExternalTextLayer::encloseInvisibleTextObjects(mixed, "Key", &count);
+    QCOMPARE(count, 1);
+    QCOMPARE(enclosed, QByteArray("/OC /Key BDC\nBT /F1 12 Tf 3 Tr 10 10 Td (Hidden) Tj ET\nEMC\n\nBT /F1 12 Tf 0 Tr 10 50 Td (Visible) Tj ET\n"));
+
+    // The rendering mode set before the text object, restored by Q
+    const QByteArray state = "q 3 Tr BT /F1 12 Tf (A) Tj ET Q BT /F1 12 Tf (B) Tj ET";
+    QCOMPARE(PDFOCRExternalTextLayer::encloseInvisibleTextObjects(state, "Key", &count), QByteArray("q 3 Tr /OC /Key BDC\nBT /F1 12 Tf (A) Tj ET\nEMC\n Q BT /F1 12 Tf (B) Tj ET"));
+    QCOMPARE(count, 1);
+
+    // A text object with both invisible and visible text is not changed
+    const QByteArray both = "BT /F1 12 Tf 3 Tr (A) Tj 0 Tr (B) Tj ET";
+    QCOMPARE(PDFOCRExternalTextLayer::encloseInvisibleTextObjects(both, "Key", &count), both);
+    QCOMPARE(count, 0);
+
+    // Text already in a layer is not enclosed again, other marked content does not matter
+    const QByteArray inLayer = "/OC /Other BDC BT 3 Tr (A) Tj ET EMC /Span << /ActualText (x) >> BDC BT 3 Tr (B) Tj ET EMC";
+    QCOMPARE(PDFOCRExternalTextLayer::encloseInvisibleTextObjects(inLayer, "Key", &count), QByteArray("/OC /Other BDC BT 3 Tr (A) Tj ET EMC /Span << /ActualText (x) >> BDC /OC /Key BDC\nBT 3 Tr (B) Tj ET\nEMC\n EMC"));
+    QCOMPARE(count, 1);
+
+    // Inline image data are skipped, a damaged content is never changed
+    const QByteArray inlineImage = "BI /W 1 /H 1 /BPC 8 /CS /G ID \x01\x02 ET BT EI 3 Tr BT (A) Tj ET";
+    QCOMPARE(PDFOCRExternalTextLayer::encloseInvisibleTextObjects(inlineImage, "Key", &count), QByteArray("BI /W 1 /H 1 /BPC 8 /CS /G ID \x01\x02 ET BT EI 3 Tr /OC /Key BDC\nBT (A) Tj ET\nEMC\n"));
+    QCOMPARE(PDFOCRExternalTextLayer::encloseInvisibleTextObjects("ET 3 Tr BT (A) Tj ET", "Key", &count), QByteArray("ET 3 Tr BT (A) Tj ET"));
+    QCOMPARE(count, 0);
+    QCOMPARE(PDFOCRExternalTextLayer::encloseInvisibleTextObjects("3 Tr BT (A) Tj ET EMC", "Key", &count), QByteArray("3 Tr BT (A) Tj ET EMC"));
+    QCOMPARE(count, 0);
+
+    // Contents drawing only invisible text (graphic state operators are allowed)
+    QVERIFY(PDFOCRExternalTextLayer::isInvisibleTextContent("q 0.24 0 0 -0.24 0 624 cm 0 0 0 rg BT /F1 27 Tf 3 Tr 1 0 0 -1 0 0 Tm 97 Tz [ (a.) ] TJ ET Q"));
+    QVERIFY(!PDFOCRExternalTextLayer::isInvisibleTextContent("BT 3 Tr (A) Tj ET 0 0 10 10 re f"));
+    QVERIFY(!PDFOCRExternalTextLayer::isInvisibleTextContent("BT 3 Tr (A) Tj ET /Im1 Do"));
+    QVERIFY(!PDFOCRExternalTextLayer::isInvisibleTextContent("BT 7 Tr (A) Tj ET"));
+    QVERIFY(!PDFOCRExternalTextLayer::isInvisibleTextContent("q 1 0 0 1 0 0 cm Q"));
+}
+
+void OCRTest::externalTextLayer()
+{
+    // Page 1 as written by OCRmyPDF: the scan, then a form with the invisible text.
+    // Page 2: invisible and visible text in the page content (other applications).
+    PageSpec scanSpec;
+    scanSpec.withImage = true;
+    scanSpec.withHelvetica = true;
+    scanSpec.content = "q 300 0 0 200 0 0 cm /Im1 Do Q q /OCR-abc Do Q";
+    PageSpec textSpec;
+    textSpec.withHelvetica = true;
+    textSpec.content = "BT /F1 12 Tf 3 Tr 10 100 Td (Invisible) Tj ET\nBT /F1 12 Tf 0 Tr 10 50 Td (Printed) Tj ET";
+    const PDFDocument base = createDocument({ scanSpec, textSpec });
+
+    PDFDocumentModifier modifier(&base);
+    PDFDocumentBuilder* builder = modifier.getBuilder();
+    const PDFPage* scanPage = base.getCatalog()->getPage(0);
+    PDFDictionaryBuilder resources = PDFObjectUtils::copyDictionary(builder->getStorage(), scanPage->getResources());
+    const PDFObject fonts = builder->getStorage()->getObject(resources.get("Font"));
+
+    QByteArray formContent = "q 0 0 0 rg BT /F1 20 Tf 3 Tr 1 0 0 1 20 100 Tm (Recognized) Tj ET Q";
+    PDFDictionaryBuilder formResources;
+    formResources.setEntry(PDFInplaceOrMemoryString("Font"), fonts);
+    PDFDictionaryBuilder formDictionary;
+    formDictionary.setEntry(PDFInplaceOrMemoryString("Type"), PDFObject::createName("XObject"));
+    formDictionary.setEntry(PDFInplaceOrMemoryString("Subtype"), PDFObject::createName("Form"));
+    formDictionary.setEntry(PDFInplaceOrMemoryString("BBox"), PDFObject::createArray([]() { PDFArrayBuilder box; box.appendItem(PDFObject::createInteger(0)); box.appendItem(PDFObject::createInteger(0)); box.appendItem(PDFObject::createInteger(300)); box.appendItem(PDFObject::createInteger(200)); return box; }()));
+    formDictionary.setEntry(PDFInplaceOrMemoryString("Resources"), PDFObject::createDictionary(std::move(formResources)));
+    formDictionary.setEntry(PDFInplaceOrMemoryString("Length"), PDFObject::createInteger(formContent.size()));
+    const PDFObjectReference form = builder->addObject(PDFObject::createStream(PDFStream(std::move(formDictionary), std::move(formContent))));
+
+    PDFDictionaryBuilder xobjects = PDFObjectUtils::copyDictionary(builder->getStorage(), resources.get("XObject"));
+    xobjects.setEntry(PDFInplaceOrMemoryString("OCR-abc"), PDFObject::createReference(form));
+    resources.setEntry(PDFInplaceOrMemoryString("XObject"), PDFObject::createDictionary(std::move(xobjects)));
+    PDFDictionaryBuilder pageUpdate;
+    pageUpdate.setEntry(PDFInplaceOrMemoryString("Resources"), PDFObject::createDictionary(std::move(resources)));
+    builder->mergeTo(scanPage->getPageReference(), PDFObject::createDictionary(std::move(pageUpdate)));
+    QVERIFY(modifier.finalize());
+    const PDFDocument document = read(write(*modifier.getDocument()));
+    QVERIFY(extractText(document, 0).contains("Recognized"));
+
+    // Analysis: the document is not changed
+    const PDFOCRExternalTextLayer::Report analysis = PDFOCRExternalTextLayer::analyze(&document);
+    QCOMPARE(analysis.pages.size(), size_t(2));
+    QCOMPARE(analysis.pages[0].pageIndex, PDFInteger(0));
+    QCOMPARE(analysis.pages[0].formCount, 1);
+    QCOMPARE(analysis.pages[0].textObjectCount, 0);
+    QCOMPARE(analysis.pages[1].formCount, 0);
+    QCOMPARE(analysis.pages[1].textObjectCount, 1);
+
+    // The text is put into the layer "text (OCR)"
+    PDFDocumentModifier applyModifier(&document);
+    const PDFOCRExternalTextLayer::Report report = PDFOCRExternalTextLayer::apply(applyModifier.getBuilder(), &document);
+    QCOMPARE(report.getFormCount(), 1);
+    QCOMPARE(report.getTextObjectCount(), 1);
+    applyModifier.markPageContentsChanged();
+    QVERIFY(applyModifier.finalize());
+    const PDFDocument result = read(write(*applyModifier.getDocument()));
+
+    const PDFOptionalContentProperties* properties = result.getCatalog()->getOptionalContentProperties();
+    QVERIFY(properties->isValid());
+    PDFObjectReference layer;
+    for (const PDFObjectReference& group : properties->getAllOptionalContentGroups())
+    {
+        if (properties->getOptionalContentGroup(group).getName() == QStringLiteral("text (OCR)"))
+        {
+            QVERIFY(!layer.isValid());
+            layer = group;
+        }
+    }
+    QVERIFY(layer.isValid());
+
+    // Form: the optional content entry, the same content
+    const PDFDictionary* scanResources = result.getDictionaryFromObject(result.getCatalog()->getPage(0)->getResources());
+    const PDFObjectReference resultForm = result.getDictionaryFromObject(scanResources->get("XObject"))->get("OCR-abc").getReference();
+    const PDFStream* formStream = result.getObjectByReference(resultForm).getStream();
+    QCOMPARE(formStream->getDictionary()->get("OC").getReference(), layer);
+    QCOMPARE(result.getDecodedStream(formStream), QByteArray("q 0 0 0 rg BT /F1 20 Tf 3 Tr 1 0 0 1 20 100 Tm (Recognized) Tj ET Q"));
+
+    // Page content: only the invisible text object is enclosed
+    QByteArray pageContent;
+    for (const PDFObjectReference& reference : PDFOCRTextLayerWriter::getPageContentReferences(&result, 1))
+    {
+        pageContent += result.getDecodedStream(result.getObjectByReference(reference).getStream());
+    }
+    QVERIFY2(pageContent.startsWith("/OC /InkpageOCR BDC\nBT /F1 12 Tf 3 Tr 10 100 Td (Invisible) Tj ET\nEMC\n"), pageContent.constData());
+    QVERIFY(pageContent.contains("BT /F1 12 Tf 0 Tr 10 50 Td (Printed) Tj ET"));
+    QVERIFY(!pageContent.contains("BDC\nBT /F1 12 Tf 0 Tr"));
+    const PDFDictionary* textResources = result.getDictionaryFromObject(result.getCatalog()->getPage(1)->getResources());
+    QCOMPARE(result.getDictionaryFromObject(textResources->get("Properties"))->get("InkpageOCR").getReference(), layer);
+
+    // The text is still found, a second application finds nothing more to do
+    QVERIFY(extractText(result, 0).contains("Recognized"));
+    QVERIFY(extractText(result, 1).contains("Invisible"));
+    QVERIFY(extractText(result, 1).contains("Printed"));
+    QVERIFY(PDFOCRExternalTextLayer::analyze(&result).isEmpty());
 }
 
 void OCRTest::textLayerRoundTrip()

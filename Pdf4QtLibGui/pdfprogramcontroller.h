@@ -128,6 +128,7 @@ public:
         PageGeometry,
         CreateBitonalDocument,
         RecognizeText,
+        PutOCRTextInLayer,
         ManageOCRLanguages,
         PrepareScannedPages,
         BatchRecognizeText,
@@ -423,6 +424,7 @@ private:
     void onActionRecognizeTextTriggered();
     void onActionPrepareScannedPagesTriggered();
     void onActionBatchRecognizeTextTriggered();
+    void onActionPutOCRTextInLayerTriggered();
     void onActionManageOCRLanguagesTriggered();
     void onActionEncryptionTriggered();
     void onActionFitPageTriggered();
