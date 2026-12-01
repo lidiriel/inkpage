@@ -63,9 +63,6 @@ Pdf4QtLibGui/resources/close.svg
 Pdf4QtLibGui/resources/hyperlink.svg
     from: FreeCAD, src/Gui/Icons/Link.svg
     license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/info.svg
-    from: FreeCAD, src/Gui/Icons/document-properties.svg
-    license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/open.svg
     from: FreeCAD, src/Gui/Icons/document-open.svg
     license: LGPL-2.1-or-later (FreeCAD)
@@ -108,6 +105,9 @@ Pdf4QtLibGui/resources/user.svg
 
 Numix icon theme
 ----------------
+Pdf4QtLibGui/resources/info.svg
+    from: Numix icon theme (Debian), 24/mimetypes/application-certificate.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/book.svg
     from: Numix icon theme (Debian), 24/actions/help-about.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
