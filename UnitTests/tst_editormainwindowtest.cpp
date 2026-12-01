@@ -91,6 +91,7 @@ private slots:
     void findText();
     void findActionWithoutMnemonics();
     void sidebarPageKeptByModification();
+    void authorNameUpgrade();
     void ocrQuickSettingsWidget();
     void ocrPageOfOptions();
 
@@ -704,6 +705,35 @@ void EditorMainWindowTest::findText()
     QTRY_COMPARE(dialog->windowTitle(), QString("Find (2/2)"));
 
     window.close();
+}
+
+void EditorMainWindowTest::authorNameUpgrade()
+{
+    // inkpage: the system user is the default author; the anonymous mode saved by an
+    // older version (it was the default) is replaced once, a custom name is kept
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    auto readMode = [&directory](int settingsVersion, int mode)
+    {
+        const QString fileName = directory.filePath(QString("settings-%1-%2.ini").arg(settingsVersion).arg(mode));
+        {
+            QSettings settings(fileName, QSettings::IniFormat);
+            settings.setValue("settingsVersion", settingsVersion);
+            settings.setValue("Author/authorNameMode", mode);
+            settings.setValue("Author/customAuthorName", "Reviewer");
+        }
+        QSettings settings(fileName, QSettings::IniFormat);
+        PDFViewerSettings viewerSettings(nullptr);
+        viewerSettings.readSettings(settings, pdf::PDFCMSSettings());
+        return viewerSettings.getSettings().m_authorNameMode;
+    };
+
+    using Mode = pdf::PDFAuthorSettings::AuthorNameMode;
+    QCOMPARE(PDFViewerSettings::Settings().m_authorNameMode, Mode::SystemUserName);
+    QCOMPARE(readMode(1, int(Mode::Anonymous)), Mode::SystemUserName);
+    QCOMPARE(readMode(1, int(Mode::CustomName)), Mode::CustomName);
+    QCOMPARE(readMode(2, int(Mode::Anonymous)), Mode::Anonymous);
+    QCOMPARE(readMode(2, int(Mode::SystemUserName)), Mode::SystemUserName);
 }
 
 void EditorMainWindowTest::sidebarPageKeptByModification()

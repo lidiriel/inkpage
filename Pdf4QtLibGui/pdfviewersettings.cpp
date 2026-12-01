@@ -158,6 +158,17 @@ void PDFViewerSettings::upgradeSettings(int settingsVersion)
         // so upgraded installations behave the same way as the new ones.
         m_settings.m_features.setFlag(pdf::PDFRenderer::ColorAdjust_Annotations, true);
     }
+
+    if (settingsVersion < 2)
+    {
+        // inkpage: the author of new annotations is the system user by default. The
+        // anonymous name was the default before, so it is replaced once; a custom name
+        // is kept, and the anonymous name can be chosen again in the options.
+        if (m_settings.m_authorNameMode == pdf::PDFAuthorSettings::AuthorNameMode::Anonymous)
+        {
+            m_settings.m_authorNameMode = pdf::PDFAuthorSettings::AuthorNameMode::SystemUserName;
+        }
+    }
 }
 
 void PDFViewerSettings::writeSettings(QSettings& settings)
@@ -344,7 +355,7 @@ PDFViewerSettings::Settings::Settings() :
     m_signatureIgnoreCertificateValidityTime(false),
     m_signatureUseSystemStore(true),
     m_autoGenerateBookmarks(true),
-    m_authorNameMode(pdf::PDFAuthorSettings::AuthorNameMode::Anonymous),
+    m_authorNameMode(pdf::PDFAuthorSettings::AuthorNameMode::SystemUserName),
     m_sidebarButtonIconSize(SidebarButtonIconSizeLarge),
     m_showSidebarOnDocumentOpen(true),
     m_smoothWheelScrolling(true),

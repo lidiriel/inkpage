@@ -30,6 +30,11 @@
 #include <QMutex>
 #include <QDir>
 #include <QCoreApplication>
+
+#ifdef Q_OS_UNIX
+#include <pwd.h>
+#include <unistd.h>
+#endif
 #include "pdfdbgheap.h"
 
 #include <jpeglib.h>
@@ -636,6 +641,28 @@ QString PDFSysUtils::getUserName()
     }
 #endif
 
+#ifdef Q_OS_UNIX
+    // inkpage: the real name of the account (first field of GECOS in /etc/passwd), as the
+    // display name on Windows; the login name, when the real name is empty
+    std::vector<char> buffer(16384);
+    struct passwd entry = { };
+    struct passwd* result = nullptr;
+    if (getpwuid_r(getuid(), &entry, buffer.data(), buffer.size(), &result) == 0 && result)
+    {
+        const QString realName = result->pw_gecos ? QString::fromLocal8Bit(result->pw_gecos).section(QLatin1Char(','), 0, 0).trimmed() : QString();
+        if (!realName.isEmpty())
+        {
+            return realName;
+        }
+
+        const QString loginName = result->pw_name ? QString::fromLocal8Bit(result->pw_name).trimmed() : QString();
+        if (!loginName.isEmpty())
+        {
+            return loginName;
+        }
+    }
+#endif
+
     QString userName = qgetenv("USER");
     if (userName.isEmpty())
     {
@@ -647,7 +674,7 @@ QString PDFSysUtils::getUserName()
 struct PDFAuthorSettingsHolder
 {
     QMutex mutex;
-    PDFAuthorSettings::AuthorNameMode mode = PDFAuthorSettings::AuthorNameMode::Anonymous;
+    PDFAuthorSettings::AuthorNameMode mode = PDFAuthorSettings::AuthorNameMode::SystemUserName;
     QString customAuthorName;
 };
 

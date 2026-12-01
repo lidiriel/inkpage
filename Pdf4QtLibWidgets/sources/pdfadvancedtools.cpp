@@ -2126,6 +2126,12 @@ void PDFCreateHighlightTextTool::mouseReleaseEvent(QWidget* widget, QMouseEvent*
                             break;
                     }
 
+                    // inkpage: the author of the text markup, as for the other annotations
+                    if (annotationReference.isValid())
+                    {
+                        modifier.getBuilder()->setAnnotationTitle(annotationReference, PDFAuthorSettings::getAuthorName());
+                    }
+
                     modifier.markAnnotationsChanged();
 
                     if (modifier.finalize())

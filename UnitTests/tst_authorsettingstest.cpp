@@ -24,23 +24,54 @@
 
 #include "pdfutils.h"
 
+#ifdef Q_OS_UNIX
+#include <pwd.h>
+#include <unistd.h>
+#endif
+
 class AuthorSettingsTest : public QObject
 {
     Q_OBJECT
 
 private slots:
-    void test_default_is_anonymous();
+    void test_default_is_system_user_name();
+    void test_anonymous_name();
+    void test_user_name_of_the_account();
     void test_system_user_name();
     void test_custom_name();
     void test_empty_custom_name_is_anonymous();
 };
 
-void AuthorSettingsTest::test_default_is_anonymous()
+void AuthorSettingsTest::test_default_is_system_user_name()
 {
-    // Author name must not disclose the system user name, unless the user
-    // explicitly allows it (see issue #412)
-    QCOMPARE(pdf::PDFAuthorSettings::getAuthorNameMode(), pdf::PDFAuthorSettings::AuthorNameMode::Anonymous);
+    // inkpage: the author of new annotations is the system user by default
+    QCOMPARE(pdf::PDFAuthorSettings::getAuthorNameMode(), pdf::PDFAuthorSettings::AuthorNameMode::SystemUserName);
+    const QString systemUserName = pdf::PDFSysUtils::getUserName();
+    QVERIFY(!systemUserName.isEmpty());
+    QCOMPARE(pdf::PDFAuthorSettings::getAuthorName(), systemUserName);
+}
+
+void AuthorSettingsTest::test_anonymous_name()
+{
+    // The anonymous name can still be chosen, it does not disclose the user name
+    pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::Anonymous, QString());
     QCOMPARE(pdf::PDFAuthorSettings::getAuthorName(), pdf::PDFAuthorSettings::getAnonymousAuthorName());
+
+    pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::SystemUserName, QString());
+}
+
+void AuthorSettingsTest::test_user_name_of_the_account()
+{
+#ifdef Q_OS_UNIX
+    // The real name of the account (first field of GECOS), or its login name
+    const struct passwd* entry = getpwuid(getuid());
+    QVERIFY(entry);
+    const QString realName = QString::fromLocal8Bit(entry->pw_gecos ? entry->pw_gecos : "").section(',', 0, 0).trimmed();
+    const QString expected = realName.isEmpty() ? QString::fromLocal8Bit(entry->pw_name).trimmed() : realName;
+    QCOMPARE(pdf::PDFSysUtils::getUserName(), expected);
+#else
+    QSKIP("The account database is read on Unix only.");
+#endif
 }
 
 void AuthorSettingsTest::test_system_user_name()
@@ -51,7 +82,7 @@ void AuthorSettingsTest::test_system_user_name()
     const QString expectedAuthorName = systemUserName.isEmpty() ? pdf::PDFAuthorSettings::getAnonymousAuthorName() : systemUserName;
     QCOMPARE(pdf::PDFAuthorSettings::getAuthorName(), expectedAuthorName);
 
-    pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::Anonymous, QString());
+    pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::SystemUserName, QString());
 }
 
 void AuthorSettingsTest::test_custom_name()
@@ -60,7 +91,7 @@ void AuthorSettingsTest::test_custom_name()
     QCOMPARE(pdf::PDFAuthorSettings::getCustomAuthorName(), QString("  Reviewer  "));
     QCOMPARE(pdf::PDFAuthorSettings::getAuthorName(), QString("Reviewer"));
 
-    pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::Anonymous, QString());
+    pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::SystemUserName, QString());
 }
 
 void AuthorSettingsTest::test_empty_custom_name_is_anonymous()
@@ -68,7 +99,7 @@ void AuthorSettingsTest::test_empty_custom_name_is_anonymous()
     pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::CustomName, "   ");
     QCOMPARE(pdf::PDFAuthorSettings::getAuthorName(), pdf::PDFAuthorSettings::getAnonymousAuthorName());
 
-    pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::Anonymous, QString());
+    pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::SystemUserName, QString());
 }
 
 QTEST_MAIN(AuthorSettingsTest)

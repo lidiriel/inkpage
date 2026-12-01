@@ -685,9 +685,10 @@ public:
 };
 
 /// Settings of the author name, which is used, when new user generated content
-/// is created (for example annotations). For privacy reasons, name of the system
-/// user is never used, unless the user explicitly enables it in the application
-/// settings. Settings are application wide.
+/// is created (for example annotations). inkpage: the name of the system user is
+/// used by default (the real name of the account, or its login name); the user can
+/// choose an anonymous or a custom name in the application settings. Settings are
+/// application wide.
 class PDF4QTLIBCORESHARED_EXPORT PDFAuthorSettings
 {
 public:
@@ -703,9 +704,8 @@ public:
     /// any personal information.
     static QString getAnonymousAuthorName();
 
-    /// Returns author name, which should be used for newly created content.
-    /// Name of the system user is returned only, if user explicitly allows it,
-    /// otherwise anonymous author name is returned.
+    /// Returns author name, which should be used for newly created content
+    /// (the name of the system user, the custom name or the anonymous name).
     static QString getAuthorName();
 
     static AuthorNameMode getAuthorNameMode();

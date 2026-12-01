@@ -57,7 +57,7 @@ public:
     /// application (a newly added flag of an already stored bit field would be read as
     /// turned off), or when the meaning of a stored value changes. Then handle the upgrade
     /// from the previous versions in the function upgradeSettings.
-    static constexpr int SETTINGS_VERSION = 1;
+    static constexpr int SETTINGS_VERSION = 2;
 
     enum SidebarButtonIconSize
     {
