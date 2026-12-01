@@ -295,8 +295,8 @@ Pdf4QtLibGui/resources/layer-remove.svg
 
 Drawn for inkpage
 -----------------
-The sidebar icons, drawn in the style and the colours of the application icon
-(rounded outlines, blue #0074ff, orange #ffb300).
+The sidebar icons and the bookmark actions, drawn in the style and the colours of
+the application icon (rounded outlines, blue #0074ff, orange #ffb300).
 Pdf4QtLibGui/resources/sidebar-outline.svg
 Pdf4QtLibGui/resources/sidebar-thumbnails.svg
 Pdf4QtLibGui/resources/sidebar-layers.svg
@@ -304,5 +304,8 @@ Pdf4QtLibGui/resources/sidebar-attachment.svg
 Pdf4QtLibGui/resources/sidebar-signature.svg
 Pdf4QtLibGui/resources/sidebar-favourites.svg
 Pdf4QtLibGui/resources/sidebar-annotations.svg
-    from: inkpage (2026, replace the icons of Xournal++, Papirus and Numix)
+Pdf4QtLibGui/resources/bookmark.svg
+Pdf4QtLibGui/resources/bookmark-previous.svg
+Pdf4QtLibGui/resources/bookmark-next.svg
+    from: inkpage (2026, replace the icons of Xournal++, Papirus, Numix and PDF4QT)
     license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
