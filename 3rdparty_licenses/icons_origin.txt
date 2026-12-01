@@ -18,15 +18,7 @@ Summary of the licenses (all compatible with the GNU GPL version 3, the license 
   whole is distributed under the GPL version 3)
 - Tango icon theme 0.9.0 (https://git.golem.linux.it/matteobin/tango-icon-theme): CC0-1.0
   (public domain), see icons_Tango_CC0-1.0.txt
-- Flat Color Icons by Icons8 (https://github.com/icons8/flat-color-icons): MIT,
-  see icons_FlatColor_MIT.txt
 - Icons drawn for inkpage: GPL-3.0-or-later (the license of inkpage)
-
-Flat Color Icons
-----------------
-Pdf4QtEditorPlugins/SignaturePlugin/activate.svg
-    from: Flat Color Icons (Icons8), svg/edit_image.svg
-    license: MIT (Icons8 Flat Color Icons)
 
 FreeCAD
 -------
@@ -99,6 +91,9 @@ Pdf4QtLibGui/resources/user.svg
 
 Numix icon theme
 ----------------
+Pdf4QtEditorPlugins/SignaturePlugin/activate.svg
+    from: Numix icon theme (Debian), 24/actions/document-edit.svg -> gtk-edit.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/certificate-manager.svg
     from: Numix icon theme (Debian), 24/mimetypes/application-certificate.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
