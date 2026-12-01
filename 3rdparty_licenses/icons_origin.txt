@@ -8,7 +8,7 @@ origin and license.
 
 Summary of the licenses (all compatible with the GNU GPL version 3, the license of inkpage):
 - FreeCAD (https://www.freecad.org): LGPL-2.1-or-later, see icons_FreeCAD_LGPL-2.1.txt;
-  Draft_Ellipse and colors are also marked CC-BY-SA-4.0, see icons_CC-BY-SA-4.0.txt
+  Draft_Ellipse is also marked CC-BY-SA-4.0, see icons_CC-BY-SA-4.0.txt
 - Xournal++ colour icons (https://github.com/xournalpp/xournalpp): GPL-3.0-or-later,
   see icons_Xournalpp_GPL-3.txt
 - Numix icon theme (https://github.com/numixproject/numix-icon-theme): GPL-3.0-or-later,
@@ -20,8 +20,6 @@ Summary of the licenses (all compatible with the GNU GPL version 3, the license 
   (public domain), see icons_Tango_CC0-1.0.txt
 - Flat Color Icons by Icons8 (https://github.com/icons8/flat-color-icons): MIT,
   see icons_FlatColor_MIT.txt
-- MATE icon theme (https://github.com/mate-desktop/mate-icon-theme): LGPL-3.0-or-later,
-  see icons_MATE_LGPL-3.txt
 - Icons drawn for inkpage: GPL-3.0-or-later (the license of inkpage)
 
 Flat Color Icons
@@ -34,9 +32,6 @@ Pdf4QtEditorPlugins/SignaturePlugin/activate.svg
     license: MIT (Icons8 Flat Color Icons)
 Pdf4QtLibGui/resources/certificate-manager.svg
     from: Flat Color Icons (Icons8), svg/diploma_1.svg
-    license: MIT (Icons8 Flat Color Icons)
-Pdf4QtLibGui/resources/plugins.svg
-    from: Flat Color Icons (Icons8), svg/puzzle.svg
     license: MIT (Icons8 Flat Color Icons)
 
 FreeCAD
@@ -65,12 +60,6 @@ Pdf4QtLibGui/resources/annot-rectangle.svg
 Pdf4QtLibGui/resources/close.svg
     from: FreeCAD, src/Gui/Icons/Std_CloseActiveWindow.svg
     license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/cms.svg
-    from: FreeCAD, src/Gui/Icons/colors.svg
-    license: CC-BY-SA-4.0
-Pdf4QtLibGui/resources/engine.svg
-    from: FreeCAD, src/Gui/Icons/preferences-system.svg
-    license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/hyperlink.svg
     from: FreeCAD, src/Gui/Icons/Link.svg
     license: LGPL-2.1-or-later (FreeCAD)
@@ -88,9 +77,6 @@ Pdf4QtLibGui/resources/print.svg
     license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/rendering-errors.svg
     from: FreeCAD, src/Gui/Icons/Warning.svg
-    license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/rendering.svg
-    from: FreeCAD, src/Gui/Icons/preferences-display.svg
     license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/result-error.svg
     from: FreeCAD, src/Gui/Icons/critical-info.svg
@@ -122,12 +108,6 @@ Pdf4QtLibGui/resources/settings.svg
 Pdf4QtLibGui/resources/user.svg
     from: FreeCAD, src/Gui/Icons/user.svg
     license: LGPL-2.1-or-later (FreeCAD)
-
-MATE icon theme
----------------
-Pdf4QtLibGui/resources/shortcuts.png
-    from: MATE icon theme (Debian mate-icon-theme), 256x256/apps/preferences-desktop-keyboard-shortcuts.png
-    license: LGPL-3.0-or-later (MATE)
 
 Numix icon theme
 ----------------
@@ -315,4 +295,22 @@ Pdf4QtLibGui/resources/page-move-down.svg
 Pdf4QtLibGui/resources/page-background.svg
     from: inkpage (2026, replace the icons of PDF4QT), in the style of the Xournal++ page icons
           (grey page, gradient badge): two pages, blue arrow up/down badge, ruled page with a margin
+    license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
+
+Pdf4QtLibGui/resources/engine.svg
+Pdf4QtLibGui/resources/rendering.svg
+Pdf4QtLibGui/resources/shading.svg
+Pdf4QtLibGui/resources/cache.svg
+Pdf4QtLibGui/resources/shortcuts.svg
+Pdf4QtLibGui/resources/cms.svg
+Pdf4QtLibGui/resources/security.svg
+Pdf4QtLibGui/resources/ui.svg
+Pdf4QtLibGui/resources/form-settings.svg
+Pdf4QtLibGui/resources/signature.svg
+Pdf4QtLibGui/resources/plugins.svg
+Pdf4QtLibGui/resources/ocr.svg
+    from: inkpage (2026, replace the icons of FreeCAD, MATE, Icons8 and PDF4QT of the Options
+          pages, also used by Other Color and Recognize Text (Advanced)), in the style of the
+          sidebar icons: gear, monitor, gradient bands, cylinder, keyboard, palette, shield,
+          window, form, pen, puzzle piece, text in a scan frame
     license: GPL-3.0-or-later (inkpage, Ludovic Mercier)

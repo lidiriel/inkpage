@@ -54,8 +54,9 @@ Most toolbar, menu and sidebar icons come from PDF4QT. About sixty of them were
 replaced by icons of free icon sets: FreeCAD (LGPL-2.1+, some CC-BY-SA-4.0),
 the Xournal++ colour icons (GPL-3+, Nararyans R.I.), Numix (GPL-3+), Papirus
 (GPL-3), the Tango icon theme (CC0, public domain), Flat Color Icons by Icons8
-(MIT) and the MATE icon theme (LGPL-3+). The origin and license of each
-replaced file are listed in `3rdparty_licenses/icons_origin.txt`.
+(MIT); the sidebar, Find, bookmark, page and Options icons are drawn for inkpage
+(GPL-3+). The origin and license of each replaced file are listed in
+`3rdparty_licenses/icons_origin.txt`.
 
 The page backgrounds Lines, Graph, Dotted, Isometric and Staves (Pages >
 Background) are the page backgrounds of Xournal++
