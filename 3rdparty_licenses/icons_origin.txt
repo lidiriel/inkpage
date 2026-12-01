@@ -88,6 +88,9 @@ Pdf4QtLibGui/resources/user.svg
 
 Numix icon theme
 ----------------
+Pdf4QtLibGui/resources/synchronize.svg
+    from: Numix icon theme (Debian), 24/emblems/emblem-ubuntuone-unsynchronized.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/quit.svg
     from: Numix icon theme (Debian), 24/actions/application-exit.svg -> system-shutdown.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
