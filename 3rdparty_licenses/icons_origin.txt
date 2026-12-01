@@ -88,6 +88,9 @@ Pdf4QtLibGui/resources/user.svg
 
 Numix icon theme
 ----------------
+Pdf4QtLibGui/resources/quit.svg
+    from: Numix icon theme (Debian), 24/actions/application-exit.svg -> system-shutdown.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/certificate-manager.svg
     from: Numix icon theme (Debian), 24/mimetypes/application-certificate.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
@@ -170,9 +173,6 @@ Pdf4QtLibGui/resources/previous-start.svg
     license: CC0-1.0 (public domain)
 Pdf4QtLibGui/resources/previous.svg
     from: Tango icon theme 0.9.0 (Debian tango-icon-theme), scalable/actions/go-up.svg
-    license: CC0-1.0 (public domain)
-Pdf4QtLibGui/resources/quit.svg
-    from: Tango icon theme 0.9.0 (Debian tango-icon-theme), scalable/actions/system-log-out.svg
     license: CC0-1.0 (public domain)
 
 Xournal++
