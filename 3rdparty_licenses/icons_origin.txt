@@ -69,9 +69,6 @@ Pdf4QtLibGui/resources/info.svg
 Pdf4QtLibGui/resources/open.svg
     from: FreeCAD, src/Gui/Icons/document-open.svg
     license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/page.svg
-    from: FreeCAD, src/Gui/Icons/TextDocument.svg
-    license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/print.svg
     from: FreeCAD, src/Gui/Icons/document-print.svg
     license: LGPL-2.1-or-later (FreeCAD)
@@ -133,12 +130,6 @@ Pdf4QtLibGui/resources/web.svg
     from: Numix icon theme (Debian), 22/actions/internet-services.svg -> stock_timezone.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 
-PDF4QT
-------
-Pdf4QtLibGui/resources/encryption.svg
-    from: PDF4QT, resources/security.svg
-    license: MIT (PDF4QT)
-
 Papirus icon theme
 ------------------
 Pdf4QtLibGui/resources/outline-item.svg
@@ -160,9 +151,6 @@ Pdf4QtLibGui/resources/sticky-note-note.svg
     license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
 Pdf4QtLibGui/resources/bubble.svg
     from: Papirus icon theme (Debian), 32x32/apps/indicator-stickynotes.svg -> mynotes.svg
-    license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
-Pdf4QtLibGui/resources/ocr-quick.svg
-    from: Papirus icon theme (Debian), 24x24/apps/ocrfeeder.svg
     license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
 Pdf4QtLibGui/resources/sidebar-visibility.svg
     from: Papirus icon theme (Debian), 24x24/actions/visibility.svg -> view-hidden.svg
@@ -313,4 +301,22 @@ Pdf4QtLibGui/resources/ocr.svg
           pages, also used by Other Color and Recognize Text (Advanced)), in the style of the
           sidebar icons: gear, monitor, gradient bands, cylinder, keyboard, palette, shield,
           window, form, pen, puzzle piece, text in a scan frame
+    license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
+
+Pdf4QtLibGui/resources/copy-text.svg
+Pdf4QtLibGui/resources/select-all-text.svg
+Pdf4QtLibGui/resources/deselect-text.svg
+    from: inkpage (2026, replace the icons of PDF4QT), in the style of select-text.svg and
+          select-table.svg: pages with dark grey text lines and a yellow selection
+    license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
+
+Pdf4QtLibGui/resources/encryption.svg
+Pdf4QtLibGui/resources/optimize.svg
+Pdf4QtLibGui/resources/sanitize-document.svg
+Pdf4QtLibGui/resources/page.svg
+Pdf4QtLibGui/resources/create-bitonal-document.svg
+Pdf4QtLibGui/resources/ocr-quick.svg
+    from: inkpage (2026, replace the icons of PDF4QT, FreeCAD and Papirus), in the style of
+          ocr.svg: padlock, page with arrows, page with a broom, page, half filled page, OCR with a
+          lightning (page.svg is also used by the note page items and Redact)
     license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
