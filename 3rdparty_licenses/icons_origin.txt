@@ -146,15 +146,6 @@ Pdf4QtLibGui/resources/zoom-fit-horizontal.svg
 Pdf4QtLibGui/resources/zoom-fit-vertical.svg
     from: Numix icon theme (Debian), 32/actions/zoom-fit-height.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
-Pdf4QtLibGui/resources/find-next.svg
-    from: Numix icon theme (Debian), 24/actions/go-next.svg
-    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
-Pdf4QtLibGui/resources/find-previous.svg
-    from: Numix icon theme (Debian), 24/actions/go-previous.svg
-    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
-Pdf4QtLibGui/resources/find.svg
-    from: Numix icon theme (Debian), 24/actions/filefind.svg -> edit-find.svg
-    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/outline.svg
     from: Numix icon theme (Debian), 22/actions/stock_add-bookmark.svg -> bookmark-add.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
@@ -308,4 +299,12 @@ Pdf4QtLibGui/resources/bookmark.svg
 Pdf4QtLibGui/resources/bookmark-previous.svg
 Pdf4QtLibGui/resources/bookmark-next.svg
     from: inkpage (2026, replace the icons of Xournal++, Papirus, Numix and PDF4QT)
+    license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
+
+Pdf4QtLibGui/resources/find.svg
+Pdf4QtLibGui/resources/find-previous.svg
+Pdf4QtLibGui/resources/find-next.svg
+Pdf4QtLibGui/resources/find-advanced.svg
+    from: inkpage (2026, replace the icons of Numix and PDF4QT), in the colours of the Undo
+          (yellow-orange) and Redo (green) icons: magnifier, previous/next discs, magnifier with "+"
     license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
