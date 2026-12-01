@@ -91,9 +91,6 @@ Pdf4QtLibGui/resources/user.svg
 
 Numix icon theme
 ----------------
-Pdf4QtEditorPlugins/SignaturePlugin/activate.svg
-    from: Numix icon theme (Debian), 24/actions/document-edit.svg -> gtk-edit.svg
-    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/certificate-manager.svg
     from: Numix icon theme (Debian), 24/mimetypes/application-certificate.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
