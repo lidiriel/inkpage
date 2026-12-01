@@ -55,18 +55,6 @@ Pdf4QtLibGui/resources/print.svg
 Pdf4QtLibGui/resources/rendering-errors.svg
     from: FreeCAD, src/Gui/Icons/Warning.svg
     license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/result-error.svg
-    from: FreeCAD, src/Gui/Icons/critical-info.svg
-    license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/result-information.svg
-    from: FreeCAD, src/Gui/Icons/info.svg
-    license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/result-ok.svg
-    from: FreeCAD, src/Gui/Icons/edit_OK.svg
-    license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/result-warning.svg
-    from: FreeCAD, src/Gui/Icons/Warning.svg
-    license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/rotate-left.svg
     from: FreeCAD, src/Gui/Icons/view-rotate-left.svg
     license: LGPL-2.1-or-later (FreeCAD)
@@ -88,6 +76,23 @@ Pdf4QtLibGui/resources/user.svg
 
 Numix icon theme
 ----------------
+Pdf4QtLibGui/resources/result-ok.svg
+    from: Numix icon theme (Debian), 24/status/stock_signature-ok.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
+Pdf4QtLibGui/resources/result-error.svg
+    from: Numix icon theme (Debian), 24/status/stock_signature-bad.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
+Pdf4QtLibGui/resources/result-warning.svg
+    from: Numix icon theme (Debian), 24/status/stock_signature-bad.svg
+          (the cross replaced by an orange "!" by inkpage)
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
+Pdf4QtLibGui/resources/result-information.svg
+    from: Numix icon theme (Debian), 24/status/stock_signature-bad.svg
+          (the cross replaced by a blue "i" by inkpage)
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
+Pdf4QtLibGui/resources/signature.svg
+    from: Numix icon theme (Debian), 24/status/stock_signature.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/synchronize.svg
     from: Numix icon theme (Debian), 24/emblems/emblem-ubuntuone-unsynchronized.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
@@ -294,13 +299,12 @@ Pdf4QtLibGui/resources/cms.svg
 Pdf4QtLibGui/resources/security.svg
 Pdf4QtLibGui/resources/ui.svg
 Pdf4QtLibGui/resources/form-settings.svg
-Pdf4QtLibGui/resources/signature.svg
 Pdf4QtLibGui/resources/plugins.svg
 Pdf4QtLibGui/resources/ocr.svg
     from: inkpage (2026, replace the icons of FreeCAD, MATE, Icons8 and PDF4QT of the Options
           pages, also used by Other Color and Recognize Text (Advanced)), in the style of the
           sidebar icons: gear, monitor, gradient bands, cylinder, keyboard, palette, shield,
-          window, form, pen, puzzle piece, text in a scan frame
+          window, form, puzzle piece, text in a scan frame
     license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
 
 Pdf4QtLibGui/resources/copy-text.svg
