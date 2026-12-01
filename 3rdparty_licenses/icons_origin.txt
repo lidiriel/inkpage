@@ -70,9 +70,6 @@ Pdf4QtLibGui/resources/save.svg
 Pdf4QtLibGui/resources/settings.svg
     from: FreeCAD, src/Gui/Icons/preferences-general.svg
     license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/user.svg
-    from: FreeCAD, src/Gui/Icons/user.svg
-    license: LGPL-2.1-or-later (FreeCAD)
 
 Numix icon theme
 ----------------
@@ -127,21 +124,27 @@ Pdf4QtLibGui/resources/zoom-fit-horizontal.svg
 Pdf4QtLibGui/resources/zoom-fit-vertical.svg
     from: Numix icon theme (Debian), 32/actions/zoom-fit-height.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
-Pdf4QtLibGui/resources/outline.svg
-    from: Numix icon theme (Debian), 22/actions/stock_add-bookmark.svg -> bookmark-add.svg
-    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/web.svg
     from: Numix icon theme (Debian), 22/actions/internet-services.svg -> stock_timezone.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 
 Papirus icon theme
 ------------------
-Pdf4QtLibGui/resources/outline-item.svg
-    from: Papirus icon theme (Debian), 16x16/actions/bookmark.svg -> bookmarks.svg
+Pdf4QtLibGui/resources/outline.svg
+    from: Papirus icon theme (Debian), 16x16/actions/bookmark-new.svg
+    license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
+Pdf4QtLibGui/resources/bubble.svg
+    from: Papirus icon theme (Debian), 16x16/actions/note.svg -> stock_notes.svg
+    license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
+Pdf4QtLibGui/resources/user.svg
+    from: Papirus icon theme (Debian), 16x16/actions/user.svg -> system-users.svg
     license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
 Pdf4QtLibGui/resources/bookmark-item.svg
-    from: Papirus icon theme (Debian), 32x32/places/folder-bookmark.svg -> user-bookmarks.svg
-          (the star of the Papirus user-bookmarks.svg in black, by inkpage)
+    from: Papirus icon theme (Debian), 16x16/actions/starred.svg -> rating.svg
+          (rounded by inkpage)
+    license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
+Pdf4QtLibGui/resources/outline-item.svg
+    from: Papirus icon theme (Debian), 16x16/actions/bookmark.svg -> bookmarks.svg
     license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
 Pdf4QtLibGui/resources/select-table.svg
     from: Papirus icon theme (Debian), 24x24/actions/table.svg
@@ -152,9 +155,6 @@ Pdf4QtLibGui/resources/sticky-note-comment.svg
     license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
 Pdf4QtLibGui/resources/sticky-note-note.svg
     from: Papirus icon theme (Debian), 24x24/actions/note.svg -> stock_notes.svg
-    license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
-Pdf4QtLibGui/resources/bubble.svg
-    from: Papirus icon theme (Debian), 32x32/apps/indicator-stickynotes.svg -> mynotes.svg
     license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
 Pdf4QtLibGui/resources/sidebar-visibility.svg
     from: Papirus icon theme (Debian), 24x24/actions/visibility.svg -> view-hidden.svg
