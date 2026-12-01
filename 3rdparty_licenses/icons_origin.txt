@@ -308,3 +308,11 @@ Pdf4QtLibGui/resources/find-advanced.svg
     from: inkpage (2026, replace the icons of Numix and PDF4QT), in the colours of the Undo
           (yellow-orange) and Redo (green) icons: magnifier, previous/next discs, magnifier with "+"
     license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
+
+Pdf4QtLibGui/resources/page-duplicate.svg
+Pdf4QtLibGui/resources/page-move-up.svg
+Pdf4QtLibGui/resources/page-move-down.svg
+Pdf4QtLibGui/resources/page-background.svg
+    from: inkpage (2026, replace the icons of PDF4QT), in the style of the Xournal++ page icons
+          (grey page, gradient badge): two pages, blue arrow up/down badge, ruled page with a margin
+    license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
