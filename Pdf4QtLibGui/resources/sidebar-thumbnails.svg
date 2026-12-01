@@ -1,9 +1,8 @@
-<!-- inkpage icon: Papirus icon theme (Debian), 16x16/actions/cm_thumbnailsview.svg -> view-grid.svg. License: GPL-3.0-only (Papirus, Alexey Varfolomeev). See 3rdparty_licenses/icons_origin.txt -->
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" version="1.1">
- <defs>
-  <style id="current-color-scheme" type="text/css">
-   .ColorScheme-Text { color:#444444; } .ColorScheme-Highlight { color:#4285f4; } .ColorScheme-NeutralText { color:#ff9800; } .ColorScheme-PositiveText { color:#4caf50; } .ColorScheme-NegativeText { color:#f44336; }
-  </style>
- </defs>
- <path style="fill:#444444" class="ColorScheme-Text" d="M 9.25,9 H 14.75 C 14.75,9 15,9 15,9.25 V 14.75 C 15,14.75 15,15 14.75,15 H 9.25 C 9.25,15 9,15.015 9,14.75 V 9.25 C 9,9.25 9,9 9.25,9 Z M 1.25,9 H 6.75 C 6.75,9 7,9 7,9.25 V 14.75 C 7,14.75 7,15 6.75,15 H 1.25 C 1.25,15 1,15.015 1,14.75 V 9.25 C 1,9.25 1,9 1.25,9 Z M 9.25,1 H 14.75 C 14.75,1 15,1 15,1.25 V 6.75 C 15,6.75 15,7 14.75,7 H 9.25 C 9.25,7 9,7.0154 9,6.75 V 1.25 C 9,1.25 9,1 9.25,1 Z M 1.25,1 H 6.75 C 6.75,1 7,1 7,1.25 V 6.75 C 7,6.75 7,7 6.75,7 H 1.25 C 1.25,7 1,7.0154 1,6.75 V 1.25 C 1,1.25 1,1 1.25,1 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<!-- inkpage sidebar icon, drawn for inkpage in the colours of the application icon (blue #0074ff, orange #ffb300).
+     Copyright (C) 2026 Ludovic Mercier, GPL-3.0-or-later -->
+ <rect x="3" y="2.5" width="7.5" height="8.5" rx="1.5" stroke="#ffb300" fill="#ffb300" fill-opacity="0.25"/>
+ <rect x="13.5" y="2.5" width="7.5" height="8.5" rx="1.5" stroke="#0074ff"/>
+ <rect x="3" y="13" width="7.5" height="8.5" rx="1.5" stroke="#0074ff"/>
+ <rect x="13.5" y="13" width="7.5" height="8.5" rx="1.5" stroke="#0074ff"/>
 </svg>
