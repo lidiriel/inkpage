@@ -40,17 +40,8 @@ Pdf4QtLibGui/resources/annot-polyline.svg
 Pdf4QtLibGui/resources/annot-rectangle.svg
     from: FreeCAD, src/Mod/Draft/Resources/icons/Draft_Rectangle.svg
     license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/close.svg
-    from: FreeCAD, src/Gui/Icons/Std_CloseActiveWindow.svg
-    license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/hyperlink.svg
     from: FreeCAD, src/Gui/Icons/Link.svg
-    license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/open.svg
-    from: FreeCAD, src/Gui/Icons/document-open.svg
-    license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/print.svg
-    from: FreeCAD, src/Gui/Icons/document-print.svg
     license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/rendering-errors.svg
     from: FreeCAD, src/Gui/Icons/Warning.svg
@@ -61,18 +52,27 @@ Pdf4QtLibGui/resources/rotate-left.svg
 Pdf4QtLibGui/resources/rotate-right.svg
     from: FreeCAD, src/Gui/Icons/view-rotate-right.svg
     license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/save-as.svg
-    from: FreeCAD, src/Gui/Icons/document-save-as.svg
-    license: LGPL-2.1-or-later (FreeCAD)
-Pdf4QtLibGui/resources/save.svg
-    from: FreeCAD, src/Gui/Icons/document-save.svg
-    license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/settings.svg
     from: FreeCAD, src/Gui/Icons/preferences-general.svg
     license: LGPL-2.1-or-later (FreeCAD)
 
 Numix icon theme
 ----------------
+Pdf4QtLibGui/resources/open.svg
+    from: Numix icon theme (Debian), 24/actions/document-open.svg -> default-document-open.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
+Pdf4QtLibGui/resources/save.svg
+    from: Numix icon theme (Debian), 24/actions/document-save.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
+Pdf4QtLibGui/resources/save-as.svg
+    from: Numix icon theme (Debian), 24/actions/document-save-as.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
+Pdf4QtLibGui/resources/close.svg
+    from: Numix icon theme (Debian), 24/actions/document-close.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
+Pdf4QtLibGui/resources/print.svg
+    from: Numix icon theme (Debian), 24/devices/printer.svg -> printer1.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/result-ok.svg
     from: Numix icon theme (Debian), 24/status/stock_signature-ok.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
