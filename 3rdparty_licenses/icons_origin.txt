@@ -108,6 +108,9 @@ Pdf4QtLibGui/resources/user.svg
 
 Numix icon theme
 ----------------
+Pdf4QtLibGui/resources/book.svg
+    from: Numix icon theme (Debian), 24/actions/help-about.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/zoom-in.svg
     from: Numix icon theme (Debian), 32/actions/zoom-in.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
@@ -158,9 +161,6 @@ Pdf4QtLibGui/resources/sidebar-visibility.svg
 
 Tango icon theme 0.9.0
 ----------------------
-Pdf4QtLibGui/resources/book.svg
-    from: Tango icon theme 0.9.0 (Debian tango-icon-theme), scalable/apps/help-browser.svg
-    license: CC0-1.0 (public domain)
 Pdf4QtLibGui/resources/magnifier.svg
     from: Tango icon theme 0.9.0 (Debian tango-icon-theme), scalable/actions/system-search.svg
     license: CC0-1.0 (public domain)
