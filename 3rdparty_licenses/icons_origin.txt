@@ -27,9 +27,6 @@ Flat Color Icons
 Pdf4QtEditorPlugins/SignaturePlugin/activate.svg
     from: Flat Color Icons (Icons8), svg/edit_image.svg
     license: MIT (Icons8 Flat Color Icons)
-Pdf4QtLibGui/resources/certificate-manager.svg
-    from: Flat Color Icons (Icons8), svg/diploma_1.svg
-    license: MIT (Icons8 Flat Color Icons)
 
 FreeCAD
 -------
@@ -102,11 +99,14 @@ Pdf4QtLibGui/resources/user.svg
 
 Numix icon theme
 ----------------
+Pdf4QtLibGui/resources/certificate-manager.svg
+    from: Numix icon theme (Debian), 24/mimetypes/application-certificate.svg
+    license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtEditorPlugins/EditorPlugin/activate.svg
     from: Numix icon theme (Debian), 24/actions/document-edit.svg -> gtk-edit.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/info.svg
-    from: Numix icon theme (Debian), 24/mimetypes/application-certificate.svg
+    from: Numix icon theme (Debian), 24/actions/document-properties.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/book.svg
     from: Numix icon theme (Debian), 24/actions/help-about.svg
