@@ -59,19 +59,23 @@ Pdf4QtLibGui/resources/settings.svg
 Numix icon theme
 ----------------
 Pdf4QtLibGui/resources/open.svg
-    from: Numix icon theme (Debian), 24/actions/document-open.svg -> default-document-open.svg
+    from: Numix icon theme (Debian), scalable/actions/document-open-symbolic.svg
+          (recoloured from #bebebe to #f08c00 by inkpage)
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/save.svg
-    from: Numix icon theme (Debian), 24/actions/document-save.svg
+    from: Numix icon theme (Debian), scalable/actions/document-save-symbolic.svg
+          (recoloured from #bebebe to #2f80d0 by inkpage)
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/save-as.svg
-    from: Numix icon theme (Debian), 24/actions/document-save-as.svg
+    from: Numix icon theme (Debian), scalable/actions/document-save-as-symbolic.svg
+          (recoloured from #bebebe to #2f80d0 by inkpage)
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/close.svg
     from: Numix icon theme (Debian), 24/actions/document-close.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/print.svg
-    from: Numix icon theme (Debian), 24/devices/printer.svg -> printer1.svg
+    from: Numix icon theme (Debian), scalable/actions/document-print-symbolic.svg -> printer-symbolic.svg
+          (recoloured from #bebebe to #555761 by inkpage)
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/result-ok.svg
     from: Numix icon theme (Debian), 24/status/stock_signature-ok.svg

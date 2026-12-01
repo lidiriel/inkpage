@@ -1,10 +1,9 @@
-<!-- inkpage icon: Numix icon theme (Debian), 24/actions/document-save.svg. License: GPL-3.0-or-later (Numix, Satyajit Sahoo). See 3rdparty_licenses/icons_origin.txt -->
-<svg width="24" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24">
-<g style="fill-rule:evenodd">
-<path style="fill:#268bd2" d="m 7,2 10,0 c 3,0 4,1 4,4 l 0,12 c 0,3 -1,4 -4,4 L 7,22 C 4,22 3,21 3,18 L 3,6 C 3,3 4,2 7,2 z"/>
-<path style="fill:#fff;fill-opacity:.3" d="m 7,2 10,0 c 3,0 4,1 4,4 l 0,8 c 0,3 -1,4 -4,4 L 7,18 C 4,18 3,17 3,14 L 3,6 C 3,3 4,2 7,2 z"/>
-</g>
-<g style="color:#000">
-<path style="fill:#fff;fill-opacity:.9" d="m 16.5,10 -4.5,5 -4.5,-5 2.5,0 0,-5 4,0 0,5 z"/>
-</g>
+<!-- inkpage icon: Numix icon theme (Debian), scalable/actions/document-save-symbolic.svg (recoloured #2f80d0 by inkpage). License: GPL-3.0-or-later (Numix, Satyajit Sahoo). See 3rdparty_licenses/icons_origin.txt -->
+<svg version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+ <g style="fill:#2f80d0">
+  <g transform="translate(-4 -3)">
+   <path d="m16.5 10-4.5 5-4.5-5h2.5v-5h4v5z"/>
+  </g>
+  <rect x="1" y="12" width="14" height="3" rx="1" ry="1"/>
+ </g>
 </svg>
