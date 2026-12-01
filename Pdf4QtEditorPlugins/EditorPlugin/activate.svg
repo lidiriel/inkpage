@@ -1,12 +1,12 @@
-<!-- inkpage icon: Flat Color Icons (Icons8), svg/edit_image.svg. License: MIT (Icons8 Flat Color Icons). See 3rdparty_licenses/icons_origin.txt -->
-<svg version="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" enable-background="new 0 0 48 48">
-    <path fill="#8CBCD6" d="M31,41H8c-2.2,0-4-1.8-4-4V11c0-2.2,1.8-4,4-4h32c2.2,0,4,1.8,4,4v17C44,35.2,38.2,41,31,41z"/>
-    <circle fill="#B3DDF5" cx="35" cy="16" r="3"/>
-    <polygon fill="#9AC9E3" points="20,16 9,32 31,32"/>
-    <polygon fill="#B3DDF5" points="31,22 23,32 39,32"/>
-    <path fill="#E57373" d="M47.7,29.1l-2.8-2.8c-0.4-0.4-1.1-0.4-1.6,0L42,27.6l4.4,4.4l1.3-1.3C48.1,30.3,48.1,29.6,47.7,29.1z"/>
-    <rect x="27.1" y="35.1" transform="matrix(.707 -.707 .707 .707 -16.508 36.511)" fill="#FF9800" width="17.4" height="6.2"/>
-    <rect x="41.5" y="27.8" transform="matrix(-.707 .707 -.707 -.707 95.395 22.352)" fill="#B0BEC5" width="3.1" height="6.2"/>
-    <polygon fill="#FFC107" points="27.5,42.2 26,48 31.8,46.5"/>
-    <polygon fill="#37474F" points="26.7,45 26,48 29,47.3"/>
+<!-- inkpage icon: Numix icon theme (Debian), 24/actions/document-edit.svg -> gtk-edit.svg. License: GPL-3.0-or-later (Numix, Satyajit Sahoo). See 3rdparty_licenses/icons_origin.txt -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+ <path d="M 5.3333335,2 14.666666,2 C 17,2 17,2 17,4.250275 l 0,13.49945 C 17,20 17,20 14.666666,20 L 5.3333335,20 C 3,20 3,20 3,17.749725 L 3,4.250275 C 3,2 3,2 5.3333335,2 Z" style="fill:#fff;fill-opacity:1;fill-rule:evenodd"/>
+ <g transform="matrix(0.58333335,0,0,0.56256865,-7.5,-4.751923)" style="fill:#888">
+  <path d="m 23.14 19.11 0 3.555 13.714 0 0 -3.555 z"/>
+  <path d="m 23.14 33.33 0 3.555 6.857 0 0 -3.555 z"/>
+  <path d="m 23.14 26.22 0 3.555 13.714 0 0 -3.555 z"/>
+ </g>
+ <path d="m 21 10.126 c 0 0 0.001 -0.487 -1.085 -1.114 c -1.048 -0.605 -1.536 -0.339 -1.536 -0.339 l -5.65 9.786 -0.312 3.54 2.908 -2.042" style="fill:#ff6f03;fill-opacity:1;stroke:none;fill-rule:nonzero"/>
+ <path d="m 12.728 18.46 -0.312 3.54 2.908 -2.042" style="fill:#ffc13d;fill-opacity:1;stroke:none;fill-rule:nonzero"/>
+ <path d="m 12.557 20.349 -0.141 1.651 1.361 -0.946" style="fill:#2d2d2d;fill-opacity:1;stroke:none;fill-rule:nonzero"/>
 </svg>
