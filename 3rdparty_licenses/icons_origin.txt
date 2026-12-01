@@ -134,6 +134,10 @@ Pdf4QtLibGui/resources/web.svg
 
 Papirus icon theme
 ------------------
+Pdf4QtLibGui/resources/style-other-color.svg
+    from: Papirus icon theme (Debian), 16x16/symbolic/actions/color-select-symbolic.svg
+          (fixed #444444 fill, by inkpage)
+    license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
 Pdf4QtLibGui/resources/outline.svg
     from: Papirus icon theme (Debian), 16x16/actions/bookmark-new.svg
     license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
