@@ -200,12 +200,14 @@ Pdf4QtEditorPlugins/EditorPlugin/clear.svg
     license: GPL-3.0-or-later (Xournal++ colour icons, Nararyans R.I.)
 Pdf4QtEditorPlugins/EditorPlugin/create-svg-image.svg
     from: Xournal++, ui/iconsColor-dark/hicolor/scalable/actions/xopp-tool-image.svg
+          (with a black plus at the top right, added by inkpage)
     license: GPL-3.0-or-later (Xournal++ colour icons, Nararyans R.I.)
 Pdf4QtEditorPlugins/SignaturePlugin/clear.svg
     from: Xournal++, ui/iconsColor-dark/hicolor/scalable/actions/xopp-tool-eraser.svg
     license: GPL-3.0-or-later (Xournal++ colour icons, Nararyans R.I.)
 Pdf4QtEditorPlugins/SignaturePlugin/create-svg-image.svg
     from: Xournal++, ui/iconsColor-dark/hicolor/scalable/actions/xopp-tool-image.svg
+          (with a black plus at the top right, added by inkpage)
     license: GPL-3.0-or-later (Xournal++ colour icons, Nararyans R.I.)
 Pdf4QtLibGui/resources/annot-freehand-curve.svg
     from: Xournal++, ui/iconsColor-dark/hicolor/scalable/actions/xopp-tool-pencil.svg
