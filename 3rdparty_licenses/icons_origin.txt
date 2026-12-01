@@ -99,6 +99,7 @@ Pdf4QtEditorPlugins/EditorPlugin/activate.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/info.svg
     from: Numix icon theme (Debian), scalable/actions/document-properties-symbolic.svg
+          (recoloured from #bebebe to #555761 by inkpage)
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/book.svg
     from: Numix icon theme (Debian), 24/actions/help-about.svg
