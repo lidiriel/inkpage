@@ -19,6 +19,7 @@
 #include "pdffontdialog.h"
 
 #include <QtTest>
+#include <QToolButton>
 #include <QAction>
 #include <QSettings>
 #include <QTimer>
@@ -39,6 +40,7 @@ private slots:
     void colorChangesStyleOfActiveTool();
     void otherColorButtonIsCheckedForOtherColor();
     void fillAndPenWidth();
+    void fillColorWithModifier();
     void itemsOfTheToolEnableActions();
     void deactivatedToolDisablesActions();
     void penWidthsFollowScaleOfTheTool();
@@ -173,6 +175,60 @@ void AnnotationStyleToolBarTest::fillAndPenWidth()
     QVERIFY(!action(toolBar, "actionStyleWidth0")->isChecked());
 
     manager.deactivateStyle();
+}
+
+void AnnotationStyleToolBarTest::fillColorWithModifier()
+{
+    // Ctrl (or Shift) + click on a color sets the fill color of the shape tool, the
+    // stroke color is kept; a plain click changes the stroke and keeps the chosen fill
+    PDFAnnotationStyleToolBar toolBar(nullptr);
+    toolBar.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&toolBar));
+    PDFAnnotationStyleManager manager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::PenWidth, defaultStyle(), STYLE_ID);
+    manager.activateStyle();
+    const QColor stroke = manager.getStyle().strokeColor;
+
+    QVERIFY(PDFAnnotationStyleToolBar::isFillColorModifier(Qt::ControlModifier));
+    QVERIFY(PDFAnnotationStyleToolBar::isFillColorModifier(Qt::ShiftModifier));
+    QVERIFY(!PDFAnnotationStyleToolBar::isFillColorModifier(Qt::AltModifier));
+    QVERIFY(!PDFAnnotationStyleToolBar::isFillColorModifier(Qt::NoModifier));
+
+    QAction* yellow = action(toolBar, "actionStyleColor9");
+    QToolButton* yellowButton = qobject_cast<QToolButton*>(toolBar.widgetForAction(yellow));
+    QVERIFY(yellowButton);
+    QTest::mouseClick(yellowButton, Qt::LeftButton, Qt::ControlModifier);
+    QCOMPARE(manager.getStyle().fillColor, QColor(255, 255, 0));
+    QCOMPARE(manager.getStyle().strokeColor, stroke);
+    QVERIFY(action(toolBar, "actionStyleFill")->isChecked());
+    QVERIFY(!yellow->isChecked());
+
+    // A plain click changes the stroke, the chosen fill is kept
+    QAction* red = action(toolBar, "actionStyleColor6");
+    QTest::mouseClick(qobject_cast<QToolButton*>(toolBar.widgetForAction(red)), Qt::LeftButton);
+    QCOMPARE(manager.getStyle().strokeColor, red->data().value<QColor>());
+    QCOMPARE(manager.getStyle().fillColor, QColor(255, 255, 0));
+    QVERIFY(red->isChecked());
+
+    // Shift works too
+    QAction* green = action(toolBar, "actionStyleColor1");
+    QTest::mouseClick(qobject_cast<QToolButton*>(toolBar.widgetForAction(green)), Qt::LeftButton, Qt::ShiftModifier);
+    QCOMPARE(manager.getStyle().fillColor, green->data().value<QColor>());
+    QCOMPARE(manager.getStyle().strokeColor, red->data().value<QColor>());
+
+    // The fill button turns the fill off, then on again with the tint of the stroke
+    action(toolBar, "actionStyleFill")->trigger();
+    QVERIFY(!manager.getStyle().fillColor.isValid());
+    action(toolBar, "actionStyleFill")->trigger();
+    QCOMPARE(manager.getStyle().fillColor, PDFAnnotationStyleToolBar::getFillColor(red->data().value<QColor>()));
+    manager.deactivateStyle();
+
+    // A tool without fill gets the color as its stroke color
+    PDFAnnotationStyleManager lineManager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth, defaultStyle(), STYLE_ID + "2");
+    lineManager.activateStyle();
+    toolBar.applyFillColor(QColor(255, 255, 0));
+    QCOMPARE(lineManager.getStyle().strokeColor, QColor(255, 255, 0));
+    QVERIFY(!lineManager.getStyle().fillColor.isValid());
+    lineManager.deactivateStyle();
 }
 
 void AnnotationStyleToolBarTest::itemsOfTheToolEnableActions()

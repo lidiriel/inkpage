@@ -76,6 +76,13 @@ public:
     /// Turns the fill of the style of the active tool on or off
     void applyFill(bool enabled);
 
+    /// Sets the fill colour of the active tool (Ctrl or Shift + click on a colour); a
+    /// tool without fill gets the colour as its stroke colour
+    void applyFillColor(const QColor& color);
+
+    /// Returns true, if the modifier of the fill colour (Ctrl or Shift) is pressed
+    static bool isFillColorModifier(Qt::KeyboardModifiers modifiers);
+
     /// Applies the pen width to the style of the active tool, or to the selected annotations
     void applyPenWidth(pdf::PDFReal penWidth);
 
@@ -95,6 +102,8 @@ private:
 
     QIcon createColorIcon(const QColor& color) const;
     QIcon createOtherColorIcon(const QColor& color) const;
+    QIcon createColorBarIcon(const QString& iconFileName, const QColor& color) const;
+    void onColorTriggered(const QColor& color);
     bool hasSelection() const;
 
     QPointer<pdf::PDFWidgetAnnotationManager> m_annotationManager;

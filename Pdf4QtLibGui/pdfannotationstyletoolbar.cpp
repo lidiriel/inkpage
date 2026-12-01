@@ -22,6 +22,7 @@
 #include <QAction>
 #include <QActionGroup>
 #include <QColorDialog>
+#include <QGuiApplication>
 #include <QPainter>
 #include <QPixmap>
 #include <QToolButton>
@@ -56,16 +57,16 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
         action->setObjectName(QString("actionStyleColor%1").arg(i));
         action->setCheckable(true);
         action->setData(color);
-        action->setToolTip(tr("Color: %1").arg(colorNames[i]));
+        action->setToolTip(tr("Color: %1 (Ctrl+click: fill color)").arg(colorNames[i]));
         m_colorGroup->addAction(action);
         addAction(action);
-        connect(action, &QAction::triggered, this, [this, color]() { applyColor(color); });
+        connect(action, &QAction::triggered, this, [this, color]() { onColorTriggered(color); });
         m_colorActions[i] = action;
     }
 
     m_otherColorAction = addAction(QIcon(":/resources/cms.svg"), tr("Other Color..."));
     m_otherColorAction->setObjectName("actionStyleOtherColor");
-    m_otherColorAction->setToolTip(tr("Choose another color"));
+    m_otherColorAction->setToolTip(tr("Choose another color (Ctrl+click: fill color)"));
     m_otherColorAction->setCheckable(true);
     connect(m_otherColorAction, &QAction::triggered, this, &PDFAnnotationStyleToolBar::onOtherColorTriggered);
 
@@ -74,7 +75,7 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
     m_fillAction = addAction(QIcon(":/resources/style-fill.svg"), tr("Fill"));
     m_fillAction->setObjectName("actionStyleFill");
     m_fillAction->setCheckable(true);
-    m_fillAction->setToolTip(tr("Fill the shapes with a light tint of the color"));
+    m_fillAction->setToolTip(tr("Fill the shapes with a light tint of the color; Ctrl+click on a color chooses the fill color"));
     connect(m_fillAction, &QAction::triggered, this, &PDFAnnotationStyleToolBar::applyFill);
 
     addSeparator();
@@ -160,9 +161,12 @@ void PDFAnnotationStyleToolBar::applyColor(const QColor& color)
 
     if (pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager())
     {
+        // The automatic fill (a tint of the stroke) follows the stroke colour, a fill
+        // colour chosen by the user (Ctrl+click) is kept
         pdf::PDFAnnotationStyle style = manager->getStyle();
+        const bool isAutomaticFill = style.fillColor.isValid() && style.fillColor.rgba() == getFillColor(style.strokeColor).rgba();
         style.strokeColor = color;
-        if (style.fillColor.isValid())
+        if (isAutomaticFill)
         {
             style.fillColor = getFillColor(color);
         }
@@ -185,6 +189,41 @@ void PDFAnnotationStyleToolBar::applyFill(bool enabled)
         manager->setStyle(style);
     }
 
+    updateActions();
+}
+
+void PDFAnnotationStyleToolBar::applyFillColor(const QColor& color)
+{
+    pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
+    if (!color.isValid() || !manager || !manager->getItems().testFlag(pdf::PDFAnnotationStyleManager::FillColor))
+    {
+        applyColor(color);
+        return;
+    }
+
+    pdf::PDFAnnotationStyle style = manager->getStyle();
+    style.fillColor = color;
+    manager->setStyle(style);
+    updateActions();
+}
+
+bool PDFAnnotationStyleToolBar::isFillColorModifier(Qt::KeyboardModifiers modifiers)
+{
+    return modifiers.testAnyFlags(Qt::ControlModifier | Qt::ShiftModifier);
+}
+
+void PDFAnnotationStyleToolBar::onColorTriggered(const QColor& color)
+{
+    if (isFillColorModifier(QGuiApplication::keyboardModifiers()))
+    {
+        applyFillColor(color);
+    }
+    else
+    {
+        applyColor(color);
+    }
+
+    // The check of the colour buttons shows the stroke colour
     updateActions();
 }
 
@@ -300,6 +339,7 @@ void PDFAnnotationStyleToolBar::updateActions()
 
     m_fillAction->setEnabled(canSetFill);
     m_fillAction->setChecked(canSetFill && style.fillColor.isValid());
+    m_fillAction->setIcon(canSetFill && style.fillColor.isValid() ? createColorBarIcon(":/resources/style-fill.svg", style.fillColor) : QIcon(":/resources/style-fill.svg"));
 
     // The widths of the active tool can be a multiple of the predefined widths (highlighter)
     const std::array<QString, PEN_WIDTHS.size()> widthNames = { tr("Fine"), tr("Medium"), tr("Thick") };
@@ -322,16 +362,29 @@ void PDFAnnotationStyleToolBar::updateActions()
 
 void PDFAnnotationStyleToolBar::onOtherColorTriggered()
 {
+    // The modifier is read at the click, before the dialog is shown
+    const bool isFillColor = isFillColorModifier(QGuiApplication::keyboardModifiers());
     const pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
-    const QColor initialColor = manager ? manager->getStyle().strokeColor : QColor(Qt::red);
+    QColor initialColor = manager ? manager->getStyle().strokeColor : QColor(Qt::red);
+    if (isFillColor && manager && manager->getStyle().fillColor.isValid())
+    {
+        initialColor = manager->getStyle().fillColor;
+    }
 
     QColorDialog dialog(initialColor, this);
-    dialog.setWindowTitle(tr("Select Color"));
+    dialog.setWindowTitle(isFillColor ? tr("Select Fill Color") : tr("Select Color"));
     dialog.setOption(QColorDialog::ShowAlphaChannel, false);
     dialog.setOption(QColorDialog::DontUseNativeDialog, true);
     if (dialog.exec() == QDialog::Accepted)
     {
-        applyColor(dialog.selectedColor());
+        if (isFillColor)
+        {
+            applyFillColor(dialog.selectedColor());
+        }
+        else
+        {
+            applyColor(dialog.selectedColor());
+        }
     }
 
     // Clicking toggled the button: restore its state when the dialog was cancelled
@@ -358,13 +411,18 @@ QIcon PDFAnnotationStyleToolBar::createOtherColorIcon(const QColor& color) const
 {
     // A color picker pen above a bar of the current color, so the button
     // cannot be mistaken for one of the predefined (round) color swatches.
+    return createColorBarIcon(":/resources/style-other-color.svg", color);
+}
+
+QIcon PDFAnnotationStyleToolBar::createColorBarIcon(const QString& iconFileName, const QColor& color) const
+{
     const int size = 64;
     QPixmap pixmap(size, size);
     pixmap.fill(Qt::transparent);
 
     QPainter painter(&pixmap);
     painter.setRenderHint(QPainter::Antialiasing);
-    QIcon(":/resources/style-other-color.svg").paint(&painter, QRect(14, 0, 44, 44));
+    QIcon(iconFileName).paint(&painter, QRect(14, 0, 44, 44));
     painter.setPen(QPen(QColor(90, 90, 90), 3.0));
     painter.setBrush(color);
     painter.drawRoundedRect(QRectF(4, 48, size - 8, 13), 3.0, 3.0);
