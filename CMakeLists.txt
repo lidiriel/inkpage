@@ -246,6 +246,9 @@ configure_file(config.h.cmake config.h)
 # The license texts are copied into the build tree (so the application can be run
 # from the build directory) and installed from there
 set(INKPAGE_LICENSES_BUILD_DIR ${CMAKE_BINARY_DIR}/${INKPAGE_INSTALL_LICENSES_DIR})
+# The directory is filled again at each configuration: a license file removed from the
+# sources must not stay in the build tree (the whole directory is installed)
+file(REMOVE_RECURSE ${INKPAGE_LICENSES_BUILD_DIR})
 configure_file(LICENSE ${INKPAGE_LICENSES_BUILD_DIR}/inkpage_LICENSE.txt COPYONLY)
 configure_file(PDF4QT_LICENSE ${INKPAGE_LICENSES_BUILD_DIR}/PDF4QT_LICENSE.txt COPYONLY)
 file(GLOB INKPAGE_3RDPARTY_LICENSES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty_licenses/*)
