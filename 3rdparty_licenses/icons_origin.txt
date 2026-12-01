@@ -22,9 +22,6 @@ Summary of the licenses (all compatible with the GNU GPL version 3, the license 
 
 FreeCAD
 -------
-Pdf4QtLibGui/resources/extract-image.svg
-    from: FreeCAD, src/Gui/Icons/image-open.svg
-    license: LGPL-2.1-or-later (FreeCAD)
 Pdf4QtLibGui/resources/annot-inline-text.svg
     from: FreeCAD, src/Mod/Draft/Resources/icons/Draft_Text.svg
     license: LGPL-2.1-or-later (FreeCAD)
@@ -198,6 +195,11 @@ Pdf4QtLibGui/resources/style-width-thick.svg
 Pdf4QtEditorPlugins/EditorPlugin/clear.svg
     from: Xournal++, ui/iconsColor-dark/hicolor/scalable/actions/xopp-tool-eraser.svg
     license: GPL-3.0-or-later (Xournal++ colour icons, Nararyans R.I.)
+Pdf4QtLibGui/resources/extract-image.svg
+    from: Xournal++, ui/iconsColor-dark/hicolor/scalable/actions/xopp-tool-image.svg, with the arrow
+          of Numix icon theme (Debian), 24/actions/extract-archive.svg -> tap-extract-to.svg
+          (combined by inkpage)
+    license: GPL-3.0-or-later (Xournal++ colour icons, Nararyans R.I.; Numix, Satyajit Sahoo)
 Pdf4QtEditorPlugins/EditorPlugin/create-svg-image.svg
     from: Xournal++, ui/iconsColor-dark/hicolor/scalable/actions/xopp-tool-image.svg
           (with a black plus at the top right, added by inkpage)
