@@ -117,6 +117,7 @@
         <file>resources/user.svg</file>
         <file>resources/create-bitonal-document.svg</file>
         <file>resources/ocr.svg</file>
+        <file>resources/ocr-settings.svg</file>
         <file>resources/ocr-quick.svg</file>
         <file>resources/sanitize-document.svg</file>
         <file>resources/sidebar-attachment.svg</file>

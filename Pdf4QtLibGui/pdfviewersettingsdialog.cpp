@@ -127,7 +127,7 @@ PDFViewerSettingsDialog::PDFViewerSettingsDialog(const PDFViewerSettings::Settin
     new QListWidgetItem(QIcon(":/resources/form-settings.svg"), tr("Forms"), ui->optionsPagesWidget, FormSettings);
     new QListWidgetItem(QIcon(":/resources/signature.svg"), tr("Signature"), ui->optionsPagesWidget, SignatureSettings);
     new QListWidgetItem(QIcon(":/resources/plugins.svg"), tr("Plugins"), ui->optionsPagesWidget, PluginsSettings);
-    new QListWidgetItem(QIcon(":/resources/ocr.svg"), tr("OCR"), ui->optionsPagesWidget, OCRSettings);
+    new QListWidgetItem(QIcon(":/resources/ocr-settings.svg"), tr("OCR"), ui->optionsPagesWidget, OCRSettings);
 
     {
         QStringList ocrInfo;

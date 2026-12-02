@@ -1,6 +1,6 @@
-<!-- inkpage icon: Numix icon theme (Debian), scalable/actions/document-save-symbolic.svg (recoloured #2f80d0 by inkpage). License: GPL-3.0-or-later (Numix, Satyajit Sahoo). See 3rdparty_licenses/icons_origin.txt -->
+<!-- inkpage icon: Numix icon theme (Debian), scalable/actions/document-save-symbolic.svg (recoloured #3689e6 by inkpage). License: GPL-3.0-or-later (Numix, Satyajit Sahoo). See 3rdparty_licenses/icons_origin.txt -->
 <svg version="1.1" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
- <g style="fill:#2f80d0">
+ <g style="fill:#3689e6">
   <g transform="translate(-4 -3)">
    <path d="m16.5 10-4.5 5-4.5-5h2.5v-5h4v5z"/>
   </g>

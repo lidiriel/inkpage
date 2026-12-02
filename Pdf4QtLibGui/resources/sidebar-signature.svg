@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-<!-- inkpage sidebar icon, drawn for inkpage in the colours of the application icon (blue #0074ff, orange #ffb300).
+<!-- inkpage sidebar icon, drawn for inkpage in the style of the application icon (blue #3689e6 of Xournal++, orange #ffb300).
      Copyright (C) 2026 Ludovic Mercier, GPL-3.0-or-later -->
- <path d="M4 2.5h8l4.5 4.5v4" stroke="#0074ff"/>
- <path d="M4 2.5v18h7" stroke="#0074ff"/>
- <path d="M7.5 8h4M7.5 12h3" stroke="#0074ff"/>
+ <path d="M4 2.5h8l4.5 4.5v4" stroke="#3689e6"/>
+ <path d="M4 2.5v18h7" stroke="#3689e6"/>
+ <path d="M7.5 8h4M7.5 12h3" stroke="#3689e6"/>
  <circle cx="16" cy="15.5" r="3.2" stroke="#ffb300"/>
  <path d="M18.3 17.8l3.2 3.2M20 19.5l-1.4 1.4" stroke="#ffb300"/>
 </svg>
