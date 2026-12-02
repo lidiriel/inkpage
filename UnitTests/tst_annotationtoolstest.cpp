@@ -1,9 +1,11 @@
 #include "pdfadvancedtools.h"
 #include "pdfcms.h"
 #include "pdfcompiler.h"
+#include "pdfconstants.h"
 #include "pdfdocumentbuilder.h"
 #include "pdfdrawwidget.h"
 #include "pdfprogress.h"
+#include "pdfutils.h"
 #include "pdfwidgetannotation.h"
 
 #include <QtTest>
@@ -21,6 +23,8 @@ private slots:
     void deletionRespectsFlags_data();
     void deletionRespectsFlags();
     void activationDoesNotIndexDocument();
+    void textMarkupAuthor_data();
+    void textMarkupAuthor();
 
 private:
     QTemporaryDir m_settingsDirectory;
@@ -137,6 +141,90 @@ void AnnotationToolsTest::activationDoesNotIndexDocument()
     highlight.setActive(true);
     highlight.setActive(false);
     QCOMPARE(indexing.count(), 0);
+}
+
+/// Document with one page with a line of text
+static pdf::PDFDocument createDocumentWithText()
+{
+    pdf::PDFDocumentBuilder builder;
+    const pdf::PDFObjectReference page = builder.appendPage(QRectF(0, 0, 200, 200));
+
+    QByteArray content = "BT /F1 24 Tf 20 100 Td (Inkpage text) Tj ET";
+    pdf::PDFDictionaryBuilder contentDictionary;
+    contentDictionary.addEntry(pdf::PDFInplaceOrMemoryString(pdf::PDF_STREAM_DICT_LENGTH), pdf::PDFObject::createInteger(content.size()));
+    const pdf::PDFObjectReference contentReference = builder.addObject(pdf::PDFObject::createStream(pdf::PDFStream(std::move(contentDictionary), std::move(content))));
+
+    pdf::PDFDictionaryBuilder font;
+    font.addEntry(pdf::PDFInplaceOrMemoryString("Type"), pdf::PDFObject::createName("Font"));
+    font.addEntry(pdf::PDFInplaceOrMemoryString("Subtype"), pdf::PDFObject::createName("Type1"));
+    font.addEntry(pdf::PDFInplaceOrMemoryString("BaseFont"), pdf::PDFObject::createName("Helvetica"));
+    font.addEntry(pdf::PDFInplaceOrMemoryString("Encoding"), pdf::PDFObject::createName("WinAnsiEncoding"));
+    const pdf::PDFObjectReference fontReference = builder.addObject(pdf::PDFObject::createDictionary(std::move(font)));
+
+    pdf::PDFDictionaryBuilder fonts;
+    fonts.addEntry(pdf::PDFInplaceOrMemoryString("F1"), pdf::PDFObject::createReference(fontReference));
+    pdf::PDFDictionaryBuilder resources;
+    resources.addEntry(pdf::PDFInplaceOrMemoryString("Font"), pdf::PDFObject::createDictionary(std::move(fonts)));
+    pdf::PDFDictionaryBuilder pageUpdate;
+    pageUpdate.addEntry(pdf::PDFInplaceOrMemoryString("Resources"), pdf::PDFObject::createDictionary(std::move(resources)));
+    pageUpdate.addEntry(pdf::PDFInplaceOrMemoryString("Contents"), pdf::PDFObject::createReference(contentReference));
+    builder.mergeTo(page, pdf::PDFObject::createDictionary(std::move(pageUpdate)));
+    return builder.build();
+}
+
+void AnnotationToolsTest::textMarkupAuthor_data()
+{
+    QTest::addColumn<int>("type");
+    QTest::newRow("highlight") << int(pdf::AnnotationType::Highlight);
+    QTest::newRow("underline") << int(pdf::AnnotationType::Underline);
+    QTest::newRow("squiggly") << int(pdf::AnnotationType::Squiggly);
+    QTest::newRow("strikeout") << int(pdf::AnnotationType::StrikeOut);
+}
+
+void AnnotationToolsTest::textMarkupAuthor()
+{
+    // inkpage: the text markup has the author of the settings, as the other annotations
+    QFETCH(int, type);
+    AnnotationFixture fixture(createDocumentWithText());
+    auto* proxy = fixture.widget.getDrawWidgetProxy();
+
+    QActionGroup group(nullptr);
+    QAction* action = group.addAction("markup");
+    action->setCheckable(true);
+    action->setData(type);
+    pdf::PDFCreateHighlightTextTool tool(proxy, &fixture.tools, &group, nullptr);
+    tool.setDocument(pdf::PDFModifiedDocument(&fixture.document, nullptr));
+    action->trigger();
+    QVERIFY(tool.isActive());
+
+    pdf::PDFDocumentPointer modifiedDocument;
+    connect(&fixture.tools, &pdf::PDFToolManager::documentModified, this, [&modifiedDocument](pdf::PDFModifiedDocument document)
+    {
+        modifiedDocument = document;
+    });
+
+    pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::CustomName, "Test Author");
+    const auto restoreAuthor = qScopeGuard([]() { pdf::PDFAuthorSettings::setAuthorName(pdf::PDFAuthorSettings::AuthorNameMode::SystemUserName, QString()); });
+
+    const auto snapshot = proxy->getSnapshot();
+    QVERIFY(!snapshot.items.empty());
+    const QPoint start = snapshot.items.front().pageToDeviceMatrix.map(QPointF(18, 114)).toPoint();
+    const QPoint end = snapshot.items.front().pageToDeviceMatrix.map(QPointF(190, 104)).toPoint();
+    QMouseEvent press(QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    QMouseEvent release(QEvent::MouseButtonRelease, end, end, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+    tool.mousePressEvent(&fixture.widget, &press);
+    tool.mouseReleaseEvent(&fixture.widget, &release);
+    tool.setActive(false);
+
+    QVERIFY(modifiedDocument);
+    const auto& references = modifiedDocument->getCatalog()->getPage(0)->getAnnotations();
+    QCOMPARE(references.size(), size_t(1));
+    const pdf::PDFAnnotationPtr annotation = pdf::PDFAnnotation::parse(&modifiedDocument->getStorage(), references.front());
+    QVERIFY(annotation);
+    QCOMPARE(int(annotation->getType()), type);
+    const pdf::PDFMarkupAnnotation* markup = annotation->asMarkupAnnotation();
+    QVERIFY(markup);
+    QCOMPARE(markup->getWindowTitle(), QString("Test Author"));
 }
 
 QTEST_MAIN(AnnotationToolsTest)
