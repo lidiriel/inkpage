@@ -29,6 +29,7 @@
 #include "pdfsnapper.h"
 
 #include <QDialog>
+#include <QPointer>
 #include <QCursor>
 
 class QCheckBox;
@@ -55,7 +56,7 @@ public:
     /// Sets document, shuts down the tool, if it is active, and document
     /// is changing.
     /// \param document Document
-    void setDocument(const PDFModifiedDocument& document);
+    virtual void setDocument(const PDFModifiedDocument& document);
 
     /// Sets tool as active or inactive. If tool is active, then it is processed
     /// in draw widget proxy events (such as drawing etc.).
@@ -182,7 +183,7 @@ private:
 
 /// Simple tool for find text in PDF document. It is much simpler than advanced
 /// search and can't search using regular expressions.
-class PDFFindTextTool : public PDFWidgetTool
+class PDF4QTLIBWIDGETSSHARED_EXPORT PDFFindTextTool : public PDFWidgetTool
 {
     Q_OBJECT
 
@@ -206,11 +207,40 @@ public:
                           const PDFColorConvertor& convertor,
                           QList<PDFRenderError>& errors) const override;
 
+    virtual void setDocument(const PDFModifiedDocument& document) override;
+
+    /// inkpage: sets the search field of the application. When the field is visible,
+    /// the tool doesn't show its dialog, the field calls the function search.
+    /// \param searchField Search field (or nullptr)
+    void setSearchField(QWidget* searchField) { m_searchField = searchField; }
+
+    /// inkpage: activates the tool, the keyboard focus goes to the search field
+    /// (or to the dialog, if the search field is not visible)
+    void startSearch();
+
+    /// inkpage: searches the text (from the search field) and goes to the first
+    /// result. Empty text ends the search.
+    /// \param phrase Searched text
+    /// \param isCaseSensitive Is search case sensitive?
+    /// \param isWholeWordsOnly Search whole words only?
+    void search(const QString& phrase, bool isCaseSensitive, bool isWholeWordsOnly);
+
+signals:
+    /// inkpage: the search field should get the keyboard focus
+    void searchFieldRequested();
+
+    /// inkpage: results of the search changed
+    /// \param current Number of the current result (1-based)
+    /// \param count Count of the results
+    /// \param isFinished Is the search finished?
+    void searchResultsChanged(int current, int count, bool isFinished);
+
 protected:
     virtual void setActiveImpl(bool active) override;
     virtual void updateActions() override;
 
 private:
+    void startSearchImpl();
     void onSearchText();
     void onActionFirst();
     void onActionLast();
@@ -229,6 +259,7 @@ private:
     QAction* m_nextAction;
     QWidget* m_parentDialog;
 
+    QPointer<QWidget> m_searchField;
     PDFFindTextToolDialog* m_dialog;
     QCheckBox* m_caseSensitiveCheckBox;
     QCheckBox* m_wholeWordsCheckBox;

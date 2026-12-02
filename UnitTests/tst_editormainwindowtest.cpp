@@ -28,6 +28,7 @@
 #include "pdftoolbarssettingswidget.h"
 #include "pdfocrquicksettingswidget.h"
 #include "pdfactioncombobox.h"
+#include "pdfwidgettool.h"
 #include "pdfviewersettings.h"
 
 #include <QtTest>
@@ -90,6 +91,7 @@ private slots:
     void layersPage();
     void openFromMenu();
     void findText();
+    void searchField();
     void findActionWithoutMnemonics();
     void sidebarPageKeptByModification();
     void authorNameUpgrade();
@@ -675,6 +677,7 @@ void EditorMainWindowTest::findText()
     QAction* find = window.findChild<QAction*>("actionFind");
     QVERIFY(find);
     QTRY_VERIFY(find->isEnabled());
+    window.menuBar()->hide(); // The search field is not visible, so the box is used
     find->trigger();
 
     QDialog* dialog = nullptr;
@@ -704,6 +707,97 @@ void EditorMainWindowTest::findText()
 
     window.findChild<QAction*>("actionFindNext")->trigger();
     QTRY_COMPARE(dialog->windowTitle(), QString("Find (2/2)"));
+
+    window.close();
+}
+
+void EditorMainWindowTest::searchField()
+{
+    // The search field of the menu bar finds the text, Ctrl+F gives it the focus
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("text.pdf");
+    {
+        QPdfWriter writer(fileName);
+        writer.setPageSize(QPageSize(QPageSize::A4));
+        writer.setResolution(72);
+        QPainter painter(&writer);
+        painter.drawText(QPointF(50, 50), "Hello inkpage");
+        painter.drawText(QPointF(50, 100), "Second Inkpage line");
+        painter.drawText(QPointF(50, 150), "Third inkpages line");
+        painter.end();
+    }
+
+    PDFEditorMainWindow window;
+    window.setGeometry(400, 300, 900, 600);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    QLineEdit* edit = window.findChild<QLineEdit*>("searchFieldEdit");
+    QLabel* label = window.findChild<QLabel*>("searchFieldResult");
+    QVERIFY(edit && label);
+    QVERIFY(edit->isVisible());
+
+    // Without a document, nothing is searched
+    QTest::keyClicks(edit, "a");
+    QTest::keyClick(edit, Qt::Key_Return);
+    QVERIFY(!label->isVisible());
+    edit->clear();
+
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+    pdf::PDFFindTextTool* tool = controller->getToolManager()->getFindTextTool();
+    QAction* find = window.findChild<QAction*>("actionFind");
+    QTRY_VERIFY(find->isEnabled());
+
+    // The text is searched when the typing stops
+    QTest::keyClicks(edit, "inkpage");
+    QTRY_COMPARE(label->text(), QString("1/3"));
+    QVERIFY(label->isVisible());
+    QVERIFY(tool->isActive());
+
+    // Enter and Shift+Enter
+    QTest::keyClick(edit, Qt::Key_Return);
+    QCOMPARE(label->text(), QString("2/3"));
+    QTest::keyClick(edit, Qt::Key_Return, Qt::ShiftModifier);
+    QCOMPARE(label->text(), QString("1/3"));
+
+    // Options of the menu of the lens
+    QVERIFY(window.findChild<QAction*>("actionSearchMenu"));
+    QAction* caseSensitive = window.findChild<QAction*>("actionSearchCaseSensitive");
+    QAction* wholeWords = window.findChild<QAction*>("actionSearchWholeWords");
+    caseSensitive->trigger();
+    QTRY_COMPARE(label->text(), QString("1/2"));
+    wholeWords->trigger();
+    QTRY_COMPARE(label->text(), QString("1/1"));
+    caseSensitive->trigger();
+    wholeWords->trigger();
+    QTRY_COMPARE(label->text(), QString("1/3"));
+
+    // Ctrl+F while the search is active selects the text, no box is shown
+    find->trigger();
+    QCOMPARE(edit->selectedText(), QString("inkpage"));
+    for (QDialog* dialog : window.findChildren<QDialog*>())
+    {
+        QVERIFY(!dialog->isVisible());
+    }
+
+    // Another tool ends the search, Ctrl+F starts it again
+    controller->getToolManager()->setActiveTool(nullptr);
+    QVERIFY(!label->isVisible());
+    find->trigger();
+    QTRY_COMPARE(label->text(), QString("1/3"));
+    QVERIFY(label->isVisible());
+
+    // No result
+    edit->setText("absent");
+    QTRY_COMPARE(label->text(), QString("0/0"));
+
+    // Escape ends the search
+    QTest::keyClick(edit, Qt::Key_Escape);
+    QVERIFY(edit->text().isEmpty());
+    QVERIFY(!tool->isActive());
+    QVERIFY(!label->isVisible());
 
     window.close();
 }

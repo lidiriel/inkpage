@@ -431,6 +431,44 @@ void PDFFindTextTool::goToCurrentResult()
     }
 }
 
+void PDFFindTextTool::setDocument(const PDFModifiedDocument& document)
+{
+    // inkpage: the results are not valid for the changed text (with the search field, the
+    // document can be modified during the search)
+    if (isActive() && document.hasPageContentsChanged())
+    {
+        setActive(false);
+    }
+
+    BaseClass::setDocument(document);
+}
+
+void PDFFindTextTool::startSearch()
+{
+    setActive(true);
+
+    if (!m_dialog && m_searchField)
+    {
+        Q_EMIT searchFieldRequested();
+    }
+}
+
+void PDFFindTextTool::search(const QString& phrase, bool isCaseSensitive, bool isWholeWordsOnly)
+{
+    if (phrase.isEmpty() || !getDocument())
+    {
+        setActive(false);
+        return;
+    }
+
+    setActive(true);
+
+    m_parameters.phrase = phrase;
+    m_parameters.isCaseSensitive = isCaseSensitive;
+    m_parameters.isWholeWordsOnly = isWholeWordsOnly;
+    startSearchImpl();
+}
+
 void PDFFindTextTool::setActiveImpl(bool active)
 {
     BaseClass::setActiveImpl(active);
@@ -441,6 +479,14 @@ void PDFFindTextTool::setActiveImpl(bool active)
 
         // For find, we will need text layout
         getProxy()->getTextLayoutCompiler()->makeTextLayout();
+
+        if (m_searchField && m_searchField->isVisible())
+        {
+            // inkpage: the search field is used instead of the dialog
+            m_parameters = SearchParameters();
+            m_parameters.isSearchFinished = true;
+            return;
+        }
 
         // Create dialog
         m_dialog = new PDFFindTextToolDialog(getProxy(), m_parentDialog, Qt::Popup);
@@ -516,7 +562,15 @@ void PDFFindTextTool::setActiveImpl(bool active)
     }
     else
     {
-        Q_ASSERT(m_dialog);
+        if (!m_dialog)
+        {
+            // inkpage: the search was started by the search field
+            m_parameters = SearchParameters();
+            m_parameters.isSearchFinished = true;
+            clearResults();
+            updateTitle();
+            return;
+        }
 
         m_savedText = m_findTextEdit->text();
         m_savedIsCaseSensitive = m_caseSensitiveCheckBox->isChecked();
@@ -536,7 +590,7 @@ void PDFFindTextTool::setActiveImpl(bool active)
 
 void PDFFindTextTool::onSearchText()
 {
-    if (!isActive())
+    if (!isActive() || !m_dialog)
     {
         return;
     }
@@ -544,6 +598,11 @@ void PDFFindTextTool::onSearchText()
     m_parameters.phrase = m_findTextEdit->text();
     m_parameters.isCaseSensitive = m_caseSensitiveCheckBox->isChecked();
     m_parameters.isWholeWordsOnly = m_wholeWordsCheckBox->isChecked();
+    startSearchImpl();
+}
+
+void PDFFindTextTool::startSearchImpl()
+{
     m_parameters.isSearchFinished = m_parameters.phrase.isEmpty();
 
     clearResults();
@@ -675,6 +734,12 @@ void PDFFindTextTool::performSearch()
     getProxy()->repaintNeeded();
 
     updateResultsUI();
+
+    if (!m_dialog)
+    {
+        // inkpage: the first result is shown when the text is typed in the search field
+        goToCurrentResult();
+    }
 }
 
 void PDFFindTextTool::updateActions()
@@ -700,6 +765,9 @@ void PDFFindTextTool::updateResultsUI()
 
 void PDFFindTextTool::updateTitle()
 {
+    const int count = int(m_findResults.size());
+    Q_EMIT searchResultsChanged(count > 0 ? int(m_selectedResultIndex) + 1 : 0, count, m_parameters.isSearchFinished);
+
     if (!m_dialog)
     {
         return;

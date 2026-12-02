@@ -2176,7 +2176,8 @@ void PDFProgramController::onActionFindTriggered()
 {
     if (m_toolManager)
     {
-        m_toolManager->setActiveTool(m_toolManager->getFindTextTool());
+        // inkpage: the search field of the menu bar is used, when it is visible
+        m_toolManager->getFindTextTool()->startSearch();
     }
 }
 

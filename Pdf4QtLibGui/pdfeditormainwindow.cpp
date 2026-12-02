@@ -48,6 +48,7 @@
 #include "pdfadvancedtools.h"
 #include "pdfwidgetutils.h"
 #include "pdfactioncombobox.h"
+#include "pdfsearchfield.h"
 
 #include <QPainter>
 #include <QFileDialog>
@@ -398,6 +399,13 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     if (pdf::PDFToolManager* toolManager = m_programController->getToolManager())
     {
         connect(toolManager, &pdf::PDFToolManager::messageDisplayRequest, statusBar(), &QStatusBar::showMessage);
+
+        // inkpage: search field at the right of the menu bar
+        PDFSearchField* searchField = new PDFSearchField(this);
+        searchField->addMenuActions({ ui->actionFindPrevious, ui->actionFindNext, toggleAdvancedFindAction });
+        searchField->setFindTool(toolManager->getFindTextTool());
+        connect(searchField, &PDFSearchField::leaveRequested, this, [this]() { m_programController->getPdfWidget()->setFocus(); });
+        menuBar()->setCornerWidget(searchField);
     }
 
     m_programController->initActionComboBox(actionComboBox);
