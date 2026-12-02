@@ -72,6 +72,7 @@ Pdf4QtLibGui/resources/save-as.svg
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/close.svg
     from: Numix icon theme (Debian), 24/actions/document-close.svg
+          (grey border of the page and white border of the cross added by inkpage)
     license: GPL-3.0-or-later (Numix, Satyajit Sahoo)
 Pdf4QtLibGui/resources/print.svg
     from: Numix icon theme (Debian), scalable/actions/document-print-symbolic.svg -> printer-symbolic.svg
