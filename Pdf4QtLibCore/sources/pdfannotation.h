@@ -1174,7 +1174,8 @@ public:
     /// of cubic Bezier curves). It goes through every point, so it keeps the shape
     /// of the stroke drawn by the user without its corners.
     /// \param points Points of the stroke
-    static QPainterPath createSmoothPath(const QPolygonF& points);
+    /// \param isClosed Close the curve by a line from its end to its start (filled stroke)
+    static QPainterPath createSmoothPath(const QPolygonF& points, bool isClosed = false);
 
     const QPainterPath& getInkPath() const { return m_inkPath; }
 
@@ -1182,11 +1183,20 @@ public:
     /// which has precedence over the ink list (and which can contain curves)
     bool isDefinedByPath() const { return m_isDefinedByPath; }
 
+    /// inkpage: interior color of a filled stroke (empty = not filled). The entry IC is
+    /// not defined by the specification for the ink, so other viewers show the fill by
+    /// the appearance stream only. The strokes of a filled ink are closed.
+    const std::vector<PDFReal>& getInteriorColor() const { return m_interiorColor; }
+
+protected:
+    virtual QColor getFillColor() const override;
+
 private:
     friend PDFAnnotationPtr PDFAnnotation::parse(const PDFObjectStorage* storage, PDFObjectReference reference);
 
     QPainterPath m_inkPath;
     bool m_isDefinedByPath = false;
+    std::vector<PDFReal> m_interiorColor;
 };
 
 /// Popup annotation. Displays text in popup window for markup annotations.

@@ -47,6 +47,7 @@
 #include <QDoubleSpinBox>
 #include <QTextEdit>
 #include <QLabel>
+#include <QScopeGuard>
 
 #include <map>
 #include <set>
@@ -139,6 +140,7 @@ private slots:
     void pastedImageBecomesImageAnnotation();
     void highlighterCreatesTranslucentInk();
     void inkIsDrawnAsSmoothCurve();
+    void filledFreehandCurve();
     void eraserCutsStrokesOfTheNoteLayer();
     void strokeEraserRemovesWholeStrokes();
     void eraserIgnoresHiddenNoteLayer();
@@ -3224,6 +3226,153 @@ static void connectTool(SelectionFixture& fixture, PDFWidgetTool* tool)
     });
     tool->setDocument(PDFModifiedDocument(fixture.document, nullptr));
     tool->setActive(true);
+}
+
+void AnnotationSelectionTest::filledFreehandCurve()
+{
+    PDFDocumentBuilder builder;
+    builder.appendPage(QRectF(0, 0, 300, 300));
+    SelectionFixture fixture(builder.build());
+
+    QAction action;
+    action.setCheckable(true);
+    PDFCreateFreehandCurveTool tool(fixture.widget.getDrawWidgetProxy(), &fixture.tools, &action, nullptr, PDFCreateFreehandCurveTool::Type::Pen);
+    connectTool(fixture, &tool);
+    auto restoreStyle = qScopeGuard([&tool]() { tool.setFillColor(QColor()); });
+
+    auto send = [&](QEvent::Type type, QPointF pagePoint)
+    {
+        const QPointF position = fixture.pageToDevice().map(pagePoint);
+        const Qt::MouseButton button = (type == QEvent::MouseMove) ? Qt::NoButton : Qt::LeftButton;
+        const Qt::MouseButtons buttons = (type == QEvent::MouseButtonRelease) ? Qt::MouseButtons(Qt::NoButton) : Qt::MouseButtons(Qt::LeftButton);
+        QMouseEvent event(type, position, fixture.widget.mapToGlobal(position), button, buttons, Qt::NoModifier);
+        switch (type)
+        {
+            case QEvent::MouseButtonPress: tool.mousePressEvent(&fixture.widget, &event); break;
+            case QEvent::MouseButtonRelease: tool.mouseReleaseEvent(&fixture.widget, &event); break;
+            default: tool.mouseMoveEvent(&fixture.widget, &event); break;
+        }
+    };
+
+    // An open curve with three sides of a square, the side x = 50 is missing
+    auto drawOpenSquare = [&](bool release)
+    {
+        const QPolygonF corners({ QPointF(50, 50), QPointF(150, 50), QPointF(150, 150), QPointF(50, 150) });
+        send(QEvent::MouseButtonPress, corners.front());
+        for (int i = 1; i < corners.size(); ++i)
+        {
+            for (int j = 1; j <= 20; ++j)
+            {
+                send(QEvent::MouseMove, QLineF(corners[i - 1], corners[i]).pointAt(j / 20.0));
+            }
+        }
+        if (release)
+        {
+            send(QEvent::MouseButtonRelease, corners.back());
+        }
+    };
+
+    const QTransform imageMatrix = PDFRenderer::createPagePointToDevicePointMatrix(fixture.document->getCatalog()->getPage(0), QRectF(0, 0, 300, 300));
+    auto pixel = [&imageMatrix](const QImage& image, QPointF pagePoint) { return image.pixelColor(imageMatrix.map(pagePoint).toPoint()); };
+    auto renderTool = [&]()
+    {
+        QImage image(300, 300, QImage::Format_RGB32);
+        image.fill(Qt::white);
+        QPainter painter(&image);
+        PDFTextLayoutGetter getter(nullptr, 0);
+        QList<PDFRenderError> errors;
+        tool.drawPage(&painter, 0, nullptr, getter, imageMatrix, PDFColorConvertor(), errors);
+        return image;
+    };
+    auto renderAnnotations = [&]()
+    {
+        QImage image(300, 300, QImage::Format_RGB32);
+        image.fill(Qt::white);
+        PDFCMSManager cms(nullptr);
+        PDFFontCache fontCache(32, 32);
+        PDFOptionalContentActivity activity(fixture.document.data(), OCUsage::View, nullptr);
+        const PDFModifiedDocument modified(fixture.document, &activity);
+        fontCache.setDocument(modified);
+        PDFAnnotationManager renderer(&fontCache, nullptr, &cms, &activity, PDFMeshQualitySettings(), PDFRenderer::getDefaultFeatures(), PDFAnnotationManager::Target::View, nullptr);
+        renderer.setDocument(modified);
+        QPainter painter(&image);
+        PDFTextLayoutGetter getter(nullptr, 0);
+        QList<PDFRenderError> errors;
+        renderer.drawPage(&painter, 0, nullptr, getter, imageMatrix, PDFColorConvertor(), errors);
+        return image;
+    };
+
+    tool.setPenWidth(4.0);
+    tool.setStrokeColor(Qt::blue);
+
+    // Without fill: the curve stays open and empty
+    QVERIFY(!tool.isFilled());
+    drawOpenSquare(true);
+    QCOMPARE(fixture.pageAnnotations().size(), size_t(1));
+    QVERIFY(fixture.entry(fixture.pageAnnotations().front(), "IC").isNull());
+    QImage image = renderAnnotations();
+    QCOMPARE(pixel(image, QPointF(100, 100)), QColor(Qt::white));
+    QCOMPARE(pixel(image, QPointF(50, 100)), QColor(Qt::white));
+    QCOMPARE(pixel(image, QPointF(150, 100)), QColor(Qt::blue));
+    tool.setActive(false);
+    fixture.document.reset(new PDFDocument(builder.build()));
+    fixture.apply(PDFModifiedDocument(fixture.document, nullptr));
+    tool.setDocument(PDFModifiedDocument(fixture.document, nullptr));
+    tool.setActive(true);
+
+    // With fill: the preview is closed from the mouse to the start and filled
+    tool.setFillColor(Qt::yellow);
+    QVERIFY(tool.isFilled());
+    drawOpenSquare(false);
+    image = renderTool();
+    QCOMPARE(pixel(image, QPointF(100, 100)), QColor(Qt::yellow));
+    QCOMPARE(pixel(image, QPointF(50, 100)), QColor(Qt::blue));
+    send(QEvent::MouseButtonRelease, QPointF(50, 150));
+
+    // The created ink is drawn the same way, its appearance stream too (other viewers)
+    QCOMPARE(fixture.pageAnnotations().size(), size_t(1));
+    const PDFObjectReference annotation = fixture.pageAnnotations().front();
+    const PDFAnnotationPtr parsed = PDFAnnotation::parse(&fixture.document->getStorage(), annotation);
+    QCOMPARE(parsed->getType(), AnnotationType::Ink);
+    QCOMPARE(static_cast<const PDFInkAnnotation*>(parsed.data())->getInteriorColor(), (std::vector<PDFReal>{ 1.0, 1.0, 0.0 }));
+    image = renderAnnotations();
+    QCOMPARE(pixel(image, QPointF(100, 100)), QColor(Qt::yellow));
+    QCOMPARE(pixel(image, QPointF(50, 100)), QColor(Qt::blue));
+    QCOMPARE(pixel(image, QPointF(200, 100)), QColor(Qt::white));
+
+    // It is selected on its area: it has priority over an open curve above it, which is
+    // around the point, but not under it
+    tool.setFillColor(QColor());
+    send(QEvent::MouseButtonPress, QPointF(20, 20));
+    for (const QPointF& point : { QPointF(100, 20), QPointF(200, 20), QPointF(200, 100), QPointF(200, 200) })
+    {
+        send(QEvent::MouseMove, point);
+    }
+    send(QEvent::MouseButtonRelease, QPointF(20, 200));
+    QCOMPARE(fixture.pageAnnotations().size(), size_t(2));
+    tool.setActive(false);
+    QVERIFY(fixture.click(fixture.device(QPointF(100, 80))));
+    QVERIFY(fixture.annotations.isAnnotationSelected(annotation));
+
+    // The eraser removes it whole from its inside
+
+    QAction eraserAction;
+    eraserAction.setCheckable(true);
+    PDFEraserTool eraser(fixture.widget.getDrawWidgetProxy(), &fixture.tools, &eraserAction, nullptr, PDFEraserTool::Mode::Precise);
+    connectTool(fixture, &eraser);
+    eraser.setEraserSize(4.0);
+    EraserDriver driver{ fixture, eraser };
+    driver.drag(QPointF(250, 250), QPointF(260, 260));
+    QCOMPARE(fixture.pageAnnotations().size(), size_t(2));
+    driver.drag(QPointF(100, 100), QPointF(102, 100));
+    QCOMPARE(fixture.pageAnnotations().size(), size_t(1));
+    QVERIFY(fixture.pageAnnotations().front() != annotation);
+
+    // The highlighter is never filled
+    PDFCreateFreehandCurveTool highlighter(fixture.widget.getDrawWidgetProxy(), &fixture.tools, &action, nullptr, PDFCreateFreehandCurveTool::Type::Highlighter);
+    highlighter.setFillColor(Qt::yellow);
+    QVERIFY(!highlighter.isFilled());
+    highlighter.setFillColor(QColor());
 }
 
 void AnnotationSelectionTest::eraserCutsStrokesOfTheNoteLayer()

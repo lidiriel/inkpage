@@ -1619,6 +1619,20 @@ bool PDFWidgetAnnotationManager::isAnnotationShapeAtPosition(const PageAnnotatio
     else if (const PDFInkAnnotation* inkAnnotation = dynamic_cast<const PDFInkAnnotation*>(annotation))
     {
         outline = inkAnnotation->getInkPath();
+        if (!inkAnnotation->getInteriorColor().empty())
+        {
+            // inkpage: a filled stroke is closed, it is hit on its area too
+            outline = QPainterPath();
+            for (QPolygonF polygon : inkAnnotation->getInkPath().toSubpathPolygons())
+            {
+                if (!polygon.isClosed())
+                {
+                    polygon << polygon.front();
+                }
+                outline.addPolygon(polygon);
+            }
+            area = outline;
+        }
     }
     else if (const PDFHighlightAnnotation* highlightAnnotation = dynamic_cast<const PDFHighlightAnnotation*>(annotation))
     {

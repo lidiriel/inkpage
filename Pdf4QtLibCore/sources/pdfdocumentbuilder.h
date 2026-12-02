@@ -1675,6 +1675,13 @@ public:
     void setAnnotationBlendMode(PDFObjectReference annotation,
                                 BlendMode blendMode);
 
+    /// Sets the interior color of the annotation (entry IC), for example of a filled
+    /// freehand curve. The appearance streams are not updated.
+    /// \param annotation Annotation
+    /// \param color Interior color
+    void setAnnotationInteriorColor(PDFObjectReference annotation,
+                                    QColor color);
+
     /// Creates a layer (optional content group) and adds it to the optional
     /// content properties of the catalog, which are created if missing. The layer
     /// is put at the top of the list of layers shown to the user (Order), the top

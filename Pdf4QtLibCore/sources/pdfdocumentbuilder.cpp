@@ -2935,6 +2935,19 @@ void PDFDocumentBuilder::setAnnotationBlendMode(PDFObjectReference annotation,
     mergeTo(annotation, annotationObject);
 }
 
+void PDFDocumentBuilder::setAnnotationInteriorColor(PDFObjectReference annotation,
+                                                    QColor color)
+{
+    PDFObjectFactory objectBuilder;
+
+    objectBuilder.beginDictionary();
+    objectBuilder.beginDictionaryItem("IC");
+    objectBuilder << WrapAnnotationColor(color);
+    objectBuilder.endDictionaryItem();
+    objectBuilder.endDictionary();
+    mergeTo(annotation, objectBuilder.takeObject());
+}
+
 void PDFDocumentBuilder::modifyOptionalContentProperties(const std::function<void(PDFDictionaryBuilder& properties, PDFDictionaryBuilder& configuration)>& modifier)
 {
     const PDFDictionary* catalog = m_storage.getDictionaryFromObject(m_storage.getObjectByReference(getCatalogReference()));

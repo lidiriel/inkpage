@@ -2206,6 +2206,15 @@ PDFAnnotationManipulator::EraserStrokes PDFAnnotationManipulator::getEraserStrok
                     result.strokes.push_back(stroke);
                 }
             }
+            result.isFilled = !inkAnnotation->getInteriorColor().empty();
+            if (result.isFilled)
+            {
+                // The strokes of a filled ink are drawn closed
+                for (QPolygonF& stroke : result.strokes)
+                {
+                    stroke = closed(stroke);
+                }
+            }
             result.isInk = true;
             result.isSupported = true;
             break;

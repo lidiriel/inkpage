@@ -733,6 +733,7 @@ PDFAnnotationPtr PDFAnnotation::parse(const PDFObjectStorage* storage, PDFObject
         PDFInkAnnotation* annotation = new PDFInkAnnotation();
         result.reset(annotation);
 
+        annotation->m_interiorColor = loader.readNumberArrayFromDictionary(dictionary, "IC");
         annotation->m_inkPath = parsePath(storage, dictionary, false);
         annotation->m_isDefinedByPath = !annotation->m_inkPath.isEmpty();
         if (annotation->m_inkPath.isEmpty())
@@ -3048,7 +3049,7 @@ void PDFCaretAnnotation::draw(AnnotationDrawParameters& parameters) const
     painter.fillPath(path, QBrush(parameters.colorConvertor.convert(getStrokeColor(), false, false), Qt::SolidPattern));
 }
 
-QPainterPath PDFInkAnnotation::createSmoothPath(const QPolygonF& points)
+QPainterPath PDFInkAnnotation::createSmoothPath(const QPolygonF& points, bool isClosed)
 {
     QPainterPath path;
     if (points.isEmpty())
@@ -3083,7 +3084,17 @@ QPainterPath PDFInkAnnotation::createSmoothPath(const QPolygonF& points)
         path.cubicTo(p1 + (p2 - p0) / 6.0, p2 - (p3 - p1) / 6.0, p2);
     }
 
+    if (isClosed)
+    {
+        path.closeSubpath();
+    }
+
     return path;
+}
+
+QColor PDFInkAnnotation::getFillColor() const
+{
+    return getFillColorFromAnnotationColor(getInteriorColor(), getFillOpacity());
 }
 
 void PDFInkAnnotation::draw(AnnotationDrawParameters& parameters) const
@@ -3091,12 +3102,14 @@ void PDFInkAnnotation::draw(AnnotationDrawParameters& parameters) const
     QPainter& painter = *parameters.painter;
     const QPainterPath& inkPath = getInkPath();
 
-    // inkpage: a stroke has round ends and joins (like a pen) and it is never filled
+    // inkpage: a stroke has round ends and joins (like a pen), it is filled only when
+    // it has an interior color (its strokes are closed then)
     QPen pen = getPen(parameters.colorConvertor);
     pen.setCapStyle(Qt::RoundCap);
     pen.setJoinStyle(Qt::RoundJoin);
+    const bool isFilled = !getInteriorColor().empty();
     painter.setPen(pen);
-    painter.setBrush(Qt::NoBrush);
+    painter.setBrush(isFilled ? getBrush(parameters.colorConvertor) : QBrush(Qt::NoBrush));
     painter.setCompositionMode(getCompositionMode());
 
     QPainterPath path;
@@ -3115,12 +3128,12 @@ void PDFInkAnnotation::draw(AnnotationDrawParameters& parameters) const
             const QPainterPath::Element element = inkPath.elementAt(i);
             if (element.isMoveTo() && !stroke.isEmpty())
             {
-                path.addPath(createSmoothPath(stroke));
+                path.addPath(createSmoothPath(stroke, isFilled));
                 stroke.clear();
             }
             stroke << QPointF(element.x, element.y);
         }
-        path.addPath(createSmoothPath(stroke));
+        path.addPath(createSmoothPath(stroke, isFilled));
     }
 
     painter.drawPath(path);

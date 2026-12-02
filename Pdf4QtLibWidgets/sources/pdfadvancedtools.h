@@ -334,6 +334,12 @@ public:
     QColor getStrokeColor() const;
     void setStrokeColor(const QColor& strokeColor);
 
+    /// inkpage: fill color of the pen (an invalid color = the curve is not filled); a
+    /// filled curve is closed by a line from its end to its start, like in Xournal++
+    QColor getFillColor() const;
+    void setFillColor(const QColor& fillColor);
+    bool isFilled() const;
+
     /// Points of the stroke being drawn (page coordinates)
     const std::vector<QPointF>& getPickedPoints() const { return m_pickedPoints; }
 

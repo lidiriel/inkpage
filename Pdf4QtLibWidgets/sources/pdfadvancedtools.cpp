@@ -1272,8 +1272,11 @@ PDFCreateFreehandCurveTool::PDFCreateFreehandCurveTool(PDFDrawWidgetProxy* proxy
     defaultStyle.fillColor = QColor();
     defaultStyle.penWidth = isHighlighter ? 2.0 * HIGHLIGHTER_PEN_WIDTH_SCALE : 1.0;
 
+    // inkpage: the curve of the pen can be closed and filled, like in Xournal++
+    PDFAnnotationStyleManager::StyleItems items = PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth;
+    items.setFlag(PDFAnnotationStyleManager::FillColor, !isHighlighter);
     m_styleManager = new PDFAnnotationStyleManager(this,
-                                                   PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth,
+                                                   items,
                                                    defaultStyle,
                                                    isHighlighter ? PDFAnnotationStyleSettings::STYLE_HIGHLIGHTER : PDFAnnotationStyleSettings::STYLE_FREEHAND);
     if (isHighlighter)
@@ -1383,9 +1386,16 @@ void PDFCreateFreehandCurveTool::drawPage(QPainter* painter,
         painter->setCompositionMode(QPainter::CompositionMode_Multiply);
     }
 
+    // A filled curve is closed by a line from the mouse to its start
+    const bool isFilled = this->isFilled();
+    if (isFilled)
+    {
+        painter->setBrush(annotationConvertor.convert(QBrush(style.fillColor), false, false));
+    }
+
     // The same smooth curve as the created ink annotation
     painter->setPen(qMove(pen));
-    painter->drawPath(PDFInkAnnotation::createSmoothPath(QPolygonF(QList<QPointF>(m_pickedPoints.cbegin(), m_pickedPoints.cend()))));
+    painter->drawPath(PDFInkAnnotation::createSmoothPath(QPolygonF(QList<QPointF>(m_pickedPoints.cbegin(), m_pickedPoints.cend())), isFilled));
 }
 
 void PDFCreateFreehandCurveTool::mousePressEvent(QWidget* widget, QMouseEvent* event)
@@ -1487,6 +1497,23 @@ void PDFCreateFreehandCurveTool::setStrokeColor(const QColor& strokeColor)
     m_styleManager->setStyle(style);
 }
 
+bool PDFCreateFreehandCurveTool::isFilled() const
+{
+    return m_type == Type::Pen && m_styleManager->getStyle().fillColor.isValid();
+}
+
+QColor PDFCreateFreehandCurveTool::getFillColor() const
+{
+    return m_styleManager->getStyle().fillColor;
+}
+
+void PDFCreateFreehandCurveTool::setFillColor(const QColor& fillColor)
+{
+    PDFAnnotationStyle style = m_styleManager->getStyle();
+    style.fillColor = fillColor;
+    m_styleManager->setStyle(style);
+}
+
 void PDFCreateFreehandCurveTool::createAnnotation()
 {
     PDFDocumentModifier modifier(getDocument());
@@ -1519,6 +1546,11 @@ void PDFCreateFreehandCurveTool::createAnnotation()
         // and it can hold several paths (the eraser cuts a stroke into pieces)
         const PDFObjectReference annotation = builder->createAnnotationInk(page, polygon, style.penWidth, style.strokeColor, author, QString(), QString());
         builder->setAnnotationNoteLayer(annotation, getProxy()->getActiveLayer());
+        if (isFilled())
+        {
+            builder->setAnnotationInteriorColor(annotation, style.fillColor);
+            builder->updateAnnotationAppearanceStreams(annotation);
+        }
     }
     modifier.markAnnotationsChanged();
 
@@ -1680,12 +1712,10 @@ void PDFEraserTool::eraseAt(const QPointF& center)
         if (item.isFilled)
         {
             // A filled shape is erased whole, when the eraser is on its border or inside it
-            const QPolygonF& outline = item.strokes.front();
-            if (outline.containsPoint(center, Qt::OddEvenFill) || PDFAnnotationManipulator::isStrokeInCircle(outline, center, effectiveRadius))
-            {
-                item.strokes.clear();
-                item.isModified = true;
-            }
+            // (an ink can have several filled strokes)
+            const size_t count = item.strokes.size();
+            std::erase_if(item.strokes, [&](const QPolygonF& outline) { return outline.containsPoint(center, Qt::OddEvenFill) || PDFAnnotationManipulator::isStrokeInCircle(outline, center, effectiveRadius); });
+            item.isModified = item.isModified || item.strokes.size() != count;
             continue;
         }
 
