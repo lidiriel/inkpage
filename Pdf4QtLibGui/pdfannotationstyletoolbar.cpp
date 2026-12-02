@@ -64,7 +64,7 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
         m_colorActions[i] = action;
     }
 
-    m_otherColorAction = addAction(QIcon(":/resources/cms.svg"), tr("Other Color..."));
+    m_otherColorAction = addAction(QIcon(":/resources/style-color.svg"), tr("Other Color..."));
     m_otherColorAction->setObjectName("actionStyleOtherColor");
     m_otherColorAction->setToolTip(tr("Choose another color (Ctrl+click: fill color)"));
     m_otherColorAction->setCheckable(true);
@@ -350,7 +350,7 @@ void PDFAnnotationStyleToolBar::updateActions()
     }
     m_otherColorAction->setEnabled(canSetColor);
     m_otherColorAction->setChecked(isOtherColor);
-    m_otherColorAction->setIcon(canSetColor && m_otherColor.isValid() ? createOtherColorIcon(m_otherColor) : QIcon(":/resources/cms.svg"));
+    m_otherColorAction->setIcon(canSetColor && m_otherColor.isValid() ? createOtherColorIcon(m_otherColor) : QIcon(":/resources/style-color.svg"));
 
     const QColor fillColor = !canSetFill ? QColor() : (manager ? style.fillColor : m_annotationManager->getSelectedAnnotationsFillColor());
     m_fillAction->setEnabled(canSetFill);

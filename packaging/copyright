@@ -20,7 +20,7 @@ License: Expat and GPL-3+ and GPL-3 and LGPL-2.1+ and CC0-1.0 and CC-BY-SA-4.0
 Comment: The icons not listed in icons_origin.txt are the icons of PDF4QT
  (Expat). The origin and the license of every replaced icon is listed in
  /usr/share/inkpage/licenses/icons_origin.txt: Xournal++ (GPL-3+), FreeCAD
- (LGPL-2.1+, one icon CC-BY-SA-4.0), Numix (GPL-3+), Papirus (GPL-3 only),
+ (LGPL-2.1+, two icons CC-BY-SA-4.0), Numix (GPL-3+), Papirus (GPL-3 only),
  Tango (CC0-1.0), icons drawn for inkpage (GPL-3+); the license texts are in
  the same directory.
  Because of the Papirus icons (GPL-3 only), the binary package as a whole is
