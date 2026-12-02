@@ -615,8 +615,17 @@ PDFTextSelection PDFTextLayout::createTextSelection(PDFInteger pageIndex, const 
         // Block is rotated, so its bounding box is a rectangle parallel to the axes
         QRectF rect(xMin, yMin, xMax - xMin, yMax - yMin);
         const QRectF blockBoundingRect = block.getBoundingBox().boundingRect();
-        if (blockBoundingRect.intersects(rect))
+
+        // inkpage: QRectF::intersects is always false for a rectangle without height (or width),
+        // so a perfectly horizontal (or vertical) drag selected no text. The same point (click)
+        // still selects nothing.
+        const bool isIntersecting = blockBoundingRect.intersects(rect) ||
+                                    ((rect.width() > 0.0) != (rect.height() > 0.0) &&
+                                     rect.left() < blockBoundingRect.right() && rect.right() > blockBoundingRect.left() &&
+                                     rect.top() < blockBoundingRect.bottom() && rect.bottom() > blockBoundingRect.top());
+        if (isIntersecting)
         {
+            bool isNothingBetweenPoints = false;
             bool isTopPointAboveText = false;
             bool isBottomPointBelowText = false;
 
@@ -632,6 +641,7 @@ PDFTextSelection PDFTextLayout::createTextSelection(PDFInteger pageIndex, const 
                 {
                     std::swap(pointA, pointB);
                 }
+                isNothingBetweenPoints = pointA.x() == pointB.x();
             }
             else
             {
@@ -724,7 +734,7 @@ PDFTextSelection PDFTextLayout::createTextSelection(PDFInteger pageIndex, const 
             }
 
             // If we have filled the pointers, add them to the selection
-            if (ptrA.isValid() && ptrB.isValid())
+            if (ptrA.isValid() && ptrB.isValid() && !isNothingBetweenPoints)
             {
                 if (ptrA < ptrB)
                 {

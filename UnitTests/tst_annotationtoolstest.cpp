@@ -208,8 +208,8 @@ void AnnotationToolsTest::textMarkupAuthor()
 
     const auto snapshot = proxy->getSnapshot();
     QVERIFY(!snapshot.items.empty());
-    const QPoint start = snapshot.items.front().pageToDeviceMatrix.map(QPointF(18, 114)).toPoint();
-    const QPoint end = snapshot.items.front().pageToDeviceMatrix.map(QPointF(190, 104)).toPoint();
+    const QPoint start = snapshot.items.front().pageToDeviceMatrix.map(QPointF(18, 108)).toPoint();
+    const QPoint end = snapshot.items.front().pageToDeviceMatrix.map(QPointF(190, 108)).toPoint();
     QMouseEvent press(QEvent::MouseButtonPress, start, start, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
     QMouseEvent release(QEvent::MouseButtonRelease, end, end, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
     tool.mousePressEvent(&fixture.widget, &press);

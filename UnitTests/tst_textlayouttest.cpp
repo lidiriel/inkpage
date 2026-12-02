@@ -556,6 +556,26 @@ void TextLayoutTest::selectionByRectangle()
     QVERIFY(!selection.isEmpty());
     QCOMPARE(layout.getTextFromSelection(selection, 0).trimmed(), QString("BC DE"));
 
+    // Perfectly horizontal selection on a line, in both directions
+    selection = layout.createTextSelection(0, QPointF(107.5, 105), QPointF(117, 105));
+    QCOMPARE(layout.getTextFromSelection(selection, 0).trimmed(), QString("B"));
+    selection = layout.createTextSelection(0, QPointF(117, 105), QPointF(107.5, 105));
+    QCOMPARE(layout.getTextFromSelection(selection, 0).trimmed(), QString("B"));
+
+    // It starts and ends out of the text
+    selection = layout.createTextSelection(0, QPointF(90, 105), QPointF(140, 105));
+    QCOMPARE(layout.getTextFromSelection(selection, 0).trimmed(), QString("ABC"));
+
+    // Perfectly vertical selection, from a line to the other one
+    selection = layout.createTextSelection(0, QPointF(107.5, 105), QPointF(107.5, 93));
+    QCOMPARE(layout.getTextFromSelection(selection, 0).trimmed(), QString("BC D"));
+
+    // A click, a vertical movement on one line and a line out of the block select nothing
+    QVERIFY(layout.createTextSelection(0, QPointF(107.5, 105), QPointF(107.5, 105)).isEmpty());
+    QVERIFY(layout.createTextSelection(0, QPointF(107.5, 103), QPointF(107.5, 107)).isEmpty());
+    QVERIFY(layout.createTextSelection(0, QPointF(90, 130), QPointF(140, 130)).isEmpty());
+    QVERIFY(layout.createTextSelection(0, QPointF(123, 80), QPointF(123, 120)).isEmpty());
+
     // Rectangle outside of the text block, and rectangle, which only touches the block
     QVERIFY(layout.createTextSelection(0, QPointF(300, 300), QPointF(320, 320)).isEmpty());
     QVERIFY(layout.createTextSelection(0, QPointF(123, 80), QPointF(140, 120)).isEmpty());
