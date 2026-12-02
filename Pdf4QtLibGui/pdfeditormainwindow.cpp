@@ -390,8 +390,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     connect(m_progress, &pdf::PDFProgress::progressStep, this, &PDFEditorMainWindow::onProgressStep);
     connect(m_progress, &pdf::PDFProgress::progressFinished, this, &PDFEditorMainWindow::onProgressFinished);
 
-    PDFActionComboBox* actionComboBox = new PDFActionComboBox(this);
-    menuBar()->setCornerWidget(actionComboBox);
+    PDFActionComboBox* actionComboBox = initializeFindActionDialog();
 
     m_programController->finishInitialization();
     updateDeveloperMenu();
@@ -808,6 +807,31 @@ QString PDFEditorMainWindow::getBackgroundText(pdf::PDFPageOrganizer::Background
 
     Q_ASSERT(false);
     return QString();
+}
+
+PDFActionComboBox* PDFEditorMainWindow::initializeFindActionDialog()
+{
+    // inkpage: the box is in a dialog opened by the Help menu (it was at the right of the menu bar)
+    QDialog* dialog = new QDialog(this);
+    dialog->setObjectName("findActionDialog");
+    dialog->setWindowTitle(tr("Find Action"));
+    QVBoxLayout* layout = new QVBoxLayout(dialog);
+    PDFActionComboBox* actionComboBox = new PDFActionComboBox(dialog);
+    actionComboBox->setMinimumWidth(pdf::PDFWidgetUtils::scaleDPI_x(dialog, 400));
+    layout->addWidget(actionComboBox);
+    layout->setSizeConstraint(QLayout::SetFixedSize);
+
+    connect(actionComboBox, &PDFActionComboBox::actionAboutToBeTriggered, dialog, &QDialog::hide);
+    connect(ui->actionFindAction, &QAction::triggered, dialog, [dialog, actionComboBox]()
+    {
+        actionComboBox->clear();
+        dialog->show();
+        dialog->raise();
+        dialog->activateWindow();
+        actionComboBox->setFocus();
+    });
+
+    return actionComboBox;
 }
 
 void PDFEditorMainWindow::initializeHiddenActions()

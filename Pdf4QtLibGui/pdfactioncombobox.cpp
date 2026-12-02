@@ -58,6 +58,9 @@ PDFActionComboBox::PDFActionComboBox(QWidget* parent) :
     completer->setMaxVisibleItems(20);
 
     connect(this, &QLineEdit::editingFinished, this, &PDFActionComboBox::performExecuteAction, Qt::QueuedConnection);
+
+    // inkpage: a click on an item of the list runs the action, too
+    connect(completer, qOverload<const QString&>(&QCompleter::activated), this, &PDFActionComboBox::performExecuteAction, Qt::QueuedConnection);
 }
 
 QSize PDFActionComboBox::sizeHint() const
@@ -160,6 +163,7 @@ void PDFActionComboBox::performExecuteAction()
 
     if (action)
     {
+        Q_EMIT actionAboutToBeTriggered();
         action->trigger();
     }
 }

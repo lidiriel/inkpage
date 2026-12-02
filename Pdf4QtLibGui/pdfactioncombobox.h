@@ -51,6 +51,10 @@ public:
 
     void addQuickFindAction(QAction* action);
 
+Q_SIGNALS:
+    /// inkpage: emitted just before the action chosen by the user is triggered
+    void actionAboutToBeTriggered();
+
 private:
     static constexpr int DEFAULT_WIDTH = 220;
 

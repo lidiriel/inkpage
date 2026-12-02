@@ -133,6 +133,8 @@
     <property name="title">
      <string>&amp;Help</string>
     </property>
+    <addaction name="actionFindAction"/>
+    <addaction name="separator"/>
     <addaction name="actionGetSource"/>
     <addaction name="actionAbout"/>
    </widget>
@@ -457,6 +459,14 @@
    </property>
    <property name="text">
     <string>Zoom &amp;Out</string>
+   </property>
+  </action>
+  <action name="actionFindAction">
+   <property name="text">
+    <string>&amp;Find Action...</string>
+   </property>
+   <property name="toolTip">
+    <string>Find an action by its name and run it</string>
    </property>
   </action>
   <action name="actionAbout">

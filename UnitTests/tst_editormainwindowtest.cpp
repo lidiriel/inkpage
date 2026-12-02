@@ -31,6 +31,7 @@
 #include "pdfviewersettings.h"
 
 #include <QtTest>
+#include <QMenuBar>
 #include <QAction>
 #include <QSettings>
 #include <QStatusBar>
@@ -815,6 +816,15 @@ void EditorMainWindowTest::findActionWithoutMnemonics()
 
     PDFActionComboBox* actionBox = window.findChild<PDFActionComboBox*>();
     QVERIFY(actionBox);
+
+    // The box is not in the menu bar, the entry of the Help menu opens it in a dialog
+    QVERIFY(!window.menuBar()->cornerWidget() || !window.menuBar()->cornerWidget()->findChild<PDFActionComboBox*>());
+    QVERIFY(window.menuBar()->cornerWidget() != actionBox);
+    QVERIFY(!actionBox->isVisible());
+    QAction* findAction = window.findChild<QAction*>("actionFindAction");
+    QVERIFY(findAction);
+    findAction->trigger();
+    QVERIFY(actionBox->isVisible());
     QAbstractItemModel* model = actionBox->completer()->model();
     QStringList names;
     for (int row = 0; row < model->rowCount(); ++row)
@@ -835,6 +845,7 @@ void EditorMainWindowTest::findActionWithoutMnemonics()
     Q_EMIT actionBox->editingFinished();
     QTRY_COMPARE(pageSpinBox->value(), 3);
     QVERIFY(actionBox->text().isEmpty());
+    QVERIFY(!actionBox->isVisible());
 
     window.close();
 }
