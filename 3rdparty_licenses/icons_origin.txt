@@ -323,6 +323,12 @@ Pdf4QtLibGui/resources/deselect-text.svg
           select-table.svg: pages with dark grey text lines and a yellow selection
     license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
 
+Pdf4QtLibGui/resources/insert-page-numbers.svg
+Pdf4QtLibGui/resources/delete-annotation.svg
+    from: inkpage (2026, the first replaces the icon of PDF4QT): page with a "#", note with a
+          red cross badge
+    license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
+
 Pdf4QtLibGui/resources/rotate-left.svg
 Pdf4QtLibGui/resources/rotate-right.svg
 Pdf4QtLibGui/resources/invert-colors.svg

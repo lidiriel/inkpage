@@ -128,6 +128,27 @@ QCursor PDFAnnotationCursors::createEraserCursor(qreal diameter)
     return QCursor(pixmap, size / 2, size / 2);
 }
 
+QCursor PDFAnnotationCursors::createDeleteCursor(bool isOverAnnotation)
+{
+    const int size = 32;
+    const QPointF center(size / 2.0, size / 2.0);
+    const qreal arm = 3.5;
+
+    QPixmap pixmap(size, size);
+    pixmap.fill(Qt::transparent);
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setPen(QPen(Qt::white, 1.5));
+    painter.setBrush(isOverAnnotation ? QColor(198, 38, 46) : QColor(85, 87, 97));
+    painter.drawEllipse(center, 9.0, 9.0);
+    painter.setPen(QPen(Qt::white, 2.0, Qt::SolidLine, Qt::RoundCap));
+    painter.drawLine(center + QPointF(-arm, -arm), center + QPointF(arm, arm));
+    painter.drawLine(center + QPointF(arm, -arm), center + QPointF(-arm, arm));
+    painter.end();
+
+    return QCursor(pixmap, size / 2, size / 2);
+}
+
 QCursor PDFAnnotationCursors::createHighlighterCursor(QColor color)
 {
     const int size = 32;

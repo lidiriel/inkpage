@@ -119,6 +119,10 @@ public:
     /// and on a dark page)
     /// \param diameter Diameter of the eraser (pixels of the screen)
     static QCursor createEraserCursor(qreal diameter);
+
+    /// Delete annotations: a cross in a disc, red over an annotation, grey elsewhere
+    /// \param isOverAnnotation Is an annotation under the cursor?
+    static QCursor createDeleteCursor(bool isOverAnnotation);
 };
 
 /// Central point of the annotation styles. The annotation tool, which is active,

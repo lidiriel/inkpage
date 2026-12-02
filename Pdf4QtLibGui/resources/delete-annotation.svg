@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- inkpage icon, drawn for inkpage (yellow note, red badge).
+     Copyright (C) 2026 Ludovic Mercier, GPL-3.0-or-later -->
+<path d="M2.500 2.500h15v10h-8l-3.500 4v-4H2.500z" fill="#f9c440" fill-opacity=".5" stroke="#555761" stroke-width="1.400"/><path d="M5.500 6h9M5.500 9h6" stroke="#555761" stroke-width="1.300"/><circle cx="17.500" cy="17.500" r="5.500" fill="#c6262e" stroke="#fff"/><path d="M15.300 15.300l4.400 4.400M19.700 15.300l-4.400 4.400" stroke="#fff" stroke-width="1.700"/></svg>

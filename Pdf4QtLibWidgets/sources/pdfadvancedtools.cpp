@@ -3117,7 +3117,7 @@ void PDFDeleteAnnotationTool::updateCursor()
 {
     if (isActive())
     {
-        setCursor(QCursor(m_isCursorOverAnnotation ? Qt::PointingHandCursor : Qt::ArrowCursor));
+        setCursor(PDFAnnotationCursors::createDeleteCursor(m_isCursorOverAnnotation));
     }
 }
 

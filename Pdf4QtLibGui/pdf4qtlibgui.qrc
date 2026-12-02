@@ -49,6 +49,7 @@
         <file>resources/plugins.svg</file>
         <file>resources/hyperlink.svg</file>
         <file>resources/insert-page-numbers.svg</file>
+        <file>resources/delete-annotation.svg</file>
         <file>resources/page-add.svg</file>
         <file>resources/page-insert.svg</file>
         <file>resources/page-duplicate.svg</file>

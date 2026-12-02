@@ -781,6 +781,7 @@ QToolBar* PDFEditorMainWindow::createInsertToolBar()
     insertToolBar->addAction(ui->actionCreateHighlighter);
     insertToolBar->addAction(ui->actionEraser);
     insertToolBar->addAction(ui->actionStrokeEraser);
+    insertToolBar->addAction(ui->actionDeleteAnnotation);
     insertToolBar->addAction(ui->actionInsertVerticalSpace);
     return insertToolBar;
 }

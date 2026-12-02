@@ -1086,6 +1086,10 @@
    <property name="checkable">
     <bool>true</bool>
    </property>
+   <property name="icon">
+    <iconset resource="pdf4qtlibgui.qrc">
+     <normaloff>:/resources/delete-annotation.svg</normaloff>:/resources/delete-annotation.svg</iconset>
+   </property>
    <property name="text">
     <string>&amp;Delete Annotations</string>
    </property>
