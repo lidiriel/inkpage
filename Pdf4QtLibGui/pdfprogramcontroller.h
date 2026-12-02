@@ -37,6 +37,7 @@
 #include <QToolButton>
 #include <QActionGroup>
 #include <QFileSystemWatcher>
+#include <QTimer>
 
 #include <array>
 #include <optional>
@@ -462,6 +463,14 @@ private:
     void onViewerSettingsChanged();
     void onColorManagementSystemChanged();
     void onFileChanged(const QString& fileName);
+
+    /// Reloads the file changed by another program, when it doesn't change any more
+    void reloadChangedFile();
+    bool isAutomaticDocumentRefreshEnabled() const;
+
+    static constexpr const char* AUTOMATIC_REFRESH_KEY = "automaticDocumentRefresh";
+    static constexpr int CHANGED_FILE_DELAY_MS = 400;
+    static constexpr int CHANGED_FILE_MAXIMUM_ATTEMPTS = 25;
     void onBookmarkActivated(int index, PDFBookmarkManager::Bookmark bookmark);
 
     void updateMagnifierToolSettings();
@@ -527,6 +536,13 @@ private:
 
     PDFFileInfo m_fileInfo;
     QFileSystemWatcher m_fileWatcher;
+
+    // inkpage: automatic refresh of the document changed by another program
+    QTimer m_fileChangedTimer;
+    QByteArray m_changedFileHash;
+    QByteArray m_savedFileHash;
+    int m_changedFileAttempts = 0;
+    bool m_isFileChangedOutside = false;
     pdf::PDFCertificateStore m_certificateStore;
     std::vector<pdf::PDFSignatureVerificationResult> m_signatures;
 

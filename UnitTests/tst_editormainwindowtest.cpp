@@ -51,6 +51,8 @@
 #include <QTimer>
 #include <QComboBox>
 #include <QDialog>
+#include <QDir>
+#include <QMessageBox>
 #include <QDialogButtonBox>
 #include <QCheckBox>
 #include <QCompleter>
@@ -92,6 +94,7 @@ private slots:
     void layersPage();
     void openFromMenu();
     void findText();
+    void automaticDocumentRefresh();
     void searchField();
     void findActionWithoutMnemonics();
     void sidebarPageKeptByModification();
@@ -740,6 +743,133 @@ void EditorMainWindowTest::findText()
     window.findChild<QAction*>("actionFindNext")->trigger();
     QTRY_COMPARE(dialog->windowTitle(), QString("Find (2/2)"));
 
+    window.close();
+}
+
+void EditorMainWindowTest::automaticDocumentRefresh()
+{
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("pages.pdf");
+    const QString otherFileName = directory.filePath("other.pdf");
+    auto writePages = [](const QString& name, int count)
+    {
+        pdf::PDFDocumentBuilder builder;
+        for (int i = 0; i < count; ++i)
+        {
+            builder.appendPage(QRectF(0, 0, 595, 842));
+        }
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        return bool(writer.write(name, &document, false));
+    };
+    auto writeData = [](const QString& name, const QByteArray& data)
+    {
+        QFile file(name);
+        return file.open(QFile::WriteOnly) && file.write(data) == data.size();
+    };
+    QVERIFY(writePages(fileName, 1));
+
+    // The file is opened by a relative path
+    const QString currentDirectory = QDir::currentPath();
+    QVERIFY(QDir::setCurrent(directory.path()));
+    const auto restoreDirectory = qScopeGuard([&currentDirectory]() { QDir::setCurrent(currentDirectory); });
+
+    PDFEditorMainWindow window;
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    QAction* refresh = window.findChild<QAction*>("actionAutomaticDocumentRefresh");
+    QVERIFY(refresh);
+    QVERIFY(!refresh->isChecked());
+    controller->openDocument("pages.pdf");
+    QTRY_VERIFY(controller->getDocument());
+    auto pageCount = [controller]() { return int(controller->getDocument()->getCatalog()->getPageCount()); };
+    QTRY_COMPARE(pageCount(), 1);
+
+    // Not reloaded, when the option is off
+    QVERIFY(writePages(otherFileName, 2));
+    QVERIFY(QFile::remove(fileName));
+    QVERIFY(QFile::rename(otherFileName, fileName));
+    QTest::qWait(1200);
+    QCOMPARE(pageCount(), 1);
+
+    // The option is remembered by a new window
+    refresh->trigger();
+    QVERIFY(refresh->isChecked());
+    {
+        PDFEditorMainWindow otherWindow;
+        QVERIFY(otherWindow.findChild<QAction*>("actionAutomaticDocumentRefresh")->isChecked());
+    }
+
+    // Replaced by a new file, several times
+    for (int count = 3; count < 6; ++count)
+    {
+        QVERIFY(writePages(otherFileName, count));
+        QVERIFY(QFile::remove(fileName));
+        QTest::qWait(count == 4 ? 1000 : 0); // The file can be missing for a while
+        QVERIFY(QFile::rename(otherFileName, fileName));
+        QTRY_COMPARE(pageCount(), count);
+    }
+
+    // Written in two steps: the unfinished file is not shown
+    QVERIFY(writePages(otherFileName, 7));
+    QFile otherFile(otherFileName);
+    QVERIFY(otherFile.open(QFile::ReadOnly));
+    const QByteArray data = otherFile.readAll();
+    otherFile.close();
+    QVERIFY(writeData(fileName, "%PDF-1.7\n"));
+    QTest::qWait(1500);
+    QCOMPARE(pageCount(), 5);
+    QVERIFY(writeData(fileName, data));
+    QTRY_COMPARE(pageCount(), 7);
+
+    // A document with unsaved changes is not reloaded
+    QAction* addPage = window.findChild<QAction*>("actionPageAddBlank");
+    QVERIFY(addPage);
+    addPage->trigger();
+    QTRY_COMPARE(pageCount(), 8);
+    QVERIFY(writePages(fileName, 2));
+    QTRY_VERIFY(window.statusBar()->currentMessage().contains("unsaved changes"));
+    QCOMPARE(pageCount(), 8);
+
+    // The file of the other program is overwritten only after a question
+    int questions = 0;
+    auto answer = [&questions](QMessageBox::StandardButton button)
+    {
+        QTimer::singleShot(200, qApp, [&questions, button]()
+        {
+            if (QMessageBox* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget()))
+            {
+                ++questions;
+                box->button(button)->click();
+            }
+        });
+    };
+    QAction* save = window.findChild<QAction*>("actionSave");
+    QVERIFY(save);
+    QTRY_VERIFY(save->isEnabled());
+    answer(QMessageBox::No);
+    save->trigger();
+    QCOMPARE(questions, 1);
+    QFile unchanged(fileName);
+    QVERIFY(unchanged.open(QFile::ReadOnly));
+    const QByteArray unchangedData = unchanged.readAll();
+    unchanged.close();
+    answer(QMessageBox::Yes);
+    save->trigger();
+    QCOMPARE(questions, 2);
+    QVERIFY(unchanged.open(QFile::ReadOnly));
+    QVERIFY(unchanged.readAll() != unchangedData);
+    unchanged.close();
+
+    // The own save is not reloaded and the next change is
+    QTest::qWait(1500);
+    QCOMPARE(pageCount(), 8);
+    QVERIFY(writePages(fileName, 3));
+    QTRY_COMPARE(pageCount(), 3);
+
+    refresh->trigger();
     window.close();
 }
 

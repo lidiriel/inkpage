@@ -413,6 +413,10 @@ PDFProgramController::PDFProgramController(QObject* parent) :
     m_fullscreenWidget(nullptr)
 {
     connect(&m_fileWatcher, &QFileSystemWatcher::fileChanged, this, &PDFProgramController::onFileChanged);
+
+    m_fileChangedTimer.setSingleShot(true);
+    m_fileChangedTimer.setInterval(CHANGED_FILE_DELAY_MS);
+    connect(&m_fileChangedTimer, &QTimer::timeout, this, &PDFProgramController::reloadChangedFile);
 }
 
 PDFProgramController::~PDFProgramController()
@@ -715,6 +719,9 @@ void PDFProgramController::initialize(Features features,
     }
     if (QAction* action = m_actionManager->getAction(PDFActionManager::AutomaticDocumentRefresh))
     {
+        // inkpage: the option is remembered
+        QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
+        action->setChecked(settings.value(AUTOMATIC_REFRESH_KEY, false).toBool());
         connect(action, &QAction::triggered, this, &PDFProgramController::onActionAutomaticDocumentRefresh);
     }
     if (QAction* action = m_actionManager->getAction(PDFActionManager::BookmarkPage))
@@ -1347,6 +1354,13 @@ void PDFProgramController::performSave()
         return;
     }
 
+    // inkpage: do not overwrite the changes of another program without a question
+    if (m_isFileChangedOutside &&
+        QMessageBox::warning(m_mainWindow, tr("Save Document"), tr("The file '%1' was changed by another program after it was opened. Do you want to overwrite it?").arg(m_fileInfo.fileName), QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes)
+    {
+        return;
+    }
+
     saveDocument(m_fileInfo.originalFileName);
 }
 
@@ -1405,6 +1419,12 @@ void PDFProgramController::saveDocument(const QString& fileName)
         }
 
         updateFileInfo(fileName);
+
+        // inkpage: the file written by the application is not reloaded
+        if (QFile file(fileName); file.open(QFile::ReadOnly))
+        {
+            m_savedFileHash = pdf::PDFDocumentReader::hash(file.readAll());
+        }
         updateTitle();
 
         if (m_recentFileManager)
@@ -2365,48 +2385,132 @@ void PDFProgramController::onColorManagementSystemChanged()
 
 void PDFProgramController::onFileChanged(const QString& fileName)
 {
-    QAction* autoRefreshDocumentAction = m_actionManager->getAction(PDFActionManager::AutomaticDocumentRefresh);
-
-    if (!autoRefreshDocumentAction || // We do not have action
-        !autoRefreshDocumentAction->isChecked() || // Auto refresh is not enabled
-        m_fileInfo.originalFileName != fileName) // File is different
+    // inkpage: the file is read, when it doesn't change any more (see reloadChangedFile). Programs
+    // often replace the file by a new one, so it can be missing at this moment.
+    if (isAutomaticDocumentRefreshEnabled() && m_fileInfo.absoluteFilePath == fileName)
     {
+        m_changedFileHash.clear();
+        m_changedFileAttempts = 0;
+        m_fileChangedTimer.start();
+    }
+}
+
+bool PDFProgramController::isAutomaticDocumentRefreshEnabled() const
+{
+    QAction* action = m_actionManager->getAction(PDFActionManager::AutomaticDocumentRefresh);
+    return action && action->isChecked();
+}
+
+void PDFProgramController::reloadChangedFile()
+{
+    if (!isAutomaticDocumentRefreshEnabled() || m_fileInfo.absoluteFilePath.isEmpty())
+    {
+        return;
+    }
+
+    const QString fileName = m_fileInfo.absoluteFilePath;
+    auto tryAgain = [this, &fileName]()
+    {
+        if (++m_changedFileAttempts < CHANGED_FILE_MAXIMUM_ATTEMPTS)
+        {
+            m_fileChangedTimer.start();
+            return;
+        }
+
+        m_isFileChangedOutside = true;
+        if (!m_fileWatcher.files().contains(fileName))
+        {
+            m_fileWatcher.addPath(fileName);
+        }
+        m_mainWindowInterface->setStatusBarMessage(tr("The file '%1' was changed by another program, but it cannot be read.").arg(m_fileInfo.fileName), 10000);
+    };
+
+    // The document is being opened, or another operation is running
+    if (!m_pdfDocument || m_isBusy || m_futureWatcher || m_pdfWidget->isAnySceneActive(nullptr))
+    {
+        m_fileChangedTimer.start();
+        return;
+    }
+
+    if (!QFile::exists(fileName))
+    {
+        // The other program removed the file, wait for the new one
+        m_fileChangedTimer.start();
+        return;
+    }
+
+    QFile file(fileName);
+    if (!file.open(QFile::ReadOnly))
+    {
+        tryAgain();
+        return;
+    }
+
+    // The file exists, watch it (the watcher forgets a removed or replaced file)
+    m_fileWatcher.removePath(fileName);
+    m_fileWatcher.addPath(fileName);
+
+    QByteArray data = file.readAll();
+    file.close();
+
+    const QByteArray hash = pdf::PDFDocumentReader::hash(data);
+    if (hash != m_changedFileHash)
+    {
+        // Wait, until the content is the same twice, so the file is not being written
+        m_changedFileHash = hash;
+        m_fileChangedTimer.start();
+        return;
+    }
+
+    if (hash == (m_savedFileHash.isEmpty() ? m_pdfDocument->getSourceDataHash() : m_savedFileHash))
+    {
+        // The content is the content known by the application
+        m_isFileChangedOutside = false;
         return;
     }
 
     if (m_undoRedoManager && !m_undoRedoManager->isCurrentSaved())
     {
         // If document is modified, we do not reload it
+        m_isFileChangedOutside = true;
+        m_mainWindowInterface->setStatusBarMessage(tr("The file '%1' was changed by another program. It is not reloaded, because the document has unsaved changes.").arg(m_fileInfo.fileName), 10000);
         return;
     }
 
-    QFile file(fileName);
-    if (file.open(QFile::ReadOnly))
+    auto queryPassword = [](bool* ok)
     {
-        QByteArray data = file.readAll();
-        file.close();
+        *ok = false;
+        return QString();
+    };
 
-        QByteArray hash = pdf::PDFDocumentReader::hash(data);
-        if (m_pdfDocument && m_pdfDocument->getSourceDataHash() != hash)
+    // Try to open a new document
+    pdf::PDFDocumentReader reader(m_progress, qMove(queryPassword), true, false);
+    pdf::PDFDocument document = reader.readFromBuffer(data);
+
+    switch (reader.getReadingResult())
+    {
+        case pdf::PDFDocumentReader::Result::OK:
         {
-            auto queryPassword = [](bool* ok)
+            m_isFileChangedOutside = false;
+            m_savedFileHash.clear();
+            pdf::PDFDocumentPointer pointer(new pdf::PDFDocument(std::move(document)));
+            pdf::PDFModifiedDocument modifiedDocument(std::move(pointer), m_optionalContentActivity, pdf::PDFModifiedDocument::ModificationFlags(pdf::PDFModifiedDocument::Reset | pdf::PDFModifiedDocument::PreserveView));
+            onDocumentModified(std::move(modifiedDocument));
+            if (m_undoRedoManager)
             {
-                *ok = false;
-                return QString();
-            };
-
-            // Try to open a new document
-            pdf::PDFDocumentReader reader(m_progress, qMove(queryPassword), true, false);
-            pdf::PDFDocument document = reader.readFromFile(fileName);
-
-            if (reader.getReadingResult() == pdf::PDFDocumentReader::Result::OK)
-            {
-                pdf::PDFDocumentPointer pointer(new pdf::PDFDocument(std::move(document)));
-                pdf::PDFModifiedDocument modifiedDocument(std::move(pointer), m_optionalContentActivity, pdf::PDFModifiedDocument::ModificationFlags(pdf::PDFModifiedDocument::Reset | pdf::PDFModifiedDocument::PreserveView));
-                onDocumentModified(std::move(modifiedDocument));
                 m_undoRedoManager->setIsCurrentSaved();
             }
+            break;
         }
+
+        case pdf::PDFDocumentReader::Result::Cancelled:
+            m_isFileChangedOutside = true;
+            m_mainWindowInterface->setStatusBarMessage(tr("The file '%1' was changed by another program. It is not reloaded, because it needs a password.").arg(m_fileInfo.fileName), 10000);
+            break;
+
+        default:
+            tryAgain();
+            break;
     }
 }
 
@@ -2430,6 +2534,10 @@ void PDFProgramController::updateFileInfo(const QString& fileName)
     m_fileInfo.lastReadTime = fileInfo.lastRead();
     m_fileInfo.absoluteFilePath = fileInfo.absoluteFilePath();
 
+    m_fileChangedTimer.stop();
+    m_isFileChangedOutside = false;
+    m_savedFileHash.clear();
+
     updateFileWatcher(false);
 }
 
@@ -2446,8 +2554,14 @@ void PDFProgramController::updateFileWatcher(bool forceDisable)
 
     if (oldFiles != newFiles)
     {
-        m_fileWatcher.removePaths(oldFiles);
-        m_fileWatcher.addPaths(newFiles);
+        if (!oldFiles.isEmpty())
+        {
+            m_fileWatcher.removePaths(oldFiles);
+        }
+        if (!newFiles.isEmpty())
+        {
+            m_fileWatcher.addPaths(newFiles);
+        }
     }
 }
 
@@ -3154,6 +3268,9 @@ void PDFProgramController::onActionGetSource()
 
 void PDFProgramController::onActionAutomaticDocumentRefresh()
 {
+    QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
+    settings.setValue(AUTOMATIC_REFRESH_KEY, isAutomaticDocumentRefreshEnabled());
+
     updateFileWatcher();
 }
 
