@@ -63,6 +63,7 @@
 #include <QHeaderView>
 #include <QInputDialog>
 #include <QSpinBox>
+#include <QLineEdit>
 #include <QLabel>
 #include <QDoubleSpinBox>
 #include <QDesktopServices>
@@ -104,8 +105,10 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_advancedFindDockWidget(nullptr),
     m_pageNumberSpinBox(nullptr),
     m_pageNumberLabel(nullptr),
-    m_sidebarPageSpinBox(nullptr),
+    m_sidebarPageEdit(nullptr),
     m_sidebarPageCountLabel(nullptr),
+    m_sidebarCollapseAction(nullptr),
+    m_sidebarExpandedWidth(0),
     m_pageZoomSpinBox(nullptr),
     m_toolBarPositionMenu(nullptr),
     m_toolBarsTopAction(nullptr),
@@ -432,6 +435,7 @@ void PDFEditorMainWindow::onSidebarVisibilityRequested()
     }
 
     m_sidebarDockWidget->raise();
+    setSidebarCollapsed(false);
 }
 
 void PDFEditorMainWindow::onActionQuitTriggered()
@@ -891,56 +895,139 @@ void PDFEditorMainWindow::initializeStatusBarZoom()
 
 void PDFEditorMainWindow::initializeSidebarTitleBar()
 {
-    QToolBar* titleBar = new QToolBar(m_sidebarDockWidget);
+    // The mouse events not used by the buttons are passed to the dock widget, so it can be dragged
+    QWidget* titleBar = new QWidget(m_sidebarDockWidget);
     titleBar->setObjectName("SidebarTitleBar");
-    titleBar->setMovable(false);
-    titleBar->setFloatable(false);
-    titleBar->setIconSize(pdf::PDFWidgetUtils::scaleDPI(this, QSize(16, 16)));
-    titleBar->addAction(ui->actionGoToDocumentStart);
-    titleBar->addAction(ui->actionGoToPreviousPage);
-    m_sidebarPageSpinBox = new QSpinBox(titleBar);
-    m_sidebarPageSpinBox->setObjectName("sidebarPageSpinBox");
-    m_sidebarPageSpinBox->setFixedWidth(pdf::PDFWidgetUtils::scaleDPI_x(m_sidebarPageSpinBox, 64));
-    m_sidebarPageSpinBox->setAlignment(Qt::AlignCenter);
-    connect(m_sidebarPageSpinBox, &QSpinBox::editingFinished, this, [this]() { onPageNumberSpinboxEditingFinished(m_sidebarPageSpinBox); });
-    titleBar->addWidget(m_sidebarPageSpinBox);
+    QHBoxLayout* layout = new QHBoxLayout(titleBar);
+    layout->setContentsMargins(2, 2, 2, 2);
+    layout->setSpacing(1);
+
+    const QSize iconSize = pdf::PDFWidgetUtils::scaleDPI(this, QSize(16, 16));
+    auto addButton = [titleBar, layout, iconSize](QAction* action)
+    {
+        QToolButton* button = new QToolButton(titleBar);
+        button->setDefaultAction(action);
+        button->setAutoRaise(true);
+        button->setIconSize(iconSize);
+        layout->addWidget(button);
+        return button;
+    };
+
+    // The button collapses the sidebar, only the buttons of its pages are then shown
+    m_sidebarCollapseAction = new QAction(titleBar);
+    m_sidebarCollapseAction->setObjectName("actionSidebarCollapse");
+    connect(m_sidebarCollapseAction, &QAction::triggered, this, [this]() { setSidebarCollapsed(!m_sidebarWidget->isCollapsed()); });
+    connect(m_sidebarWidget, &PDFSidebarWidget::expandRequested, this, [this]() { setSidebarCollapsed(false); });
+    connect(m_sidebarWidget, &PDFSidebarWidget::pageButtonsWidthChanged, this, [this]() { updateSidebarCollapsedWidth(); });
+
+    addButton(m_sidebarCollapseAction)->setObjectName("sidebarCollapseButton");
+    addButton(ui->actionGoToDocumentStart);
+
+    // The page number is a simple field followed by the count of pages, as in Evince
+    m_sidebarPageEdit = new QLineEdit(titleBar);
+    m_sidebarPageEdit->setObjectName("sidebarPageEdit");
+    m_sidebarPageEdit->setFixedWidth(m_sidebarPageEdit->fontMetrics().horizontalAdvance("99999") + pdf::PDFWidgetUtils::scaleDPI_x(m_sidebarPageEdit, 16));
+    m_sidebarPageEdit->setAlignment(Qt::AlignCenter);
+    m_sidebarPageEdit->setToolTip(tr("Page number"));
+    connect(m_sidebarPageEdit, &QLineEdit::returnPressed, this, &PDFEditorMainWindow::onSidebarPageEntered);
+    connect(m_sidebarPageEdit, &QLineEdit::editingFinished, this, &PDFEditorMainWindow::updateSidebarPageNumber);
+    layout->addWidget(m_sidebarPageEdit);
     m_sidebarPageCountLabel = new QLabel(titleBar);
     m_sidebarPageCountLabel->setObjectName("sidebarPageCountLabel");
-    titleBar->addWidget(m_sidebarPageCountLabel);
-    titleBar->addAction(ui->actionGoToNextPage);
-    titleBar->addAction(ui->actionGoToDocumentEnd);
+    layout->addWidget(m_sidebarPageCountLabel);
+    addButton(ui->actionGoToDocumentEnd);
 
-    // The empty area keeps the dock widget movable: the mouse events not used
-    // by the buttons are passed to the dock widget, which then starts dragging
-    QWidget* spacer = new QWidget(titleBar);
-    spacer->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
-    titleBar->addWidget(spacer);
+    layout->addStretch();
 
-    QAction* floatAction = titleBar->addAction(style()->standardIcon(QStyle::SP_TitleBarNormalButton), tr("Detach the sidebar"));
+    QAction* floatAction = new QAction(style()->standardIcon(QStyle::SP_TitleBarNormalButton), tr("Detach the sidebar"), titleBar);
+    addButton(floatAction);
     floatAction->setObjectName("actionSidebarFloat");
     connect(floatAction, &QAction::triggered, m_sidebarDockWidget, [this]() { m_sidebarDockWidget->setFloating(!m_sidebarDockWidget->isFloating()); });
     connect(m_sidebarDockWidget, &QDockWidget::topLevelChanged, floatAction, [floatAction](bool floating) { floatAction->setText(floating ? tr("Attach the sidebar") : tr("Detach the sidebar")); });
 
-    QAction* closeAction = titleBar->addAction(style()->standardIcon(QStyle::SP_TitleBarCloseButton), tr("Close the sidebar"));
+    QAction* closeAction = new QAction(style()->standardIcon(QStyle::SP_TitleBarCloseButton), tr("Close the sidebar"), titleBar);
+    addButton(closeAction);
     closeAction->setObjectName("actionSidebarClose");
     connect(closeAction, &QAction::triggered, m_sidebarDockWidget, &QDockWidget::close);
 
     m_sidebarDockWidget->setTitleBarWidget(titleBar);
     updateSidebarPageNumber();
+
+    QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
+    m_sidebarExpandedWidth = settings.value(SIDEBAR_EXPANDED_WIDTH_KEY, 0).toInt();
+    setSidebarCollapsed(settings.value(SIDEBAR_COLLAPSED_KEY, false).toBool());
+}
+
+void PDFEditorMainWindow::setSidebarCollapsed(bool collapsed)
+{
+    const bool isChanged = m_sidebarWidget->isCollapsed() != collapsed;
+    if (isChanged && collapsed && m_sidebarDockWidget->isVisible())
+    {
+        m_sidebarExpandedWidth = m_sidebarDockWidget->width();
+    }
+
+    m_sidebarWidget->setCollapsed(collapsed);
+
+    // Only the collapse button is shown in the narrow title bar
+    for (QWidget* widget : m_sidebarDockWidget->titleBarWidget()->findChildren<QWidget*>(QString(), Qt::FindDirectChildrenOnly))
+    {
+        widget->setVisible(!collapsed || widget->objectName() == "sidebarCollapseButton");
+    }
+
+    const bool isRightArrow = collapsed != (dockWidgetArea(m_sidebarDockWidget) == Qt::RightDockWidgetArea);
+    m_sidebarCollapseAction->setIcon(style()->standardIcon(isRightArrow ? QStyle::SP_ArrowRight : QStyle::SP_ArrowLeft));
+    m_sidebarCollapseAction->setText(collapsed ? tr("Expand the sidebar") : tr("Collapse the sidebar"));
+
+    updateSidebarCollapsedWidth();
+
+    if (isChanged)
+    {
+        if (!collapsed && m_sidebarExpandedWidth > 0 && !m_sidebarDockWidget->isFloating())
+        {
+            resizeDocks({ m_sidebarDockWidget }, { m_sidebarExpandedWidth }, Qt::Horizontal);
+        }
+
+        QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
+        settings.setValue(SIDEBAR_COLLAPSED_KEY, collapsed);
+        settings.setValue(SIDEBAR_EXPANDED_WIDTH_KEY, m_sidebarExpandedWidth);
+    }
+}
+
+void PDFEditorMainWindow::updateSidebarCollapsedWidth()
+{
+    const bool collapsed = m_sidebarWidget->isCollapsed();
+    QWidget* titleBar = m_sidebarDockWidget->titleBarWidget();
+    titleBar->setMinimumWidth(0);
+    titleBar->setMaximumWidth(collapsed ? m_sidebarWidget->getPageButtonsWidth() : QWIDGETSIZE_MAX);
+    m_sidebarWidget->setMaximumWidth(collapsed ? m_sidebarWidget->getPageButtonsWidth() : QWIDGETSIZE_MAX);
+    m_sidebarDockWidget->setMaximumWidth(collapsed ? m_sidebarWidget->getPageButtonsWidth() : QWIDGETSIZE_MAX);
+}
+
+void PDFEditorMainWindow::onSidebarPageEntered()
+{
+    bool isNumber = false;
+    const int pageNumber = m_sidebarPageEdit->text().trimmed().toInt(&isNumber);
+    if (isNumber && m_sidebarPageEdit->isEnabled())
+    {
+        const int page = qBound(m_pageNumberSpinBox->minimum(), pageNumber, m_pageNumberSpinBox->maximum());
+        m_programController->getPdfWidget()->getDrawWidgetProxy()->goToPage(page - 1);
+    }
+
+    updateSidebarPageNumber();
+    m_programController->getPdfWidget()->setFocus();
 }
 
 void PDFEditorMainWindow::updateSidebarPageNumber()
 {
-    if (!m_sidebarPageSpinBox)
+    if (!m_sidebarPageEdit)
     {
         return;
     }
 
-    pdf::PDFTemporaryValueChange guard(&m_isLoadingUI, true);
-    m_sidebarPageSpinBox->setRange(m_pageNumberSpinBox->minimum(), m_pageNumberSpinBox->maximum());
-    m_sidebarPageSpinBox->setValue(m_pageNumberSpinBox->value());
-    m_sidebarPageSpinBox->setEnabled(m_pageNumberSpinBox->isEnabled());
-    m_sidebarPageCountLabel->setText(m_pageNumberLabel->text());
+    const bool isEnabled = m_pageNumberSpinBox->isEnabled();
+    m_sidebarPageEdit->setEnabled(isEnabled);
+    m_sidebarPageEdit->setText(isEnabled ? QString::number(m_pageNumberSpinBox->value()) : QString());
+    m_sidebarPageCountLabel->setText(isEnabled ? tr(" of %1 ").arg(m_pageNumberSpinBox->maximum()) : QString());
 }
 
 void PDFEditorMainWindow::initializeStatusBarAction()

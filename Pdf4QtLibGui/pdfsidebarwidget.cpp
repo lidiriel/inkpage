@@ -548,6 +548,19 @@ void PDFSidebarWidget::updatePageButtonIconSize()
             pageInfo.second.button->setToolButtonStyle(buttonStyle);
         }
     }
+
+    Q_EMIT pageButtonsWidthChanged();
+}
+
+void PDFSidebarWidget::setCollapsed(bool collapsed)
+{
+    m_isCollapsed = collapsed;
+    ui->stackedWidget->setVisible(!collapsed);
+}
+
+int PDFSidebarWidget::getPageButtonsWidth() const
+{
+    return ui->scrollArea->width();
 }
 
 void PDFSidebarWidget::updateSignatures(const std::vector<pdf::PDFSignatureVerificationResult>& signatures)
@@ -935,6 +948,11 @@ void PDFSidebarWidget::onPageButtonClicked()
         {
             Q_ASSERT(!isEmpty(pageInfo.first));
             selectPage(pageInfo.first);
+
+            if (m_isCollapsed)
+            {
+                Q_EMIT expandRequested();
+            }
             break;
         }
     }

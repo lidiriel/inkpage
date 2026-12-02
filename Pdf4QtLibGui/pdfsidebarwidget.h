@@ -107,6 +107,15 @@ public:
     /// Returns the page shown in the sidebar
     Page getCurrentPage() const { return m_currentPage; }
 
+    /// inkpage: collapses the sidebar, only the buttons of the pages are shown
+    void setCollapsed(bool collapsed);
+
+    /// inkpage: returns true, if only the buttons of the pages are shown
+    bool isCollapsed() const { return m_isCollapsed; }
+
+    /// inkpage: returns the width of the buttons of the pages (width of the collapsed sidebar)
+    int getPageButtonsWidth() const;
+
     /// Returns list of valid pages (nonempty pages)
     std::vector<Page> getValidPages() const;
 
@@ -162,6 +171,12 @@ signals:
     /// to work with it - for example a new outline item has been created and its
     /// title is being edited in place.
     void sidebarVisibilityRequested();
+
+    /// inkpage: a button of a page was clicked, while the sidebar is collapsed
+    void expandRequested();
+
+    /// inkpage: the width of the buttons of the pages changed
+    void pageButtonsWidthChanged();
 
     /// Emitted, when the context menu of a page thumbnail is requested. The view
     /// already shows the page; \p globalPosition is the position of the menu.
@@ -297,6 +312,7 @@ private:
     std::vector<pdf::PDFCertificateInfo> m_certificateInfos;
     std::vector<std::pair<pdf::PDFObjectReference, pdf::PDFInteger>> m_markupAnnotations;
     Page m_currentPage = Invalid;
+    bool m_isCollapsed = false;
     bool m_bookmarkChangeInProgress = false;
     QAction* m_bookmarkActionDelete = nullptr;
     bool m_notesSelectionChangeInProgress = false;

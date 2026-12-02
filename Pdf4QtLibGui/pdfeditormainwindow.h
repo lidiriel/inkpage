@@ -49,6 +49,8 @@
 #include <QProgressBar>
 
 class QLabel;
+class QAction;
+class QLineEdit;
 class QSpinBox;
 class QSettings;
 class QDoubleSpinBox;
@@ -144,12 +146,19 @@ private:
     /// Copies the state of the page number spin box of the navigation toolbar
     /// (current page, page count) to the one in the title bar of the sidebar
     void updateSidebarPageNumber();
+    void onSidebarPageEntered();
+
+    /// Collapses the sidebar (only the buttons of its pages are shown), or expands it
+    void setSidebarCollapsed(bool collapsed);
+    void updateSidebarCollapsedWidth();
 
     /// Returns the text of the menu entry of the background
     static QString getBackgroundText(pdf::PDFPageOrganizer::Background background);
 
     /// Settings key of the visibility of the status bar
     static constexpr const char* STATUS_BAR_VISIBLE_KEY = "statusBarVisible";
+    static constexpr const char* SIDEBAR_COLLAPSED_KEY = "sidebarCollapsed";
+    static constexpr const char* SIDEBAR_EXPANDED_WIDTH_KEY = "sidebarExpandedWidth";
 
     /// Hides the entries, which are not offered by inkpage. The actions and their
     /// code are kept, they are only removed from the menus, toolbars and quick search.
@@ -174,8 +183,10 @@ private:
     QDockWidget* m_advancedFindDockWidget;
     QSpinBox* m_pageNumberSpinBox;
     QLabel* m_pageNumberLabel;
-    QSpinBox* m_sidebarPageSpinBox;
+    QLineEdit* m_sidebarPageEdit;
     QLabel* m_sidebarPageCountLabel;
+    QAction* m_sidebarCollapseAction;
+    int m_sidebarExpandedWidth;
     QDoubleSpinBox* m_pageZoomSpinBox;
     QMenu* m_toolBarPositionMenu;
     QAction* m_toolBarsTopAction;

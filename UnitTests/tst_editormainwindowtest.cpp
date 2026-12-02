@@ -43,6 +43,7 @@
 #include <QDoubleSpinBox>
 #include <QMenu>
 #include <QLabel>
+#include <QLayout>
 #include <QSpinBox>
 #include <QDockWidget>
 #include <QFileDialog>
@@ -209,31 +210,26 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
     PDFEditorMainWindow window;
     QDockWidget* sidebar = window.findChild<QDockWidget*>("SidebarDockWidget");
     QVERIFY(sidebar);
-    QToolBar* titleBar = qobject_cast<QToolBar*>(sidebar->titleBarWidget());
+    QWidget* titleBar = sidebar->titleBarWidget();
     QVERIFY(titleBar);
     QCOMPARE(titleBar->objectName(), QString("SidebarTitleBar"));
 
+    // Collapse button, the page number between the document start and end, then float and close
+    QLineEdit* pageEdit = titleBar->findChild<QLineEdit*>("sidebarPageEdit");
+    QLabel* pageCountLabel = titleBar->findChild<QLabel*>("sidebarPageCountLabel");
+    QVERIFY(pageEdit);
+    QVERIFY(pageCountLabel);
     QStringList names;
-    for (QAction* action : titleBar->actions())
+    for (int i = 0; i < titleBar->layout()->count(); ++i)
     {
-        if (!action->objectName().isEmpty())
+        if (QWidget* widget = titleBar->layout()->itemAt(i)->widget())
         {
-            names << action->objectName();
+            QToolButton* button = qobject_cast<QToolButton*>(widget);
+            names << (button ? button->defaultAction()->objectName() : widget->objectName());
         }
     }
-    QCOMPARE(names, (QStringList{ "actionGoToDocumentStart", "actionGoToPreviousPage", "actionGoToNextPage", "actionGoToDocumentEnd", "actionSidebarFloat", "actionSidebarClose" }));
-
-    // The page number is between the previous and next page arrows, as in the navigation toolbar
-    QSpinBox* pageSpinBox = titleBar->findChild<QSpinBox*>("sidebarPageSpinBox");
-    QLabel* pageCountLabel = titleBar->findChild<QLabel*>("sidebarPageCountLabel");
-    QVERIFY(pageSpinBox);
-    QVERIFY(pageCountLabel);
-    const QList<QAction*> actions = titleBar->actions();
-    QCOMPARE(actions[1]->objectName(), QString("actionGoToPreviousPage"));
-    QCOMPARE(titleBar->widgetForAction(actions[2]), pageSpinBox);
-    QCOMPARE(titleBar->widgetForAction(actions[3]), pageCountLabel);
-    QCOMPARE(actions[4]->objectName(), QString("actionGoToNextPage"));
-    QVERIFY(!pageSpinBox->isEnabled());
+    QCOMPARE(names, (QStringList{ "actionSidebarCollapse", "actionGoToDocumentStart", "sidebarPageEdit", "sidebarPageCountLabel", "actionGoToDocumentEnd", "actionSidebarFloat", "actionSidebarClose" }));
+    QVERIFY(!pageEdit->isEnabled());
     QVERIFY(pageCountLabel->text().isEmpty());
 
     // The buttons of the title bar replace the float and close buttons of the dock widget
@@ -265,18 +261,54 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
     controller->openDocument(fileName);
     QTRY_VERIFY(controller->getDocument());
     QSpinBox* toolBarSpinBox = window.findChild<QSpinBox*>("pageNumberSpinBox");
-    QTRY_VERIFY(pageSpinBox->isEnabled());
-    QCOMPARE(pageSpinBox->value(), 1);
-    QCOMPARE(pageSpinBox->maximum(), 3);
-    QCOMPARE(pageCountLabel->text(), window.findChild<QLabel*>("pageNumberLabel")->text());
+    QTRY_VERIFY(pageEdit->isEnabled());
+    QCOMPARE(pageEdit->text(), QString("1"));
+    QCOMPARE(pageCountLabel->text().trimmed(), QString("of 3"));
     window.findChild<QAction*>("actionGoToDocumentEnd")->trigger();
-    QTRY_COMPARE(pageSpinBox->value(), 3);
+    QTRY_COMPARE(pageEdit->text(), QString("3"));
 
     // A page entered in the sidebar is shown, and the navigation toolbar follows
-    pageSpinBox->setValue(2);
-    Q_EMIT pageSpinBox->editingFinished();
+    pageEdit->setText("2");
+    QTest::keyClick(pageEdit, Qt::Key_Return);
     QTRY_COMPARE(toolBarSpinBox->value(), 2);
-    QCOMPARE(pageSpinBox->value(), 2);
+    QCOMPARE(pageEdit->text(), QString("2"));
+
+    // A number out of range is limited, another text is replaced by the current page
+    pageEdit->setText("50");
+    QTest::keyClick(pageEdit, Qt::Key_Return);
+    QTRY_COMPARE(toolBarSpinBox->value(), 3);
+    pageEdit->setText("x");
+    QTest::keyClick(pageEdit, Qt::Key_Return);
+    QCOMPARE(pageEdit->text(), QString("3"));
+
+    // The collapsed sidebar shows the buttons of its pages only
+    PDFSidebarWidget* sidebarWidget = window.findChild<PDFSidebarWidget*>();
+    sidebar->show();
+    window.resize(1000, 700);
+    QCoreApplication::processEvents();
+    const int expandedWidth = sidebar->width();
+    QAction* collapseAction = titleBar->findChild<QAction*>("actionSidebarCollapse");
+    QVERIFY(collapseAction);
+    collapseAction->trigger();
+    QVERIFY(sidebarWidget->isCollapsed());
+    QVERIFY(!pageEdit->isVisible());
+    QTRY_COMPARE(sidebar->width(), sidebarWidget->getPageButtonsWidth());
+    QVERIFY(sidebar->width() < expandedWidth);
+
+    // A new window is collapsed too
+    {
+        PDFEditorMainWindow otherWindow;
+        QVERIFY(otherWindow.findChild<PDFSidebarWidget*>()->isCollapsed());
+    }
+
+    // A click on the button of a page expands it, with its former width
+    QToolButton* thumbnailsButton = sidebarWidget->findChild<QToolButton*>("thumbnailsButton");
+    QVERIFY(thumbnailsButton);
+    thumbnailsButton->click();
+    QVERIFY(!sidebarWidget->isCollapsed());
+    QCOMPARE(sidebarWidget->getCurrentPage(), PDFSidebarWidget::Thumbnails);
+    QVERIFY(pageEdit->isVisible());
+    QTRY_COMPARE(sidebar->width(), expandedWidth);
 
     // Closed before its destruction, as in the application (the window is active)
     window.close();
