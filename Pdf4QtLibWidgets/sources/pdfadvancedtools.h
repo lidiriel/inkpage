@@ -461,6 +461,60 @@ private:
     std::vector<Item> m_items;
 };
 
+/// inkpage: tool that inserts or removes a vertical space, like in Xournal++. A drag
+/// from a height of the page moves the annotations of the active layer, which are below
+/// it (above it with Ctrl), down or up. The move stops at the edge of the page.
+class PDF4QTLIBWIDGETSSHARED_EXPORT PDFInsertVerticalSpaceTool : public PDFCreateAnnotationTool
+{
+    Q_OBJECT
+
+private:
+    using BaseClass = PDFCreateAnnotationTool;
+
+public:
+    explicit PDFInsertVerticalSpaceTool(PDFDrawWidgetProxy* proxy, PDFToolManager* toolManager, QAction* action, QObject* parent);
+    virtual ~PDFInsertVerticalSpaceTool() override;
+
+    virtual void drawPage(QPainter* painter, PDFInteger pageIndex,
+                          const PDFPrecompiledPage* compiledPage,
+                          PDFTextLayoutGetter& layoutGetter,
+                          const QTransform& pagePointToDevicePointMatrix,
+                          const PDFColorConvertor& convertor,
+                          QList<PDFRenderError>& errors) const override;
+
+    virtual void mousePressEvent(QWidget* widget, QMouseEvent* event) override;
+    virtual void mouseReleaseEvent(QWidget* widget, QMouseEvent* event) override;
+    virtual void mouseMoveEvent(QWidget* widget, QMouseEvent* event) override;
+
+    virtual void setActiveImpl(bool active) override;
+
+    /// Returns true, while the space is dragged
+    bool isMoving() const { return m_pageIndex != -1; }
+
+    /// Returns the offset of the moved annotations (points, positive = down on the screen)
+    PDFReal getOffset() const { return m_offset; }
+
+private:
+    void startMoving(PDFInteger pageIndex, const QPointF& pagePoint, bool isAbove);
+    void moveTo(const QPointF& pagePoint);
+    void finishMoving();
+    void cancelMoving();
+    void updatePreview();
+
+    /// Position of the point in the direction down on the screen
+    PDFReal getPosition(const QPointF& pagePoint) const { return QPointF::dotProduct(pagePoint, m_down); }
+
+    PDFToolManager* m_toolManager;
+    PDFInteger m_pageIndex = -1;
+    QPointF m_down;                                 ///< Direction down on the screen (page coordinates, unit vector along an axis)
+    QRectF m_pageBox;
+    PDFReal m_start = 0.0;                          ///< Position of the start of the drag
+    PDFReal m_offset = 0.0;
+    PDFReal m_minimalOffset = 0.0;
+    PDFReal m_maximalOffset = 0.0;
+    std::vector<PDFObjectReference> m_annotations;  ///< Moved annotations
+};
+
 /// Tool that creates 'stamp' annotations. Multiple types of stamps
 /// are available, user can select a type of stamp (text).
 class PDF4QTLIBWIDGETSSHARED_EXPORT PDFCreateStampTool : public PDFWidgetTool

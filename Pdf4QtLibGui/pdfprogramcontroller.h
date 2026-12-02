@@ -173,6 +173,7 @@ public:
         CreateHighlighter,
         Eraser,
         StrokeEraser,
+        InsertVerticalSpace,
         DeleteAnnotation,
         CreateStampApproved,
         CreateStampAsIs,

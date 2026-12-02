@@ -1930,6 +1930,257 @@ void PDFEraserTool::mouseReleaseEvent(QWidget* widget, QMouseEvent* event)
     }
 }
 
+PDFInsertVerticalSpaceTool::PDFInsertVerticalSpaceTool(PDFDrawWidgetProxy* proxy, PDFToolManager* toolManager, QAction* action, QObject* parent) :
+    BaseClass(proxy, action, parent),
+    m_toolManager(toolManager)
+{
+    setCursor(Qt::SplitVCursor);
+}
+
+PDFInsertVerticalSpaceTool::~PDFInsertVerticalSpaceTool()
+{
+    cancelMoving();
+}
+
+void PDFInsertVerticalSpaceTool::setActiveImpl(bool active)
+{
+    BaseClass::setActiveImpl(active);
+
+    if (!active)
+    {
+        cancelMoving();
+    }
+}
+
+void PDFInsertVerticalSpaceTool::startMoving(PDFInteger pageIndex, const QPointF& pagePoint, bool isAbove)
+{
+    cancelMoving();
+
+    const PDFDocument* document = getDocument();
+    const PDFPage* page = document ? document->getCatalog()->getPage(pageIndex) : nullptr;
+    if (!page || !document->getStorage().getSecurityHandler()->isAllowed(PDFSecurityHandler::Permission::ModifyInteractiveItems))
+    {
+        return;
+    }
+
+    // Direction down on the screen (the page can be rotated)
+    const PDFWidgetSnapshot snapshot = getProxy()->getSnapshot();
+    const auto it = std::find_if(snapshot.items.cbegin(), snapshot.items.cend(), [pageIndex](const auto& item) { return item.pageIndex == pageIndex; });
+    bool isInvertible = false;
+    const QTransform deviceToPage = it != snapshot.items.cend() ? it->pageToDeviceMatrix.inverted(&isInvertible) : QTransform();
+    if (!isInvertible)
+    {
+        return;
+    }
+    const QPointF down = deviceToPage.map(QPointF(0.0, 1.0)) - deviceToPage.map(QPointF(0.0, 0.0));
+    m_down = std::abs(down.y()) >= std::abs(down.x()) ? QPointF(0.0, down.y() > 0.0 ? 1.0 : -1.0) : QPointF(down.x() > 0.0 ? 1.0 : -1.0, 0.0);
+
+    // The annotations of the active layer are moved (the note layer, when no layer has
+    // been chosen), only when the layer is visible - the same as the eraser
+    const PDFOptionalContentProperties* properties = document->getCatalog()->getOptionalContentProperties();
+    PDFObjectReference layer = getProxy()->getActiveLayer();
+    if (!layer.isValid() && properties && properties->isValid())
+    {
+        layer = properties->findOptionalContentGroup(QString::fromLatin1(PDFOptionalContentProperties::NOTE_LAYER_NAME));
+    }
+
+    const PDFOptionalContentActivity* activity = getProxy()->getOptionalContentActivity();
+    if (!layer.isValid() || (activity && activity->getState(layer) == OCState::OFF))
+    {
+        return;
+    }
+
+    auto getRange = [this](const QRectF& rectangle)
+    {
+        const PDFReal first = getPosition(rectangle.topLeft());
+        const PDFReal second = getPosition(rectangle.bottomRight());
+        return std::make_pair(qMin(first, second), qMax(first, second));
+    };
+
+    m_pageIndex = pageIndex;
+    m_pageBox = page->getCropBox();
+    m_start = getPosition(pagePoint);
+
+    PDFReal minimum = std::numeric_limits<PDFReal>::infinity();
+    PDFReal maximum = -std::numeric_limits<PDFReal>::infinity();
+    for (const PDFObjectReference& reference : page->getAnnotations())
+    {
+        const PDFAnnotationPtr annotation = PDFAnnotation::parse(&document->getStorage(), reference);
+        if (!annotation || annotation->getOptionalContent() != layer || !PDFAnnotationManipulator::isTransformable(annotation->getType()))
+        {
+            continue;
+        }
+
+        const PDFAnnotation::Flags flags = annotation->getEffectiveFlags();
+        if (flags.testFlag(PDFAnnotation::Hidden) || flags.testFlag(PDFAnnotation::NoView) || flags.testFlag(PDFAnnotation::Locked) || flags.testFlag(PDFAnnotation::ReadOnly))
+        {
+            continue;
+        }
+
+        // Only the annotations wholly on the side of the start are moved
+        const auto [top, bottom] = getRange(annotation->getRectangle());
+        if (isAbove ? bottom <= m_start : top >= m_start)
+        {
+            m_annotations.push_back(reference);
+            minimum = qMin(minimum, top);
+            maximum = qMax(maximum, bottom);
+        }
+    }
+
+    // The move stops at the edge of the page (what is already outside does not go further)
+    if (!m_annotations.empty())
+    {
+        const auto [pageTop, pageBottom] = getRange(m_pageBox);
+        m_minimalOffset = qMin(0.0, pageTop - minimum);
+        m_maximalOffset = qMax(0.0, pageBottom - maximum);
+    }
+}
+
+void PDFInsertVerticalSpaceTool::moveTo(const QPointF& pagePoint)
+{
+    m_offset = qBound(m_minimalOffset, getPosition(pagePoint) - m_start, m_maximalOffset);
+    updatePreview();
+}
+
+void PDFInsertVerticalSpaceTool::updatePreview()
+{
+    if (PDFWidgetAnnotationManager* annotationManager = getProxy()->getAnnotationManager())
+    {
+        annotationManager->setPreviewMovedAnnotations(std::set<PDFObjectReference>(m_annotations.cbegin(), m_annotations.cend()), m_down * m_offset);
+    }
+
+    Q_EMIT getProxy()->repaintNeeded();
+}
+
+void PDFInsertVerticalSpaceTool::cancelMoving()
+{
+    const bool wasMoving = isMoving();
+    m_pageIndex = -1;
+    m_annotations.clear();
+    m_offset = 0.0;
+    m_minimalOffset = 0.0;
+    m_maximalOffset = 0.0;
+
+    if (wasMoving)
+    {
+        updatePreview();
+    }
+}
+
+void PDFInsertVerticalSpaceTool::finishMoving()
+{
+    const std::vector<PDFObjectReference> annotations = m_annotations;
+    const QPointF offset = m_down * m_offset;
+    cancelMoving();
+
+    if (annotations.empty() || qFuzzyIsNull(offset.manhattanLength()))
+    {
+        return;
+    }
+
+    PDFDocumentModifier modifier(getDocument());
+    const QTransform transform = QTransform::fromTranslate(offset.x(), offset.y());
+    for (const PDFObjectReference& annotation : annotations)
+    {
+        PDFAnnotationManipulator::transformAnnotation(modifier.getBuilder(), annotation, transform);
+    }
+    modifier.markAnnotationsChanged();
+
+    if (modifier.finalize())
+    {
+        Q_EMIT m_toolManager->documentModified(PDFModifiedDocument(modifier.getDocument(), nullptr, modifier.getFlags()));
+    }
+}
+
+void PDFInsertVerticalSpaceTool::drawPage(QPainter* painter,
+                                          PDFInteger pageIndex,
+                                          const PDFPrecompiledPage* compiledPage,
+                                          PDFTextLayoutGetter& layoutGetter,
+                                          const QTransform& pagePointToDevicePointMatrix,
+                                          const PDFColorConvertor& convertor,
+                                          QList<PDFRenderError>& errors) const
+{
+    BaseClass::drawPage(painter, pageIndex, compiledPage, layoutGetter, pagePointToDevicePointMatrix, convertor, errors);
+
+    if (pageIndex != m_pageIndex)
+    {
+        return;
+    }
+
+    // Band of the inserted (or removed) space over the width of the page, and the line
+    // where the drag has started
+    const bool isVertical = qFuzzyIsNull(m_down.x());
+    auto getLine = [&](PDFReal position)
+    {
+        return isVertical ? QLineF(m_pageBox.left(), position * m_down.y(), m_pageBox.right(), position * m_down.y())
+                          : QLineF(position * m_down.x(), m_pageBox.top(), position * m_down.x(), m_pageBox.bottom());
+    };
+    const QLineF startLine = pagePointToDevicePointMatrix.map(getLine(m_start));
+    const QLineF endLine = pagePointToDevicePointMatrix.map(getLine(m_start + m_offset));
+
+    painter->save();
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(QColor(0, 116, 255, 50));
+    painter->drawPolygon(QPolygonF({ startLine.p1(), startLine.p2(), endLine.p2(), endLine.p1() }));
+    painter->setPen(QPen(QColor(0, 116, 255), 1.0));
+    painter->drawLine(startLine);
+    painter->drawLine(endLine);
+    painter->restore();
+}
+
+void PDFInsertVerticalSpaceTool::mousePressEvent(QWidget* widget, QMouseEvent* event)
+{
+    Q_UNUSED(widget);
+    event->accept();
+
+    if (event->button() == Qt::LeftButton)
+    {
+        QPointF pagePoint;
+        const PDFInteger pageIndex = getProxy()->getPageUnderPoint(event->position(), &pagePoint);
+        if (pageIndex != -1)
+        {
+            startMoving(pageIndex, pagePoint, event->modifiers().testFlag(Qt::ControlModifier));
+        }
+    }
+    else if (event->button() == Qt::RightButton)
+    {
+        cancelMoving();
+    }
+
+    Q_EMIT getProxy()->repaintNeeded();
+}
+
+void PDFInsertVerticalSpaceTool::mouseMoveEvent(QWidget* widget, QMouseEvent* event)
+{
+    Q_UNUSED(widget);
+    event->accept();
+
+    if (isMoving() && event->buttons().testFlag(Qt::LeftButton))
+    {
+        QPointF pagePoint;
+        if (getProxy()->getPageUnderPoint(event->position(), &pagePoint) == m_pageIndex)
+        {
+            moveTo(pagePoint);
+        }
+    }
+}
+
+void PDFInsertVerticalSpaceTool::mouseReleaseEvent(QWidget* widget, QMouseEvent* event)
+{
+    Q_UNUSED(widget);
+    event->accept();
+
+    if (event->button() == Qt::LeftButton && isMoving())
+    {
+        QPointF pagePoint;
+        if (getProxy()->getPageUnderPoint(event->position(), &pagePoint) == m_pageIndex)
+        {
+            moveTo(pagePoint);
+        }
+        finishMoving();
+    }
+}
+
 PDFCreateStampTool::PDFCreateStampTool(PDFDrawWidgetProxy* proxy, PDFToolManager* toolManager, QActionGroup* actionGroup, QObject* parent) :
     BaseClass(proxy, parent),
     m_pageIndex(-1),

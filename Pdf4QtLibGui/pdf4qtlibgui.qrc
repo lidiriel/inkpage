@@ -72,6 +72,7 @@
         <file>resources/annot-highlighter.svg</file>
         <file>resources/annot-eraser.svg</file>
         <file>resources/annot-stroke-eraser.svg</file>
+        <file>resources/vertical-space.svg</file>
         <file>resources/sidebar-layers.svg</file>
         <file>resources/layer-add.svg</file>
         <file>resources/layer-remove.svg</file>

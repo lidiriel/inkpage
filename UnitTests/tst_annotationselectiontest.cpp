@@ -141,6 +141,8 @@ private slots:
     void highlighterCreatesTranslucentInk();
     void inkIsDrawnAsSmoothCurve();
     void filledFreehandCurve();
+    void insertVerticalSpace();
+    void insertVerticalSpaceOnRotatedPage();
     void eraserCutsStrokesOfTheNoteLayer();
     void strokeEraserRemovesWholeStrokes();
     void eraserIgnoresHiddenNoteLayer();
@@ -3373,6 +3375,169 @@ void AnnotationSelectionTest::filledFreehandCurve()
     highlighter.setFillColor(Qt::yellow);
     QVERIFY(!highlighter.isFilled());
     highlighter.setFillColor(QColor());
+}
+
+/// Drags the vertical space tool from a page point to another one
+static void dragVerticalSpace(SelectionFixture& fixture, PDFInsertVerticalSpaceTool& tool, QPointF start, QPointF end, Qt::KeyboardModifiers modifiers = Qt::NoModifier, bool release = true)
+{
+    auto event = [&](QEvent::Type type, QPointF pagePoint, Qt::MouseButton button, Qt::MouseButtons buttons)
+    {
+        const QPointF position = fixture.pageToDevice().map(pagePoint);
+        return QMouseEvent(type, position, fixture.widget.mapToGlobal(position), button, buttons, modifiers);
+    };
+    QMouseEvent press = event(QEvent::MouseButtonPress, start, Qt::LeftButton, Qt::LeftButton);
+    tool.mousePressEvent(&fixture.widget, &press);
+    QMouseEvent move = event(QEvent::MouseMove, end, Qt::NoButton, Qt::LeftButton);
+    tool.mouseMoveEvent(&fixture.widget, &move);
+    if (release)
+    {
+        QMouseEvent releaseEvent = event(QEvent::MouseButtonRelease, end, Qt::LeftButton, Qt::NoButton);
+        tool.mouseReleaseEvent(&fixture.widget, &releaseEvent);
+    }
+}
+
+void AnnotationSelectionTest::insertVerticalSpace()
+{
+    // Page coordinates: the y axis goes up, so down on the screen decreases y
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    auto square = [&](const QRectF& rectangle) { return builder.createAnnotationSquare(page, rectangle, 1.0, QColor(), Qt::red, "Title", QString(), QString()); };
+    const PDFObjectReference top = square(QRectF(20, 240, 40, 40));
+    const PDFObjectReference crossing = square(QRectF(80, 180, 40, 40));
+    const PDFObjectReference below = square(QRectF(20, 120, 40, 40));
+    const PDFObjectReference lowest = square(QRectF(80, 60, 40, 40));
+    const PDFObjectReference otherLayer = square(QRectF(140, 60, 40, 40));
+    const PDFObjectReference locked = square(QRectF(200, 60, 40, 40));
+    for (const PDFObjectReference& annotation : { top, crossing, below, lowest, locked })
+    {
+        builder.setAnnotationNoteLayer(annotation);
+    }
+    {
+        PDFObjectFactory factory;
+        factory.beginDictionary();
+        factory.beginDictionaryItem("F");
+        factory << PDFInteger(4 | 128);
+        factory.endDictionaryItem();
+        factory.endDictionary();
+        builder.mergeTo(locked, factory.takeObject());
+    }
+    SelectionFixture fixture(builder.build());
+
+    QAction action;
+    action.setCheckable(true);
+    PDFInsertVerticalSpaceTool tool(fixture.widget.getDrawWidgetProxy(), &fixture.tools, &action, nullptr);
+    connectTool(fixture, &tool);
+
+    auto rectangle = [&fixture](PDFObjectReference annotation) { return PDFAnnotation::parse(&fixture.document->getStorage(), annotation)->getRectangle(); };
+    auto offset = [&](PDFObjectReference annotation, PDFReal bottom) { return rectangle(annotation).top() - bottom; };
+    auto isNear = [](PDFReal value, PDFReal expected) { return std::abs(value - expected) < 0.01; };
+
+    // Drag down by 30 points: only the annotations wholly below the start are moved
+    dragVerticalSpace(fixture, tool, QPointF(250, 200), QPointF(250, 170));
+    QCOMPARE(fixture.modificationCount, 1);
+    QVERIFY(isNear(offset(below, 120), -30));
+    QVERIFY(isNear(offset(lowest, 60), -30));
+    QVERIFY(isNear(rectangle(below).height(), 40));
+    QVERIFY(isNear(offset(top, 240), 0));
+    QVERIFY(isNear(offset(crossing, 180), 0));
+    QVERIFY(isNear(offset(otherLayer, 60), 0));
+    QVERIFY(isNear(offset(locked, 60), 0));
+    QVERIFY(tool.isActive());
+
+    // The move stops when the lowest annotation is at the edge of the page
+    dragVerticalSpace(fixture, tool, QPointF(250, 200), QPointF(250, 20));
+    QVERIFY(isNear(offset(lowest, 60), -60));
+    QVERIFY(isNear(offset(below, 120), -60));
+
+    // Nothing is modified at the edge
+    const int modificationCount = fixture.modificationCount;
+    dragVerticalSpace(fixture, tool, QPointF(250, 200), QPointF(250, 20));
+    QCOMPARE(fixture.modificationCount, modificationCount);
+
+    // Drag up: the space is removed
+    dragVerticalSpace(fixture, tool, QPointF(250, 130), QPointF(250, 150));
+    QVERIFY(isNear(offset(lowest, 60), -40));
+    QVERIFY(isNear(offset(below, 120), -40));
+
+    // Ctrl: the annotations above are moved, the move stops at the top edge
+    dragVerticalSpace(fixture, tool, QPointF(250, 230), QPointF(250, 280), Qt::ControlModifier);
+    QVERIFY(isNear(offset(top, 240), 20));
+    QVERIFY(isNear(offset(crossing, 180), 0));
+    QVERIFY(isNear(offset(below, 120), -40));
+
+    // The preview draws the annotations moved, the cancelled drag changes nothing
+    const int beforeCancel = fixture.modificationCount;
+    dragVerticalSpace(fixture, tool, QPointF(250, 170), QPointF(250, 160), Qt::NoModifier, false);
+    QVERIFY(tool.isMoving());
+    QVERIFY(isNear(tool.getOffset(), 10));
+    QCOMPARE(fixture.annotations.getPreviewMovedAnnotations(), (std::set<PDFObjectReference>{ below, lowest }));
+    QVERIFY(isNear(fixture.annotations.getPreviewOffset().y(), -10));
+    QVERIFY(isNear(fixture.annotations.getPreviewOffset().x(), 0));
+    QImage image(300, 300, QImage::Format_RGB32);
+    const QTransform imageMatrix = PDFRenderer::createPagePointToDevicePointMatrix(fixture.document->getCatalog()->getPage(0), QRectF(0, 0, 300, 300));
+    auto renderLowestEdge = [&](PDFReal y)
+    {
+        PDFCMSManager cms(nullptr);
+        PDFFontCache fontCache(32, 32);
+        PDFOptionalContentActivity activity(fixture.document.data(), OCUsage::View, nullptr);
+        const PDFModifiedDocument modified(fixture.document, &activity);
+        fontCache.setDocument(modified);
+        PDFAnnotationManager renderer(&fontCache, nullptr, &cms, &activity, PDFMeshQualitySettings(), PDFRenderer::getDefaultFeatures(), PDFAnnotationManager::Target::View, nullptr);
+        renderer.setDocument(modified);
+        renderer.setPreviewMovedAnnotations(fixture.annotations.getPreviewMovedAnnotations(), fixture.annotations.getPreviewOffset());
+
+        image.fill(Qt::white);
+        QPainter painter(&image);
+        PDFTextLayoutGetter getter(nullptr, 0);
+        QList<PDFRenderError> errors;
+        renderer.drawPage(&painter, 0, nullptr, getter, imageMatrix, PDFColorConvertor(), errors);
+        painter.end();
+        bool isDrawn = false;
+        for (int dy = -1; dy <= 1; ++dy)
+        {
+            isDrawn = isDrawn || image.pixelColor(imageMatrix.map(QPointF(100, y)).toPoint() + QPoint(0, dy)) != QColor(Qt::white);
+        }
+        return isDrawn;
+    };
+    const PDFReal edge = rectangle(lowest).bottom();
+    QVERIFY(renderLowestEdge(edge - 10));
+    QVERIFY(!renderLowestEdge(edge));
+    tool.setActive(false);
+    QVERIFY(!tool.isMoving());
+    QVERIFY(fixture.annotations.getPreviewMovedAnnotations().empty());
+    QVERIFY(renderLowestEdge(edge));
+    QVERIFY(!renderLowestEdge(edge - 10));
+    QCOMPARE(fixture.modificationCount, beforeCancel);
+}
+
+void AnnotationSelectionTest::insertVerticalSpaceOnRotatedPage()
+{
+    // The page is rotated by 90 degrees clockwise: down on the screen is +x of the page
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    builder.setPageRotation(page, PageRotation::Rotate90);
+    const PDFObjectReference left = builder.createAnnotationSquare(page, QRectF(20, 100, 40, 40), 1.0, QColor(), Qt::red, "Title", QString(), QString());
+    const PDFObjectReference right = builder.createAnnotationSquare(page, QRectF(200, 100, 40, 40), 1.0, QColor(), Qt::red, "Title", QString(), QString());
+    builder.setAnnotationNoteLayer(left);
+    builder.setAnnotationNoteLayer(right);
+    SelectionFixture fixture(builder.build());
+
+    // The direction is taken from the screen, so the test does not assume it
+    const QPointF first = fixture.pageToDevice().map(QPointF(100, 150));
+    const QPointF second = fixture.pageToDevice().map(QPointF(130, 150));
+    QVERIFY(std::abs(first.x() - second.x()) < 1e-6);
+    QVERIFY(second.y() > first.y());
+
+    QAction action;
+    action.setCheckable(true);
+    PDFInsertVerticalSpaceTool tool(fixture.widget.getDrawWidgetProxy(), &fixture.tools, &action, nullptr);
+    connectTool(fixture, &tool);
+    dragVerticalSpace(fixture, tool, QPointF(100, 150), QPointF(130, 150));
+    auto x = [&fixture](PDFObjectReference annotation) { return PDFAnnotation::parse(&fixture.document->getStorage(), annotation)->getRectangle().left(); };
+    QVERIFY(std::abs(x(right) - 230) < 0.01);
+    QVERIFY(std::abs(x(left) - 20) < 0.01);
+    dragVerticalSpace(fixture, tool, QPointF(100, 150), QPointF(290, 150));
+    QVERIFY(std::abs(x(right) - 260) < 0.01);
 }
 
 void AnnotationSelectionTest::eraserCutsStrokesOfTheNoteLayer()

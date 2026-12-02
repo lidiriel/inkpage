@@ -1544,6 +1544,19 @@ public:
     /// \param annotations Annotations, which are not drawn
     void setPreviewHiddenAnnotations(std::set<PDFObjectReference> annotations) { m_previewHiddenAnnotations = std::move(annotations); }
 
+    /// inkpage: sets the annotations drawn moved (for example, while a tool moves them),
+    /// the document is not changed
+    /// \param annotations Moved annotations (empty = no preview)
+    /// \param offset Offset in the page coordinates
+    void setPreviewMovedAnnotations(std::set<PDFObjectReference> annotations, QPointF offset)
+    {
+        m_previewMovedAnnotations = std::move(annotations);
+        m_previewOffset = offset;
+    }
+
+    const std::set<PDFObjectReference>& getPreviewMovedAnnotations() const { return m_previewMovedAnnotations; }
+    QPointF getPreviewOffset() const { return m_previewOffset; }
+
     const PDFOptionalContentActivity* getOptionalActivity() const;
     void setOptionalActivity(const PDFOptionalContentActivity* optionalActivity);
 
@@ -1716,6 +1729,8 @@ protected:
     mutable std::map<PDFInteger, PageAnnotations> m_pageAnnotations;
     Target m_target = Target::View;
     std::set<PDFObjectReference> m_previewHiddenAnnotations;
+    std::set<PDFObjectReference> m_previewMovedAnnotations;
+    QPointF m_previewOffset;
 };
 
 }   // namespace pdf

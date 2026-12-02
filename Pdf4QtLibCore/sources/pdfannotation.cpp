@@ -1516,7 +1516,14 @@ void PDFAnnotationManager::drawPage(QPainter* painter,
                 continue;
             }
 
-            drawAnnotation(annotation, pagePointToDevicePointMatrix, page, cms.data(), isAnnotationDrawnByEditor(annotation), errors, painter);
+            // inkpage: preview of the moved annotations
+            QTransform annotationMatrix = pagePointToDevicePointMatrix;
+            if (m_previewMovedAnnotations.count(annotation.annotation->getSelfReference()))
+            {
+                annotationMatrix = QTransform::fromTranslate(m_previewOffset.x(), m_previewOffset.y()) * pagePointToDevicePointMatrix;
+            }
+
+            drawAnnotation(annotation, annotationMatrix, page, cms.data(), isAnnotationDrawnByEditor(annotation), errors, painter);
         }
 
         m_fontCache->setCacheShrinkEnabled(&fontCacheLock, true);

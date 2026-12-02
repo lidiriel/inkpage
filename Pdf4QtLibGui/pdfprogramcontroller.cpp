@@ -1245,6 +1245,11 @@ void PDFProgramController::initializeToolManager()
         pdf::PDFEraserTool* strokeEraserTool = new pdf::PDFEraserTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, action, this, pdf::PDFEraserTool::Mode::WholeStroke);
         m_toolManager->addTool(strokeEraserTool);
     }
+    if (QAction* action = m_actionManager->getAction(PDFActionManager::InsertVerticalSpace))
+    {
+        pdf::PDFInsertVerticalSpaceTool* verticalSpaceTool = new pdf::PDFInsertVerticalSpaceTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, action, this);
+        m_toolManager->addTool(verticalSpaceTool);
+    }
     if (QActionGroup* stampGroup = m_actionManager->getActionGroup(PDFActionManager::CreateStampGroup))
     {
         pdf::PDFCreateStampTool* createStampTool = new pdf::PDFCreateStampTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, stampGroup, this);

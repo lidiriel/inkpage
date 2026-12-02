@@ -231,6 +231,7 @@
     <addaction name="actionCreateHighlighter"/>
     <addaction name="actionEraser"/>
     <addaction name="actionStrokeEraser"/>
+    <addaction name="actionInsertVerticalSpace"/>
     <addaction name="menuStamp"/>
     <addaction name="menuTextHighlight"/>
     <addaction name="separator"/>
@@ -1067,6 +1068,21 @@
    </property>
    <property name="toolTip">
     <string>Stroke Eraser - erase the whole strokes of the note layer touched by the eraser</string>
+   </property>
+  </action>
+  <action name="actionInsertVerticalSpace">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="pdf4qtlibgui.qrc">
+     <normaloff>:/resources/vertical-space.svg</normaloff>:/resources/vertical-space.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Insert &amp;Vertical Space</string>
+   </property>
+   <property name="toolTip">
+    <string>Insert Vertical Space - drag to move the elements of the note layer below the mouse down or up (Ctrl: the elements above)</string>
    </property>
   </action>
   <action name="actionDeleteAnnotation">
