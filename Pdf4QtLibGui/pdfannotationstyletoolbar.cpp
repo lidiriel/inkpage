@@ -127,6 +127,7 @@ void PDFAnnotationStyleToolBar::setAnnotationManager(pdf::PDFWidgetAnnotationMan
     if (m_annotationManager)
     {
         connect(m_annotationManager, &pdf::PDFWidgetAnnotationManager::selectionChanged, this, &PDFAnnotationStyleToolBar::updateActions);
+        connect(m_annotationManager, &pdf::PDFWidgetAnnotationManager::selectedAnnotationsModified, this, &PDFAnnotationStyleToolBar::updateActions);
     }
 
     updateActions();
@@ -188,6 +189,13 @@ void PDFAnnotationStyleToolBar::applyFill(bool enabled)
         style.fillColor = enabled ? getFillColor(style.strokeColor) : QColor();
         manager->setStyle(style);
     }
+    else if (hasSelection())
+    {
+        m_annotationManager->setSelectedAnnotationsFillColor([enabled](const QColor& strokeColor)
+        {
+            return enabled ? getFillColor(strokeColor.isValid() ? strokeColor : QColor(Qt::black)) : QColor();
+        });
+    }
 
     updateActions();
 }
@@ -195,6 +203,13 @@ void PDFAnnotationStyleToolBar::applyFill(bool enabled)
 void PDFAnnotationStyleToolBar::applyFillColor(const QColor& color)
 {
     pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
+    if (color.isValid() && !manager && hasSelection() && m_annotationManager->canFillSelectedAnnotations())
+    {
+        m_annotationManager->setSelectedAnnotationsFillColor([color](const QColor&) { return color; });
+        updateActions();
+        return;
+    }
+
     if (!color.isValid() || !manager || !manager->getItems().testFlag(pdf::PDFAnnotationStyleManager::FillColor))
     {
         applyColor(color);
@@ -309,7 +324,7 @@ void PDFAnnotationStyleToolBar::updateActions()
     const bool isSelection = !manager && hasSelection();
 
     const bool canSetColor = isSelection || items.testFlag(pdf::PDFAnnotationStyleManager::StrokeColor);
-    const bool canSetFill = items.testFlag(pdf::PDFAnnotationStyleManager::FillColor);
+    const bool canSetFill = items.testFlag(pdf::PDFAnnotationStyleManager::FillColor) || (isSelection && m_annotationManager->canFillSelectedAnnotations());
     const bool canSetWidth = isSelection || items.testFlag(pdf::PDFAnnotationStyleManager::PenWidth);
 
     // The actions display the style of the active tool; the selected annotations
@@ -337,9 +352,10 @@ void PDFAnnotationStyleToolBar::updateActions()
     m_otherColorAction->setChecked(isOtherColor);
     m_otherColorAction->setIcon(canSetColor && m_otherColor.isValid() ? createOtherColorIcon(m_otherColor) : QIcon(":/resources/cms.svg"));
 
+    const QColor fillColor = !canSetFill ? QColor() : (manager ? style.fillColor : m_annotationManager->getSelectedAnnotationsFillColor());
     m_fillAction->setEnabled(canSetFill);
-    m_fillAction->setChecked(canSetFill && style.fillColor.isValid());
-    m_fillAction->setIcon(canSetFill && style.fillColor.isValid() ? createColorBarIcon(":/resources/style-fill.svg", style.fillColor) : QIcon(":/resources/style-fill.svg"));
+    m_fillAction->setChecked(fillColor.isValid());
+    m_fillAction->setIcon(fillColor.isValid() ? createColorBarIcon(":/resources/style-fill.svg", fillColor) : QIcon(":/resources/style-fill.svg"));
 
     // The widths of the active tool can be a multiple of the predefined widths (highlighter)
     const std::array<QString, PEN_WIDTHS.size()> widthNames = { tr("Fine"), tr("Medium"), tr("Thick") };
@@ -366,9 +382,10 @@ void PDFAnnotationStyleToolBar::onOtherColorTriggered()
     const bool isFillColor = isFillColorModifier(QGuiApplication::keyboardModifiers());
     const pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
     QColor initialColor = manager ? manager->getStyle().strokeColor : QColor(Qt::red);
-    if (isFillColor && manager && manager->getStyle().fillColor.isValid())
+    const QColor fillColor = manager ? manager->getStyle().fillColor : (hasSelection() ? m_annotationManager->getSelectedAnnotationsFillColor() : QColor());
+    if (isFillColor && fillColor.isValid())
     {
-        initialColor = manager->getStyle().fillColor;
+        initialColor = fillColor;
     }
 
     QColorDialog dialog(initialColor, this);

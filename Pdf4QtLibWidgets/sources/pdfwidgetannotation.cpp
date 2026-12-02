@@ -224,6 +224,7 @@ void PDFWidgetAnnotationManager::setDocument(const PDFModifiedDocument& document
         else
         {
             updateSelectionAfterDocumentChange();
+            Q_EMIT selectedAnnotationsModified();
         }
     }
 }
@@ -609,6 +610,106 @@ void PDFWidgetAnnotationManager::setSelectedAnnotationsColor(const QColor& color
         factory.endDictionary();
         builder->mergeTo(annotation, factory.takeObject());
         builder->updateAnnotationAppearanceStreams(annotation);
+        return true;
+    });
+}
+
+bool PDFWidgetAnnotationManager::isFillSupported(const PDFAnnotation* annotation)
+{
+    if (!annotation)
+    {
+        return false;
+    }
+
+    switch (annotation->getType())
+    {
+        case AnnotationType::Square:
+        case AnnotationType::Circle:
+        case AnnotationType::Polygon:
+            return true;
+
+        case AnnotationType::Ink:
+            // The highlighter is never filled
+            return annotation->getBlendMode() != BlendMode::Multiply;
+
+        default:
+            return false;
+    }
+}
+
+bool PDFWidgetAnnotationManager::canFillSelectedAnnotations() const
+{
+    return m_document && std::any_of(m_selection.cbegin(), m_selection.cend(), [this](const SelectedAnnotation& item)
+    {
+        const PageAnnotation* pageAnnotation = findPageAnnotation(item.pageIndex, item.annotation);
+        return pageAnnotation && canModifyAnnotation(*pageAnnotation) && isFillSupported(pageAnnotation->annotation.data());
+    });
+}
+
+QColor PDFWidgetAnnotationManager::getSelectedAnnotationsFillColor() const
+{
+    QColor result;
+    if (!m_document)
+    {
+        return result;
+    }
+
+    PDFDocumentDataLoaderDecorator loader(m_document);
+    for (const SelectedAnnotation& item : m_selection)
+    {
+        const PageAnnotation* pageAnnotation = findPageAnnotation(item.pageIndex, item.annotation);
+        if (!pageAnnotation || !canModifyAnnotation(*pageAnnotation) || !isFillSupported(pageAnnotation->annotation.data()))
+        {
+            continue;
+        }
+
+        const PDFDictionary* dictionary = m_document->getDictionaryFromObject(m_document->getObjectByReference(item.annotation));
+        const std::vector<PDFReal> interiorColor = dictionary ? loader.readNumberArrayFromDictionary(dictionary, "IC") : std::vector<PDFReal>();
+        if (interiorColor.empty())
+        {
+            return QColor();
+        }
+
+        if (!result.isValid())
+        {
+            result = PDFAnnotation::getDrawColorFromAnnotationColor(interiorColor, 1.0);
+        }
+    }
+
+    return result;
+}
+
+void PDFWidgetAnnotationManager::setSelectedAnnotationsFillColor(const std::function<QColor(const QColor&)>& getFillColor)
+{
+    modifySelectedAnnotations([&getFillColor](PDFDocumentBuilder* builder, const PageAnnotation& pageAnnotation)
+    {
+        const PDFAnnotation* annotation = pageAnnotation.annotation.data();
+        if (!isFillSupported(annotation))
+        {
+            return false;
+        }
+
+        const PDFObjectReference reference = annotation->getSelfReference();
+        const PDFObjectStorage* storage = builder->getStorage();
+        const PDFDictionary* dictionary = storage->getDictionaryFromObject(storage->getObjectByReference(reference));
+        const QColor color = getFillColor(PDFAnnotation::getDrawColorFromAnnotationColor(annotation->getColor(), 1.0));
+        if (color.isValid())
+        {
+            builder->setAnnotationInteriorColor(reference, color);
+        }
+        else
+        {
+            if (!dictionary || !dictionary->hasKey("IC"))
+            {
+                return false;
+            }
+
+            PDFDictionaryBuilder modifiedDictionary(*dictionary);
+            modifiedDictionary.removeEntry("IC");
+            builder->setObject(reference, PDFObject::createDictionary(std::move(modifiedDictionary)));
+        }
+
+        builder->updateAnnotationAppearanceStreams(reference);
         return true;
     });
 }

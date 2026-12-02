@@ -36,6 +36,7 @@
 #include "pdfundoredomanager.h"
 #include "pdfbookmarkmanager.h"
 #include "pdfviewersettings.h"
+#include "pdfannotationstyletoolbar.h"
 
 #include <QtTest>
 #include <QAction>
@@ -45,6 +46,7 @@
 #include <QListView>
 #include <QMenu>
 #include <QTimer>
+#include <QToolButton>
 
 #include <array>
 #include <vector>
@@ -77,6 +79,7 @@ private slots:
     void sidebarSelectionIsSynchronized();
     void editedDocumentIsSavedAndReopened();
     void bookmarkIsDeletedByMenuAndKey();
+    void fillOfSelectedAnnotations();
 
 private:
     QTemporaryDir m_settingsDirectory;
@@ -557,6 +560,92 @@ void AnnotationIntegrationTest::editedDocumentIsSavedAndReopened()
     const PDFAnnotationPtr reopenedPolygon = PDFAnnotation::parse(&reopened.getStorage(), newAnnotations.front());
     QVERIFY(QLineF(reopenedPolygon->getRectangle().normalized().topLeft(), QPointF(40, 40)).length() < 0.01);
     QVERIFY(QLineF(reopenedPolygon->getRectangle().normalized().bottomRight(), QPointF(190, 180)).length() < 0.01);
+}
+
+void AnnotationIntegrationTest::fillOfSelectedAnnotations()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    const PDFObjectReference square = builder.createAnnotationSquare(page, QRectF(20, 20, 40, 40), 1.0, QColor(), Qt::red, "Title", QString(), QString());
+    const PDFObjectReference circle = builder.createAnnotationCircle(page, QRectF(80, 20, 40, 40), 1.0, QColor(), Qt::blue, "Title", QString(), QString());
+    const QPolygonF triangle({ QPointF(20, 100), QPointF(60, 100), QPointF(40, 140) });
+    const PDFObjectReference polygon = builder.createAnnotationPolygon(page, triangle, 1.0, QColor(), Qt::red, "Title", QString(), QString());
+    const PDFObjectReference ink = builder.createAnnotationInk(page, triangle.translated(60, 0), 1.0, Qt::blue, "Title", QString(), QString());
+    const PDFObjectReference highlighter = builder.createAnnotationInk(page, triangle.translated(120, 0), 5.0, Qt::yellow, "Title", QString(), QString());
+    builder.setAnnotationBlendMode(highlighter, BlendMode::Multiply);
+    const PDFObjectReference line = builder.createAnnotationLine(page, QRectF(20, 200, 60, 1), QPointF(20, 200), QPointF(80, 200), 1.0, QColor(), Qt::red, "Title", QString(), QString(), AnnotationLineEnding::None, AnnotationLineEnding::None);
+    IntegrationFixture fixture(builder.build());
+
+    pdfviewer::PDFAnnotationStyleToolBar toolBar(nullptr);
+    toolBar.setAnnotationManager(&fixture.annotations);
+    toolBar.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&toolBar));
+    QAction* fill = toolBar.findChild<QAction*>("actionStyleFill");
+    QAction* yellow = toolBar.findChild<QAction*>("actionStyleColor9");
+    QVERIFY(fill && yellow);
+
+    auto numbers = [&fixture](PDFObjectReference annotation, const char* key)
+    {
+        PDFDocumentDataLoaderDecorator loader(fixture.document.data());
+        return loader.readNumberArrayFromDictionary(fixture.document->getDictionaryFromObject(fixture.document->getObjectByReference(annotation)), key);
+    };
+    auto isColor = [](const std::vector<PDFReal>& numbers, QColor color)
+    {
+        return numbers.size() == 3 && qAbs(numbers[0] - color.redF()) < 0.01 && qAbs(numbers[1] - color.greenF()) < 0.01 && qAbs(numbers[2] - color.blueF()) < 0.01;
+    };
+
+    // Nothing selected, or nothing to fill
+    QVERIFY(!fill->isEnabled());
+    fixture.annotations.setSelectedAnnotations({ line, highlighter });
+    QVERIFY(!fill->isEnabled());
+
+    // Ctrl + click: the shapes are filled, the other annotations and the strokes are kept
+    const std::vector<PDFObjectReference> shapes = { square, circle, polygon, ink };
+    fixture.annotations.setSelectedAnnotations({ square, circle, polygon, ink, highlighter, line });
+    QVERIFY(fill->isEnabled());
+    QVERIFY(!fill->isChecked());
+    QToolButton* yellowButton = qobject_cast<QToolButton*>(toolBar.widgetForAction(yellow));
+    QTest::mouseClick(yellowButton, Qt::LeftButton, Qt::ControlModifier);
+    for (const PDFObjectReference& shape : shapes)
+    {
+        QVERIFY(isColor(numbers(shape, "IC"), QColor(255, 255, 0)));
+    }
+    QVERIFY(isColor(numbers(square, "C"), Qt::red));
+    QVERIFY(isColor(numbers(circle, "C"), Qt::blue));
+    QVERIFY(numbers(highlighter, "IC").empty());
+    QVERIFY(numbers(line, "IC").empty() || !isColor(numbers(line, "IC"), QColor(255, 255, 0)));
+    QVERIFY(fill->isChecked());
+
+    // One undo step, the button follows
+    fixture.undoRedo.doUndo();
+    QVERIFY(numbers(square, "IC").empty());
+    QVERIFY(numbers(ink, "IC").empty());
+    QVERIFY(!fill->isChecked());
+    QVERIFY(fill->isEnabled());
+
+    // Fill button: the tint of the stroke of each annotation, then no fill
+    fill->trigger();
+    QVERIFY(isColor(numbers(square, "IC"), pdfviewer::PDFAnnotationStyleToolBar::getFillColor(Qt::red)));
+    QVERIFY(isColor(numbers(circle, "IC"), pdfviewer::PDFAnnotationStyleToolBar::getFillColor(Qt::blue)));
+    QVERIFY(fill->isChecked());
+    fill->trigger();
+    for (const PDFObjectReference& shape : shapes)
+    {
+        QVERIFY(numbers(shape, "IC").empty());
+    }
+    QVERIFY(!fill->isChecked());
+
+    // Partly filled: not checked
+    fixture.annotations.setSelectedAnnotations({ square });
+    fill->trigger();
+    QVERIFY(fill->isChecked());
+    fixture.annotations.setSelectedAnnotations({ square, circle });
+    QVERIFY(!fill->isChecked());
+
+    // Nothing to fill: Ctrl + click changes the color of the line
+    fixture.annotations.setSelectedAnnotations({ line });
+    QTest::mouseClick(yellowButton, Qt::LeftButton, Qt::ControlModifier);
+    QVERIFY(isColor(numbers(line, "C"), QColor(255, 255, 0)));
 }
 
 QTEST_MAIN(AnnotationIntegrationTest)

@@ -428,6 +428,23 @@ public:
     /// Sets the color of the selected annotations
     void setSelectedAnnotationsColor(const QColor& color);
 
+    /// inkpage: returns true, if the annotation can be filled (rectangle, ellipse, polygon
+    /// and freehand curve; not the stroke of the highlighter)
+    static bool isFillSupported(const PDFAnnotation* annotation);
+
+    /// Returns true, if some selected annotation can be filled
+    bool canFillSelectedAnnotations() const;
+
+    /// Returns the fill color of the first selected annotation, which can be filled, or an
+    /// invalid color, if some of them is not filled
+    QColor getSelectedAnnotationsFillColor() const;
+
+    /// Sets the fill color of the selected annotations, which can be filled (one
+    /// modification of the document)
+    /// \param getFillColor Returns the fill color for the stroke color of the annotation
+    ///        (an invalid color removes the fill)
+    void setSelectedAnnotationsFillColor(const std::function<QColor(const QColor&)>& getFillColor);
+
     /// Returns the font of the first selected inline text (free text annotation)
     /// \param fontFamily Font family (output)
     /// \param fontSize Font size (output)
@@ -478,6 +495,9 @@ signals:
     void actionTriggered(const PDFAction* action);
     void documentModified(PDFModifiedDocument document);
     void selectionChanged();
+
+    /// inkpage: the selection is kept, but the document was modified (undo, change of the color...)
+    void selectedAnnotationsModified();
 
 private:
     /// Selected annotation

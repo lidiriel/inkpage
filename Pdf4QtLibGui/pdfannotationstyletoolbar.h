@@ -73,11 +73,11 @@ public:
     /// Applies the colour to the style of the active tool, or to the selected annotations
     void applyColor(const QColor& color);
 
-    /// Turns the fill of the style of the active tool on or off
+    /// Turns the fill of the style of the active tool, or of the selected annotations, on or off
     void applyFill(bool enabled);
 
-    /// Sets the fill colour of the active tool (Ctrl or Shift + click on a colour); a
-    /// tool without fill gets the colour as its stroke colour
+    /// Sets the fill colour of the active tool, or of the selected annotations (Ctrl or
+    /// Shift + click on a colour); without fill, the colour becomes the stroke colour
     void applyFillColor(const QColor& color);
 
     /// Returns true, if the modifier of the fill colour (Ctrl or Shift) is pressed
