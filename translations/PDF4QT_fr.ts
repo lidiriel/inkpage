@@ -634,893 +634,898 @@
         <translation>&amp;Outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="134"/>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="822"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="133"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="819"/>
         <source>&amp;Help</source>
         <translation>&amp;Aide</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="141"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="142"/>
         <source>&amp;Developer</source>
         <translation>&amp;Développeur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="148"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="149"/>
         <source>&amp;Edit</source>
         <translation>&amp;Modifier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="182"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="183"/>
         <source>&amp;Insert</source>
         <translation>&amp;Insérer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="186"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="187"/>
         <source>Sticky &amp;Note</source>
         <translation>Pense-&amp;bête</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="194"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="195"/>
         <source>&amp;Stamp</source>
         <translation>&amp;Tampon</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="199"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="200"/>
         <source>Text Hi&amp;ghlight</source>
         <translation>Texte &amp;en surbrillance</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="208"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="209"/>
         <source>Hyperlink to this PDF</source>
         <translation>Lien hypertexte vers ce PDF</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="269"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="270"/>
         <source>&amp;Open...</source>
         <translation>&amp;Ouvrir...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="278"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="279"/>
         <source>&amp;Close</source>
         <translation>&amp;Fermer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="287"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="288"/>
         <source>&amp;Quit</source>
         <translation>&amp;Quitter</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="295"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="296"/>
         <source>&amp;Single Page</source>
         <translation>&amp;Page unique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="298"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="299"/>
         <source>Single Page</source>
         <translation>Page unique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="301"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="302"/>
         <source>Ctrl+1</source>
         <translation>Ctrl+1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="309"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="310"/>
         <source>&amp;Continuous</source>
         <translation>&amp;Continu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="312"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="313"/>
         <source>Continuous</source>
         <translation>Continuous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="315"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="316"/>
         <source>Ctrl+2</source>
         <translation>Ctrl+2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="323"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="324"/>
         <source>Two &amp;Pages</source>
         <translation>Deux&#xa0;&amp;pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="326"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="327"/>
         <source>Two Pages</source>
         <translation>Deux&#xa0;pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="329"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="330"/>
         <source>Ctrl+3</source>
         <translation>Ctrl+3</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="337"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="338"/>
         <source>&amp;Two columns</source>
         <translation>&amp;Deux&#xa0;colonnes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="340"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="341"/>
         <source>Two columns</source>
         <translation>Deux&#xa0;colonnes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="343"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="344"/>
         <source>Ctrl+4</source>
         <translation>Ctrl+4</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="351"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="352"/>
         <source>&amp;First page on right side</source>
         <translation>&amp;Première page sur le côté droit</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="354"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="355"/>
         <source>First page on right side</source>
         <translation>première page sur le côté droit</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="357"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="358"/>
         <source>Ctrl+5</source>
         <translation>Ctrl+5</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="365"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="366"/>
         <source>&amp;Fullscreen Mode</source>
         <translation>Mode &amp;plein écran</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="368"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="369"/>
         <source>Fullscreen Mode</source>
         <translation>Mode plein écran</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="377"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="378"/>
         <source>&amp;Rendering Errors...</source>
         <translation>&amp;Erreurs de rendu...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="380"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="381"/>
         <source>Ctrl+E</source>
         <translation>Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="388"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="389"/>
         <source>&amp;Antialiasing</source>
         <translation>&amp;Anticrénelage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="391"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="392"/>
         <source>Antialiasing</source>
         <translation>Antialiasing</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="399"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="400"/>
         <source>&amp;Text Antialiasing</source>
         <translation>&amp;Anticrénelage de texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="402"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="403"/>
         <source>Text Antialiasing</source>
         <translation>Anticrénelage de texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="410"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="411"/>
         <source>&amp;Smooth Pictures</source>
         <translation>&amp;Images fluides</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="413"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="414"/>
         <source>Smooth Pictures</source>
         <translation>Images fluides</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="421"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="422"/>
         <source>&amp;Ignore Optional Content Settings</source>
         <translation>&amp;Ignorer les paramètres de contenu facultatifs</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="424"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="425"/>
         <source>Ignore Optional Content Settings</source>
         <translation>Ignorer les paramètres de contenu facultatifs</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="433"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="434"/>
         <source>&amp;Options...</source>
         <translation>&amp;Options...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="436"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="437"/>
         <source>Ctrl+K</source>
         <translation>Ctrl+K</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="441"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="442"/>
         <source>Reset to &amp;Factory Settings</source>
         <translation>Réinitialisation aux &amp;paramètres d&apos;usine</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="450"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="451"/>
         <source>&amp;Zoom In</source>
         <translation>&amp;Zoom avant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="459"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="460"/>
         <source>Zoom &amp;Out</source>
         <translation>Zoom &amp;arrière</translation>
     </message>
     <message>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="465"/>
+        <source>&amp;Find Action...</source>
+        <translation>&amp;Rechercher une action...</translation>
+    </message>
+    <message>
         <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="468"/>
+        <source>Find an action by its name and run it</source>
+        <translation>Rechercher une action par son nom et l’exécuter</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="477"/>
         <source>&amp;About...</source>
         <translation>&amp;à propos de...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="477"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="486"/>
         <source>Fit &amp;Page</source>
         <translation>Ajuster &amp;la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="486"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="495"/>
         <source>Fit &amp;Width</source>
         <translation>Ajuster &amp;la largeur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="489"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="498"/>
         <source>W</source>
         <translation>W</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="498"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="507"/>
         <source>&amp;Fit Height</source>
         <translation>&amp;Ajuster la hauteur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="501"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="510"/>
         <source>H</source>
         <translation>H</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="510"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="519"/>
         <source>Prope&amp;rties...</source>
         <translation>&amp;Propriétés...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="518"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="527"/>
         <source>Show Text &amp;Blocks</source>
         <translation>Afficher les &amp;blocs de texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="526"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="535"/>
         <source>Show Text &amp;Lines</source>
         <translation>Afficher les &amp;lignes de texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="535"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="544"/>
         <source>&amp;Find</source>
         <translation>&amp;Rechercher</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="544"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="553"/>
         <source>Fin&amp;d Previous</source>
         <translation>&amp;Rechercher le précédent</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="553"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="562"/>
         <source>Fi&amp;nd Next</source>
         <translation>&amp;Rechercher suivant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="565"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="574"/>
         <source>Select te&amp;xt</source>
         <translation>Sélectionnez &amp;le texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="577"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="586"/>
         <source>Select &amp;table</source>
         <translation>Sélectionnez &amp;le tableau</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="586"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="595"/>
         <source>Select &amp;All</source>
         <translation>Tout &amp;sélectionner</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="595"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="604"/>
         <source>Dese&amp;lect</source>
         <translation>&amp;Désélectionner</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="604"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="613"/>
         <source>&amp;Copy text</source>
         <translation>&amp;Copier le texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="616"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="625"/>
         <source>Color | &amp;Inverted</source>
         <translation>Couleur | &amp;Inversé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="628"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="637"/>
         <source>Color | &amp;Grayscale</source>
         <translation>Couleur | &amp;Niveaux de gris</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="640"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="649"/>
         <source>Color | &amp;High Contrast</source>
         <translation>Couleur | &amp;Contraste élevé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="652"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="661"/>
         <source>Color | &amp;Monochromatic</source>
         <translation>Couleur | &amp;Monochromatique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="664"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="673"/>
         <source>Color | &amp;Custom</source>
         <translation>Couleur | &amp;Coutume</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="673"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="682"/>
         <source>Rotate &amp;Right</source>
         <translation>Rotation &amp;à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="682"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="691"/>
         <source>Rotate &amp;Left</source>
         <translation>Rotation &amp;à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="691"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="700"/>
         <source>&amp;Print...</source>
         <translation>&amp;Imprimer...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="696"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="705"/>
         <source>Render to &amp;Images...</source>
         <translation>Rendu en &amp;images...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="708"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="717"/>
         <source>&amp;Magnifier</source>
         <translation>&amp;Loupe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="711"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="720"/>
         <source>Magnifier Tool</source>
         <translation>Outil Loupe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="723"/>
-        <source>&amp;Screenshot</source>
-        <translation>&amp;Capture d&apos;écran</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="735"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="732"/>
         <source>&amp;Extract Image</source>
         <translation>&amp;Extraire l&apos;image</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="743"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="740"/>
         <source>&amp;Display Annotations</source>
         <translation>&amp;Afficher les annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="746"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="743"/>
         <source>Display Annotations</source>
         <translation>Afficher les annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="755"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="752"/>
         <source>&amp;Undo</source>
         <translation>&amp;Annuler</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="764"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="761"/>
         <source>&amp;Redo</source>
         <translation>&amp;Rétablir</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="773"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="770"/>
         <source>&amp;Optimize...</source>
         <translation>&amp;Optimiser...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="776"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="773"/>
         <source>Optimizes document to reduce file size.</source>
         <translation>optimise le document pour réduire la taille du fichier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="785"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="782"/>
         <source>Optimize &amp;Images...</source>
         <translation>Optimiser les &amp;images...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="788"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="785"/>
         <source>Optimizes embedded images to reduce file size.</source>
         <translation>Optimise les images intégrées pour réduire la taille du fichier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="797"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="794"/>
         <source>Save &amp;As...</source>
         <translation>Enregistrer &amp;sous...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="806"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="803"/>
         <source>&amp;Save</source>
         <translation>&amp;Enregistrer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="814"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="811"/>
         <source>&amp;Comment</source>
         <translation>&amp;Commentaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="830"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="827"/>
         <source>No&amp;te</source>
         <translation>&amp;Remarque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="842"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="839"/>
         <source>&amp;Hyperlink</source>
         <translation>&amp;Lien hypertexte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="850"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="847"/>
         <source>Fit Page</source>
         <translation>Ajuster la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="858"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="855"/>
         <source>Fit Page Horizontally</source>
         <translation>Ajuster la page horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="866"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="863"/>
         <source>Fit Page Vertically</source>
         <translation>Ajuster la page verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="874"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="871"/>
         <source>Fit Rectangle</source>
         <translation>Ajuster au rectangle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="882"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="879"/>
         <source>Fit Bounding Box</source>
         <translation>Ajuster au cadre englobant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="890"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="887"/>
         <source>Fit Bounding Box Horizontally</source>
         <translation>Ajuster au cadre englobant horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="898"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="895"/>
         <source>Fit Bounding Box Vertically</source>
         <translation>Ajuster au cadre englobant verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="906"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="903"/>
         <source>XYZ</source>
         <translation>XYZ</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="914"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="911"/>
         <source>XYZ (Inherit Zoom)</source>
         <translation>XYZ (conserver le zoom)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="926"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="923"/>
         <source>&amp;Inline text</source>
         <translation>&amp;Texte en ligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="938"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="935"/>
         <source>I&amp;mage...</source>
         <translation>I&amp;mage...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="941"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="938"/>
         <source>Insert an image: drag a rectangle on the page, then select the image file</source>
         <translation>Insérer une image : tracez un rectangle sur la page, puis choisissez le fichier de l&apos;image</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="953"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="950"/>
         <source>Insert Page &amp;Numbers...</source>
         <translation>Insérer les &amp;numéros de page...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="965"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="962"/>
         <source>Str&amp;aight Line</source>
         <translation>&amp;Ligne droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="977"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="974"/>
         <source>Pol&amp;yline</source>
         <translation>&amp;Polyligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="989"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="986"/>
         <source>&amp;Rectangle</source>
         <translation>&amp;Rectangle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1001"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="998"/>
         <source>&amp;Polygon</source>
         <translation>&amp;Polygone</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1013"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1010"/>
         <source>&amp;Ellipse</source>
         <translation>&amp;Ellipse</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1025"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1022"/>
         <source>&amp;Freehand Curve</source>
         <translation>&amp;Courbe à main levée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1037"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1034"/>
         <source>Hi&amp;ghlighter</source>
         <translation>S&amp;urligneur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1040"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1037"/>
         <source>Highlighter - draw a wide translucent line by hand, the text below it stays readable</source>
         <translation>Surligneur - tracer à la main un large trait translucide, le texte en dessous reste lisible</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1052"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1049"/>
         <source>&amp;Eraser</source>
         <translation>&amp;Gomme</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1055"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1052"/>
         <source>Eraser - erase a part of the strokes of the note layer (the strokes are cut under the eraser)</source>
         <translation>Gomme - efface une partie des traits du calque de notes (les traits sont coupés sous la gomme)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1067"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1064"/>
         <source>S&amp;troke Eraser</source>
         <translation>Gomme à trait&amp;s</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1070"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1067"/>
         <source>Stroke Eraser - erase the whole strokes of the note layer touched by the eraser</source>
         <translation>Gomme à traits - efface entièrement les traits du calque de notes touchés par la gomme</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1082"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1079"/>
         <source>Insert &amp;Vertical Space</source>
         <translation>Insérer un espace &amp;vertical</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1085"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1082"/>
         <source>Insert Vertical Space - drag to move the elements of the note layer below the mouse down or up (Ctrl: the elements above)</source>
         <translation>Insérer un espace vertical - faites glisser pour déplacer vers le bas ou vers le haut les éléments du calque de notes situés sous la souris (Ctrl : les éléments au-dessus)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1093"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1094"/>
         <source>&amp;Delete Annotations</source>
         <translation>&amp;Supprimer des annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1096"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1097"/>
         <source>Delete annotations - click on an annotation, or drag a rectangle over several annotations</source>
         <translation>Supprimer des annotations - cliquez sur une annotation, ou tracez un rectangle sur plusieurs annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1108"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1109"/>
         <source>&amp;Highlight</source>
         <translation>&amp;Surligner</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1120"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1121"/>
         <source>&amp;Underline</source>
         <translation>&amp;Souligné</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1132"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1133"/>
         <source>Stri&amp;keout</source>
         <translation>&amp;Barré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1144"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1145"/>
         <source>&amp;Squiggly</source>
         <translation>&amp;Squiggly</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1153"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1154"/>
         <source>Go to document &amp;start</source>
         <translation>accéder au début &amp;du document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1162"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1163"/>
         <source>Go to document &amp;end</source>
         <translation>accéder à la &amp;fin du document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1171"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1172"/>
         <source>Go to &amp;next page</source>
         <translation>accéder à &amp;la page suivante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1180"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1181"/>
         <source>Go to &amp;previous page</source>
         <translation>accédez à &amp;la page précédente</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1189"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1190"/>
         <source>Go &amp;to next line</source>
         <translation>passer &amp;à la ligne suivante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1198"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1199"/>
         <source>Go t&amp;o previous line</source>
         <translation>aller &amp;à la ligne précédente</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1207"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1208"/>
         <source>&amp;Get Source</source>
         <translation>&amp;Obtenir la source</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1216"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1217"/>
         <source>&amp;Encryption...</source>
         <translation>&amp;Cryptage...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1225"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1226"/>
         <source>&amp;Certificates...</source>
         <translation>&amp;Certificats...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1234"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1235"/>
         <source>&amp;Sanitize...</source>
         <translation>&amp;Désinfecter...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1237"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1238"/>
         <source>Sanitize document to remove sensitive information.</source>
         <translation>désinfectez le document pour supprimer les informations sensibles.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1242"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1243"/>
         <source>Remove External &amp;Links</source>
         <translation>Supprimer les &amp;liens externes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1245"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1246"/>
         <source>Remove all external link annotations from the document.</source>
         <translation>supprimez toutes les annotations de liens externes du document.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1254"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1255"/>
         <source>Page &amp;Geometry...</source>
         <translation>&amp;Géométrie de la page...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1257"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1258"/>
         <source>Change page size, margins and content placement.</source>
         <translation>Modifier la taille de la page, les marges et la position du contenu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1265"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1266"/>
         <source>Automatic &amp;Document Refresh</source>
         <translation>Actualisation &amp;automatique des documents</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1268"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1269"/>
         <source>Automatically reloads the document if a change made by an external program is detected.</source>
         <translation>recharge automatiquement le document si une modification apportée par un programme externe est détectée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1277"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1278"/>
         <source>Create &amp;Bitonal Document...</source>
         <translation>Créer &amp;un document bitonal...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1280"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1281"/>
         <source>Create Bitonal Document</source>
         <translation>Créer un document bitonal</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1283"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1284"/>
         <source>Convert the colored images to monochromatic to create a bitonal document.</source>
         <translation>convertissez les images colorées en images monochromes pour créer un document bitonal.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1292"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1293"/>
         <source>&amp;Recognize Text</source>
         <translation>Reconnaître le &amp;texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1295"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1296"/>
         <source>Recognize Text (OCR) with the default options</source>
         <translation>Reconnaître le texte (OCR) avec les options par défaut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1298"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1299"/>
         <source>Recognize the text of the scanned pages with the options of Tools &gt; Options &gt; OCR and make it searchable.</source>
         <translation>Reconnaître le texte des pages numérisées avec les options de Outils &gt; Options &gt; OCR et le rendre consultable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1307"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1308"/>
         <source>Recognize Text (&amp;Advanced)...</source>
         <translation>Reconnaître le texte (&amp;avancé)...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1310"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1311"/>
         <source>Recognize Text (Advanced)</source>
         <translation>Reconnaître le texte (avancé)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1313"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1314"/>
         <source>Recognize the text of scanned pages, review it and insert an invisible searchable text layer.</source>
         <translation>Reconnaître le texte des pages numérisées, le vérifier et insérer une couche de texte invisible et recherchable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1318"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1319"/>
         <source>&amp;Prepare Scanned Pages...</source>
         <translation>&amp;Préparer les pages numérisées...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1321"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1322"/>
         <source>Prepare Scanned Pages</source>
         <translation>Préparer les pages numérisées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1324"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1325"/>
         <source>Crop the scanned pages, split the spreads of a book and straighten the skewed pages before the recognition. The images are not re-encoded.</source>
         <translation>Recadrer les pages numérisées, séparer les doubles pages d&apos;un livre et redresser les pages inclinées avant la reconnaissance. Les images ne sont pas réencodées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1329"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1330"/>
         <source>&amp;Batch Recognize Text...</source>
         <translation>&amp;Reconnaître le texte par lots...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1332"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1333"/>
         <source>Batch Recognize Text</source>
         <translation>Reconnaître le texte par lots</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1335"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1336"/>
         <source>Recognize the text of several PDF files and write the copies with a searchable text layer and the exports.</source>
         <translation>Reconnaître le texte de plusieurs fichiers PDF et écrire les copies avec une couche de texte recherchable et les exports.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1340"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1341"/>
         <source>Put OCR &amp;Text in a Layer</source>
         <translation>Mettre le texte OCR dans un &amp;calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1343"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1344"/>
         <source>Put OCR Text in a Layer</source>
         <translation>Mettre le texte OCR dans un calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1346"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1347"/>
         <source>Put the text recognized by another application (OCRmyPDF, scanner software) in the layer &quot;text (OCR)&quot; of the Layers page.</source>
         <translation>Mettre le texte reconnu par une autre application (OCRmyPDF, logiciel du scanner) dans le calque « text (OCR) » de la page Calques.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1351"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1352"/>
         <source>Manage OCR &amp;Languages...</source>
         <translation>Gérer les &amp;langues de l&apos;OCR...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1354"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1355"/>
         <source>Manage OCR Languages</source>
         <translation>Gérer les langues de l&apos;OCR</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1357"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1358"/>
         <source>Download, import or remove the language models of the text recognition.</source>
         <translation>Télécharger, importer ou supprimer les modèles de langue de la reconnaissance du texte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1366"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1367"/>
         <source>&amp;Bookmark Page</source>
         <translation>&amp;Page de favoris</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1369"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1370"/>
         <source>Bookmark Page</source>
         <translation>Page de favoris</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1372"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1373"/>
         <source>Bookmark page for fast navigation.</source>
         <translation>page de favoris pour une navigation rapide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1381"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1382"/>
         <source>&amp;Go to Next Bookmark</source>
         <translation>&amp;Aller au signet suivant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1384"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1385"/>
         <source>Go to Next Bookmark</source>
         <translation>Aller au signet suivant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1387"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1388"/>
         <source>Navigates to the next bookmarked page.</source>
         <translation>permet d&apos;accéder à la page marquée de signet suivante.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1396"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1397"/>
         <source>Go to Previous Boo&amp;kmark</source>
         <translation>accéder au signet &amp;précédent</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1399"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1400"/>
         <source>Go to Previous Bookmark</source>
         <translation>Accéder au signet précédent</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1402"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1403"/>
         <source>Navigates to the previous bookmarked page.</source>
         <translation>permet d&apos;accéder à la page précédente mise en signet.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1411"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1412"/>
         <source>&amp;Export Bookmarks</source>
         <translation>&amp;Exporter les signets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1414"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1415"/>
         <source>Export Bookmarks</source>
         <translation>Exporter les signets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1417"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1418"/>
         <source>Export bookmarks to the file.</source>
         <translation>exportez les signets vers le fichier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1426"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1427"/>
         <source>&amp;Import Bookmarks</source>
         <translation>&amp;Importer des signets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1429"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1430"/>
         <source>Import Bookmarks</source>
         <translation>Importer des signets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1432"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1433"/>
         <source>Import bookmarks from the file.</source>
         <translation>importez les signets à partir du fichier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1444"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1445"/>
         <source>&amp;Generate Bookmarks Automatically</source>
         <translation>&amp;Générer automatiquement des signets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1447"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1448"/>
         <source>Generate Bookmarks Automatically</source>
         <translation>Générer automatiquement des signets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1450"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1451"/>
         <source>If checked, bookmarks for main document chapters are generated automatically.</source>
         <translation>si cette case est cochée, les signets pour les chapitres principaux du document sont générés automatiquement.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1458"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1459"/>
         <source>Display &amp;Render Times</source>
         <translation>Afficher &amp;les temps de rendu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1461"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1462"/>
         <source>Display Render Times</source>
         <translation>Afficher les temps de rendu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1469"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1470"/>
         <source>Clear Recent File &amp;History</source>
         <translation>effacer l&apos;historique &amp;des fichiers récents</translation>
     </message>
@@ -6142,7 +6147,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFExtractImageTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="1819"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="1855"/>
         <source>Image of size %1 x %2 pixels was copied to the clipboard.</source>
         <translation>une image de taille %1 x %2 pixels a été copiée dans le presse-papiers.</translation>
     </message>
@@ -6150,38 +6155,38 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFFindTextTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="447"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="710"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="493"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="778"/>
         <source>Find</source>
         <translation>Trouver</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="459"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="505"/>
         <source>Case sensitive</source>
         <translation>Sensible à la casse</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="460"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="506"/>
         <source>Whole words only</source>
         <translation>Mots entiers uniquement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="461"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="507"/>
         <source>Previous</source>
         <translation>Previous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="462"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="508"/>
         <source>Next</source>
         <translation>Next</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="486"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="532"/>
         <source>Search text</source>
         <translation>Texte de recherche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="714"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="782"/>
         <source>Find (%1/%2)</source>
         <translation>Rechercher (%1/%2)</translation>
     </message>
@@ -7773,7 +7778,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFPickTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="1668"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="1735"/>
         <source>Use key &apos;C&apos; to show/hide large cross.</source>
         <translation>utilisez la touche «&#xa0;C&#xa0;» pour afficher/masquer une grande croix.</translation>
     </message>
@@ -7817,14 +7822,6 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
 </context>
 <context>
-    <name>pdf::PDFScreenshotTool</name>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="1788"/>
-        <source>Page contents of size %1 x %2 pixels were copied to the clipboard.</source>
-        <translation>le contenu de la page de taille %1 x %2 pixels a été copié dans le presse-papiers.</translation>
-    </message>
-</context>
-<context>
     <name>pdf::PDFSelectPagesDialog</name>
     <message>
         <location filename="../Pdf4QtLibWidgets/sources/pdfselectpagesdialog.cpp" line="70"/>
@@ -7835,7 +7832,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFSelectTableTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="2152"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="2188"/>
         <source>Table region was selected. Use left/right mouse buttons to add/remove rows/columns, then use Enter key to copy the table.</source>
         <translation>la région du tableau a été sélectionnée. Utilisez les boutons gauche/droit de la souris pour ajouter/supprimer des lignes/colonnes, puis utilisez la touche Entrée pour copier le tableau.</translation>
     </message>
@@ -11293,12 +11290,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>La création de la police de remplacement « %1 » a échoué : %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3502"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3603"/>
         <source>Info</source>
         <translation>Info</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3508"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3609"/>
         <source>%1 (%2 replies)</source>
         <translation>%1 (réponses %2)</translation>
     </message>
@@ -13934,372 +13931,372 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFWidgetAnnotationManager</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1157"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1258"/>
         <source>This annotation cannot be modified.</source>
         <translation>Cette annotation ne peut pas être modifiée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1162"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1263"/>
         <source>This annotation can only be moved, its size is fixed.</source>
         <translation>Cette annotation peut seulement être déplacée, sa taille est fixe.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1167"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1268"/>
         <source>This annotation can be moved and resized, it cannot be rotated.</source>
         <translation>Cette annotation peut être déplacée et redimensionnée, elle ne peut pas être tournée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1172"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1273"/>
         <source>This annotation can be rotated only in steps of 90°.</source>
         <translation>Cette annotation ne peut être tournée que par pas de 90°.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2458"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2484"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2559"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2585"/>
         <source>Annotation</source>
         <translation>Annotation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2462"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2531"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2563"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2632"/>
         <source>Show Popup Window</source>
         <translation>Afficher la fenêtre contextuelle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2465"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2536"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2566"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2637"/>
         <source>Reply...</source>
         <translation>Répondre...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2470"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2542"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2571"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2643"/>
         <source>Edit...</source>
         <translation>Modifier...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2513"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2614"/>
         <source>Selected annotations: %1, pages: %2</source>
         <translation>Annotations sélectionnées : %1, pages : %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2516"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2617"/>
         <source>%1 (%2 cannot be modified and will be skipped)</source>
         <translation>%1 (%2 ne peuvent pas être modifiées et seront ignorées)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2548"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2649"/>
         <source>Geometry...</source>
         <translation>Géométrie...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2560"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2661"/>
         <source>Cut</source>
         <translation>Couper</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2565"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2666"/>
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2570"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2671"/>
         <source>Paste</source>
         <translation>Coller</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2575"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2676"/>
         <source>Paste at Original Position</source>
         <translation>Coller à la position d&apos;origine</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2581"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2682"/>
         <source>Copy to Multiple Pages...</source>
         <translation>Copier sur plusieurs pages...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2590"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2691"/>
         <source>Rotate 90° Clockwise</source>
         <translation>Rotation de 90° dans le sens horaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2594"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2695"/>
         <source>Rotate 90° Counterclockwise</source>
         <translation>Rotation de 90° dans le sens antihoraire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2598"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2699"/>
         <source>Rotate 180°</source>
         <translation>Rotation de 180°</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2602"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2703"/>
         <source>Flip Horizontal</source>
         <translation>Retourner horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2606"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2707"/>
         <source>Flip Vertical</source>
         <translation>Retourner verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2632"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2733"/>
         <source>Align</source>
         <translation>Aligner</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2633"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2734"/>
         <source>Left</source>
         <translation>Gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2634"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2735"/>
         <source>Center Horizontally</source>
         <translation>Centrer horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2635"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2736"/>
         <source>Right</source>
         <translation>Droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2636"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2737"/>
         <source>Top</source>
         <translation>Haut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2637"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2738"/>
         <source>Center Vertically</source>
         <translation>Centrer verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2638"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2739"/>
         <source>Bottom</source>
         <translation>Bas</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2647"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2748"/>
         <source>Distribute Horizontally</source>
         <translation>Répartir horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2651"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2752"/>
         <source>Distribute Vertically</source>
         <translation>Répartir verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2659"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2760"/>
         <source>Common Properties</source>
         <translation>Propriétés communes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2662"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2763"/>
         <source>Color...</source>
         <translation>Couleur...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2665"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2766"/>
         <source>Color of Annotations</source>
         <translation>Couleur des annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2668"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2769"/>
         <source>Opacity...</source>
         <translation>Opacité...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2672"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2773"/>
         <source>Opacity of Annotations</source>
         <translation>Opacité des annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2672"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2773"/>
         <source>Opacity (%)</source>
         <translation>Opacité (%)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2679"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2780"/>
         <source>Line Width...</source>
         <translation>Épaisseur du trait...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2683"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2784"/>
         <source>Line Width of Annotations</source>
         <translation>Épaisseur du trait des annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2683"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2784"/>
         <source>Line width (pt)</source>
         <translation>Épaisseur du trait (pt)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2695"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2796"/>
         <source>Replace Attached File...</source>
         <translation>Remplacer le fichier joint...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2698"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2799"/>
         <source>Select File to Be Attached</source>
         <translation>Choisir le fichier à joindre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2707"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2808"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2707"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2808"/>
         <source>File &apos;%1&apos; cannot be read: %2</source>
         <translation>Le fichier « %1 » ne peut pas être lu : %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2726"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2827"/>
         <source>Delete This Stroke</source>
         <translation>Supprimer ce trait</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2726"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2827"/>
         <source>Delete This Marked Area</source>
         <translation>Supprimer cette zone marquée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2752"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2853"/>
         <source>Erase Stroke at This Place</source>
         <translation>Effacer le trait à cet endroit</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2758"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2859"/>
         <source>Add Stroke</source>
         <translation>Ajouter un trait</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2759"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2860"/>
         <source>Draw the new stroke by the mouse. Escape cancels it.</source>
         <translation>Tracez le nouveau trait avec la souris. Échap l&apos;annule.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2764"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2865"/>
         <source>Add Marked Text or Area</source>
         <translation>Ajouter un texte ou une zone marqués</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2765"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2866"/>
         <source>Drag the mouse over the text (or over an area without a text), which should be marked too. Escape cancels it.</source>
         <translation>Faites glisser la souris sur le texte (ou sur une zone sans texte) qui doit aussi être marqué. Échap l&apos;annule.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2768"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2869"/>
         <source>Mark Another Text or Area Instead</source>
         <translation>Marquer un autre texte ou une autre zone à la place</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2769"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2870"/>
         <source>Drag the mouse over the text (or over an area without a text), which should be marked instead of the text, which is marked now. Escape cancels it.</source>
         <translation>Faites glisser la souris sur le texte (ou sur une zone sans texte) qui doit être marqué à la place du texte marqué maintenant. Échap l&apos;annule.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2777"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2878"/>
         <source>Remove Callout Line</source>
         <translation>Supprimer la ligne de rappel</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2803"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2904"/>
         <source>Add Callout Line</source>
         <translation>Ajouter une ligne de rappel</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2815"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2916"/>
         <source>Insert Point</source>
         <translation>Insérer un point</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2821"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2922"/>
         <source>Delete Point</source>
         <translation>Supprimer le point</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2835"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2936"/>
         <source>Select Next Annotation at This Place</source>
         <translation>Sélectionner l&apos;annotation suivante à cet endroit</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2847"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2948"/>
         <source>Select All on Displayed Pages</source>
         <translation>Tout sélectionner sur les pages affichées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3216"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3317"/>
         <source>changes %1 of %2 selected annotations (this page only)</source>
         <translation>modifie %1 des %2 annotations sélectionnées (cette page seulement)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3573"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3674"/>
         <source>Drag to make the marked line longer or shorter. Use the context menu to delete a marked line.</source>
         <translation>Faites glisser pour allonger ou raccourcir la ligne marquée. Utilisez le menu contextuel pour supprimer une ligne marquée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3577"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3678"/>
         <source>Drag to move the point. Hold Shift to constrain the direction to multiples of 45°, hold Ctrl to disable snapping. Alt + Left/Right selects a point for the keyboard.</source>
         <translation>Faites glisser pour déplacer le point. Maintenez Maj pour limiter la direction aux multiples de 45°, maintenez Ctrl pour désactiver le magnétisme. Alt + Gauche/Droite sélectionne un point pour le clavier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3580"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3681"/>
         <source>%1 Use the context menu (or Insert and Delete keys) to insert or delete points.</source>
         <translation>%1 Utilisez le menu contextuel (ou les touches Inser et Suppr) pour insérer ou supprimer des points.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3600"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3701"/>
         <source>Drag to rotate. Hold Shift to rotate in steps of 15°.</source>
         <translation>Faites glisser pour tourner. Maintenez Maj pour tourner par pas de 15°.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3601"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3702"/>
         <source>Drag to rotate in steps of 90°. This annotation cannot be rotated by an arbitrary angle.</source>
         <translation>Faites glisser pour tourner par pas de 90°. Cette annotation ne peut pas être tournée d&apos;un angle quelconque.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3608"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3709"/>
         <source>Drag to resize the text box, the callout line stays at its target. Hold Shift to keep the aspect ratio.</source>
         <translation>Faites glisser pour redimensionner la zone de texte, la ligne de rappel reste sur sa cible. Maintenez Maj pour conserver les proportions.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3609"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3710"/>
         <source>Drag to resize. Hold Shift to keep the aspect ratio.</source>
         <translation>Faites glisser pour redimensionner. Maintenez Maj pour conserver les proportions.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3632"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3733"/>
         <source>Drag the text box to move it, the callout line stays at its target. Drag the callout line (or hold Alt) to move the whole annotation.</source>
         <translation>Faites glisser la zone de texte pour la déplacer, la ligne de rappel reste sur sa cible. Faites glisser la ligne de rappel (ou maintenez Alt) pour déplacer toute l&apos;annotation.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5293"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5394"/>
         <source>Copy Annotations</source>
         <translation>Copier les annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5293"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5394"/>
         <source>Copy Annotations onto Multiple Pages</source>
         <translation>Copier les annotations sur plusieurs pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5799"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5900"/>
         <source>Write a reply...</source>
         <translation>Écrire une réponse...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5803"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5904"/>
         <source>Reply</source>
         <translation>Répondre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6201"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6302"/>
         <source>%1 | length %2 pt, angle %3°</source>
         <translation>%1 | longueur %2 pt, angle %3°</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2474"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2852"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2575"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2953"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
@@ -15207,7 +15204,7 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
         <translation>Remplir les formes avec une teinte claire de la couleur ; Ctrl+clic sur une couleur choisit la couleur de remplissage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="375"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="392"/>
         <source>Select Fill Color</source>
         <translation>Choisir une couleur de remplissage</translation>
     </message>
@@ -15223,31 +15220,31 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="83"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="345"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="361"/>
         <source>Fine</source>
         <translation>Fin</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="83"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="345"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="361"/>
         <source>Medium</source>
         <translation>Moyen</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="83"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="345"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="361"/>
         <source>Thick</source>
         <translation>Épais</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="91"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="352"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="368"/>
         <source>Pen width: %1 (%2 pt)</source>
         <translation>Épaisseur du trait : %1 (%2 pt)</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="100"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="360"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="376"/>
         <source>Font</source>
         <translation>Police</translation>
     </message>
@@ -15257,7 +15254,7 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
         <translation>Police du texte en ligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="375"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="392"/>
         <source>Select Color</source>
         <translation>Choisir une couleur</translation>
     </message>
@@ -15939,273 +15936,298 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
 <context>
     <name>pdfviewer::PDFEditorMainWindow</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="128"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="132"/>
         <source>Standard</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="275"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="278"/>
         <source>Navigation</source>
         <translation>Navigation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="280"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="283"/>
         <source>Page Number</source>
         <translation>Numéro de page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="281"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="284"/>
         <source>Page Count</source>
         <translation>Nombre de pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="294"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="297"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="337"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="339"/>
         <source>&amp;Sidebar</source>
         <translation>&amp;Barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="362"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="364"/>
         <source>Advanced find</source>
         <translation>Recherche avancée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="370"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="372"/>
         <source>Ad&amp;vanced Find...</source>
         <translation>&amp;Recherche avancée...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="524"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="533"/>
         <source> / %1</source>
         <translation> / %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="626"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="635"/>
         <source>&amp;Add Blank Page After</source>
         <translation>&amp;Ajouter une page blanche après</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="626"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="635"/>
         <source>Add a blank page after the current page, with the same size and background</source>
         <translation>Ajouter une page blanche après la page courante, avec la même taille et le même fond</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="627"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="636"/>
         <source>&amp;Insert Blank Page Before</source>
         <translation>&amp;Insérer une page blanche avant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="627"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="636"/>
         <source>Insert a blank page before the current page, with the same size and background</source>
         <translation>Insérer une page blanche avant la page courante, avec la même taille et le même fond</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="628"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="637"/>
         <source>&amp;Duplicate Page</source>
         <translation>&amp;Dupliquer la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="628"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="637"/>
         <source>Insert a copy of the current page after it, including its annotations</source>
         <translation>Insérer une copie de la page courante après elle, avec ses annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="629"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="638"/>
         <source>D&amp;elete Page</source>
         <translation>Su&amp;pprimer la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="629"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="638"/>
         <source>Delete the current page</source>
         <translation>Supprimer la page courante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="630"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="639"/>
         <source>Move Page &amp;Up</source>
         <translation>Déplacer la page vers le &amp;haut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="630"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="639"/>
         <source>Move the current page before the previous page</source>
         <translation>Déplacer la page courante avant la page précédente</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="631"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="640"/>
         <source>Move Page Do&amp;wn</source>
         <translation>Déplacer la page vers le &amp;bas</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="631"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="640"/>
         <source>Move the current page after the next page</source>
         <translation>Déplacer la page courante après la page suivante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="636"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="645"/>
         <source>&amp;Background</source>
         <translation>&amp;Fond</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="638"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="647"/>
         <source>&amp;All Pages</source>
         <translation>&amp;Toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="655"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="664"/>
         <source>Remove the background of the current page</source>
         <translation>Supprimer le fond de la page courante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="656"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="665"/>
         <source>Remove the background of all pages</source>
         <translation>Supprimer le fond de toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="660"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="669"/>
         <source>Set a ruled background on the current page</source>
         <translation>Mettre un fond réglé sur la page courante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="661"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="670"/>
         <source>Set a ruled background on all pages</source>
         <translation>Mettre un fond réglé sur toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="667"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="676"/>
         <source>Set the background &quot;%1&quot; on the current page</source>
         <translation>Mettre le fond « %1 » sur la page courante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="671"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="680"/>
         <source>Set the background &quot;%1&quot; on all pages</source>
         <translation>Mettre le fond « %1 » sur toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="703"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="712"/>
         <source>Background of the page</source>
         <translation>Fond de la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="707"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="716"/>
         <source>&amp;Pages</source>
         <translation>&amp;Pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="722"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="731"/>
         <source>Pages</source>
         <translation>Pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="753"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="762"/>
         <source>Insert</source>
         <translation>Insérer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="762"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="771"/>
         <source>Sticky Notes</source>
         <translation>Pense-bêtes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="784"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="794"/>
         <source>&amp;Plain</source>
         <translation>&amp;Uni</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="786"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="796"/>
         <source>&amp;Ruled</source>
         <translation>&amp;Réglé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="788"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="798"/>
         <source>&amp;Lines</source>
         <translation>&amp;Lignes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="790"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="800"/>
         <source>Lines with &amp;Margin</source>
         <translation>Lignes avec &amp;marge</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="792"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="802"/>
         <source>Lines with Margin on the Righ&amp;t</source>
         <translation>Lignes avec marge à droi&amp;te</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="794"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="804"/>
         <source>&amp;Graph</source>
         <translation>&amp;Quadrillage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="796"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="806"/>
         <source>Graph with &amp;Border</source>
         <translation>Quadrillage avec &amp;bordure</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="798"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="808"/>
         <source>Graph with Border, Every 5th Line B&amp;old</source>
         <translation>Quadrillage avec bordure, une ligne sur 5 en gr&amp;as</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="800"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="810"/>
         <source>&amp;Dotted</source>
         <translation>&amp;Pointillé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="802"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="812"/>
         <source>&amp;Isometric Dotted</source>
         <translation>Pointillé &amp;isométrique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="804"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="814"/>
         <source>Isometric Grap&amp;h</source>
         <translation>Quadrillage isométri&amp;que</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="806"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="816"/>
         <source>&amp;Staves</source>
         <translation>P&amp;ortées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="890"/>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="893"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="828"/>
+        <source>Find Action</source>
+        <translation>Rechercher une action</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="932"/>
+        <source>Page number</source>
+        <translation>Numéro de page</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="943"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="947"/>
         <source>Detach the sidebar</source>
         <translation>Détacher la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="893"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="947"/>
         <source>Attach the sidebar</source>
         <translation>Attacher la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="895"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="949"/>
         <source>Close the sidebar</source>
         <translation>Fermer la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="925"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="980"/>
+        <source>Expand the sidebar</source>
+        <translation>Déplier la barre latérale</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="980"/>
+        <source>Collapse the sidebar</source>
+        <translation>Replier la barre latérale</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1031"/>
+        <source> of %1 </source>
+        <translation> sur %1 </translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1042"/>
         <source>Status &amp;Bar</source>
         <translation>&amp;Barre d&apos;état</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="929"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1046"/>
         <source>Show or hide the status bar</source>
         <translation>Afficher ou masquer la barre d&apos;état</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="943"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1060"/>
         <source>&amp;Toolbar Position</source>
         <translation>&amp;Position des barres d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="945"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1062"/>
         <source>&amp;Top</source>
         <translation>En &amp;haut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="949"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1066"/>
         <source>&amp;Right</source>
         <translation>À &amp;droite</translation>
     </message>
@@ -20004,72 +20026,72 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         <translation>échec de l&apos;ouverture de l&apos;URL « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1337"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1336"/>
         <source>Save As</source>
         <translation>Enregistrer sous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1337"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1336"/>
         <source>Portable Document (*.pdf);;All files (*.*)</source>
         <translation>Document portable (*.pdf);&#xa0;Tous les fichiers (*.*)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1418"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1685"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1728"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1417"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1684"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1727"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1365"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1466"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1364"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1465"/>
         <source>Save Document</source>
         <translation>Enregistrer le document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1366"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1365"/>
         <source>Changes made by the plugin &apos;%1&apos; have not been written to the document yet and they will not be saved. Do you wish to write them to the document before it is saved?</source>
         <translation>Les modifications faites par le module « %1 » n&apos;ont pas encore été écrites dans le document et elles ne seront pas enregistrées. Voulez-vous les écrire dans le document avant de l&apos;enregistrer ?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1467"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1466"/>
         <source>Do you wish to save modified document before it is closed?</source>
         <translation>Souhaitez-vous enregistrer le document modifié avant sa fermeture&#xa0;?</translation>
     </message>
     <message>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1637"/>
         <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1638"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1639"/>
         <source>No external link annotations found.</source>
         <translation>aucune annotation de lien externe trouvée.</translation>
     </message>
     <message>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1655"/>
         <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1656"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1657"/>
         <source>External link annotations removed: %1.</source>
         <translation>annotations de lien externe supprimées&#xa0;: %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1839"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1838"/>
         <source>Recognize Text</source>
         <translation>Reconnaître le texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1858"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1857"/>
         <source>Recognize Text (Advanced)...</source>
         <translation>Reconnaître le texte (avancé)...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1869"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1868"/>
         <source>Preparing the pages...</source>
         <translation>Préparation des pages...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1869"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1868"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1884"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1883"/>
         <source>Recognizing the text: %1 of %n page(s)</source>
         <translation>
             <numerusform>Reconnaissance du texte : %1 sur %n page</numerusform>
@@ -20077,22 +20099,22 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1914"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1913"/>
         <source>Put OCR Text in a Layer</source>
         <translation>Mettre le texte OCR dans un calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1918"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1917"/>
         <source>No recognized text outside of a layer was found in the document.</source>
         <translation>Aucun texte reconnu hors d&apos;un calque n&apos;a été trouvé dans le document.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1923"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1922"/>
         <source>The document is signed. Changing it invalidates the signatures. Do you want to continue?</source>
         <translation>Le document est signé. Le modifier invalide les signatures. Voulez-vous continuer ?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1939"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1938"/>
         <source>The recognized text of %n page(s) is now in the layer &quot;%1&quot; of the Layers page.</source>
         <translation>
             <numerusform>Le texte reconnu de %n page est maintenant dans le calque « %1 » de la page Calques.</numerusform>
@@ -20100,28 +20122,28 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1985"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1984"/>
         <source>Permission to change document security is denied.</source>
         <translation>l&apos;autorisation de modifier la sécurité du document est refusée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2004"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2003"/>
         <source>Failed to create security handler.</source>
         <translation>échec de la création du gestionnaire de sécurité.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2017"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2028"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2016"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2027"/>
         <source>Reauthorization is required to change document encryption.</source>
         <translation>une nouvelle autorisation est requise pour modifier le cryptage des documents.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2117"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2116"/>
         <source>Encrypted document</source>
         <translation>Document chiffré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2117"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2116"/>
         <source>Enter password to access document content</source>
         <translation>saisissez le mot de passe pour accéder au contenu du document</translation>
     </message>
@@ -20950,324 +20972,347 @@ Page %2&#xa0;: %3</translation>
     </message>
 </context>
 <context>
+    <name>pdfviewer::PDFSearchField</name>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfsearchfield.cpp" line="63"/>
+        <source>Search...</source>
+        <translation>Rechercher...</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfsearchfield.cpp" line="68"/>
+        <source>&amp;Case Sensitive</source>
+        <translation>&amp;Respecter la casse</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfsearchfield.cpp" line="71"/>
+        <source>&amp;Whole Words Only</source>
+        <translation>&amp;Mots entiers uniquement</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfsearchfield.cpp" line="78"/>
+        <source>Search options</source>
+        <translation>Options de recherche</translation>
+    </message>
+</context>
+<context>
     <name>pdfviewer::PDFSidebarWidget</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="992"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1008"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1024"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1028"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1010"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1026"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1042"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1046"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="579"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="592"/>
         <source>Signature - %1</source>
         <translation>Signature - %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="583"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="596"/>
         <source>Timestamp - %1</source>
         <translation>Horodatage - %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="594"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="607"/>
         <source>Unknown</source>
         <translation>Inconnu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="612"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="625"/>
         <source>Certificate is valid.</source>
         <translation>Le certificat est valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="618"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="631"/>
         <source>Signature is valid.</source>
         <translation>La signature est valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="637"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="650"/>
         <source>Hash algorithm: %1</source>
         <translation>Algorithme de hachage&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="657"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="670"/>
         <source>Certificate validation chain</source>
         <translation>Chaîne de validation des certificats</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="682"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="695"/>
         <source>Protected by RSA method, %1-bit key</source>
         <translation>protégée par la méthode RSA, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="686"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="699"/>
         <source>Protected by DSA method, %1-bit key</source>
         <translation>protégée par la méthode DSA, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="690"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="703"/>
         <source>Protected by EC method, %1-bit key</source>
         <translation>protégée par la méthode EC, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="694"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="707"/>
         <source>Protected by DH method, %1-bit key</source>
         <translation>protégée par la méthode DH, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="698"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="711"/>
         <source>Unknown protection method, %1-bit key</source>
         <translation>méthode de protection inconnue, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="706"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="719"/>
         <source>Country</source>
         <translation>Country</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="707"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="720"/>
         <source>Organization</source>
         <translation>Organization</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="708"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="721"/>
         <source>Org. unit</source>
         <translation>Org. unité</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="709"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="722"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="710"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="723"/>
         <source>State</source>
         <translation>State</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="711"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="724"/>
         <source>Serial number</source>
         <translation>Numéro de série</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="712"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="725"/>
         <source>Locality</source>
         <translation>Locality</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="713"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="726"/>
         <source>Title</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="714"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="727"/>
         <source>Surname</source>
         <translation>Surname</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="715"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="728"/>
         <source>Forename</source>
         <translation>Forename</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="716"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="729"/>
         <source>Initials</source>
         <translation>Initials</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="717"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="730"/>
         <source>Pseudonym</source>
         <translation>Pseudonym</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="718"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="731"/>
         <source>Qualifier</source>
         <translation>Qualifier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="719"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="732"/>
         <source>Email</source>
         <translation>Email</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="742"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="755"/>
         <source>Digital signatures</source>
         <translation>Signatures numériques</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="746"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="759"/>
         <source>Non-repudiation</source>
         <translation>Non-repudiation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="750"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="763"/>
         <source>Key encipherement</source>
         <translation>Chiffrement de clé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="754"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="767"/>
         <source>Application data encipherement</source>
         <translation>Chiffrement des données d&apos;application</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="758"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="771"/>
         <source>Key agreement</source>
         <translation>Accord clé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="762"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="775"/>
         <source>Verify signatures on certificates</source>
         <translation>Vérifier les signatures sur les certificats</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="766"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="779"/>
         <source>Verify signatures on revocation information</source>
         <translation>vérifier les signatures sur les informations de révocation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="770"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="783"/>
         <source>Encipher data during key agreement</source>
         <translation>chiffrer les données pendant l&apos;accord de clé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="774"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="787"/>
         <source>Decipher data during key agreement</source>
         <translation>déchiffrer les données lors de l&apos;accord de clé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="778"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="791"/>
         <source>Trusted timestamping</source>
         <translation>Horodatage fiable</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="783"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="796"/>
         <source>Key usages</source>
         <translation>Utilisations clés</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="854"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="867"/>
         <source>User</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="862"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="875"/>
         <source>Page %1</source>
         <translation>Page %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="969"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1043"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1054"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1069"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1082"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="987"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1061"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1072"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1087"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1100"/>
         <source>Open Attachment</source>
         <translation>Ouvrir la pièce jointe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="970"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="988"/>
         <source>Save to File...</source>
         <translation>Enregistrer dans un fichier...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="984"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1002"/>
         <source>Save attachment</source>
         <translation>Enregistrer la pièce jointe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1024"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1028"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1042"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1046"/>
         <source>Failed to save attachment to file. %1</source>
         <translation>échec de l&apos;enregistrement de la pièce jointe dans le fichier. %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2085"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2103"/>
         <source>New Layer...</source>
         <translation>Nouveau calque...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2087"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2105"/>
         <source>Create a new layer at the top, the new drawings and texts go in it</source>
         <translation>Créer un nouveau calque en haut, les nouveaux dessins et textes y vont</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2088"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2106"/>
         <source>Rename Layer</source>
         <translation>Renommer le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2090"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2108"/>
         <source>Delete Layer...</source>
         <translation>Supprimer le calque...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2092"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2110"/>
         <source>Delete the layer, with its objects or moving them to another layer</source>
         <translation>Supprimer le calque, avec ses objets ou en les déplaçant dans un autre calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2093"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2111"/>
         <source>Move Layer Up</source>
         <translation>Monter le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2095"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2113"/>
         <source>Move the layer up: its objects are drawn above the objects of the layer below</source>
         <translation>Monter le calque : ses objets sont dessinés au-dessus des objets du calque en dessous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2096"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2114"/>
         <source>Move Layer Down</source>
         <translation>Descendre le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2098"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2116"/>
         <source>Move the layer down: its objects are drawn below the objects of the layer above</source>
         <translation>Descendre le calque : ses objets sont dessinés en dessous des objets du calque au-dessus</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2318"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2336"/>
         <source>Active Layer</source>
         <translation>Calque actif</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2322"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2340"/>
         <source>Show</source>
         <translation>Afficher</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2326"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2344"/>
         <source>Print</source>
         <translation>Imprimer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2354"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2372"/>
         <source>New Layer</source>
         <translation>Nouveau calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2354"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2372"/>
         <source>Name of the layer:</source>
         <translation>Nom du calque :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2354"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2372"/>
         <source>Layer %1</source>
         <translation>Calque %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2376"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2396"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2410"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2394"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2414"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2428"/>
         <source>Delete Layer</source>
         <translation>Supprimer le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2376"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2394"/>
         <source>Delete the layer &apos;%1&apos;?</source>
         <translation>Supprimer le calque « %1 » ?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2397"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2415"/>
         <source>The layer &apos;%1&apos; contains %n object(s). Delete them with the layer, or move them to another layer?</source>
         <translation>
             <numerusform>Le calque « %1 » contient %n objet. Le supprimer avec le calque, ou le déplacer dans un autre calque ?</numerusform>
@@ -21275,98 +21320,98 @@ Page %2&#xa0;: %3</translation>
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2399"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2417"/>
         <source>Delete Objects</source>
         <translation>Supprimer les objets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2400"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2418"/>
         <source>Move to Layer...</source>
         <translation>Déplacer dans le calque...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2410"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2428"/>
         <source>Move the objects to the layer:</source>
         <translation>Déplacer les objets dans le calque :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="992"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1008"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1010"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1026"/>
         <source>Failed to save attachment to file. Attachment is corrupted.</source>
         <translation>échec de l&apos;enregistrement de la pièce jointe dans le fichier. La pièce jointe est corrompue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1120"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1138"/>
         <source>Add to trusted certificates</source>
         <translation>Ajouter aux certificats de confiance</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1124"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1142"/>
         <source>Add to Trusted Certificate Store</source>
         <translation>Ajouter au magasin de certificats de confiance</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1124"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1142"/>
         <source>Are you sure want to add &apos;%1&apos; to the trusted certificate store?</source>
         <translation>êtes-vous sûr de vouloir ajouter «&#xa0;%1&#xa0;» au magasin de certificats de confiance&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1128"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1146"/>
         <source>Trusted Certificate Store Error</source>
         <translation>Erreur du magasin de certificats de confiance</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1128"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1146"/>
         <source>Failed to add certificate to the trusted certificate store.</source>
         <translation>échec de l&apos;ajout du certificat au magasin de certificats approuvés.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1164"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1182"/>
         <source>Follow</source>
         <translation>Follow</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1171"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1189"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1172"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1190"/>
         <source>Rename</source>
         <translation>Rename</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1194"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1212"/>
         <source>Font Bold</source>
         <translation>Police en gras</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1196"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1214"/>
         <source>Font Italic</source>
         <translation>Police italique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1840"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1858"/>
         <source>Set Target</source>
         <translation>Définir la cible</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1649"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1667"/>
         <source>Select Named Destination</source>
         <translation>Sélectionnez la destination nommée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1660"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1678"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1661"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1679"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1206"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1224"/>
         <source>Named Destination</source>
         <translation>Destination nommée</translation>
     </message>
@@ -21376,123 +21421,123 @@ Page %2&#xa0;: %3</translation>
         <translation>Supprimer le favori</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1043"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1061"/>
         <source>Opening attachments is disabled by application launch security settings.</source>
         <translation>L&apos;ouverture des pièces jointes est désactivée par les réglages de sécurité du lancement d&apos;applications.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1050"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1068"/>
         <source>attachment</source>
         <translation>pièce jointe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1053"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1071"/>
         <source>Would you like to open attachment &apos;%1&apos; using the associated application?</source>
         <translation>Voulez-vous ouvrir la pièce jointe « %1 » avec l&apos;application associée ?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1069"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1087"/>
         <source>Failed to create temporary directory for attachment.</source>
         <translation>Impossible de créer le dossier temporaire pour la pièce jointe.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1082"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1100"/>
         <source>Opening attachment &apos;%1&apos; failed.</source>
         <translation>L&apos;ouverture de la pièce jointe « %1 » a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1156"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1174"/>
         <source>Outline</source>
         <translation>Plan</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1168"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1186"/>
         <source>New Outline Item</source>
         <translation>Nouvel élément du plan</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1181"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1199"/>
         <source>Create a new outline item pointing to the current page and start editing its title.</source>
         <translation>Créer un nouvel élément du plan pointant vers la page courante et commencer à modifier son titre.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1183"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1201"/>
         <source>Move Up</source>
         <translation>Monter</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1185"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1203"/>
         <source>Move Down</source>
         <translation>Descendre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1187"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1205"/>
         <source>Move Left</source>
         <translation>Déplacer à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1189"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1207"/>
         <source>Move the item one level up in the outline hierarchy.</source>
         <translation>Remonter l&apos;élément d&apos;un niveau dans la hiérarchie du plan.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1190"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1208"/>
         <source>Move Right</source>
         <translation>Déplacer à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1192"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1210"/>
         <source>Make the item a child of the preceding item.</source>
         <translation>Faire de l&apos;élément un enfant de l&apos;élément précédent.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1207"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1225"/>
         <source>Fit Page</source>
         <translation>Ajuster la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1208"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1226"/>
         <source>Fit Page Horizontally</source>
         <translation>Ajuster la page horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1209"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1227"/>
         <source>Fit Page Vertically</source>
         <translation>Ajuster la page verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1210"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1228"/>
         <source>Fit Rectangle</source>
         <translation>Ajuster le rectangle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1211"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1229"/>
         <source>Fit Bounding Box</source>
         <translation>Ajuster le cadre de sélection</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1212"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1230"/>
         <source>Fit Bounding Box Horizontally</source>
         <translation>Ajuster le cadre de sélection horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1213"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1231"/>
         <source>Fit Bounding Box Vertically</source>
         <translation>Ajuster le cadre de sélection verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1214"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1232"/>
         <source>XYZ</source>
         <translation>XYZ</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1227"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1774"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1245"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1792"/>
         <source>Inherit Zoom for All Chapters</source>
         <translation>hériter du zoom pour tous les chapitres</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1775"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1793"/>
         <source>%1 link(s) will be fixed to inherit zoom.
 
 Do you want to perform this action?</source>
@@ -21501,7 +21546,7 @@ Do you want to perform this action?</source>
 Voulez-vous effectuer cette action&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1226"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1244"/>
         <source>Inherit Zoom</source>
         <translation>Hériter du zoom</translation>
     </message>
