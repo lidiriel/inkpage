@@ -240,7 +240,6 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_actionManager->setAction(PDFActionManager::ToolSelectText, ui->actionSelectText);
     m_actionManager->setAction(PDFActionManager::ToolSelectTable, ui->actionSelectTable);
     m_actionManager->setAction(PDFActionManager::ToolMagnifier, ui->actionMagnifier);
-    m_actionManager->setAction(PDFActionManager::ToolScreenshot, ui->actionScreenshot);
     m_actionManager->setAction(PDFActionManager::ToolExtractImage, ui->actionExtractImage);
     m_actionManager->setAction(PDFActionManager::BookmarkPage, ui->actionBookmarkPage);
     m_actionManager->setAction(PDFActionManager::BookmarkGoToNext, ui->actionGotoNextBookmark);
@@ -306,7 +305,6 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     ui->mainToolBar->addAction(ui->actionCreateTextStrikeout);
     ui->mainToolBar->addAction(ui->actionCreateTextSquiggly);
     ui->mainToolBar->addAction(ui->actionMagnifier);
-    ui->mainToolBar->addAction(ui->actionScreenshot);
     ui->mainToolBar->addAction(ui->actionExtractImage);
     ui->mainToolBar->addSeparator();
     ui->mainToolBar->addAction(ui->actionRecognizeTextQuick);
@@ -845,7 +843,6 @@ PDFActionComboBox* PDFEditorMainWindow::initializeFindActionDialog()
 void PDFEditorMainWindow::initializeHiddenActions()
 {
     QList<QAction*> hiddenActions = {
-        ui->actionScreenshot,
         ui->menuStamp->menuAction(),
     };
 

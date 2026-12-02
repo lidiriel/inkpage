@@ -39,8 +39,8 @@ namespace pdf
 {
 
 /// Base class for various widget tools (for example, searching, text selection,
-/// screenshots, zoom tool etc.). Each tool can have subtools (for example,
-/// screenshot tool is picking screenshot rectangle).
+/// table selection, zoom tool etc.). Each tool can have subtools (for example,
+/// table selection tool is picking a rectangle).
 class PDF4QTLIBWIDGETSSHARED_EXPORT PDFWidgetTool : public QObject, public IDocumentDrawInterface
 {
     Q_OBJECT
@@ -562,28 +562,6 @@ private:
     PageRotation m_rotation;
 };
 
-/// Tool that makes screenshot of page area and copies it to the clipboard,
-/// using current client area to determine image size.
-class PDF4QTLIBWIDGETSSHARED_EXPORT PDFScreenshotTool : public PDFWidgetTool
-{
-    Q_OBJECT
-
-private:
-    using BaseClass = PDFWidgetTool;
-
-public:
-    /// Constructs new screenshot tool
-    /// \param proxy Draw widget proxy
-    /// \param action Tool activation action
-    /// \param parent Parent object
-    explicit PDFScreenshotTool(PDFDrawWidgetProxy* proxy, QAction* action, QObject* parent);
-
-private:
-    void onRectanglePicked(PDFInteger pageIndex, QRectF pageRectangle);
-
-    PDFPickTool* m_pickTool;
-};
-
 /// Tool that extracts image from page and copies it to the clipboard,
 /// using image original size (not zoomed size from widget area)
 class PDF4QTLIBWIDGETSSHARED_EXPORT PDFExtractImageTool : public PDFWidgetTool
@@ -630,7 +608,6 @@ public:
         QAction* deselectAction = nullptr;
         QAction* copyTextAction = nullptr;
         QAction* magnifierAction = nullptr;
-        QAction* screenshotToolAction = nullptr;
         QAction* extractImageAction = nullptr;
     };
 
@@ -653,7 +630,6 @@ public:
         SelectTextTool,
         SelectTableTool,
         MagnifierTool,
-        ScreenshotTool,
         ExtractImageTool,
         ToolEnd
     };

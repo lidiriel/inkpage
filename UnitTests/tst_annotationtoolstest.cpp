@@ -45,10 +45,10 @@ struct AnnotationFixture
     pdf::PDFProgress progress{nullptr};
     pdf::PDFWidget widget{&cms, pdf::RendererEngine::QPainter, nullptr};
     pdf::PDFWidgetAnnotationManager annotations{widget.getDrawWidgetProxy(), nullptr};
-    std::array<QAction, 10> actions;
+    std::array<QAction, 9> actions;
     pdf::PDFToolManager tools{widget.getDrawWidgetProxy(),
         { &actions[0], &actions[1], &actions[2], &actions[3], &actions[4], &actions[5],
-          &actions[6], &actions[7], &actions[8], &actions[9] }, nullptr, &widget};
+          &actions[6], &actions[7], &actions[8] }, nullptr, &widget};
 
     explicit AnnotationFixture(pdf::PDFDocument doc) : document(std::move(doc))
     {

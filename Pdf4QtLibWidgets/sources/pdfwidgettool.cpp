@@ -1066,7 +1066,6 @@ PDFToolManager::PDFToolManager(PDFDrawWidgetProxy* proxy, Actions actions, QObje
     m_predefinedTools[SelectTextTool] = new PDFSelectTextTool(proxy, actions.selectTextToolAction, actions.copyTextAction, actions.selectAllAction, actions.deselectAction, this);
     m_predefinedTools[SelectTableTool] = new PDFSelectTableTool(proxy, actions.selectTableToolAction, this);
     m_predefinedTools[MagnifierTool] = new PDFMagnifierTool(proxy, actions.magnifierAction, this);
-    m_predefinedTools[ScreenshotTool] = new PDFScreenshotTool(proxy, actions.screenshotToolAction, this);
     m_predefinedTools[ExtractImageTool] = new PDFExtractImageTool(proxy, actions.extractImageAction, this);
 
     for (PDFWidgetTool* tool : m_predefinedTools)
@@ -1825,37 +1824,6 @@ void PDFPickTool::makeLastPointOrthogonal()
 void PDFPickTool::setDrawSelectionRectangle(bool drawSelectionRectangle)
 {
     m_drawSelectionRectangle = drawSelectionRectangle;
-}
-
-PDFScreenshotTool::PDFScreenshotTool(PDFDrawWidgetProxy* proxy, QAction* action, QObject* parent) :
-    BaseClass(proxy, action, parent),
-    m_pickTool(nullptr)
-{
-    m_pickTool = new PDFPickTool(proxy, PDFPickTool::Mode::Rectangles, this);
-    addTool(m_pickTool);
-    connect(m_pickTool, &PDFPickTool::rectanglePicked, this, &PDFScreenshotTool::onRectanglePicked);
-}
-
-void PDFScreenshotTool::onRectanglePicked(PDFInteger pageIndex, QRectF pageRectangle)
-{
-    PDFWidgetSnapshot snapshot = getProxy()->getSnapshot();
-    if (const PDFWidgetSnapshot::SnapshotItem* pageSnapshot = snapshot.getPageSnapshot(pageIndex))
-    {
-        QRect selectedRectangle = pageSnapshot->pageToDeviceMatrix.mapRect(pageRectangle).toRect();
-        if (selectedRectangle.isValid())
-        {
-            QImage image(selectedRectangle.size(), QImage::Format_RGB888);
-
-            {
-                QPainter painter(&image);
-                painter.translate(-selectedRectangle.topLeft());
-                getProxy()->drawPages(&painter, getProxy()->getWidget()->rect(), getProxy()->getFeatures() | PDFRenderer::DenyExtraGraphics);
-            }
-
-            QApplication::clipboard()->setImage(image, QClipboard::Clipboard);
-            Q_EMIT messageDisplayRequest(tr("Page contents of size %1 x %2 pixels were copied to the clipboard.").arg(image.width()).arg(image.height()), 5000);
-        }
-    }
 }
 
 PDFExtractImageTool::PDFExtractImageTool(PDFDrawWidgetProxy* proxy, QAction* action, QObject* parent) :

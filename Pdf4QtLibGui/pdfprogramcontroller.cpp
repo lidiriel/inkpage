@@ -1162,7 +1162,6 @@ void PDFProgramController::initializeToolManager()
     actions.deselectAction = m_actionManager->getAction(PDFActionManager::DeselectText);
     actions.copyTextAction = m_actionManager->getAction(PDFActionManager::CopyText);
     actions.magnifierAction = m_actionManager->getAction(PDFActionManager::ToolMagnifier);
-    actions.screenshotToolAction = m_actionManager->getAction(PDFActionManager::ToolScreenshot);
     actions.extractImageAction = m_actionManager->getAction(PDFActionManager::ToolExtractImage);
     m_toolManager = new pdf::PDFToolManager(m_pdfWidget->getDrawWidgetProxy(), actions, this, m_mainWindow);
     m_pdfWidget->setToolManager(m_toolManager);

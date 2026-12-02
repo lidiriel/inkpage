@@ -119,7 +119,6 @@
      <string>&amp;Tools</string>
     </property>
     <addaction name="actionMagnifier"/>
-    <addaction name="actionScreenshot"/>
     <addaction name="actionExtractImage"/>
     <addaction name="separator"/>
     <addaction name="actionRendering_Errors"/>
@@ -719,18 +718,6 @@
    </property>
    <property name="toolTip">
     <string>Magnifier Tool</string>
-   </property>
-  </action>
-  <action name="actionScreenshot">
-   <property name="checkable">
-    <bool>true</bool>
-   </property>
-   <property name="icon">
-    <iconset resource="pdf4qtlibgui.qrc">
-     <normaloff>:/resources/screenshot-tool.svg</normaloff>:/resources/screenshot-tool.svg</iconset>
-   </property>
-   <property name="text">
-    <string>&amp;Screenshot</string>
    </property>
   </action>
   <action name="actionExtractImage">

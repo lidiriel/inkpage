@@ -211,7 +211,6 @@ public:
         ToolSelectText,
         ToolSelectTable,
         ToolMagnifier,
-        ToolScreenshot,
         ToolExtractImage,
         BookmarkPage,
         BookmarkGoToNext,
