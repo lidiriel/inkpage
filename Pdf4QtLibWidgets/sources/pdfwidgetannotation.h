@@ -464,6 +464,15 @@ public:
     /// \returns false, if no inline text is selected
     bool getSelectedInlineTextFont(QString* fontFamily, PDFReal* fontSize) const;
 
+    /// inkpage: returns the horizontal alignment of the first selected inline text
+    /// \param alignment Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight
+    /// \returns false, if no inline text is selected
+    bool getSelectedInlineTextAlignment(Qt::Alignment* alignment) const;
+
+    /// inkpage: sets the horizontal alignment of the selected inline texts (one change of the document)
+    /// \param alignment Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight
+    void setSelectedAnnotationsAlignment(Qt::Alignment alignment);
+
     /// Sets the font of the selected inline texts (free text annotations): their color
     /// is kept, their frame fits the text (one modification of the document)
     /// \param fontFamily Font family

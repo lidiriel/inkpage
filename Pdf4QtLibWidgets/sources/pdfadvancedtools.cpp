@@ -461,6 +461,7 @@ void PDFCreateFreeTextTool::onRectanglePicked(PDFInteger pageIndex, QRectF pageR
     m_style.fontSize = toolStyle.fontSize;
     m_style.textColor = toolStyle.strokeColor.isValid() ? toolStyle.strokeColor : QColor(Qt::black);
     m_style.backgroundColor = toolStyle.fillColor;
+    m_style.textAlignment = TextAlignment(Qt::AlignTop | (Qt::Alignment(toolStyle.textAlignment) & Qt::AlignHorizontal_Mask));
 
     PDFWidgetAnnotationManager* annotationManager = getProxy()->getAnnotationManager();
     setActive(false);

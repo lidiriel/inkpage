@@ -54,6 +54,9 @@ struct PDF4QTLIBWIDGETSSHARED_EXPORT PDFAnnotationStyle
 
     /// Size of the font of a text (points)
     PDFReal fontSize = 10.0;
+
+    /// Horizontal alignment of a text (Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight)
+    int textAlignment = Qt::AlignLeft;
 };
 
 /// Persistent storage of annotation styles. Each annotation tool (or a group of

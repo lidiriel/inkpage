@@ -534,6 +534,67 @@ bool PDFWidgetAnnotationManager::getSelectedInlineTextFont(QString* fontFamily, 
     return false;
 }
 
+bool PDFWidgetAnnotationManager::getSelectedInlineTextAlignment(Qt::Alignment* alignment) const
+{
+    if (!m_document)
+    {
+        return false;
+    }
+
+    for (const SelectedAnnotation& item : m_selection)
+    {
+        const PageAnnotation* pageAnnotation = findPageAnnotation(item.pageIndex, item.annotation);
+        const PDFFreeTextAnnotation* freeTextAnnotation = pageAnnotation ? dynamic_cast<const PDFFreeTextAnnotation*>(pageAnnotation->annotation.data()) : nullptr;
+        if (!freeTextAnnotation)
+        {
+            continue;
+        }
+
+        if (alignment)
+        {
+            switch (freeTextAnnotation->getJustification())
+            {
+                case PDFFreeTextAnnotation::Justification::Centered:
+                    *alignment = Qt::AlignHCenter;
+                    break;
+
+                case PDFFreeTextAnnotation::Justification::Right:
+                    *alignment = Qt::AlignRight;
+                    break;
+
+                default:
+                    *alignment = Qt::AlignLeft;
+                    break;
+            }
+        }
+        return true;
+    }
+
+    return false;
+}
+
+void PDFWidgetAnnotationManager::setSelectedAnnotationsAlignment(Qt::Alignment alignment)
+{
+    modifySelectedAnnotations([alignment](PDFDocumentBuilder* builder, const PageAnnotation& pageAnnotation)
+    {
+        if (pageAnnotation.annotation->getType() != AnnotationType::FreeText)
+        {
+            return false;
+        }
+
+        const PDFObjectReference annotation = pageAnnotation.annotation->getSelfReference();
+        PDFObjectFactory factory;
+        factory.beginDictionary();
+        factory.beginDictionaryItem("Q");
+        factory << WrapFreeTextAlignment(alignment & Qt::AlignHorizontal_Mask);
+        factory.endDictionaryItem();
+        factory.endDictionary();
+        builder->mergeTo(annotation, factory.takeObject());
+        builder->updateAnnotationAppearanceStreams(annotation);
+        return true;
+    });
+}
+
 void PDFWidgetAnnotationManager::setSelectedAnnotationsFont(const QString& fontFamily, PDFReal fontSize)
 {
     if (fontFamily.isEmpty() || fontSize <= 0.0)

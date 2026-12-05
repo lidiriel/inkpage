@@ -21,6 +21,7 @@
 #include <QtTest>
 #include <QToolButton>
 #include <QAction>
+#include <QMenu>
 #include <QSettings>
 #include <QTimer>
 #include <QApplication>
@@ -48,6 +49,7 @@ private slots:
     void pointersShowTheColor();
     void fontButtonSetsFontOfTheTool();
     void fontDialogChoosesFamilyAndSize();
+    void alignmentButtonSetsAlignmentOfTheTool();
 
 private:
     static QAction* action(PDFAnnotationStyleToolBar& toolBar, const QString& name) { return toolBar.findChild<QAction*>(name); }
@@ -430,6 +432,37 @@ void AnnotationStyleToolBarTest::fontDialogChoosesFamilyAndSize()
     QCOMPARE(sizeList->currentItem()->text(), QString("12"));
     dialog.setFontSize(13.5);
     QCOMPARE(dialog.getFontSize(), 13.5);
+}
+
+void AnnotationStyleToolBarTest::alignmentButtonSetsAlignmentOfTheTool()
+{
+    PDFAnnotationStyleToolBar toolBar(nullptr);
+    QAction* alignment = action(toolBar, "actionStyleAlignment");
+    QAction* center = action(toolBar, "actionStyleAlignCenter");
+    QVERIFY(alignment && center && action(toolBar, "actionStyleAlignLeft") && action(toolBar, "actionStyleAlignRight"));
+    QVERIFY(alignment->menu());
+    QVERIFY(!alignment->isEnabled());
+
+    // A tool without a text: no alignment
+    PDFAnnotationStyleManager shapeManager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth, defaultStyle(), STYLE_ID);
+    shapeManager.activateStyle();
+    QVERIFY(!alignment->isEnabled());
+    shapeManager.deactivateStyle();
+
+    // The inline text tool: left by default, the menu changes it, the choice is stored
+    PDFAnnotationStyleManager textManager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::Font, defaultStyle(), "UnitTestText");
+    textManager.activateStyle();
+    QVERIFY(alignment->isEnabled());
+    QVERIFY(action(toolBar, "actionStyleAlignLeft")->isChecked());
+    center->trigger();
+    QCOMPARE(textManager.getStyle().textAlignment, int(Qt::AlignHCenter));
+    QVERIFY(center->isChecked());
+    QVERIFY(!action(toolBar, "actionStyleAlignLeft")->isChecked());
+    QCOMPARE(PDFAnnotationStyleSettings::getStyle("UnitTestText", defaultStyle()).textAlignment, int(Qt::AlignHCenter));
+    toolBar.applyAlignment(Qt::AlignRight);
+    QCOMPARE(textManager.getStyle().textAlignment, int(Qt::AlignRight));
+    textManager.deactivateStyle();
+    QVERIFY(!alignment->isEnabled());
 }
 
 QTEST_MAIN(AnnotationStyleToolBarTest)

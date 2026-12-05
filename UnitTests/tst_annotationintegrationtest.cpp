@@ -688,6 +688,17 @@ void AnnotationIntegrationTest::backgroundOfInlineText()
     fill->trigger();
     QVERIFY(!fillColor(yellow).isValid());
 
+    // The alignment button changes the alignment of the selected inline text
+    QAction* alignment = toolBar.findChild<QAction*>("actionStyleAlignment");
+    QAction* right = toolBar.findChild<QAction*>("actionStyleAlignRight");
+    QVERIFY(alignment && right);
+    QVERIFY(alignment->isEnabled());
+    QVERIFY(toolBar.findChild<QAction*>("actionStyleAlignLeft")->isChecked());
+    right->trigger();
+    const PDFAnnotationPtr aligned = PDFAnnotation::parse(&fixture.document->getStorage(), yellow);
+    QCOMPARE(dynamic_cast<const PDFFreeTextAnnotation*>(aligned.data())->getJustification(), PDFFreeTextAnnotation::Justification::Right);
+    QVERIFY(right->isChecked());
+
     // The color of the text is not changed
     const PDFDictionary* dictionary = fixture.document->getDictionaryFromObject(fixture.document->getObjectByReference(yellow));
     QCOMPARE(PDFDocumentBuilder::getDefaultFreeTextAppearance(dictionary).getFontColor().rgb(), QColor(Qt::red).rgb());

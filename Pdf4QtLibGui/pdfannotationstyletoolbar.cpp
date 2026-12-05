@@ -25,6 +25,7 @@
 #include <QGuiApplication>
 #include <QPainter>
 #include <QPixmap>
+#include <QMenu>
 #include <QToolButton>
 #include <QLocale>
 
@@ -41,7 +42,9 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
     m_otherColorAction(nullptr),
     m_fillAction(nullptr),
     m_widthActions(),
-    m_fontAction(nullptr)
+    m_fontAction(nullptr),
+    m_alignmentAction(nullptr),
+    m_alignmentActions()
 {
     setObjectName("StyleToolBar");
     m_colorGroup->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
@@ -106,6 +109,33 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
         fontButton->setToolButtonStyle(Qt::ToolButtonTextOnly);
     }
     connect(m_fontAction, &QAction::triggered, this, &PDFAnnotationStyleToolBar::onFontTriggered);
+
+    // inkpage: horizontal alignment of the inline texts, a button with a menu next to the font
+    QMenu* alignmentMenu = new QMenu(this);
+    QActionGroup* alignmentGroup = new QActionGroup(this);
+    const std::array<Qt::Alignment, 3> alignments = { Qt::AlignLeft, Qt::AlignHCenter, Qt::AlignRight };
+    const std::array<QString, 3> alignmentNames = { tr("Align Left"), tr("Align Center"), tr("Align Right") };
+    const std::array<QString, 3> alignmentObjectNames = { "actionStyleAlignLeft", "actionStyleAlignCenter", "actionStyleAlignRight" };
+    for (size_t i = 0; i < alignments.size(); ++i)
+    {
+        const Qt::Alignment alignment = alignments[i];
+        QAction* action = alignmentMenu->addAction(createAlignmentIcon(alignment), alignmentNames[i]);
+        action->setObjectName(alignmentObjectNames[i]);
+        action->setCheckable(true);
+        action->setData(int(alignment));
+        alignmentGroup->addAction(action);
+        connect(action, &QAction::triggered, this, [this, alignment]() { applyAlignment(alignment); });
+        m_alignmentActions[i] = action;
+    }
+
+    m_alignmentAction = addAction(createAlignmentIcon(Qt::AlignLeft), tr("Text Alignment"));
+    m_alignmentAction->setObjectName("actionStyleAlignment");
+    m_alignmentAction->setToolTip(tr("Alignment of the inline text"));
+    m_alignmentAction->setMenu(alignmentMenu);
+    if (QToolButton* alignmentButton = qobject_cast<QToolButton*>(widgetForAction(m_alignmentAction)))
+    {
+        alignmentButton->setPopupMode(QToolButton::InstantPopup);
+    }
 
     connect(pdf::PDFAnnotationStyleHub::getInstance(), &pdf::PDFAnnotationStyleHub::activeStyleChanged, this, &PDFAnnotationStyleToolBar::updateActions);
     updateActions();
@@ -316,6 +346,46 @@ bool PDFAnnotationStyleToolBar::getCurrentFont(QString* fontFamily, pdf::PDFReal
     return hasSelection() && m_annotationManager->getSelectedInlineTextFont(fontFamily, fontSize);
 }
 
+void PDFAnnotationStyleToolBar::applyAlignment(Qt::Alignment alignment)
+{
+    alignment &= Qt::AlignHorizontal_Mask;
+    if (alignment != Qt::AlignLeft && alignment != Qt::AlignHCenter && alignment != Qt::AlignRight)
+    {
+        return;
+    }
+
+    pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
+    if (manager && manager->getItems().testFlag(pdf::PDFAnnotationStyleManager::Font))
+    {
+        pdf::PDFAnnotationStyle style = manager->getStyle();
+        style.textAlignment = int(alignment);
+        manager->setStyle(style);
+    }
+    else if (!manager && hasSelection())
+    {
+        m_annotationManager->setSelectedAnnotationsAlignment(alignment);
+    }
+
+    updateActions();
+}
+
+bool PDFAnnotationStyleToolBar::getCurrentAlignment(Qt::Alignment* alignment) const
+{
+    const pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
+    if (manager)
+    {
+        if (!manager->getItems().testFlag(pdf::PDFAnnotationStyleManager::Font))
+        {
+            return false;
+        }
+
+        *alignment = Qt::Alignment(manager->getStyle().textAlignment);
+        return true;
+    }
+
+    return hasSelection() && m_annotationManager->getSelectedInlineTextAlignment(alignment);
+}
+
 void PDFAnnotationStyleToolBar::onFontTriggered()
 {
     QString fontFamily;
@@ -396,6 +466,16 @@ void PDFAnnotationStyleToolBar::updateActions()
     const bool canSetFont = getCurrentFont(&fontFamily, &fontSize);
     m_fontAction->setEnabled(canSetFont);
     m_fontAction->setText(canSetFont ? QString("%1 %2").arg(fontFamily, QLocale().toString(fontSize)) : tr("Font"));
+
+    // The alignment button shows the alignment of the active tool (or of the selected inline text)
+    Qt::Alignment alignment = Qt::AlignLeft;
+    const bool canSetAlignment = getCurrentAlignment(&alignment);
+    m_alignmentAction->setEnabled(canSetAlignment);
+    m_alignmentAction->setIcon(createAlignmentIcon(canSetAlignment ? alignment : Qt::AlignLeft));
+    for (QAction* action : m_alignmentActions)
+    {
+        action->setChecked(canSetAlignment && action->data().toInt() == int(alignment));
+    }
 }
 
 void PDFAnnotationStyleToolBar::onOtherColorTriggered()
@@ -469,6 +549,35 @@ QIcon PDFAnnotationStyleToolBar::createColorBarIcon(const QString& iconFileName,
     painter.setPen(QPen(QColor(90, 90, 90), 3.0));
     painter.setBrush(color);
     painter.drawRoundedRect(QRectF(4, 48, size - 8, 13), 3.0, 3.0);
+    painter.end();
+
+    return QIcon(pixmap);
+}
+
+QIcon PDFAnnotationStyleToolBar::createAlignmentIcon(Qt::Alignment alignment)
+{
+    // Lines of a paragraph, long and short, aligned on the left, in the middle or on the right
+    const int size = 64;
+    QPixmap pixmap(size, size);
+    pixmap.fill(Qt::transparent);
+
+    QPainter painter(&pixmap);
+    painter.setPen(QPen(QColor(60, 60, 60), 5.0, Qt::SolidLine, Qt::RoundCap));
+    const std::array<int, 4> lengths = { 52, 34, 52, 34 };
+    for (size_t i = 0; i < lengths.size(); ++i)
+    {
+        const int y = 14 + int(i) * 12;
+        int left = 6;
+        if (alignment.testFlag(Qt::AlignHCenter))
+        {
+            left = (size - lengths[i]) / 2;
+        }
+        else if (alignment.testFlag(Qt::AlignRight))
+        {
+            left = size - 6 - lengths[i];
+        }
+        painter.drawLine(left, y, left + lengths[i], y);
+    }
     painter.end();
 
     return QIcon(pixmap);

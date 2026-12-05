@@ -70,6 +70,12 @@ PDFAnnotationStyle PDFAnnotationStyleSettings::getStyle(const QString& styleId, 
     }
     style.fontSize = qBound(1.0, settings.value("fontSize", defaultStyle.fontSize).toDouble(), 400.0);
 
+    const int textAlignment = settings.value("textAlignment", defaultStyle.textAlignment).toInt();
+    if (textAlignment == Qt::AlignLeft || textAlignment == Qt::AlignHCenter || textAlignment == Qt::AlignRight)
+    {
+        style.textAlignment = textAlignment;
+    }
+
     settings.endGroup();
     settings.endGroup();
 
@@ -86,6 +92,7 @@ void PDFAnnotationStyleSettings::setStyle(const QString& styleId, const PDFAnnot
     settings.setValue("penWidth", style.penWidth);
     settings.setValue("fontFamily", style.fontFamily);
     settings.setValue("fontSize", style.fontSize);
+    settings.setValue("textAlignment", style.textAlignment);
     settings.endGroup();
     settings.endGroup();
 }

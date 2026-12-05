@@ -101,6 +101,14 @@ public:
     /// \returns false, if the font cannot be set
     bool getCurrentFont(QString* fontFamily, pdf::PDFReal* fontSize) const;
 
+    /// Applies the horizontal alignment to the style of the active tool (inline text), or to the selected inline texts
+    /// \param alignment Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight
+    void applyAlignment(Qt::Alignment alignment);
+
+    /// Returns the horizontal alignment of the active tool, or of the selected inline text
+    /// \returns false, if the alignment cannot be set
+    bool getCurrentAlignment(Qt::Alignment* alignment) const;
+
     /// Updates the state of the actions from the active style or the selection
     void updateActions();
 
@@ -111,6 +119,7 @@ private:
     QIcon createColorIcon(const QColor& color) const;
     QIcon createOtherColorIcon(const QColor& color) const;
     QIcon createColorBarIcon(const QString& iconFileName, const QColor& color) const;
+    static QIcon createAlignmentIcon(Qt::Alignment alignment);
     void onColorTriggered(const QColor& color);
     bool hasSelection() const;
 
@@ -123,6 +132,8 @@ private:
     QAction* m_fillAction;
     std::array<QAction*, PEN_WIDTHS.size()> m_widthActions;
     QAction* m_fontAction;
+    QAction* m_alignmentAction; ///< Button of the alignment, its menu has the alignments
+    std::array<QAction*, 3> m_alignmentActions;
 };
 
 }   // namespace pdfviewer
