@@ -448,6 +448,18 @@ public:
     /// Returns true, if some selected annotation can be filled
     bool canFillSelectedAnnotations() const;
 
+    /// inkpage: returns true, if the line of the annotation can be dashed (line, shapes
+    /// and freehand curve; not the stroke of the highlighter)
+    static bool isLineStyleSupported(const PDFAnnotation* annotation);
+
+    /// inkpage: returns the line style of the first selected annotation, whose line can be dashed
+    /// \returns false, if no such annotation is selected
+    bool getSelectedAnnotationsLineStyle(PDFAnnotationBorder::LineStyle* lineStyle) const;
+
+    /// inkpage: sets the line style of the selected annotations, whose line can be dashed
+    /// (one modification of the document)
+    void setSelectedAnnotationsLineStyle(PDFAnnotationBorder::LineStyle lineStyle);
+
     /// Returns the fill color of the first selected annotation, which can be filled, or an
     /// invalid color, if some of them is not filled
     QColor getSelectedAnnotationsFillColor() const;

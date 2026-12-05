@@ -168,6 +168,31 @@ public:
     PDFReal getWidth() const { return m_width; }
     const std::vector<PDFReal>& getDashPattern() const { return m_dashPattern; }
 
+    /// inkpage: style of the line of a stroke or of a shape, it is the dash pattern of the border
+    enum class LineStyle
+    {
+        Solid,
+        Dashed,
+        DashDotted,
+        Dotted
+    };
+
+    /// inkpage: returns the dash pattern (in points) of the line style for the line width
+    /// (empty for a solid line). The lengths take the round or square ends of the dashes
+    /// (half of the width at each end) into account.
+    /// \param style Line style
+    /// \param width Width of the line
+    static std::vector<PDFReal> createDashPattern(LineStyle style, PDFReal width);
+
+    /// inkpage: returns the line style of a dash pattern (inverse of createDashPattern;
+    /// a dash pattern of another program is dashed or dash-dotted)
+    /// \param dashPattern Dash pattern (points)
+    /// \param width Width of the line
+    static LineStyle getLineStyle(const std::vector<PDFReal>& dashPattern, PDFReal width);
+
+    /// inkpage: returns the line style of the border
+    LineStyle getLineStyle() const { return getLineStyle(m_dashPattern, m_width); }
+
 private:
     Definition m_definition = Definition::Invalid;
     Style m_style = Style::Solid;

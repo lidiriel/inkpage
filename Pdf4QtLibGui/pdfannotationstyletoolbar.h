@@ -94,6 +94,13 @@ public:
     /// Applies the pen width to the style of the active tool, or to the selected annotations
     void applyPenWidth(pdf::PDFReal penWidth);
 
+    /// Applies the line style to the style of the active tool (pen, shapes), or to the selected strokes and shapes
+    void applyLineStyle(pdf::PDFAnnotationBorder::LineStyle lineStyle);
+
+    /// Returns the line style of the active tool, or of the selected strokes and shapes
+    /// \returns false, if the line style cannot be set
+    bool getCurrentLineStyle(pdf::PDFAnnotationBorder::LineStyle* lineStyle) const;
+
     /// Applies the font to the style of the active tool (inline text), or to the selected inline texts
     void applyFont(const QString& fontFamily, pdf::PDFReal fontSize);
 
@@ -120,6 +127,7 @@ private:
     QIcon createOtherColorIcon(const QColor& color) const;
     QIcon createColorBarIcon(const QString& iconFileName, const QColor& color) const;
     static QIcon createAlignmentIcon(Qt::Alignment alignment);
+    static QIcon createLineStyleIcon(pdf::PDFAnnotationBorder::LineStyle lineStyle);
     void onColorTriggered(const QColor& color);
     bool hasSelection() const;
 
@@ -131,6 +139,8 @@ private:
     QColor m_otherColor; ///< Last color which is not a predefined color, shown by m_otherColorAction
     QAction* m_fillAction;
     std::array<QAction*, PEN_WIDTHS.size()> m_widthActions;
+    QAction* m_lineStyleAction; ///< Button of the line style, its menu has the line styles
+    std::array<QAction*, 4> m_lineStyleActions;
     QAction* m_fontAction;
     QAction* m_alignmentAction; ///< Button of the alignment, its menu has the alignments
     std::array<QAction*, 3> m_alignmentActions;

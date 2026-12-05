@@ -50,6 +50,7 @@ private slots:
     void fontButtonSetsFontOfTheTool();
     void fontDialogChoosesFamilyAndSize();
     void alignmentButtonSetsAlignmentOfTheTool();
+    void lineStyleButtonSetsLineStyleOfTheTool();
 
 private:
     static QAction* action(PDFAnnotationStyleToolBar& toolBar, const QString& name) { return toolBar.findChild<QAction*>(name); }
@@ -463,6 +464,49 @@ void AnnotationStyleToolBarTest::alignmentButtonSetsAlignmentOfTheTool()
     QCOMPARE(textManager.getStyle().textAlignment, int(Qt::AlignRight));
     textManager.deactivateStyle();
     QVERIFY(!alignment->isEnabled());
+}
+
+void AnnotationStyleToolBarTest::lineStyleButtonSetsLineStyleOfTheTool()
+{
+    PDFAnnotationStyleToolBar toolBar(nullptr);
+    QAction* lineStyle = action(toolBar, "actionStyleLineStyle");
+    QAction* dotted = action(toolBar, "actionStyleLineDotted");
+    QVERIFY(lineStyle && dotted && action(toolBar, "actionStyleLineSolid") && action(toolBar, "actionStyleLineDashed") && action(toolBar, "actionStyleLineDashDotted"));
+    QVERIFY(lineStyle->menu());
+    QCOMPARE(lineStyle->menu()->actions().size(), 4);
+    QVERIFY(!lineStyle->isEnabled());
+
+    // A tool without line style (the highlighter, the inline text)
+    PDFAnnotationStyleManager textManager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::Font, defaultStyle(), "UnitTestText");
+    textManager.activateStyle();
+    QVERIFY(!lineStyle->isEnabled());
+    textManager.deactivateStyle();
+
+    // The pen: solid by default, the menu changes it, the choice is stored
+    PDFAnnotationStyleManager penManager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth | PDFAnnotationStyleManager::LineStyle, defaultStyle(), STYLE_ID);
+    penManager.activateStyle();
+    QVERIFY(lineStyle->isEnabled());
+    QVERIFY(action(toolBar, "actionStyleLineSolid")->isChecked());
+    const QImage solidIcon = lineStyle->icon().pixmap(32, 32).toImage();
+    dotted->trigger();
+    QCOMPARE(penManager.getStyle().getLineStyle(), PDFAnnotationBorder::LineStyle::Dotted);
+    QVERIFY(dotted->isChecked());
+    QVERIFY(lineStyle->icon().pixmap(32, 32).toImage() != solidIcon);
+    QCOMPARE(PDFAnnotationStyleSettings::getStyle(STYLE_ID, defaultStyle()).getLineStyle(), PDFAnnotationBorder::LineStyle::Dotted);
+    toolBar.applyLineStyle(PDFAnnotationBorder::LineStyle::DashDotted);
+    QCOMPARE(penManager.getStyle().getLineStyle(), PDFAnnotationBorder::LineStyle::DashDotted);
+    penManager.deactivateStyle();
+    QVERIFY(!lineStyle->isEnabled());
+
+    // The dash patterns are recognized
+    for (PDFAnnotationBorder::LineStyle style : { PDFAnnotationBorder::LineStyle::Solid, PDFAnnotationBorder::LineStyle::Dashed,
+                                                 PDFAnnotationBorder::LineStyle::DashDotted, PDFAnnotationBorder::LineStyle::Dotted })
+    {
+        for (PDFReal width : { 0.5, 1.0, 4.0 })
+        {
+            QCOMPARE(PDFAnnotationBorder::getLineStyle(PDFAnnotationBorder::createDashPattern(style, width), width), style);
+        }
+    }
 }
 
 QTEST_MAIN(AnnotationStyleToolBarTest)

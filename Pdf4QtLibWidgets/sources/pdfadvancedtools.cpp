@@ -572,7 +572,7 @@ PDFCreateLineTypeTool::PDFCreateLineTypeTool(PDFDrawWidgetProxy* proxy, PDFToolM
     m_pickTool->setDrawSelectionRectangle(false);
 
     m_styleManager = new PDFAnnotationStyleManager(this,
-                                                   PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::PenWidth,
+                                                   PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::PenWidth | PDFAnnotationStyleManager::LineStyle,
                                                    getDefaultShapeStyle(),
                                                    PDFAnnotationStyleSettings::STYLE_SHAPE);
     connect(m_styleManager, &PDFAnnotationStyleManager::styleChanged, this, &PDFCreateLineTypeTool::onStyleChanged);
@@ -654,6 +654,10 @@ void PDFCreateLineTypeTool::finishDefinition()
                 PDFObjectReference page = getDocument()->getCatalog()->getPage(m_pickTool->getPageIndex())->getPageReference();
                 const PDFObjectReference annotation = modifier.getBuilder()->createAnnotationLine(page, QRectF(), pickedPoints.front(), pickedPoints.back(), penWidth, fillColor, strokeColor, author, QString(), QString(), startLineEnding, endLineEnding);
                 modifier.getBuilder()->setAnnotationNoteLayer(annotation, getProxy()->getActiveLayer());
+                if (style.getLineStyle() != PDFAnnotationBorder::LineStyle::Solid)
+                {
+                    modifier.getBuilder()->setAnnotationLineStyle(annotation, style.getLineStyle());
+                }
                 modifier.markAnnotationsChanged();
 
                 if (modifier.finalize())
@@ -682,6 +686,10 @@ void PDFCreateLineTypeTool::finishDefinition()
                 PDFObjectReference page = getDocument()->getCatalog()->getPage(m_pickTool->getPageIndex())->getPageReference();
                 const PDFObjectReference annotation = modifier.getBuilder()->createAnnotationPolyline(page, polygon, penWidth, fillColor, strokeColor, author, QString(), QString(), AnnotationLineEnding::None, AnnotationLineEnding::None);
                 modifier.getBuilder()->setAnnotationNoteLayer(annotation, getProxy()->getActiveLayer());
+                if (style.getLineStyle() != PDFAnnotationBorder::LineStyle::Solid)
+                {
+                    modifier.getBuilder()->setAnnotationLineStyle(annotation, style.getLineStyle());
+                }
                 modifier.markAnnotationsChanged();
 
                 if (modifier.finalize())
@@ -714,6 +722,10 @@ void PDFCreateLineTypeTool::finishDefinition()
                 PDFObjectReference page = getDocument()->getCatalog()->getPage(m_pickTool->getPageIndex())->getPageReference();
                 PDFObjectReference annotation = modifier.getBuilder()->createAnnotationPolygon(page, polygon, penWidth, fillColor, strokeColor, author, QString(), QString());
                 modifier.getBuilder()->setAnnotationNoteLayer(annotation, getProxy()->getActiveLayer());
+                if (style.getLineStyle() != PDFAnnotationBorder::LineStyle::Solid)
+                {
+                    modifier.getBuilder()->setAnnotationLineStyle(annotation, style.getLineStyle());
+                }
                 if (fillColor.isValid())
                 {
                     modifier.getBuilder()->setAnnotationFillOpacity(annotation, fillColor.alphaF());
@@ -748,6 +760,10 @@ void PDFCreateLineTypeTool::finishDefinition()
                 PDFObjectReference page = getDocument()->getCatalog()->getPage(m_pickTool->getPageIndex())->getPageReference();
                 PDFObjectReference annotation = modifier.getBuilder()->createAnnotationPolygon(page, polygon, penWidth, fillColor, strokeColor, author, QString(), QString());
                 modifier.getBuilder()->setAnnotationNoteLayer(annotation, getProxy()->getActiveLayer());
+                if (style.getLineStyle() != PDFAnnotationBorder::LineStyle::Solid)
+                {
+                    modifier.getBuilder()->setAnnotationLineStyle(annotation, style.getLineStyle());
+                }
                 if (fillColor.isValid())
                 {
                     modifier.getBuilder()->setAnnotationFillOpacity(annotation, fillColor.alphaF());
@@ -957,6 +973,7 @@ void PDFCreateLineTypeTool::drawPage(QPainter* painter,
     QPen pen = annotationConvertor.convert(QPen(style.strokeColor), false, false);
     QBrush brush = annotationConvertor.convert(getAnnotationFillBrush(style), false, false);
     pen.setWidthF(style.penWidth);
+    style.applyLineStyle(pen);
     painter->setPen(qMove(pen));
     painter->setBrush(qMove(brush));
     painter->setRenderHint(QPainter::Antialiasing);
@@ -1052,7 +1069,7 @@ PDFCreateEllipseTool::PDFCreateEllipseTool(PDFDrawWidgetProxy* proxy, PDFToolMan
     connect(m_pickTool, &PDFPickTool::rectanglePicked, this, &PDFCreateEllipseTool::onRectanglePicked);
 
     m_styleManager = new PDFAnnotationStyleManager(this,
-                                                   PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::PenWidth,
+                                                   PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::PenWidth | PDFAnnotationStyleManager::LineStyle,
                                                    getDefaultShapeStyle(),
                                                    PDFAnnotationStyleSettings::STYLE_SHAPE);
     connect(m_styleManager, &PDFAnnotationStyleManager::styleChanged, this, &PDFCreateEllipseTool::onStyleChanged);
@@ -1150,6 +1167,7 @@ void PDFCreateEllipseTool::drawPage(QPainter* painter,
     QPen pen = annotationConvertor.convert(QPen(style.strokeColor), false, false);
     QBrush brush = annotationConvertor.convert(getAnnotationFillBrush(style), false, false);
     pen.setWidthF(style.penWidth);
+    style.applyLineStyle(pen);
     painter->setPen(qMove(pen));
     painter->setBrush(qMove(brush));
     painter->setRenderHint(QPainter::Antialiasing);
@@ -1184,6 +1202,10 @@ void PDFCreateEllipseTool::onRectanglePicked(PDFInteger pageIndex, QRectF pageRe
     const QColor fillColor = getAnnotationFillColor(style);
     PDFObjectReference annotation = modifier.getBuilder()->createAnnotationCircle(page, pageRectangle, style.penWidth, fillColor, style.strokeColor, author, QString(), QString());
     modifier.getBuilder()->setAnnotationNoteLayer(annotation, getProxy()->getActiveLayer());
+    if (style.getLineStyle() != PDFAnnotationBorder::LineStyle::Solid)
+    {
+        modifier.getBuilder()->setAnnotationLineStyle(annotation, style.getLineStyle());
+    }
     if (fillColor.isValid())
     {
         modifier.getBuilder()->setAnnotationFillOpacity(annotation, fillColor.alphaF());
@@ -1217,6 +1239,7 @@ PDFCreateFreehandCurveTool::PDFCreateFreehandCurveTool(PDFDrawWidgetProxy* proxy
     // inkpage: the curve of the pen can be closed and filled, like in Xournal++
     PDFAnnotationStyleManager::StyleItems items = PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth;
     items.setFlag(PDFAnnotationStyleManager::FillColor, !isHighlighter);
+    items.setFlag(PDFAnnotationStyleManager::LineStyle, !isHighlighter);
     m_styleManager = new PDFAnnotationStyleManager(this,
                                                    items,
                                                    defaultStyle,
@@ -1316,6 +1339,10 @@ void PDFCreateFreehandCurveTool::drawPage(QPainter* painter,
     pen.setWidthF(style.penWidth);
     pen.setCapStyle(Qt::RoundCap);
     pen.setJoinStyle(Qt::RoundJoin);
+    if (m_type != Type::Highlighter)
+    {
+        style.applyLineStyle(pen);
+    }
     painter->setRenderHint(QPainter::Antialiasing);
     painter->setBrush(Qt::NoBrush);
 
@@ -1492,6 +1519,10 @@ void PDFCreateFreehandCurveTool::createAnnotation()
         {
             builder->setAnnotationInteriorColor(annotation, style.fillColor);
             builder->updateAnnotationAppearanceStreams(annotation);
+        }
+        if (style.getLineStyle() != PDFAnnotationBorder::LineStyle::Solid)
+        {
+            builder->setAnnotationLineStyle(annotation, style.getLineStyle());
         }
     }
     modifier.markAnnotationsChanged();

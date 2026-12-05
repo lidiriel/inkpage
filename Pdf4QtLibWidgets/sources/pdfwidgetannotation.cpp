@@ -741,6 +741,66 @@ bool PDFWidgetAnnotationManager::isFillSupported(const PDFAnnotation* annotation
     }
 }
 
+bool PDFWidgetAnnotationManager::isLineStyleSupported(const PDFAnnotation* annotation)
+{
+    if (!annotation)
+    {
+        return false;
+    }
+
+    switch (annotation->getType())
+    {
+        case AnnotationType::Line:
+        case AnnotationType::Square:
+        case AnnotationType::Circle:
+        case AnnotationType::Polygon:
+        case AnnotationType::Polyline:
+            return true;
+
+        case AnnotationType::Ink:
+            // The highlighter is never dashed
+            return annotation->getBlendMode() != BlendMode::Multiply;
+
+        default:
+            return false;
+    }
+}
+
+bool PDFWidgetAnnotationManager::getSelectedAnnotationsLineStyle(PDFAnnotationBorder::LineStyle* lineStyle) const
+{
+    if (!m_document)
+    {
+        return false;
+    }
+
+    for (const SelectedAnnotation& item : m_selection)
+    {
+        const PageAnnotation* pageAnnotation = findPageAnnotation(item.pageIndex, item.annotation);
+        if (pageAnnotation && canModifyAnnotation(*pageAnnotation) && isLineStyleSupported(pageAnnotation->annotation.data()))
+        {
+            *lineStyle = pageAnnotation->annotation->getBorder().getLineStyle();
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void PDFWidgetAnnotationManager::setSelectedAnnotationsLineStyle(PDFAnnotationBorder::LineStyle lineStyle)
+{
+    modifySelectedAnnotations([lineStyle](PDFDocumentBuilder* builder, const PageAnnotation& pageAnnotation)
+    {
+        const PDFAnnotation* annotation = pageAnnotation.annotation.data();
+        if (!isLineStyleSupported(annotation) || annotation->getBorder().getLineStyle() == lineStyle)
+        {
+            return false;
+        }
+
+        builder->setAnnotationLineStyle(annotation->getSelfReference(), lineStyle);
+        return true;
+    });
+}
+
 bool PDFWidgetAnnotationManager::canFillSelectedAnnotations() const
 {
     return m_document && std::any_of(m_selection.cbegin(), m_selection.cend(), [this](const SelectedAnnotation& item)
@@ -877,6 +937,13 @@ void PDFWidgetAnnotationManager::setSelectedAnnotationsBorderWidth(PDFReal width
         factory.endDictionaryItem();
         factory.endDictionary();
         builder->mergeTo(annotation, factory.takeObject());
+
+        // inkpage: the dash pattern follows the new width (the same line style)
+        const PDFAnnotationBorder::LineStyle lineStyle = pageAnnotation.annotation->getBorder().getLineStyle();
+        if (lineStyle != PDFAnnotationBorder::LineStyle::Solid)
+        {
+            builder->setAnnotationLineStyle(annotation, lineStyle);
+        }
         builder->updateAnnotationAppearanceStreams(annotation);
         return true;
     });

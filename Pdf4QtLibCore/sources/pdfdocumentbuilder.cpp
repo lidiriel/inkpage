@@ -2948,6 +2948,50 @@ void PDFDocumentBuilder::setAnnotationInteriorColor(PDFObjectReference annotatio
     mergeTo(annotation, objectBuilder.takeObject());
 }
 
+void PDFDocumentBuilder::setAnnotationLineStyle(PDFObjectReference annotation,
+                                                PDFAnnotationBorder::LineStyle lineStyle)
+{
+    const PDFAnnotationPtr parsedAnnotation = PDFAnnotation::parse(&m_storage, annotation);
+    if (!parsedAnnotation)
+    {
+        return;
+    }
+
+    const PDFReal width = parsedAnnotation->getBorder().isValid() ? parsedAnnotation->getBorder().getWidth() : 1.0;
+    const std::vector<PDFReal> dashPattern = PDFAnnotationBorder::createDashPattern(lineStyle, width);
+
+    PDFObjectFactory objectBuilder;
+    objectBuilder.beginDictionary();
+    objectBuilder.beginDictionaryItem("BS");
+    objectBuilder.beginDictionary();
+    objectBuilder.beginDictionaryItem("W");
+    objectBuilder << width;
+    objectBuilder.endDictionaryItem();
+    objectBuilder.beginDictionaryItem("S");
+    objectBuilder << WrapName(dashPattern.empty() ? "S" : "D");
+    objectBuilder.endDictionaryItem();
+    objectBuilder.beginDictionaryItem("D");
+    if (dashPattern.empty())
+    {
+        objectBuilder << PDFObject();
+    }
+    else
+    {
+        objectBuilder.beginArray();
+        for (const PDFReal value : dashPattern)
+        {
+            objectBuilder << value;
+        }
+        objectBuilder.endArray();
+    }
+    objectBuilder.endDictionaryItem();
+    objectBuilder.endDictionary();
+    objectBuilder.endDictionaryItem();
+    objectBuilder.endDictionary();
+    mergeTo(annotation, objectBuilder.takeObject());
+    updateAnnotationAppearanceStreams(annotation);
+}
+
 void PDFDocumentBuilder::modifyOptionalContentProperties(const std::function<void(PDFDictionaryBuilder& properties, PDFDictionaryBuilder& configuration)>& modifier)
 {
     const PDFDictionary* catalog = m_storage.getDictionaryFromObject(m_storage.getObjectByReference(getCatalogReference()));

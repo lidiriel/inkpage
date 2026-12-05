@@ -70,6 +70,12 @@ PDFAnnotationStyle PDFAnnotationStyleSettings::getStyle(const QString& styleId, 
     }
     style.fontSize = qBound(1.0, settings.value("fontSize", defaultStyle.fontSize).toDouble(), 400.0);
 
+    const int lineStyle = settings.value("lineStyle", defaultStyle.lineStyle).toInt();
+    if (lineStyle >= int(PDFAnnotationBorder::LineStyle::Solid) && lineStyle <= int(PDFAnnotationBorder::LineStyle::Dotted))
+    {
+        style.lineStyle = lineStyle;
+    }
+
     const int textAlignment = settings.value("textAlignment", defaultStyle.textAlignment).toInt();
     if (textAlignment == Qt::AlignLeft || textAlignment == Qt::AlignHCenter || textAlignment == Qt::AlignRight)
     {
@@ -93,8 +99,28 @@ void PDFAnnotationStyleSettings::setStyle(const QString& styleId, const PDFAnnot
     settings.setValue("fontFamily", style.fontFamily);
     settings.setValue("fontSize", style.fontSize);
     settings.setValue("textAlignment", style.textAlignment);
+    settings.setValue("lineStyle", style.lineStyle);
     settings.endGroup();
     settings.endGroup();
+}
+
+void PDFAnnotationStyle::applyLineStyle(QPen& pen) const
+{
+    const PDFReal width = qMax<PDFReal>(pen.widthF(), 0.1);
+    const std::vector<PDFReal> dashPattern = PDFAnnotationBorder::createDashPattern(getLineStyle(), width);
+    if (dashPattern.empty())
+    {
+        pen.setStyle(Qt::SolidLine);
+        return;
+    }
+
+    // The dash pattern of a pen is in the units of its width
+    QList<qreal> penPattern;
+    for (const PDFReal value : dashPattern)
+    {
+        penPattern << value / width;
+    }
+    pen.setDashPattern(penPattern);
 }
 
 QCursor PDFAnnotationCursors::createPenCursor(QColor color, PDFReal penWidth)

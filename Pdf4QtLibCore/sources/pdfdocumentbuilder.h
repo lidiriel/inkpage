@@ -1682,6 +1682,13 @@ public:
     void setAnnotationInteriorColor(PDFObjectReference annotation,
                                     QColor color);
 
+    /// inkpage: sets the line style of a stroke or of a shape (the border style /BS with
+    /// the dash pattern for the width of its line) and updates the appearance streams
+    /// \param annotation Annotation
+    /// \param lineStyle Line style
+    void setAnnotationLineStyle(PDFObjectReference annotation,
+                                PDFAnnotationBorder::LineStyle lineStyle);
+
     /// Creates a layer (optional content group) and adds it to the optional
     /// content properties of the catalog, which are created if missing. The layer
     /// is put at the top of the list of layers shown to the user (Order), the top

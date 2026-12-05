@@ -26,8 +26,11 @@
 #include "pdfwidgetsglobal.h"
 #include "pdfglobal.h"
 
+#include "pdfannotation.h"
+
 #include <QColor>
 #include <QCursor>
+#include <QPen>
 #include <QPointer>
 
 
@@ -57,6 +60,15 @@ struct PDF4QTLIBWIDGETSSHARED_EXPORT PDFAnnotationStyle
 
     /// Horizontal alignment of a text (Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight)
     int textAlignment = Qt::AlignLeft;
+
+    /// Style of the line (PDFAnnotationBorder::LineStyle: solid, dashed, dash-dotted, dotted)
+    int lineStyle = 0;
+
+    /// Returns the style of the line
+    PDFAnnotationBorder::LineStyle getLineStyle() const { return PDFAnnotationBorder::LineStyle(lineStyle); }
+
+    /// Sets the dash pattern of the line style to the pen (its width is set before)
+    void applyLineStyle(QPen& pen) const;
 };
 
 /// Persistent storage of annotation styles. Each annotation tool (or a group of
@@ -179,7 +191,8 @@ public:
         StrokeColor = 0x0001,   ///< Color of the stroke / text markup / redaction
         FillColor   = 0x0002,   ///< Color of the fill (can be turned off by the user)
         PenWidth    = 0x0004,   ///< Width of the pen
-        Font        = 0x0008    ///< Font of a text (family and size)
+        Font        = 0x0008,   ///< Font of a text (family and size)
+        LineStyle   = 0x0010    ///< Style of the line (solid, dashed, dash-dotted, dotted)
     };
     Q_DECLARE_FLAGS(StyleItems, StyleItem)
 

@@ -42,6 +42,8 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
     m_otherColorAction(nullptr),
     m_fillAction(nullptr),
     m_widthActions(),
+    m_lineStyleAction(nullptr),
+    m_lineStyleActions(),
     m_fontAction(nullptr),
     m_alignmentAction(nullptr),
     m_alignmentActions()
@@ -97,6 +99,34 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
         addAction(action);
         connect(action, &QAction::triggered, this, [this, penWidth]() { applyPenWidth(penWidth * getPenWidthScale()); });
         m_widthActions[i] = action;
+    }
+
+    // inkpage: style of the line (pen, shapes), a button with a menu after the widths
+    QMenu* lineStyleMenu = new QMenu(this);
+    QActionGroup* lineStyleGroup = new QActionGroup(this);
+    const std::array<pdf::PDFAnnotationBorder::LineStyle, 4> lineStyles = { pdf::PDFAnnotationBorder::LineStyle::Solid, pdf::PDFAnnotationBorder::LineStyle::Dashed,
+                                                                           pdf::PDFAnnotationBorder::LineStyle::DashDotted, pdf::PDFAnnotationBorder::LineStyle::Dotted };
+    const std::array<QString, 4> lineStyleNames = { tr("Solid Line"), tr("Dashed Line"), tr("Dash-Dotted Line"), tr("Dotted Line") };
+    const std::array<QString, 4> lineStyleObjectNames = { "actionStyleLineSolid", "actionStyleLineDashed", "actionStyleLineDashDotted", "actionStyleLineDotted" };
+    for (size_t i = 0; i < lineStyles.size(); ++i)
+    {
+        const pdf::PDFAnnotationBorder::LineStyle lineStyle = lineStyles[i];
+        QAction* action = lineStyleMenu->addAction(createLineStyleIcon(lineStyle), lineStyleNames[i]);
+        action->setObjectName(lineStyleObjectNames[i]);
+        action->setCheckable(true);
+        action->setData(int(lineStyle));
+        lineStyleGroup->addAction(action);
+        connect(action, &QAction::triggered, this, [this, lineStyle]() { applyLineStyle(lineStyle); });
+        m_lineStyleActions[i] = action;
+    }
+
+    m_lineStyleAction = addAction(createLineStyleIcon(pdf::PDFAnnotationBorder::LineStyle::Solid), tr("Line Style"));
+    m_lineStyleAction->setObjectName("actionStyleLineStyle");
+    m_lineStyleAction->setToolTip(tr("Style of the line: solid, dashed, dash-dotted or dotted"));
+    m_lineStyleAction->setMenu(lineStyleMenu);
+    if (QToolButton* lineStyleButton = qobject_cast<QToolButton*>(widgetForAction(m_lineStyleAction)))
+    {
+        lineStyleButton->setPopupMode(QToolButton::InstantPopup);
     }
 
     // inkpage: the font of the inline texts (like the font button of Xournal++, it shows the font)
@@ -346,6 +376,40 @@ bool PDFAnnotationStyleToolBar::getCurrentFont(QString* fontFamily, pdf::PDFReal
     return hasSelection() && m_annotationManager->getSelectedInlineTextFont(fontFamily, fontSize);
 }
 
+void PDFAnnotationStyleToolBar::applyLineStyle(pdf::PDFAnnotationBorder::LineStyle lineStyle)
+{
+    pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
+    if (manager && manager->getItems().testFlag(pdf::PDFAnnotationStyleManager::LineStyle))
+    {
+        pdf::PDFAnnotationStyle style = manager->getStyle();
+        style.lineStyle = int(lineStyle);
+        manager->setStyle(style);
+    }
+    else if (!manager && hasSelection())
+    {
+        m_annotationManager->setSelectedAnnotationsLineStyle(lineStyle);
+    }
+
+    updateActions();
+}
+
+bool PDFAnnotationStyleToolBar::getCurrentLineStyle(pdf::PDFAnnotationBorder::LineStyle* lineStyle) const
+{
+    const pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
+    if (manager)
+    {
+        if (!manager->getItems().testFlag(pdf::PDFAnnotationStyleManager::LineStyle))
+        {
+            return false;
+        }
+
+        *lineStyle = manager->getStyle().getLineStyle();
+        return true;
+    }
+
+    return hasSelection() && m_annotationManager->getSelectedAnnotationsLineStyle(lineStyle);
+}
+
 void PDFAnnotationStyleToolBar::applyAlignment(Qt::Alignment alignment)
 {
     alignment &= Qt::AlignHorizontal_Mask;
@@ -467,6 +531,16 @@ void PDFAnnotationStyleToolBar::updateActions()
     m_fontAction->setEnabled(canSetFont);
     m_fontAction->setText(canSetFont ? QString("%1 %2").arg(fontFamily, QLocale().toString(fontSize)) : tr("Font"));
 
+    // The line style button shows the line style of the active tool (or of the selection)
+    pdf::PDFAnnotationBorder::LineStyle lineStyle = pdf::PDFAnnotationBorder::LineStyle::Solid;
+    const bool canSetLineStyle = getCurrentLineStyle(&lineStyle);
+    m_lineStyleAction->setEnabled(canSetLineStyle);
+    m_lineStyleAction->setIcon(createLineStyleIcon(canSetLineStyle ? lineStyle : pdf::PDFAnnotationBorder::LineStyle::Solid));
+    for (QAction* action : m_lineStyleActions)
+    {
+        action->setChecked(canSetLineStyle && action->data().toInt() == int(lineStyle));
+    }
+
     // The alignment button shows the alignment of the active tool (or of the selected inline text)
     Qt::Alignment alignment = Qt::AlignLeft;
     const bool canSetAlignment = getCurrentAlignment(&alignment);
@@ -549,6 +623,27 @@ QIcon PDFAnnotationStyleToolBar::createColorBarIcon(const QString& iconFileName,
     painter.setPen(QPen(QColor(90, 90, 90), 3.0));
     painter.setBrush(color);
     painter.drawRoundedRect(QRectF(4, 48, size - 8, 13), 3.0, 3.0);
+    painter.end();
+
+    return QIcon(pixmap);
+}
+
+QIcon PDFAnnotationStyleToolBar::createLineStyleIcon(pdf::PDFAnnotationBorder::LineStyle lineStyle)
+{
+    // A horizontal line with the dash pattern of the line style
+    const int size = 64;
+    QPixmap pixmap(size, size);
+    pixmap.fill(Qt::transparent);
+
+    pdf::PDFAnnotationStyle style;
+    style.lineStyle = int(lineStyle);
+    QPen pen(QColor(60, 60, 60), 7.0, Qt::SolidLine, Qt::RoundCap);
+    style.applyLineStyle(pen);
+
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setPen(pen);
+    painter.drawLine(QPointF(7, size / 2), QPointF(size - 7, size / 2));
     painter.end();
 
     return QIcon(pixmap);

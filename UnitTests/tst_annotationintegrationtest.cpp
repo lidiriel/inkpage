@@ -81,6 +81,7 @@ private slots:
     void bookmarkIsDeletedByMenuAndKey();
     void fillOfSelectedAnnotations();
     void backgroundOfInlineText();
+    void lineStyleOfSelectedStrokes();
 
 private:
     QTemporaryDir m_settingsDirectory;
@@ -702,6 +703,56 @@ void AnnotationIntegrationTest::backgroundOfInlineText()
     // The color of the text is not changed
     const PDFDictionary* dictionary = fixture.document->getDictionaryFromObject(fixture.document->getObjectByReference(yellow));
     QCOMPARE(PDFDocumentBuilder::getDefaultFreeTextAppearance(dictionary).getFontColor().rgb(), QColor(Qt::red).rgb());
+}
+
+void AnnotationIntegrationTest::lineStyleOfSelectedStrokes()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    const PDFObjectReference ink = builder.createAnnotationInk(page, QPolygonF({ QPointF(20, 20), QPointF(120, 40) }), 2.0, Qt::blue, "Title", QString(), QString());
+    const PDFObjectReference square = builder.createAnnotationSquare(page, QRectF(150, 150, 40, 40), 1.0, QColor(), Qt::red, "Title", QString(), QString());
+    const PDFObjectReference highlighter = builder.createAnnotationInk(page, QPolygonF({ QPointF(20, 200), QPointF(120, 200) }), 8.0, Qt::yellow, "Title", QString(), QString());
+    builder.setAnnotationBlendMode(highlighter, BlendMode::Multiply);
+    IntegrationFixture fixture(builder.build());
+
+    auto border = [&fixture](PDFObjectReference annotation)
+    {
+        return PDFAnnotation::parse(&fixture.document->getStorage(), annotation)->getBorder();
+    };
+
+    pdfviewer::PDFAnnotationStyleToolBar toolBar(nullptr);
+    toolBar.setAnnotationManager(&fixture.annotations);
+    QAction* lineStyle = toolBar.findChild<QAction*>("actionStyleLineStyle");
+    QAction* dashed = toolBar.findChild<QAction*>("actionStyleLineDashed");
+    QVERIFY(lineStyle && dashed);
+
+    // The highlighter has no line style
+    fixture.annotations.setSelectedAnnotations({ highlighter });
+    QVERIFY(!lineStyle->isEnabled());
+
+    // The stroke and the rectangle become dashed (the pattern of their width), the
+    // button shows it
+    fixture.annotations.setSelectedAnnotations({ ink, square, highlighter });
+    QVERIFY(lineStyle->isEnabled());
+    QVERIFY(toolBar.findChild<QAction*>("actionStyleLineSolid")->isChecked());
+    dashed->trigger();
+    QCOMPARE(border(ink).getLineStyle(), PDFAnnotationBorder::LineStyle::Dashed);
+    QVERIFY(border(ink).getDashPattern() == PDFAnnotationBorder::createDashPattern(PDFAnnotationBorder::LineStyle::Dashed, 2.0));
+    QCOMPARE(border(ink).getWidth(), 2.0);
+    QCOMPARE(border(square).getLineStyle(), PDFAnnotationBorder::LineStyle::Dashed);
+    QVERIFY(border(highlighter).getDashPattern().empty());
+    QVERIFY(dashed->isChecked());
+
+    // A new width keeps the line style, the dash pattern follows the width
+    fixture.annotations.setSelectedAnnotations({ ink });
+    toolBar.applyPenWidth(4.0);
+    QCOMPARE(border(ink).getWidth(), 4.0);
+    QVERIFY(border(ink).getDashPattern() == PDFAnnotationBorder::createDashPattern(PDFAnnotationBorder::LineStyle::Dashed, 4.0));
+
+    // Back to a solid line
+    toolBar.applyLineStyle(PDFAnnotationBorder::LineStyle::Solid);
+    QVERIFY(border(ink).getDashPattern().empty());
+    QCOMPARE(border(ink).getWidth(), 4.0);
 }
 
 QTEST_MAIN(AnnotationIntegrationTest)

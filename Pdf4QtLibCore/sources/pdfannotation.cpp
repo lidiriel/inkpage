@@ -83,9 +83,63 @@ PDFAnnotationBorder PDFAnnotationBorder::parseBS(const PDFObjectStorage* storage
         };
 
         result.m_style = loader.readEnumByName(dictionary->get("S"), styles.begin(), styles.end(), Style::Solid);
+
+        // inkpage: the dash pattern of a dashed border (PDF 2.0, 12.5.4, the default is [3])
+        if (result.m_style == Style::Dashed)
+        {
+            result.m_dashPattern = loader.readNumberArrayFromDictionary(dictionary, "D", { 3.0 });
+            const bool isValid = std::any_of(result.m_dashPattern.cbegin(), result.m_dashPattern.cend(), [](PDFReal value) { return value > 0.0; }) &&
+                                 std::all_of(result.m_dashPattern.cbegin(), result.m_dashPattern.cend(), [](PDFReal value) { return value >= 0.0; });
+            if (!isValid)
+            {
+                result.m_dashPattern = { 3.0 };
+            }
+        }
     }
 
     return result;
+}
+
+std::vector<PDFReal> PDFAnnotationBorder::createDashPattern(LineStyle style, PDFReal width)
+{
+    // The dashes are drawn with round (or square) ends, which add the half of the width at
+    // each end: a dash of the length 'a' is 'a + width' long and a gap 'b' is 'b - width'.
+    // A dot is a dash of almost no length (a zero length is not drawn by Qt).
+    width = qMax(width, 0.1);
+    const PDFReal dot = 0.01 * width;
+    switch (style)
+    {
+        case LineStyle::Dashed:
+            return { 3.0 * width, 3.0 * width };
+
+        case LineStyle::DashDotted:
+            return { 3.0 * width, 2.5 * width, dot, 2.5 * width };
+
+        case LineStyle::Dotted:
+            return { dot, 2.0 * width };
+
+        default:
+            break;
+    }
+
+    return { };
+}
+
+PDFAnnotationBorder::LineStyle PDFAnnotationBorder::getLineStyle(const std::vector<PDFReal>& dashPattern, PDFReal width)
+{
+    if (dashPattern.empty())
+    {
+        return LineStyle::Solid;
+    }
+
+    width = qMax(width, 0.1);
+    if (dashPattern.size() >= 4 && dashPattern.size() % 2 == 0)
+    {
+        return LineStyle::DashDotted;
+    }
+
+    // The first dash of the dots is shorter than a quarter of the width
+    return dashPattern.front() < 0.25 * width ? LineStyle::Dotted : LineStyle::Dashed;
 }
 
 PDFAnnotationBorderEffect PDFAnnotationBorderEffect::parse(const PDFObjectStorage* storage, PDFObject object)
