@@ -1,3 +1,11 @@
+inkpage (0.4.2) unstable; urgency=medium
+
+  * Inline text: the text cursor of a new text box is visible before the
+    first letter (on a real display the font of the editor changes at its
+    first update).
+
+ -- Ludovic Mercier <ludovic@scilink.net>  Sat, 05 Dec 2026 23:00:27 +0100
+
 inkpage (0.4.1) unstable; urgency=medium
 
   * Dashed and dotted lines are drawn by the Blend2D renderer (line style
