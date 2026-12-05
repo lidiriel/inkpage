@@ -155,6 +155,9 @@ bool PDFObjectEditorAbstractModel::queryAttribute(size_t index, Question questio
         case Question::IsPersisted:
             return !queryAttribute(index, Question::IsSelector) && !attribute.dictionaryAttribute.isEmpty();
 
+        case Question::CanBeNone:
+            return attribute.attributeFlags.testFlag(PDFObjectEditorModelAttribute::AllowNone);
+
         default:
             break;
     }
@@ -529,7 +532,10 @@ PDFObjectEditorAnnotationsModel::PDFObjectEditorAnnotationsModel(QObject* parent
     // inkpage: the appearance and the border attributes are always editable (upstream
     // shows them only after the "Modify appearance" / "Modify border" check boxes)
     createAttribute(ObjectEditorAttributeType::Color, "C", tr("Appearance"), tr("Colors"), tr("Color"), getDefaultColor());
-    createAttribute(ObjectEditorAttributeType::Color, "IC", tr("Appearance"), tr("Colors"), tr("Interior color"), getDefaultColor(), Line | Circle | Square | Polygon | PolyLine | Redact);
+    // inkpage: without interior color the shape is not filled
+    createAttribute(ObjectEditorAttributeType::Color, "IC", tr("Appearance"), tr("Colors"), tr("Interior color"), PDFObject(), Line | Circle | Square | Polygon | PolyLine | Redact, PDFObjectEditorModelAttribute::AllowNone);
+    // inkpage: background of the text box of an inline text (none: transparent)
+    createAttribute(ObjectEditorAttributeType::Color, "IC", tr("Appearance"), tr("Colors"), tr("Background color"), PDFObject(), FreeText, PDFObjectEditorModelAttribute::AllowNone);
 
     createAttribute(ObjectEditorAttributeType::ComboBox, "BM", tr("Appearance"), tr("Transparency"), tr("Blend mode"), PDFObject::createName("Normal"));
 

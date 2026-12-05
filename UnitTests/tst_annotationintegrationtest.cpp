@@ -80,6 +80,7 @@ private slots:
     void editedDocumentIsSavedAndReopened();
     void bookmarkIsDeletedByMenuAndKey();
     void fillOfSelectedAnnotations();
+    void backgroundOfInlineText();
 
 private:
     QTemporaryDir m_settingsDirectory;
@@ -646,6 +647,50 @@ void AnnotationIntegrationTest::fillOfSelectedAnnotations()
     fixture.annotations.setSelectedAnnotations({ line });
     QTest::mouseClick(yellowButton, Qt::LeftButton, Qt::ControlModifier);
     QVERIFY(isColor(numbers(line, "C"), QColor(255, 255, 0)));
+}
+
+void AnnotationIntegrationTest::backgroundOfInlineText()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    PDFFreeTextStyle style;
+    style.textColor = Qt::red;
+    const PDFObjectReference transparent = builder.createAnnotationFreeText(page, QRectF(20, 20, 100, 30), "Title", QString(), "Text", style, false);
+    style.backgroundColor = Qt::yellow;
+    const PDFObjectReference yellow = builder.createAnnotationFreeText(page, QRectF(20, 100, 100, 30), "Title", QString(), "Text", style, false);
+    IntegrationFixture fixture(builder.build());
+
+    auto fillColor = [&fixture](PDFObjectReference annotation)
+    {
+        const PDFAnnotationPtr parsed = PDFAnnotation::parse(&fixture.document->getStorage(), annotation);
+        const PDFFreeTextAnnotation* freeText = dynamic_cast<const PDFFreeTextAnnotation*>(parsed.data());
+        return freeText ? PDFAnnotation::getFillColorFromAnnotationColor(freeText->getInteriorColor(), 1.0) : QColor();
+    };
+
+    // The background is the interior color
+    QVERIFY(!fillColor(transparent).isValid());
+    QCOMPARE(fillColor(yellow).rgb(), QColor(Qt::yellow).rgb());
+
+    pdfviewer::PDFAnnotationStyleToolBar toolBar(nullptr);
+    toolBar.setAnnotationManager(&fixture.annotations);
+    QAction* fill = toolBar.findChild<QAction*>("actionStyleFill");
+
+    // The fill button turns the background of the selected inline text on (white) and off (transparent)
+    fixture.annotations.setSelectedAnnotations({ transparent });
+    QVERIFY(fill->isEnabled());
+    QVERIFY(!fill->isChecked());
+    fill->trigger();
+    QCOMPARE(fillColor(transparent).rgb(), QColor(Qt::white).rgb());
+    QVERIFY(fill->isChecked());
+
+    fixture.annotations.setSelectedAnnotations({ yellow });
+    QVERIFY(fill->isChecked());
+    fill->trigger();
+    QVERIFY(!fillColor(yellow).isValid());
+
+    // The color of the text is not changed
+    const PDFDictionary* dictionary = fixture.document->getDictionaryFromObject(fixture.document->getObjectByReference(yellow));
+    QCOMPARE(PDFDocumentBuilder::getDefaultFreeTextAppearance(dictionary).getFontColor().rgb(), QColor(Qt::red).rgb());
 }
 
 QTEST_MAIN(AnnotationIntegrationTest)

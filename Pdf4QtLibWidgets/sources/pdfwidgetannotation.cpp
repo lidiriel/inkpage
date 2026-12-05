@@ -665,6 +665,7 @@ bool PDFWidgetAnnotationManager::isFillSupported(const PDFAnnotation* annotation
         case AnnotationType::Square:
         case AnnotationType::Circle:
         case AnnotationType::Polygon:
+        case AnnotationType::FreeText:  // the background of the text box
             return true;
 
         case AnnotationType::Ink:
@@ -718,7 +719,7 @@ QColor PDFWidgetAnnotationManager::getSelectedAnnotationsFillColor() const
     return result;
 }
 
-void PDFWidgetAnnotationManager::setSelectedAnnotationsFillColor(const std::function<QColor(const QColor&)>& getFillColor)
+void PDFWidgetAnnotationManager::setSelectedAnnotationsFillColor(const std::function<QColor(const PDFAnnotation*)>& getFillColor)
 {
     modifySelectedAnnotations([&getFillColor](PDFDocumentBuilder* builder, const PageAnnotation& pageAnnotation)
     {
@@ -731,7 +732,7 @@ void PDFWidgetAnnotationManager::setSelectedAnnotationsFillColor(const std::func
         const PDFObjectReference reference = annotation->getSelfReference();
         const PDFObjectStorage* storage = builder->getStorage();
         const PDFDictionary* dictionary = storage->getDictionaryFromObject(storage->getObjectByReference(reference));
-        const QColor color = getFillColor(PDFAnnotation::getDrawColorFromAnnotationColor(annotation->getColor(), 1.0));
+        const QColor color = getFillColor(annotation);
         if (color.isValid())
         {
             builder->setAnnotationInteriorColor(reference, color);

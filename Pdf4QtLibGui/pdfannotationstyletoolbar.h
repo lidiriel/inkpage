@@ -29,6 +29,7 @@ class QActionGroup;
 
 namespace pdf
 {
+class PDFAnnotation;
 class PDFWidgetAnnotationManager;
 }
 
@@ -66,6 +67,13 @@ public:
 
     /// Returns the fill colour used for the given stroke colour (a lighter tint)
     static QColor getFillColor(const QColor& strokeColor);
+
+    /// Returns the fill colour used, when the fill of the annotation is turned on: the
+    /// background of an inline text is white, the other annotations get a tint of their colour
+    static QColor getFillColor(const pdf::PDFAnnotation* annotation);
+
+    /// Returns the fill colour used, when the fill of the style is turned on
+    static QColor getFillColor(const pdf::PDFAnnotationStyleManager* manager, const QColor& strokeColor);
 
     /// Returns the factor of the predefined pen widths of the active tool (1 without active tool)
     static pdf::PDFReal getPenWidthScale();

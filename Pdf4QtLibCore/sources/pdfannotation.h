@@ -69,6 +69,10 @@ struct PDFFreeTextStyle
     PDFReal fontSize = 10.0;
     QColor textColor = Qt::black;
     TextAlignment textAlignment = TextAlignment(Qt::AlignLeft | Qt::AlignTop);
+
+    /// inkpage: background of the text box (interior color /IC), an invalid color
+    /// means a transparent background
+    QColor backgroundColor = QColor();
 };
 
 enum class AnnotationType
@@ -912,10 +916,19 @@ public:
     AnnotationLineEnding getStartLineEnding() const { return m_startLineEnding; }
     AnnotationLineEnding getEndLineEnding() const { return m_endLineEnding; }
 
+    /// inkpage: background of the text box (the interior color /IC is not defined for
+    /// a free text annotation by the PDF specification; the background is drawn into
+    /// the appearance stream, so other programs display it)
+    const std::vector<PDFReal>& getInteriorColor() const { return m_interiorColor; }
+
+protected:
+    virtual QColor getFillColor() const override;
+
 private:
     friend PDFAnnotationPtr PDFAnnotation::parse(const PDFObjectStorage* storage, PDFObjectReference reference);
 
     QByteArray m_defaultAppearance;
+    std::vector<PDFReal> m_interiorColor;
     Justification m_justification = Justification::Left;
     QString m_defaultStyleString;
     PDFAnnotationCalloutLine m_calloutLine;

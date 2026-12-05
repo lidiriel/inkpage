@@ -75,7 +75,8 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
     m_fillAction = addAction(QIcon(":/resources/style-fill.svg"), tr("Fill"));
     m_fillAction->setObjectName("actionStyleFill");
     m_fillAction->setCheckable(true);
-    m_fillAction->setToolTip(tr("Fill the shapes with a light tint of the color; Ctrl+click on a color chooses the fill color"));
+    m_fillAction->setToolTip(tr("Fill the shapes with a light tint of the color, the background of the inline text in white (Ctrl+Shift+B); Ctrl+click on a color chooses the fill color"));
+    m_fillAction->setShortcut(QKeySequence(tr("Ctrl+Shift+B")));
     connect(m_fillAction, &QAction::triggered, this, &PDFAnnotationStyleToolBar::applyFill);
 
     addSeparator();
@@ -153,6 +154,22 @@ QColor PDFAnnotationStyleToolBar::getFillColor(const QColor& strokeColor)
     return QColor(tint(strokeColor.red()), tint(strokeColor.green()), tint(strokeColor.blue()));
 }
 
+QColor PDFAnnotationStyleToolBar::getFillColor(const pdf::PDFAnnotation* annotation)
+{
+    if (annotation->getType() == pdf::AnnotationType::FreeText)
+    {
+        return Qt::white;
+    }
+
+    return getFillColor(pdf::PDFAnnotation::getDrawColorFromAnnotationColor(annotation->getColor(), 1.0));
+}
+
+QColor PDFAnnotationStyleToolBar::getFillColor(const pdf::PDFAnnotationStyleManager* manager, const QColor& strokeColor)
+{
+    const QColor defaultFillColor = manager->getDefaultFillColor();
+    return defaultFillColor.isValid() ? defaultFillColor : getFillColor(strokeColor);
+}
+
 void PDFAnnotationStyleToolBar::applyColor(const QColor& color)
 {
     if (!color.isValid())
@@ -165,7 +182,7 @@ void PDFAnnotationStyleToolBar::applyColor(const QColor& color)
         // The automatic fill (a tint of the stroke) follows the stroke colour, a fill
         // colour chosen by the user (Ctrl+click) is kept
         pdf::PDFAnnotationStyle style = manager->getStyle();
-        const bool isAutomaticFill = style.fillColor.isValid() && style.fillColor.rgba() == getFillColor(style.strokeColor).rgba();
+        const bool isAutomaticFill = !manager->getDefaultFillColor().isValid() && style.fillColor.isValid() && style.fillColor.rgba() == getFillColor(style.strokeColor).rgba();
         style.strokeColor = color;
         if (isAutomaticFill)
         {
@@ -186,14 +203,14 @@ void PDFAnnotationStyleToolBar::applyFill(bool enabled)
     if (pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager())
     {
         pdf::PDFAnnotationStyle style = manager->getStyle();
-        style.fillColor = enabled ? getFillColor(style.strokeColor) : QColor();
+        style.fillColor = enabled ? getFillColor(manager, style.strokeColor) : QColor();
         manager->setStyle(style);
     }
     else if (hasSelection())
     {
-        m_annotationManager->setSelectedAnnotationsFillColor([enabled](const QColor& strokeColor)
+        m_annotationManager->setSelectedAnnotationsFillColor([enabled](const pdf::PDFAnnotation* annotation)
         {
-            return enabled ? getFillColor(strokeColor.isValid() ? strokeColor : QColor(Qt::black)) : QColor();
+            return enabled ? getFillColor(annotation) : QColor();
         });
     }
 
@@ -205,7 +222,7 @@ void PDFAnnotationStyleToolBar::applyFillColor(const QColor& color)
     pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
     if (color.isValid() && !manager && hasSelection() && m_annotationManager->canFillSelectedAnnotations())
     {
-        m_annotationManager->setSelectedAnnotationsFillColor([color](const QColor&) { return color; });
+        m_annotationManager->setSelectedAnnotationsFillColor([color](const pdf::PDFAnnotation*) { return color; });
         updateActions();
         return;
     }

@@ -2319,6 +2319,21 @@ void AnnotationSelectionTest::propertiesModelAttributes()
     setEditedObject(document.getObjectByReference(note));
     QVERIFY(!model.queryAttribute(borderWidth, PDFObjectEditorAbstractModel::Question::HasAttribute));
 
+    // inkpage: the background of a free text is optional (none: transparent), it is the interior color
+    const size_t background = findAttribute("Colors", "Background color");
+    QVERIFY(background < model.getAttributeCount());
+    setEditedObject(document.getObjectByReference(freeText));
+    QVERIFY(model.queryAttribute(background, PDFObjectEditorAbstractModel::Question::HasAttribute));
+    QVERIFY(model.queryAttribute(background, PDFObjectEditorAbstractModel::Question::CanBeNone));
+    QVERIFY(baseModel.getValue(background, true).isNull());
+    {
+        PDFDocumentDataLoaderDecorator freeTextLoader(&document);
+        PDFObject withBackground = baseModel.writeAttributeValueToObject(background, model.getEditedObject(), PDFDocumentBuilder::createPDFColor(Qt::yellow));
+        QCOMPARE(freeTextLoader.readNumberArrayFromDictionary(document.getDictionaryFromObject(withBackground), "IC").size(), size_t(3));
+        withBackground = baseModel.writeAttributeValueToObject(background, withBackground, PDFObject());
+        QVERIFY(!document.getDictionaryFromObject(withBackground)->hasKey("IC"));
+    }
+
     // The length of the leader lines is oriented
     setEditedObject(document.getObjectByReference(line));
     QVERIFY(model.queryAttribute(leaderLength, PDFObjectEditorAbstractModel::Question::HasAttribute));

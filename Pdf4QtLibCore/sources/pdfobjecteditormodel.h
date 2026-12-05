@@ -75,6 +75,7 @@ struct PDFObjectEditorModelAttribute
         Readonly                = 0x0001,   ///< Attribute is always read only
         HideInsteadOfDisable    = 0x0002,   ///< Hide all widgets of this attribute, if it is disabled
         Hidden                  = 0x0004,   ///< Attribute is always hidden (not viewable in gui)
+        AllowNone               = 0x0008,   ///< inkpage: attribute can be removed (an optional color: none means transparent)
     };
     Q_DECLARE_FLAGS(Flags, Flag)
 
@@ -153,7 +154,8 @@ public:
         IsVisible,              ///< Is attribute visible (perhaps disabled)?
         HasAttribute,           ///< Does current object has given attribute?
         HasSimilarAttribute,    ///< Does current object has some attribute, which is persisted to same dictionary item as current attribute?
-        IsAttributeEditable     ///< Is current attribute editable (this implies previous flag) ?
+        IsAttributeEditable,    ///< Is current attribute editable (this implies previous flag) ?
+        CanBeNone               ///< inkpage: can the attribute be removed from the object (no color)?
     };
 
     bool queryAttribute(size_t index, Question question) const;

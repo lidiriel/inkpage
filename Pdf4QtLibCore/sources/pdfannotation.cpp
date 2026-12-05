@@ -553,6 +553,7 @@ PDFAnnotationPtr PDFAnnotation::parse(const PDFObjectStorage* storage, PDFObject
         freeTextAnnotation->m_calloutLine = PDFAnnotationCalloutLine::parse(storage, dictionary->get("CL"));
         freeTextAnnotation->m_intent = loader.readEnumByName(dictionary->get("IT"), intents.begin(), intents.end(), PDFFreeTextAnnotation::Intent::None);
         freeTextAnnotation->m_effect = PDFAnnotationBorderEffect::parse(storage, dictionary->get("BE"));
+        freeTextAnnotation->m_interiorColor = loader.readNumberArrayFromDictionary(dictionary, "IC");
 
         std::vector<PDFReal> differenceRectangle = loader.readNumberArrayFromDictionary(dictionary, "RD");
         if (differenceRectangle.size() == 4)
@@ -3026,6 +3027,11 @@ void PDFFreeTextAnnotation::draw(AnnotationDrawParameters& parameters) const
     painter.translate(textRect.left(), textRect.bottom());
     painter.scale(1.0, -1.0);
     painter.drawText(QRectF(QPointF(0, 0), textRect.size()), getContents(), option);
+}
+
+QColor PDFFreeTextAnnotation::getFillColor() const
+{
+    return getFillColorFromAnnotationColor(getInteriorColor(), getFillOpacity());
 }
 
 void PDFCaretAnnotation::draw(AnnotationDrawParameters& parameters) const

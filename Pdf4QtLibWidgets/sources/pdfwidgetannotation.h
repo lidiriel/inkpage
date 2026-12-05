@@ -432,8 +432,8 @@ public:
     /// of an inline text), or an invalid color, if their colors are different
     QColor getSelectedAnnotationsColor() const;
 
-    /// inkpage: returns true, if the annotation can be filled (rectangle, ellipse, polygon
-    /// and freehand curve; not the stroke of the highlighter)
+    /// inkpage: returns true, if the annotation can be filled (rectangle, ellipse, polygon,
+    /// freehand curve and the background of an inline text; not the stroke of the highlighter)
     static bool isFillSupported(const PDFAnnotation* annotation);
 
     /// Returns true, if some selected annotation can be filled
@@ -445,9 +445,9 @@ public:
 
     /// Sets the fill color of the selected annotations, which can be filled (one
     /// modification of the document)
-    /// \param getFillColor Returns the fill color for the stroke color of the annotation
-    ///        (an invalid color removes the fill)
-    void setSelectedAnnotationsFillColor(const std::function<QColor(const QColor&)>& getFillColor);
+    /// \param getFillColor Returns the fill color of the annotation (an invalid color
+    ///        removes the fill)
+    void setSelectedAnnotationsFillColor(const std::function<QColor(const PDFAnnotation*)>& getFillColor);
 
     /// Returns the font of the first selected inline text (free text annotation)
     /// \param fontFamily Font family (output)

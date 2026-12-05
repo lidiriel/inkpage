@@ -413,12 +413,16 @@ PDFCreateFreeTextTool::PDFCreateFreeTextTool(PDFDrawWidgetProxy* proxy, PDFToolM
     m_pickTool(nullptr),
     m_styleManager(nullptr)
 {
-    // inkpage: the font, its size and the color of the text are set by the style toolbar
+    // inkpage: the font, its size, the color of the text and the background (the fill,
+    // white by default, turned off for a transparent background) are set by the style toolbar
     PDFAnnotationStyle defaultStyle;
     defaultStyle.strokeColor = Qt::black;
+    defaultStyle.fillColor = Qt::white;
     defaultStyle.fontFamily = m_style.fontFamily;
     defaultStyle.fontSize = m_style.fontSize;
-    m_styleManager = new PDFAnnotationStyleManager(this, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::Font, defaultStyle, PDFAnnotationStyleSettings::STYLE_INLINE_TEXT);
+    m_styleManager = new PDFAnnotationStyleManager(this, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::Font,
+                                                   defaultStyle, PDFAnnotationStyleSettings::STYLE_INLINE_TEXT);
+    m_styleManager->setDefaultFillColor(Qt::white);
 
     m_pickTool = new PDFPickTool(proxy, PDFPickTool::Mode::Rectangles, this);
     m_pickTool->setSnapToAnnotations(true);
@@ -455,6 +459,7 @@ bool PDFCreateFreeTextTool::configureFreeText(QString& text)
     m_style.fontFamily = toolStyle.fontFamily;
     m_style.fontSize = toolStyle.fontSize;
     m_style.textColor = toolStyle.strokeColor.isValid() ? toolStyle.strokeColor : QColor(Qt::black);
+    m_style.backgroundColor = toolStyle.fillColor;
 
     QDialog dialog(getProxy()->getWidget());
     dialog.setWindowTitle(tr("Free text annotation"));

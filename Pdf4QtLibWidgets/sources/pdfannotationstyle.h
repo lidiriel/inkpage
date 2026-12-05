@@ -205,6 +205,14 @@ public:
     /// \param penWidthScale Factor of the predefined pen widths
     void setPenWidthScale(PDFReal penWidthScale) { m_penWidthScale = penWidthScale; }
 
+    /// Returns the color used, when the user turns the fill on (the background of an
+    /// inline text is white). An invalid color means a light tint of the stroke color.
+    QColor getDefaultFillColor() const { return m_defaultFillColor; }
+
+    /// Sets the color used, when the user turns the fill on (see getDefaultFillColor)
+    /// \param defaultFillColor Fill color, or an invalid color (a tint of the stroke color)
+    void setDefaultFillColor(QColor defaultFillColor) { m_defaultFillColor = defaultFillColor; }
+
     /// Sets the style and stores it in the application settings.
     /// \param style New style
     void setStyle(PDFAnnotationStyle style);
@@ -244,6 +252,7 @@ private:
     QString m_styleId;
     PDFAnnotationStyle m_style;
     PDFReal m_penWidthScale = 1.0;
+    QColor m_defaultFillColor;
 };
 
 // Jakub Melka: operators must be declared inside the namespace, not at the global

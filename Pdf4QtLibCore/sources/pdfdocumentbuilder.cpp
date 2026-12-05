@@ -4555,6 +4555,13 @@ PDFObjectReference PDFDocumentBuilder::createAnnotationFreeText(PDFObjectReferen
     objectBuilder.beginDictionaryItem("DA");
     objectBuilder << WrapString(createFreeTextDefaultAppearance(style));
     objectBuilder.endDictionaryItem();
+    if (style.backgroundColor.isValid())
+    {
+        // inkpage: background of the text box
+        objectBuilder.beginDictionaryItem("IC");
+        objectBuilder << WrapAnnotationColor(style.backgroundColor);
+        objectBuilder.endDictionaryItem();
+    }
     objectBuilder.endDictionary();
     PDFObjectReference annotationObject = addObject(objectBuilder.takeObject());
     objectBuilder.beginDictionary();

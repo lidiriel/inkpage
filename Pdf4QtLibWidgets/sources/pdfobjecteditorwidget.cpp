@@ -1034,6 +1034,12 @@ PDFObjectEditorMappedColorAdapter::PDFObjectEditorMappedColorAdapter(QLabel* lab
 
     comboBox->clear();
 
+    // inkpage: an optional color can be removed (an invalid color is the "none" item)
+    if (model->queryAttribute(attribute, PDFObjectEditorAbstractModel::Question::CanBeNone))
+    {
+        comboBox->addItem(tr("none (transparent)"), QColor());
+    }
+
     for (QString colorName : QColor::colorNames())
     {
         QColor color(colorName);
@@ -1049,6 +1055,12 @@ PDFObject PDFObjectEditorMappedColorAdapter::getValue() const
     QColor color = m_comboBox->currentData().value<QColor>();
     if (!color.isValid())
     {
+        if (m_model->queryAttribute(m_attribute, PDFObjectEditorAbstractModel::Question::CanBeNone))
+        {
+            // The attribute is removed
+            return PDFObject();
+        }
+
         color = Qt::black;
     }
 
@@ -1073,6 +1085,11 @@ void PDFObjectEditorMappedColorAdapter::setValue(PDFObject object)
     {
         const PDFReal gray = qBound(0.0, colors[0], 1.0);
         color = QColor::fromRgbF(gray, gray, gray);
+    }
+    else if (colors.empty() && m_model->queryAttribute(m_attribute, PDFObjectEditorAbstractModel::Question::CanBeNone))
+    {
+        // No color (the "none" item)
+        color = QColor();
     }
 
     int index = m_comboBox->findData(color);

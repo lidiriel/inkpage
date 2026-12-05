@@ -41,6 +41,7 @@ private slots:
     void otherColorButtonIsCheckedForOtherColor();
     void fillAndPenWidth();
     void fillColorWithModifier();
+    void backgroundOfInlineTextIsWhite();
     void itemsOfTheToolEnableActions();
     void deactivatedToolDisablesActions();
     void penWidthsFollowScaleOfTheTool();
@@ -173,6 +174,34 @@ void AnnotationStyleToolBarTest::fillAndPenWidth()
     QCOMPARE(manager.getStyle().penWidth, PDFAnnotationStyleToolBar::PEN_WIDTHS[2]);
     QVERIFY(action(toolBar, "actionStyleWidth2")->isChecked());
     QVERIFY(!action(toolBar, "actionStyleWidth0")->isChecked());
+
+    manager.deactivateStyle();
+}
+
+void AnnotationStyleToolBarTest::backgroundOfInlineTextIsWhite()
+{
+    PDFAnnotationStyleToolBar toolBar(nullptr);
+    PDFAnnotationStyle style = defaultStyle();
+    style.strokeColor = Qt::black;
+    PDFAnnotationStyleManager manager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::Font, style, STYLE_ID);
+    manager.setDefaultFillColor(Qt::white);
+    manager.activateStyle();
+
+    // The fill is the background of the text, white (not a tint of the text color)
+    QAction* fill = action(toolBar, "actionStyleFill");
+    QCOMPARE(fill->shortcut(), QKeySequence("Ctrl+Shift+B"));
+    QVERIFY(fill->isEnabled());
+    fill->trigger();
+    QCOMPARE(manager.getStyle().fillColor, QColor(Qt::white));
+
+    // The color of the text does not change the background
+    toolBar.applyColor(QColor(255, 0, 0));
+    QCOMPARE(manager.getStyle().strokeColor, QColor(255, 0, 0));
+    QCOMPARE(manager.getStyle().fillColor, QColor(Qt::white));
+
+    // Without fill the background is transparent
+    fill->trigger();
+    QVERIFY(!manager.getStyle().fillColor.isValid());
 
     manager.deactivateStyle();
 }
