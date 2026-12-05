@@ -244,7 +244,7 @@ public:
         PageBackgroundGroup,            ///< Backgrounds of the current page (data: PDFPageOrganizer::Background)
         PageBackgroundAllPagesGroup,    ///< Backgrounds of all pages (data: PDFPageOrganizer::Background)
         CreateShapeGroup,               ///< inkpage: shapes (straight line, polyline, rectangle, polygon, ellipse)
-        EraserGroup,                    ///< inkpage: eraser and stroke eraser
+        EraserGroup,                    ///< inkpage: eraser, stroke eraser and delete annotations
         SelectTextGroup,                ///< inkpage: select text, select text in rectangle, select table
         LastActionGroup
     };

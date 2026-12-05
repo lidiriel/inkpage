@@ -791,14 +791,13 @@ QToolBar* PDFEditorMainWindow::createInsertToolBar()
     insertToolBar->addAction(ui->actionCreateFreehandCurve);
     insertToolBar->addAction(ui->actionCreateHighlighter);
 
-    // The erasers are grouped in one button, it shows the last used eraser (also after a restart)
+    // The erasers and Delete Annotations are grouped in one button, it shows the last used one (also after a restart)
     if (QToolButton* insertEraserButton = m_actionManager->createToolButtonForActionGroup(PDFActionManager::EraserGroup, insertToolBar, "insertEraserButtonAction"))
     {
         insertEraserButton->setObjectName("insertEraserButton");
         const QIcon icon = insertEraserButton->defaultAction() ? insertEraserButton->defaultAction()->icon() : QIcon();
         insertToolBar->addAction(m_toolBarManager->createWidgetItem("widgetErasers", tr("Erasers"), icon, insertEraserButton));
     }
-    insertToolBar->addAction(ui->actionDeleteAnnotation);
     insertToolBar->addAction(ui->actionInsertVerticalSpace);
     return insertToolBar;
 }

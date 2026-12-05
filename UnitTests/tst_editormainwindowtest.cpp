@@ -414,7 +414,7 @@ void EditorMainWindowTest::shapesAreGroupedInInsertToolBar()
 
 void EditorMainWindowTest::erasersAreGroupedInInsertToolBar()
 {
-    const QStringList erasers = { "actionEraser", "actionStrokeEraser" };
+    const QStringList erasers = { "actionEraser", "actionStrokeEraser", "actionDeleteAnnotation" };
     for (const QString& lastEraser : erasers)
     {
         // The button shows the eraser used last time
@@ -429,6 +429,7 @@ void EditorMainWindowTest::erasersAreGroupedInInsertToolBar()
         QVERIFY(layout.contains("widgetErasers"));
         QVERIFY(!layout.contains("actionEraser"));
         QVERIFY(!layout.contains("actionStrokeEraser"));
+        QVERIFY(!layout.contains("actionDeleteAnnotation"));
 
         QToolButton* eraserButton = insertToolBar->findChild<QToolButton*>("insertEraserButton");
         QVERIFY(eraserButton);
