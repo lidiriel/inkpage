@@ -213,6 +213,7 @@ public:
         FullscreenMode,
         ToolSelectText,
         ToolSelectTable,
+        ToolSelectTextRectangle,
         ToolMagnifier,
         ToolExtractImage,
         BookmarkPage,
@@ -244,6 +245,7 @@ public:
         PageBackgroundAllPagesGroup,    ///< Backgrounds of all pages (data: PDFPageOrganizer::Background)
         CreateShapeGroup,               ///< inkpage: shapes (straight line, polyline, rectangle, polygon, ellipse)
         EraserGroup,                    ///< inkpage: eraser and stroke eraser
+        SelectTextGroup,                ///< inkpage: select text, select text in rectangle, select table
         LastActionGroup
     };
 

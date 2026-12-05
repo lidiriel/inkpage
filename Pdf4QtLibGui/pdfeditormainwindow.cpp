@@ -244,6 +244,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_actionManager->setAction(PDFActionManager::FullscreenMode, ui->actionFullscreenMode);
     m_actionManager->setAction(PDFActionManager::ToolSelectText, ui->actionSelectText);
     m_actionManager->setAction(PDFActionManager::ToolSelectTable, ui->actionSelectTable);
+    m_actionManager->setAction(PDFActionManager::ToolSelectTextRectangle, ui->actionSelectTextRectangle);
     m_actionManager->setAction(PDFActionManager::ToolMagnifier, ui->actionMagnifier);
     m_actionManager->setAction(PDFActionManager::ToolExtractImage, ui->actionExtractImage);
     m_actionManager->setAction(PDFActionManager::BookmarkPage, ui->actionBookmarkPage);
@@ -302,9 +303,14 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     connect(m_pageZoomSpinBox, &QDoubleSpinBox::editingFinished, this, &PDFEditorMainWindow::onPageZoomSpinboxEditingFinished);
     initializeStatusBarZoom();
 
-    // Tools
-    ui->mainToolBar->addAction(ui->actionSelectText);
-    ui->mainToolBar->addAction(ui->actionSelectTable);
+    // Tools: the text selection tools are grouped in one button, it shows the last
+    // used one (also after a restart)
+    if (QToolButton* selectTextButton = m_actionManager->createToolButtonForActionGroup(PDFActionManager::SelectTextGroup, ui->mainToolBar, "selectTextButtonAction"))
+    {
+        selectTextButton->setObjectName("selectTextButton");
+        const QIcon icon = selectTextButton->defaultAction() ? selectTextButton->defaultAction()->icon() : QIcon();
+        ui->mainToolBar->addAction(m_toolBarManager->createWidgetItem("widgetSelectText", tr("Text Selection"), icon, selectTextButton));
+    }
     ui->mainToolBar->addAction(ui->actionCreateTextHighlight);
     ui->mainToolBar->addAction(ui->actionCreateTextUnderline);
     ui->mainToolBar->addAction(ui->actionCreateTextStrikeout);

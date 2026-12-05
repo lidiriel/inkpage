@@ -23,6 +23,7 @@
 #include "pdfsidebarwidget.h"
 #include "pdfdrawwidget.h"
 #include "pdfdrawspacecontroller.h"
+#include "pdfcompiler.h"
 #include "pdfoptionalcontent.h"
 #include "pdftoolbarmanager.h"
 #include "pdftoolbarssettingswidget.h"
@@ -61,6 +62,7 @@
 #include <QCompleter>
 #include <QPdfWriter>
 #include <QPainter>
+#include <QClipboard>
 #include <QPageSize>
 #include <QListWidget>
 #include <QPushButton>
@@ -92,6 +94,7 @@ private slots:
     void stickyNoteIsInInsertToolBar();
     void shapesAreGroupedInInsertToolBar();
     void erasersAreGroupedInInsertToolBar();
+    void textSelectionToolsAreGrouped();
     void customizedToolBarsAreRestored();
     void toolBarsPageOfOptions();
     void ocrActionsInEditMenu();
@@ -438,6 +441,96 @@ void EditorMainWindowTest::erasersAreGroupedInInsertToolBar()
         QCOMPARE(eraserButton->defaultAction()->objectName(), lastEraser);
     }
     settings().remove("insertEraserButtonAction");
+}
+
+void EditorMainWindowTest::textSelectionToolsAreGrouped()
+{
+    settings().remove("selectTextButtonAction");
+    PDFEditorMainWindow window;
+    QToolBar* mainToolBar = window.findChild<QToolBar*>("mainToolBar");
+    QVERIFY(mainToolBar);
+
+    // One button for the text selection tools of the Edit menu
+    const QStringList tools = { "actionSelectText", "actionSelectTextRectangle", "actionSelectTable" };
+    const QStringList layout = PDFToolBarManager::getLayout(mainToolBar);
+    QVERIFY(layout.contains("widgetSelectText"));
+    for (const QString& tool : tools)
+    {
+        QVERIFY2(!layout.contains(tool), qPrintable(tool));
+    }
+    QToolButton* selectTextButton = mainToolBar->findChild<QToolButton*>("selectTextButton");
+    QVERIFY(selectTextButton);
+    QStringList menuTools;
+    for (QAction* action : selectTextButton->menu()->actions())
+    {
+        menuTools << action->objectName();
+    }
+    QCOMPARE(menuTools, tools);
+    QCOMPARE(selectTextButton->defaultAction()->objectName(), tools.front());
+
+    QMenu* editMenu = window.findChild<QMenu*>("menuEdit");
+    QVERIFY(editMenu);
+    QStringList editActions;
+    for (QAction* action : editMenu->actions())
+    {
+        editActions << action->objectName();
+    }
+    QVERIFY(editActions.indexOf("actionSelectTextRectangle") == editActions.indexOf("actionSelectText") + 1);
+
+    // The text in a rectangle is selected and copied, one line of the text for each line
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("text.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        const pdf::PDFObjectReference page = builder.appendPage(QRectF(0, 0, 595, 842));
+        pdf::PDFPageContentStreamBuilder contentBuilder(&builder);
+        QPainter* painter = contentBuilder.begin(page);
+        QFont font("DejaVu Sans");
+        font.setPixelSize(20);
+        painter->setFont(font);
+        painter->drawText(QPointF(100, 100), "Left1        Right1");
+        painter->drawText(QPointF(100, 140), "Left2        Right2");
+        contentBuilder.end(painter);
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+    window.resize(1000, 800);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QAction* rectangleAction = window.findChild<QAction*>("actionSelectTextRectangle");
+    QTRY_VERIFY(rectangleAction->isEnabled());
+    rectangleAction->trigger();
+    QVERIFY(rectangleAction->isChecked());
+    QCOMPARE(selectTextButton->defaultAction(), rectangleAction);
+
+    // Rectangle around the left column (the text is at the top of the page)
+    pdf::PDFDrawWidgetProxy* proxy = controller->getPdfWidget()->getDrawWidgetProxy();
+    QWidget* pageWidget = controller->getPdfWidget()->getDrawWidget()->getWidget();
+    QTRY_VERIFY(!proxy->getSnapshot().items.empty());
+    QTRY_VERIFY(proxy->getTextLayoutCompiler()->isTextLayoutReady());
+    const QTransform pageToDevice = proxy->getSnapshot().items.front().pageToDeviceMatrix;
+    const QPoint start = pageToDevice.map(QPointF(90, 780)).toPoint();
+    const QPoint end = pageToDevice.map(QPointF(170, 680)).toPoint();
+    QTest::mouseMove(pageWidget, start);
+    QTest::mousePress(pageWidget, Qt::LeftButton, Qt::NoModifier, start);
+    QTest::mouseMove(pageWidget, (start + end) / 2);
+    QTest::mouseMove(pageWidget, end);
+    QTest::mouseRelease(pageWidget, Qt::LeftButton, Qt::NoModifier, end);
+
+    QAction* copyTextAction = window.findChild<QAction*>("actionCopyText");
+    QTRY_VERIFY(copyTextAction->isEnabled());
+    QApplication::clipboard()->clear();
+    copyTextAction->trigger();
+    QCOMPARE(QApplication::clipboard()->text(), QString("Left1\nLeft2"));
+
+    // The linear selection still selects the text flow
+    window.findChild<QAction*>("actionSelectText")->trigger();
+    QCOMPARE(selectTextButton->defaultAction()->objectName(), QString("actionSelectText"));
+    window.close();
 }
 
 void EditorMainWindowTest::stickyNoteIsInInsertToolBar()

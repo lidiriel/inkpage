@@ -38,6 +38,7 @@
 #include <limits>
 #include <cstring>
 #include <execution>
+#include <optional>
 #include <unordered_map>
 
 namespace pdf
@@ -819,6 +820,60 @@ PDFTextSelection PDFTextLayout::selectLineInBlock(const size_t blockIndex, const
 
     selection.addItems({ PDFTextSelectionItem(ptrA, ptrB) }, color);
     selection.build();
+    return selection;
+}
+
+PDFTextSelection PDFTextLayout::createRectangleTextSelection(PDFInteger pageIndex, const QRectF& rectangle, QColor selectionColor) const
+{
+    PDFTextSelection selection;
+    const QRectF normalizedRectangle = rectangle.normalized();
+    if (normalizedRectangle.isEmpty())
+    {
+        return selection;
+    }
+
+    PDFTextSelectionItems items;
+    for (size_t blockIndex = 0; blockIndex < m_blocks.size(); ++blockIndex)
+    {
+        const PDFTextLines& lines = m_blocks[blockIndex].getLines();
+        for (size_t lineIndex = 0; lineIndex < lines.size(); ++lineIndex)
+        {
+            // The characters of the line in the rectangle, from the first one to the last one
+            const TextCharacters& characters = lines[lineIndex].getCharacters();
+            std::optional<size_t> first;
+            size_t last = 0;
+            for (size_t characterIndex = 0; characterIndex < characters.size(); ++characterIndex)
+            {
+                if (normalizedRectangle.contains(characters[characterIndex].boundingBox.boundingRect().center()))
+                {
+                    if (!first)
+                    {
+                        first = characterIndex;
+                    }
+                    last = characterIndex;
+                }
+            }
+
+            if (first)
+            {
+                PDFCharacterPointer start;
+                start.pageIndex = pageIndex;
+                start.blockIndex = blockIndex;
+                start.lineIndex = lineIndex;
+                start.characterIndex = *first;
+
+                PDFCharacterPointer end = start;
+                end.characterIndex = last;
+                items.emplace_back(start, end);
+            }
+        }
+    }
+
+    if (!items.empty())
+    {
+        selection.addItems(items, selectionColor);
+        selection.build();
+    }
     return selection;
 }
 

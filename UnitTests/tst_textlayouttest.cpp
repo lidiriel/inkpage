@@ -580,6 +580,17 @@ void TextLayoutTest::selectionByRectangle()
     QVERIFY(layout.createTextSelection(0, QPointF(300, 300), QPointF(320, 320)).isEmpty());
     QVERIFY(layout.createTextSelection(0, QPointF(123, 80), QPointF(140, 120)).isEmpty());
 
+    // inkpage: the characters in a rectangle (their center), one line of the text for each line
+    selection = layout.createRectangleTextSelection(0, QRectF(QPointF(124, 108), QPointF(108, 90)));
+    QCOMPARE(layout.getTextFromSelection(selection, 0), QString("BC\nEF"));
+    selection = layout.createRectangleTextSelection(0, QRectF(QPointF(100, 90), QPointF(108, 108)));
+    QCOMPARE(layout.getTextFromSelection(selection, 0), QString("A\nD"));
+    selection = layout.createRectangleTextSelection(0, QRectF(QPointF(100, 100), QPointF(124, 108)));
+    QCOMPARE(layout.getTextFromSelection(selection, 0), QString("ABC"));
+    QVERIFY(layout.createRectangleTextSelection(0, QRectF(QPointF(105, 90), QPointF(110, 108))).isEmpty());
+    QVERIFY(layout.createRectangleTextSelection(0, QRectF(QPointF(300, 300), QPointF(320, 320))).isEmpty());
+    QVERIFY(layout.createRectangleTextSelection(0, QRectF()).isEmpty());
+
     // Text with an angle of 30 degrees. Positions and points of the selection are
     // defined in the coordinate system of the line and mapped to the page.
     QTransform lineToPage;

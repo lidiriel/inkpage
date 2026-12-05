@@ -298,6 +298,13 @@ private:
     using BaseClass = PDFWidgetTool;
 
 public:
+    /// inkpage: how the text is selected
+    enum class Mode
+    {
+        Linear,     ///< Text flow from the first point to the second one
+        Rectangle   ///< Characters in the rectangle of the two points
+    };
+
     /// Construct new text selection tool
     /// \param proxy Draw widget proxy
     /// \param action Tool activation action
@@ -305,7 +312,8 @@ public:
     /// \param selectAllAction Select all text action
     /// \param deselectAction Deselect text action
     /// \param parent Parent object
-    explicit PDFSelectTextTool(PDFDrawWidgetProxy* proxy, QAction* action, QAction* copyTextAction, QAction* selectAllAction, QAction* deselectAction, QObject* parent);
+    /// \param mode Selection mode
+    explicit PDFSelectTextTool(PDFDrawWidgetProxy* proxy, QAction* action, QAction* copyTextAction, QAction* selectAllAction, QAction* deselectAction, QObject* parent, Mode mode = Mode::Linear);
 
     virtual void drawPage(QPainter* painter,
                           PDFInteger pageIndex,
@@ -337,13 +345,16 @@ private:
     void onActionSelectAll();
     void onActionDeselect();
     void setSelection(pdf::PDFTextSelection&& textSelection);
+    pdf::PDFTextSelection createSelection(PDFTextLayout& textLayout, PDFInteger pageIndex, const QPointF& pagePoint) const;
 
     struct SelectionInfo
     {
         PDFInteger pageIndex = -1;
         QPointF selectionStartPoint;
+        QPointF selectionEndPoint;
     };
 
+    Mode m_mode;
     QAction* m_copyTextAction;
     QAction* m_selectAllAction;
     QAction* m_deselectAction;
@@ -604,6 +615,7 @@ public:
         QAction* findNextAction = nullptr;  ///< Action for navigating to next result
         QAction* selectTextToolAction = nullptr;
         QAction* selectTableToolAction = nullptr;
+        QAction* selectTextRectangleToolAction = nullptr;   ///< inkpage: select the text in a rectangle (optional)
         QAction* selectAllAction = nullptr;
         QAction* deselectAction = nullptr;
         QAction* copyTextAction = nullptr;
@@ -631,6 +643,7 @@ public:
         SelectTableTool,
         MagnifierTool,
         ExtractImageTool,
+        SelectTextRectangleTool,    ///< inkpage: only if its action is given
         ToolEnd
     };
 
@@ -660,7 +673,7 @@ public:
     /// Returns magnifier tool
     PDFMagnifierTool* getMagnifierTool() const;
 
-    /// Returns text selection tool
+    /// Returns text selection tool (the rectangle one, when it is active)
     PDFSelectTextTool* getSelectTextTool() const;
 
     /// Handles shortcut override event

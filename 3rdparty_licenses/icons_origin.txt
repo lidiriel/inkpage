@@ -250,6 +250,9 @@ Pdf4QtLibGui/resources/redo.svg
     from: Xournal++, ui/iconsColor-dark/hicolor/scalable/actions/xopp-edit-redo.svg
     license: GPL-3.0-or-later (Xournal++ colour icons, Nararyans R.I.)
 Pdf4QtLibGui/resources/select-text.svg
+    from: Xournal++, ui/iconsColor-light/hicolor/scalable/actions/xopp-select-pdf-text-ht.svg
+    license: GPL-3.0-or-later (Xournal++ colour icons, Nararyans R.I.)
+Pdf4QtLibGui/resources/select-text-rectangle.svg
     from: Xournal++, ui/iconsColor-light/hicolor/scalable/actions/xopp-select-pdf-text-area.svg
     license: GPL-3.0-or-later (Xournal++ colour icons, Nararyans R.I.)
 Pdf4QtLibGui/resources/undo.svg

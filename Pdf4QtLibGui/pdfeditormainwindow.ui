@@ -156,6 +156,7 @@
     <addaction name="actionFindNext"/>
     <addaction name="separator"/>
     <addaction name="actionSelectText"/>
+    <addaction name="actionSelectTextRectangle"/>
     <addaction name="actionCopyText"/>
     <addaction name="actionSelectTextAll"/>
     <addaction name="actionDeselectText"/>
@@ -574,6 +575,18 @@
    </property>
    <property name="text">
     <string>Select te&amp;xt</string>
+   </property>
+  </action>
+  <action name="actionSelectTextRectangle">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="pdf4qtlibgui.qrc">
+     <normaloff>:/resources/select-text-rectangle.svg</normaloff>:/resources/select-text-rectangle.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Select text in rectan&amp;gle</string>
    </property>
   </action>
   <action name="actionSelectTable">

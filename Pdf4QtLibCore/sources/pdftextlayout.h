@@ -449,6 +449,14 @@ public:
                                          QColor selectionColor = Qt::yellow,
                                          bool strictSelection = false);
 
+    /// inkpage: creates text selection of the characters in the rectangle (the center
+    /// of the character is in the rectangle), and not the text flow between two points.
+    /// Each line of text gives its own item, so each one is one line of the text.
+    /// \param pageIndex Page index
+    /// \param rectangle Rectangle (in page coordinates)
+    /// \param selectionColor Selection color
+    PDFTextSelection createRectangleTextSelection(PDFInteger pageIndex, const QRectF& rectangle, QColor selectionColor = Qt::yellow) const;
+
     /// Returns string from text selection
     /// \param itBegin Iterator (begin range)
     /// \param itEnd Iterator (end range)

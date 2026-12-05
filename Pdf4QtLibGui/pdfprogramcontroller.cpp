@@ -307,6 +307,16 @@ void PDFActionManager::initActions(QSize iconSize, bool initializeStampActions)
         m_actionGroups[EraserGroup]->addAction(getAction(StrokeEraser));
     }
 
+    // inkpage: the text selection tools are grouped in one button of the main toolbar
+    if (hasActions({ ToolSelectText, ToolSelectTextRectangle, ToolSelectTable }))
+    {
+        m_actionGroups[SelectTextGroup] = new QActionGroup(this);
+        m_actionGroups[SelectTextGroup]->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
+        m_actionGroups[SelectTextGroup]->addAction(getAction(ToolSelectText));
+        m_actionGroups[SelectTextGroup]->addAction(getAction(ToolSelectTextRectangle));
+        m_actionGroups[SelectTextGroup]->addAction(getAction(ToolSelectTable));
+    }
+
     if (hasActions({ CreateTextHighlight, CreateTextUnderline, CreateTextStrikeout, CreateTextSquiggly }))
     {
         m_actionGroups[CreateTextHighlightGroup] = new QActionGroup(this);
@@ -1206,6 +1216,7 @@ void PDFProgramController::initializeToolManager()
     actions.findNextAction = m_actionManager->getAction(PDFActionManager::FindNext);
     actions.selectTextToolAction = m_actionManager->getAction(PDFActionManager::ToolSelectText);
     actions.selectTableToolAction = m_actionManager->getAction(PDFActionManager::ToolSelectTable);
+    actions.selectTextRectangleToolAction = m_actionManager->getAction(PDFActionManager::ToolSelectTextRectangle);
     actions.selectAllAction = m_actionManager->getAction(PDFActionManager::SelectTextAll);
     actions.deselectAction = m_actionManager->getAction(PDFActionManager::DeselectText);
     actions.copyTextAction = m_actionManager->getAction(PDFActionManager::CopyText);

@@ -820,8 +820,9 @@ PDFTextSelection PDFFindTextTool::getTextSelectionSelectedResultOnly() const
     return result;
 }
 
-PDFSelectTextTool::PDFSelectTextTool(PDFDrawWidgetProxy* proxy, QAction* action, QAction* copyTextAction, QAction* selectAllAction, QAction* deselectAction, QObject* parent) :
+PDFSelectTextTool::PDFSelectTextTool(PDFDrawWidgetProxy* proxy, QAction* action, QAction* copyTextAction, QAction* selectAllAction, QAction* deselectAction, QObject* parent, Mode mode) :
     BaseClass(proxy, action, parent),
+    m_mode(mode),
     m_copyTextAction(copyTextAction),
     m_selectAllAction(selectAllAction),
     m_deselectAction(deselectAction),
@@ -847,6 +848,30 @@ void PDFSelectTextTool::drawPage(QPainter* painter,
 
     pdf::PDFTextSelectionPainter textSelectionPainter(&m_textSelection);
     textSelectionPainter.draw(painter, pageIndex, layoutGetter, pagePointToDevicePointMatrix, convertor);
+
+    // inkpage: the rectangle being dragged
+    if (m_mode == Mode::Rectangle && m_selectionInfo.pageIndex == pageIndex)
+    {
+        const QRectF rectangle = QRectF(m_selectionInfo.selectionStartPoint, m_selectionInfo.selectionEndPoint).normalized();
+        painter->save();
+        QPen pen(convertor.convert(QColor(Qt::blue), false, true));
+        pen.setStyle(Qt::DashLine);
+        pen.setCosmetic(true);
+        painter->setPen(pen);
+        painter->setBrush(Qt::NoBrush);
+        painter->drawPolygon(pagePointToDevicePointMatrix.map(QPolygonF(rectangle)));
+        painter->restore();
+    }
+}
+
+PDFTextSelection PDFSelectTextTool::createSelection(PDFTextLayout& textLayout, PDFInteger pageIndex, const QPointF& pagePoint) const
+{
+    if (m_mode == Mode::Rectangle)
+    {
+        return textLayout.createRectangleTextSelection(pageIndex, QRectF(m_selectionInfo.selectionStartPoint, pagePoint));
+    }
+
+    return textLayout.createTextSelection(pageIndex, m_selectionInfo.selectionStartPoint, pagePoint);
 }
 
 void PDFSelectTextTool::mousePressEvent(QWidget* widget, QMouseEvent* event)
@@ -861,6 +886,7 @@ void PDFSelectTextTool::mousePressEvent(QWidget* widget, QMouseEvent* event)
         {
             m_selectionInfo.pageIndex = pageIndex;
             m_selectionInfo.selectionStartPoint = pagePoint;
+            m_selectionInfo.selectionEndPoint = pagePoint;
             event->accept();
         }
         else
@@ -888,7 +914,7 @@ void PDFSelectTextTool::mouseReleaseEvent(QWidget* widget, QMouseEvent* event)
             {
                 // Jakub Melka: handle the selection
                 PDFTextLayout textLayout = getProxy()->getTextLayoutCompiler()->getTextLayoutLazy(pageIndex);
-                setSelection(textLayout.createTextSelection(pageIndex, m_selectionInfo.selectionStartPoint, pagePoint));
+                setSelection(createSelection(textLayout, pageIndex, pagePoint));
             }
             else
             {
@@ -896,6 +922,7 @@ void PDFSelectTextTool::mouseReleaseEvent(QWidget* widget, QMouseEvent* event)
             }
 
             m_selectionInfo = SelectionInfo();
+            getProxy()->repaintNeeded();
             event->accept();
             updateCursor();
         }
@@ -921,7 +948,12 @@ void PDFSelectTextTool::mouseMoveEvent(QWidget* widget, QMouseEvent* event)
         if (m_selectionInfo.pageIndex == pageIndex)
         {
             // Jakub Melka: handle the selection
-            setSelection(textLayout.createTextSelection(pageIndex, m_selectionInfo.selectionStartPoint, pagePoint));
+            m_selectionInfo.selectionEndPoint = pagePoint;
+            setSelection(createSelection(textLayout, pageIndex, pagePoint));
+            if (m_mode == Mode::Rectangle)
+            {
+                getProxy()->repaintNeeded();
+            }
         }
         else
         {
@@ -968,7 +1000,11 @@ void PDFSelectTextTool::updateCursor()
 {
     if (isActive())
     {
-        if (m_isCursorOverText)
+        if (m_mode == Mode::Rectangle)
+        {
+            setCursor(QCursor(Qt::CrossCursor));
+        }
+        else if (m_isCursorOverText)
         {
             setCursor(QCursor(Qt::IBeamCursor));
         }
@@ -1067,10 +1103,17 @@ PDFToolManager::PDFToolManager(PDFDrawWidgetProxy* proxy, Actions actions, QObje
     m_predefinedTools[SelectTableTool] = new PDFSelectTableTool(proxy, actions.selectTableToolAction, this);
     m_predefinedTools[MagnifierTool] = new PDFMagnifierTool(proxy, actions.magnifierAction, this);
     m_predefinedTools[ExtractImageTool] = new PDFExtractImageTool(proxy, actions.extractImageAction, this);
+    if (actions.selectTextRectangleToolAction)
+    {
+        m_predefinedTools[SelectTextRectangleTool] = new PDFSelectTextTool(proxy, actions.selectTextRectangleToolAction, actions.copyTextAction, actions.selectAllAction, actions.deselectAction, this, PDFSelectTextTool::Mode::Rectangle);
+    }
 
     for (PDFWidgetTool* tool : m_predefinedTools)
     {
-        addTool(tool);
+        if (tool)
+        {
+            addTool(tool);
+        }
     }
 
     connect(pickTool, &PDFPickTool::rectanglePicked, this, &PDFToolManager::onRectanglePicked);
@@ -1154,6 +1197,11 @@ PDFMagnifierTool* PDFToolManager::getMagnifierTool() const
 
 PDFSelectTextTool* PDFToolManager::getSelectTextTool() const
 {
+    PDFWidgetTool* rectangleTool = m_predefinedTools[SelectTextRectangleTool];
+    if (rectangleTool && rectangleTool->isActive())
+    {
+        return qobject_cast<PDFSelectTextTool*>(rectangleTool);
+    }
     return qobject_cast<PDFSelectTextTool*>(m_predefinedTools[SelectTextTool]);
 }
 
