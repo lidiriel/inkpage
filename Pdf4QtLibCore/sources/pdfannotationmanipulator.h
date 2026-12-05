@@ -360,16 +360,28 @@ public:
                                   PDFReal fontSize,
                                   PDFReal maximumWidth = std::numeric_limits<PDFReal>::infinity());
 
+    /// Returns the size of the text box, which shows the text of a free text annotation
+    /// (font and size of its default appearance, see getFreeTextSize). Returns an invalid
+    /// size, if the object is not a free text annotation.
+    /// \param storage Object storage
+    /// \param annotation Annotation
+    /// \param maximumWidth Maximal width of the text box (infinity, if the width is not limited)
+    static QSizeF getFreeTextContentsSize(const PDFObjectStorage* storage,
+                                          PDFObjectReference annotation,
+                                          PDFReal maximumWidth = std::numeric_limits<PDFReal>::infinity());
+
     /// Resizes the text box of a free text annotation, so it fits its text (font and size
     /// of its default appearance). The top left corner of the text box stays, where it is.
     /// \param builder Document builder
     /// \param annotation Annotation
     /// \param maximumRight The text box does not go to the right of this coordinate (the right
     ///        edge of the page), a longer text is wrapped
+    /// \param onlyGrow The text box is only enlarged (where the text does not fit), never reduced
     /// \returns true, if the annotation has been modified
     static bool fitFreeTextRectangleToContents(PDFDocumentBuilder* builder,
                                                PDFObjectReference annotation,
-                                               PDFReal maximumRight = std::numeric_limits<PDFReal>::infinity());
+                                               PDFReal maximumRight = std::numeric_limits<PDFReal>::infinity(),
+                                               bool onlyGrow = false);
 
     /// Adds a callout line to a free text annotation (or replaces the existing one), or
     /// removes it, if no points are given. The text box is not changed.

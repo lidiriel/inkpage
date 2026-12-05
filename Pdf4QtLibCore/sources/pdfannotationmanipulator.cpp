@@ -2468,21 +2468,19 @@ QSizeF PDFAnnotationManipulator::getFreeTextSize(const QString& text,
 
     // A very narrow box would show one word per line, it is at least one inch wide
     const PDFReal width = qMin(maxLineWidth + 2.0 * FREE_TEXT_PADDING, qMax<PDFReal>(maximumWidth, 72.0));
-    const QRectF wrappingRectangle(0.0, 0.0, qMax<PDFReal>(width - 2.0 * FREE_TEXT_PADDING, 1.0), 1000000.0);
+    // inkpage: one point more, so the line of the measured width is not wrapped (rounding)
+    const QRectF wrappingRectangle(0.0, 0.0, qMax<PDFReal>(width - 2.0 * FREE_TEXT_PADDING, 1.0) + 1.0, 1000000.0);
     const QRectF textRectangle = metrics.boundingRect(wrappingRectangle, int(Qt::TextWordWrap | Qt::AlignLeft | Qt::AlignTop), text.isEmpty() ? QStringLiteral(" ") : text);
     return QSizeF(width, textRectangle.height() + 2.0 * FREE_TEXT_PADDING);
 }
 
-bool PDFAnnotationManipulator::fitFreeTextRectangleToContents(PDFDocumentBuilder* builder,
-                                                              PDFObjectReference annotation,
-                                                              PDFReal maximumRight)
+QSizeF PDFAnnotationManipulator::getFreeTextContentsSize(const PDFObjectStorage* storage, PDFObjectReference annotation, PDFReal maximumWidth)
 {
-    const PDFObjectStorage* storage = builder ? builder->getStorage() : nullptr;
-    const QRectF textRectangle = storage ? getFreeTextRectangle(storage, annotation).normalized() : QRectF();
     const PDFDictionary* dictionary = storage ? storage->getDictionaryFromObject(storage->getObjectByReference(annotation)) : nullptr;
-    if (!textRectangle.isValid() || !dictionary)
+    const PDFObject subtype = dictionary ? storage->getObject(dictionary->get("Subtype")) : PDFObject();
+    if (!subtype.isName() || subtype.getString() != "FreeText")
     {
-        return false;
+        return QSizeF();
     }
 
     PDFDocumentDataLoaderDecorator loader(storage);
@@ -2490,8 +2488,33 @@ bool PDFAnnotationManipulator::fitFreeTextRectangleToContents(PDFDocumentBuilder
     const PDFAnnotationDefaultAppearance appearance = PDFDocumentBuilder::getDefaultFreeTextAppearance(dictionary);
     const QString fontFamily = PDFDocumentBuilder::decodeFreeTextFontName(appearance.getFontName());
     const PDFReal fontSize = appearance.getFontSize() > 0.0 ? appearance.getFontSize() : PDFFreeTextStyle().fontSize;
+    return getFreeTextSize(contents, fontFamily, fontSize, maximumWidth);
+}
+
+bool PDFAnnotationManipulator::fitFreeTextRectangleToContents(PDFDocumentBuilder* builder,
+                                                              PDFObjectReference annotation,
+                                                              PDFReal maximumRight,
+                                                              bool onlyGrow)
+{
+    const PDFObjectStorage* storage = builder ? builder->getStorage() : nullptr;
+    const QRectF textRectangle = storage ? getFreeTextRectangle(storage, annotation).normalized() : QRectF();
+    if (!textRectangle.isValid())
+    {
+        return false;
+    }
+
     const PDFReal maximumWidth = std::isfinite(maximumRight) ? maximumRight - textRectangle.left() : std::numeric_limits<PDFReal>::infinity();
-    const QSizeF size = getFreeTextSize(contents, fontFamily, fontSize, maximumWidth);
+    QSizeF size = getFreeTextContentsSize(storage, annotation, maximumWidth);
+    if (!size.isValid())
+    {
+        return false;
+    }
+
+    if (onlyGrow)
+    {
+        // inkpage: the size given by the user is kept, if the text fits into it
+        size = size.expandedTo(textRectangle.size());
+    }
 
     // The page coordinates grow upwards: the top of the text box is the bottom of the rectangle
     const QRectF fittedRectangle(textRectangle.left(), textRectangle.bottom() - size.height(), size.width(), size.height());

@@ -133,6 +133,8 @@ private slots:
     void replyIsWrittenInPopup();
     void doubleClickEditsAnnotation();
     void inlineTextFrameFitsItsText();
+    void newInlineTextToolShowsTextCursor();
+    void inlineTextIsNotResizedBelowItsText();
     void doubleClickEditsInlineTextInPlace();
     void newInlineTextIsTypedInPlace();
     void fontOfSelectedInlineTextIsChanged();
@@ -2750,6 +2752,18 @@ void AnnotationSelectionTest::inlineTextFrameFitsItsText()
     rectangle = PDFAnnotationManipulator::getFreeTextRectangle(builder.getStorage(), freeText).normalized();
     QVERIFY(rectangle.right() <= 300.0 + 0.01);
     QVERIFY(rectangle.height() > 2.0 * oneLine.height() - 2.0 * PDFAnnotationManipulator::FREE_TEXT_PADDING);
+
+    // Only enlarged: a large frame is kept, a small one grows to the text
+    QVERIFY(PDFAnnotationManipulator::setFreeTextRectangle(&builder, freeText, QRectF(50, 100, 200, 100)));
+    builder.setAnnotationContents(freeText, "Short");
+    QVERIFY(!PDFAnnotationManipulator::fitFreeTextRectangleToContents(&builder, freeText, 300.0, true));
+    QCOMPARE(PDFAnnotationManipulator::getFreeTextRectangle(builder.getStorage(), freeText).normalized(), QRectF(50, 100, 200, 100));
+    QVERIFY(PDFAnnotationManipulator::setFreeTextRectangle(&builder, freeText, QRectF(50, 190, 200, 10)));
+    QVERIFY(PDFAnnotationManipulator::fitFreeTextRectangleToContents(&builder, freeText, 300.0, true));
+    rectangle = PDFAnnotationManipulator::getFreeTextRectangle(builder.getStorage(), freeText).normalized();
+    QCOMPARE(rectangle.width(), 200.0);
+    QVERIFY(std::abs(rectangle.height() - oneLine.height()) < 0.01);
+    QCOMPARE(rectangle.bottom(), 200.0);
 }
 
 void AnnotationSelectionTest::fontOfSelectedInlineTextIsChanged()
@@ -2829,12 +2843,22 @@ void AnnotationSelectionTest::newInlineTextIsTypedInPlace()
     const PDFDictionary* dictionary = fixture.document->getDictionaryFromObject(fixture.document->getObjectByReference(freeText));
     QCOMPARE(PDFDocumentBuilder::getDefaultFreeTextAppearance(dictionary).getFontColor().rgb(), QColor(Qt::blue).rgb());
 
-    // The text box starts at the top left corner of the drawn rectangle and fits the text
+    // The text box keeps the drawn rectangle (the text fits into it)
     const QRectF rectangle = PDFAnnotationManipulator::getFreeTextRectangle(&fixture.document->getStorage(), freeText).normalized();
-    QVERIFY(qAbs(rectangle.left() - 50.0) < 0.01);
-    QVERIFY(qAbs(rectangle.bottom() - 230.0) < 0.01);
-    const QSizeF size = PDFAnnotationManipulator::getFreeTextSize("New text", style.fontFamily, style.fontSize);
-    QVERIFY(qAbs(rectangle.width() - size.width()) < 1.0);
+    QVERIFY(SelectionFixture::fuzzyCompare(rectangle, QRectF(50, 200, 100, 30), 0.01));
+
+    // A text larger than the drawn rectangle: the box grows, its top left corner stays
+    QVERIFY(fixture.annotations.startNewInlineTextEditing(0, QRectF(50, 100, 20, 15), style));
+    fixture.annotations.getInlineTextEditor()->setPlainText("A longer text\nTwo lines");
+    fixture.annotations.finishInlineTextEditing(true);
+    QCOMPARE(fixture.modificationCount, 2);
+    const QSizeF size = PDFAnnotationManipulator::getFreeTextSize("A longer text\nTwo lines", style.fontFamily, style.fontSize);
+    const PDFObjectReference grown = fixture.pageAnnotations().back();
+    const QRectF grownRectangle = PDFAnnotationManipulator::getFreeTextRectangle(&fixture.document->getStorage(), grown).normalized();
+    QVERIFY(qAbs(grownRectangle.left() - 50.0) < 0.01);
+    QVERIFY(qAbs(grownRectangle.bottom() - 115.0) < 0.01);
+    QVERIFY(qAbs(grownRectangle.width() - size.width()) < 0.01);
+    QVERIFY(qAbs(grownRectangle.height() - size.height()) < 0.01);
 
     // The text is centered vertically in a tall box
     QVERIFY(fixture.annotations.startNewInlineTextEditing(0, QRectF(50, 20, 100, 150), style));
@@ -2850,7 +2874,7 @@ void AnnotationSelectionTest::newInlineTextIsTypedInPlace()
     QVERIFY(fixture.annotations.startNewInlineTextEditing(0, QRectF(50, 100, 100, 30), style));
     fixture.annotations.getInlineTextEditor()->setPlainText("Cancelled");
     fixture.annotations.finishInlineTextEditing(false);
-    QCOMPARE(fixture.modificationCount, 1);
+    QCOMPARE(fixture.modificationCount, 2);
 }
 
 void AnnotationSelectionTest::doubleClickEditsInlineTextInPlace()
@@ -4929,6 +4953,99 @@ void AnnotationSelectionTest::previewIsResultOfOperation()
     QVERIFY(!fixture.annotations.getInteractionPreview(stamp));
     QVERIFY(fixture.key(Qt::Key_Escape));
     QCOMPARE(fixture.modificationCount, 1);
+}
+
+void AnnotationSelectionTest::newInlineTextToolShowsTextCursor()
+{
+    // The action is destroyed after the fixture (the tool manager uses it)
+    QAction action;
+    action.setCheckable(true);
+    PDFDocumentBuilder builder;
+    builder.appendPage(QRectF(0, 0, 300, 300));
+    SelectionFixture fixture(builder.build());
+    fixture.widget.show();
+    fixture.widget.activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(&fixture.widget));
+
+    PDFCreateFreeTextTool* tool = new PDFCreateFreeTextTool(fixture.widget.getDrawWidgetProxy(), &fixture.tools, &action, &fixture.widget);
+    fixture.tools.addTool(tool);
+    tool->setDocument(PDFModifiedDocument(fixture.document, nullptr));
+    tool->setActive(true);
+
+    // The text box being drawn is shown by its frame only (the inside is the page)
+    QWidget* drawWidget = fixture.widget.getDrawWidget()->getWidget();
+    const QPoint first = fixture.device(QPointF(50, 200));
+    const QPoint second = fixture.device(QPointF(150, 170));
+    QTest::mouseMove(drawWidget, first);
+    QTest::mouseClick(drawWidget, Qt::LeftButton, Qt::NoModifier, first);
+    QTest::mouseMove(drawWidget, second);
+    const QImage rubberBand = drawWidget->grab().toImage();
+    const QRect band = QRect(first, second).normalized();
+    QCOMPARE(QColor(rubberBand.pixel(band.center())).rgb(), QColor(Qt::white).rgb());
+    QVERIFY(QColor(rubberBand.pixel(band.left(), band.center().y())).rgb() != QColor(Qt::white).rgb());
+    QTest::mouseClick(drawWidget, Qt::LeftButton, Qt::NoModifier, second);
+
+    // The editor has the focus and a text cursor before the first character: the empty
+    // line is laid out (height of the font) and centered in the box
+    QTextEdit* editor = fixture.annotations.getInlineTextEditor();
+    QVERIFY(editor);
+    QVERIFY(editor->hasFocus());
+    const QRect cursor = editor->cursorRect();
+    QVERIFY(cursor.height() >= editor->fontMetrics().height() - 2);
+    QVERIFY(qAbs(cursor.center().y() - editor->height() / 2) <= 2);
+
+    // The cursor is drawn (it blinks: it is visible in one of the images)
+    bool isCursorDrawn = false;
+    for (int i = 0; i < 8 && !isCursorDrawn; ++i)
+    {
+        const QImage image = editor->grab().toImage();
+        isCursorDrawn = QColor(image.pixel(cursor.center())).lightness() < 128;
+        QTest::qWait(100);
+    }
+    QVERIFY(isCursorDrawn);
+
+    fixture.annotations.finishInlineTextEditing(false);
+}
+
+void AnnotationSelectionTest::inlineTextIsNotResizedBelowItsText()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    PDFFreeTextStyle style;
+    style.fontSize = 12.0;
+    const PDFObjectReference freeText = builder.createAnnotationFreeText(page, QRectF(50, 100, 150, 60), "Title", QString(), "Some text", style, false);
+    const PDFObjectReference square = builder.createAnnotationSquare(page, QRectF(50, 220, 100, 40), 1.0, QColor(), Qt::black, "Title", QString(), QString());
+    SelectionFixture fixture(builder.build());
+    const QSizeF textSize = PDFAnnotationManipulator::getFreeTextSize("Some text", style.fontFamily, style.fontSize);
+
+    // The bottom right handle is dragged over the top left corner: the frame stops at the
+    // size of the text, its top left corner stays
+    fixture.annotations.setSelectedAnnotations({ freeText });
+    QRectF frame = fixture.pageToDevice().mapRect(fixture.rectangle(freeText)).normalized();
+    QVERIFY(fixture.press(frame.bottomRight().toPoint()));
+    QVERIFY(fixture.move(frame.topLeft().toPoint() + QPoint(-20, -20), Qt::ControlModifier));
+    QVERIFY(fixture.release(frame.topLeft().toPoint() + QPoint(-20, -20), Qt::ControlModifier));
+    QCOMPARE(fixture.modificationCount, 1);
+    QRectF rectangle = fixture.rectangle(freeText);
+    QVERIFY(qAbs(rectangle.width() - textSize.width()) < 1.0);
+    QVERIFY(qAbs(rectangle.height() - textSize.height()) < 1.0);
+    QVERIFY(qAbs(rectangle.left() - 50.0) < 0.5);
+    QVERIFY(qAbs(rectangle.bottom() - 160.0) < 0.5);
+
+    // It can be enlarged
+    frame = fixture.pageToDevice().mapRect(rectangle).normalized();
+    QVERIFY(fixture.press(frame.bottomRight().toPoint()));
+    QVERIFY(fixture.move(frame.bottomRight().toPoint() + QPoint(40, 30), Qt::ControlModifier));
+    QVERIFY(fixture.release(frame.bottomRight().toPoint() + QPoint(40, 30), Qt::ControlModifier));
+    QVERIFY(fixture.rectangle(freeText).width() > textSize.width() + 10.0);
+
+    // Other annotations are resized freely
+    fixture.annotations.setSelectedAnnotations({ square });
+    frame = fixture.pageToDevice().mapRect(fixture.rectangle(square)).normalized();
+    QVERIFY(fixture.press(frame.bottomRight().toPoint()));
+    QVERIFY(fixture.move(frame.topLeft().toPoint() + QPoint(-20, -20), Qt::ControlModifier));
+    QVERIFY(fixture.release(frame.topLeft().toPoint() + QPoint(-20, -20), Qt::ControlModifier));
+    QVERIFY(fixture.rectangle(square).width() < 10.0);
 }
 
 QTEST_MAIN(AnnotationSelectionTest)

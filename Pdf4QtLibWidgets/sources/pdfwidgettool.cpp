@@ -1483,7 +1483,8 @@ PDFPickTool::PDFPickTool(PDFDrawWidgetProxy* proxy, PDFPickTool::Mode mode, QObj
     m_isSelectionRectangleAnnotationColor(false),
     m_hideLargeCross(false),
     m_snapToAnnotations(false),
-    m_simplePointer(false)
+    m_simplePointer(false),
+    m_selectionRectangleFrameOnly(false)
 {
     switch (m_mode)
     {
@@ -1543,7 +1544,21 @@ void PDFPickTool::drawPage(QPainter* painter,
         int yMax = qMax(p1.y(), p2.y());
 
         QRect selectionRectangle(xMin, yMin, xMax - xMin, yMax - yMin);
-        if (selectionRectangle.isValid())
+        if (m_selectionRectangleFrameOnly)
+        {
+            // inkpage: one pixel wide frame, opaque, without antialiasing
+            QColor frameColor = getAdjustedSelectionRectangleColor(convertor);
+            frameColor.setAlpha(255);
+            QPen pen(frameColor, 1.0);
+            pen.setCosmetic(true);
+            painter->save();
+            painter->setRenderHint(QPainter::Antialiasing, false);
+            painter->setPen(pen);
+            painter->setBrush(Qt::NoBrush);
+            painter->drawRect(selectionRectangle);
+            painter->restore();
+        }
+        else if (selectionRectangle.isValid())
         {
             painter->fillRect(selectionRectangle, getAdjustedSelectionRectangleColor(convertor));
         }
@@ -1723,6 +1738,11 @@ void PDFPickTool::setSimplePointer(bool simplePointer)
 {
     m_simplePointer = simplePointer;
     buildSnapData();
+}
+
+void PDFPickTool::setSelectionRectangleFrameOnly(bool selectionRectangleFrameOnly)
+{
+    m_selectionRectangleFrameOnly = selectionRectangleFrameOnly;
 }
 
 QPointF PDFPickTool::getSnappedPoint() const

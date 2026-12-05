@@ -498,6 +498,11 @@ public:
     /// \param simplePointer Show only the mouse pointer?
     void setSimplePointer(bool simplePointer);
 
+    /// The selection rectangle is drawn by its frame only (the frame is faster to draw
+    /// than the filled rectangle). Used by the inline text tool.
+    /// \param selectionRectangleFrameOnly Draw only the frame of the selection rectangle?
+    void setSelectionRectangleFrameOnly(bool selectionRectangleFrameOnly);
+
 signals:
     void pointPicked(pdf::PDFInteger pageIndex, QPointF pagePoint);
     void rectanglePicked(pdf::PDFInteger pageIndex, QRectF pageRectangle);
@@ -526,6 +531,7 @@ private:
     bool m_hideLargeCross;
     bool m_snapToAnnotations;
     bool m_simplePointer;
+    bool m_selectionRectangleFrameOnly;
 };
 
 /// Tool for selection of table in document. Rows and columns

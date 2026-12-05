@@ -430,6 +430,10 @@ PDFCreateFreeTextTool::PDFCreateFreeTextTool(PDFDrawWidgetProxy* proxy, PDFToolM
     connect(m_pickTool, &PDFPickTool::rectanglePicked, this, &PDFCreateFreeTextTool::onRectanglePicked);
     m_pickTool->setPointerCursor(QCursor(Qt::IBeamCursor));
     m_pickTool->setSimplePointer(true);
+    // inkpage: the text box being drawn is shown by its frame, in the color of the frame
+    // of the inline text editor
+    m_pickTool->setSelectionRectangleColor(QColor(0, 120, 215), false);
+    m_pickTool->setSelectionRectangleFrameOnly(true);
 
     updateActions();
 }

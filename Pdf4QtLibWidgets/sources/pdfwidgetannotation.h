@@ -608,6 +608,7 @@ private:
         bool isSnapped = false;         ///< Dragged point (handle) is snapped
         QPointF snappedDevicePoint;     ///< Place, to which the dragged handle is snapped (device coordinates)
         QRectF textRectangle;           ///< Text box, which is manipulated by the handles (page coordinates)
+        QSizeF minimumFrameSize;        ///< The frame is not resized below this size (device coordinates), so the text stays visible
         std::map<PDFObjectReference, PDFAnnotationPtr> previewAnnotations; ///< Annotations, as they will look like, when the interaction is finished
     };
 
@@ -929,7 +930,16 @@ private:
     /// \param builder Document builder
     /// \param annotation Free text annotation
     /// \param pageIndex Index of its page
-    bool fitInlineText(PDFDocumentBuilder* builder, PDFObjectReference annotation, PDFInteger pageIndex) const;
+    /// \param onlyGrow The frame is only enlarged (the size drawn by the user is kept)
+    bool fitInlineText(PDFDocumentBuilder* builder, PDFObjectReference annotation, PDFInteger pageIndex, bool onlyGrow = false) const;
+
+    /// Returns the minimal size of the frame resized by the handles: the size of the text
+    /// of a single selected inline text (at most the size of the frame), otherwise an
+    /// empty size (device coordinates)
+    /// \param pageIndex Page index
+    /// \param pageToDevice Matrix of the selection
+    /// \param frame Frame of the selection (device coordinates)
+    QSizeF computeMinimumFrameSize(PDFInteger pageIndex, const QTransform& pageToDevice, const QRectF& frame) const;
 
     void onEditGeometry();
     void onDeleteAnnotation();

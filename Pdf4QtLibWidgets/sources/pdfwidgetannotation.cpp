@@ -3936,6 +3936,7 @@ bool PDFWidgetAnnotationManager::beginHandleInteraction(const QPoint& devicePosi
         m_interaction.handle = handle;
         m_interaction.layout = layout;
         m_interaction.textRectangle = getTextBoxInfo().textRectangle;
+        m_interaction.minimumFrameSize = computeMinimumFrameSize(snapshotItem.pageIndex, pageToDevice, layout.frame);
         m_hoveredAnnotation = HoveredAnnotation();
 
         // The dragged edges of the frame snap to the geometry of the page and of the other annotations
@@ -4048,6 +4049,26 @@ void PDFWidgetAnnotationManager::updateInteractionPreview()
     }
 }
 
+QSizeF PDFWidgetAnnotationManager::computeMinimumFrameSize(PDFInteger pageIndex, const QTransform& pageToDevice, const QRectF& frame) const
+{
+    // inkpage: a single inline text (free text annotation) keeps all its text visible. If
+    // the frame is already too small (the text is cut), it is not reduced any more.
+    const std::vector<const PageAnnotation*> annotations = getSelectedAnnotations(pageIndex, true);
+    if (!m_document || annotations.size() != 1 || annotations.front()->annotation->getType() != AnnotationType::FreeText)
+    {
+        return QSizeF();
+    }
+
+    const QSizeF textSize = PDFAnnotationManipulator::getFreeTextContentsSize(&m_document->getStorage(), annotations.front()->annotation->getSelfReference());
+    if (!textSize.isValid())
+    {
+        return QSizeF();
+    }
+
+    const QSizeF deviceSize = pageToDevice.mapRect(QRectF(QPointF(0.0, 0.0), textSize)).normalized().size();
+    return deviceSize.boundedTo(frame.size());
+}
+
 QTransform PDFWidgetAnnotationManager::computeHandleTransform(const QPointF& devicePosition, Qt::KeyboardModifiers modifiers, qreal* angle) const
 {
     const QRectF& frame = m_interaction.layout.frame;
@@ -4100,6 +4121,9 @@ QTransform PDFWidgetAnnotationManager::computeHandleTransform(const QPointF& dev
     else
     {
         const qreal minimalSize = PDFWidgetUtils::scaleDPI_x(m_proxy->getWidget(), 4);
+        // inkpage: an inline text is not made smaller than its text
+        const qreal minimalWidth = std::max(minimalSize, m_interaction.minimumFrameSize.width());
+        const qreal minimalHeight = std::max(minimalSize, m_interaction.minimumFrameSize.height());
         const QPointF position = devicePosition;
         QRectF newFrame = frame;
 
@@ -4110,19 +4134,19 @@ QTransform PDFWidgetAnnotationManager::computeHandleTransform(const QPointF& dev
 
         if (isLeft)
         {
-            newFrame.setLeft(std::min(position.x(), frame.right() - minimalSize));
+            newFrame.setLeft(std::min(position.x(), frame.right() - minimalWidth));
         }
         if (isRight)
         {
-            newFrame.setRight(std::max(position.x(), frame.left() + minimalSize));
+            newFrame.setRight(std::max(position.x(), frame.left() + minimalWidth));
         }
         if (isTop)
         {
-            newFrame.setTop(std::min(position.y(), frame.bottom() - minimalSize));
+            newFrame.setTop(std::min(position.y(), frame.bottom() - minimalHeight));
         }
         if (isBottom)
         {
-            newFrame.setBottom(std::max(position.y(), frame.top() + minimalSize));
+            newFrame.setBottom(std::max(position.y(), frame.top() + minimalHeight));
         }
 
         const bool isCorner = (isLeft || isRight) && (isTop || isBottom);
@@ -5640,12 +5664,12 @@ void PDFWidgetAnnotationManager::onEditAnnotation()
     }
 }
 
-bool PDFWidgetAnnotationManager::fitInlineText(PDFDocumentBuilder* builder, PDFObjectReference annotation, PDFInteger pageIndex) const
+bool PDFWidgetAnnotationManager::fitInlineText(PDFDocumentBuilder* builder, PDFObjectReference annotation, PDFInteger pageIndex, bool onlyGrow) const
 {
     const PDFPage* page = (m_document && pageIndex >= 0) ? m_document->getCatalog()->getPage(pageIndex) : nullptr;
     const QRectF mediaBox = page ? page->getMediaBox().normalized() : QRectF();
     const PDFReal maximumRight = mediaBox.isValid() ? mediaBox.right() : std::numeric_limits<PDFReal>::infinity();
-    return PDFAnnotationManipulator::fitFreeTextRectangleToContents(builder, annotation, maximumRight);
+    return PDFAnnotationManipulator::fitFreeTextRectangleToContents(builder, annotation, maximumRight, onlyGrow);
 }
 
 bool PDFWidgetAnnotationManager::isInlineTextEditing() const
@@ -5752,6 +5776,11 @@ bool PDFWidgetAnnotationManager::startNewInlineTextEditing(PDFInteger pageIndex,
     connect(editor, &QTextEdit::textChanged, this, &PDFWidgetAnnotationManager::updateInlineTextEditorGeometry);
 
     updateInlineTextEditorGeometry();
+
+    // inkpage: the empty line of the new document is not laid out (no line, so no text
+    // cursor before the first character). It is laid out again in the font of the editor,
+    // textChanged centers it vertically.
+    editor->document()->markContentsDirty(0, editor->document()->characterCount());
     editor->setFocus(Qt::OtherFocusReason);
     return true;
 }
@@ -5891,7 +5920,8 @@ void PDFWidgetAnnotationManager::finishInlineTextEditing(bool apply)
         const PDFObjectReference annotation = builder->createAnnotationFreeText(page->getPageReference(), editing.textRectangle, PDFAuthorSettings::getAuthorName(),
                                                                                 QString(), text, editing.newStyle, false);
         builder->setAnnotationNoteLayer(annotation, m_proxy->getActiveLayer());
-        fitInlineText(builder, annotation, editing.pageIndex);
+        // The rectangle drawn by the user is kept, it grows only if the text does not fit
+        fitInlineText(builder, annotation, editing.pageIndex, true);
 
         if (annotation.isValid() && modifier.finalize())
         {
