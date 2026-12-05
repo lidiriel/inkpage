@@ -1100,10 +1100,10 @@
      <normaloff>:/resources/annot-stroke-eraser.svg</normaloff>:/resources/annot-stroke-eraser.svg</iconset>
    </property>
    <property name="text">
-    <string>S&amp;troke Eraser</string>
+    <string>S&amp;troke and Object Eraser</string>
    </property>
    <property name="toolTip">
-    <string>Stroke Eraser - erase the whole strokes of the note layer touched by the eraser</string>
+    <string>Stroke and Object Eraser - erase the whole strokes, shapes, texts, notes and images of the active layer touched by the eraser</string>
    </property>
   </action>
   <action name="actionInsertVerticalSpace">

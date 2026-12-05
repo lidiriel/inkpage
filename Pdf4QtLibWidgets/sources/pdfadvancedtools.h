@@ -371,7 +371,9 @@ private:
 /// active layer (the note layer) under a circle, which follows the mouse. The precise
 /// eraser cuts the strokes at the circle, the stroke eraser removes the touched strokes.
 /// A shape (line, polyline, polygon, rectangle, ellipse) is converted to an ink, when
-/// a part of it is erased; a filled shape is erased whole. While the eraser is dragged,
+/// a part of it is erased; a filled shape is erased whole. The stroke eraser also erases
+/// the other objects of the layer (inline text, sticky note, image...) whole, when it
+/// touches their rectangle. While the eraser is dragged,
 /// the erased annotations are shown by the tool; the document is changed once, at the
 /// release of the mouse button (one undo step).
 class PDF4QTLIBWIDGETSSHARED_EXPORT PDFEraserTool : public PDFCreateAnnotationTool
@@ -385,7 +387,7 @@ public:
     enum class Mode
     {
         Precise,        ///< The strokes are cut at the eraser
-        WholeStroke     ///< The touched strokes are removed
+        WholeStroke     ///< The touched strokes and objects are removed
     };
 
     /// The size (diameter) of the eraser is the predefined pen width of the style

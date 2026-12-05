@@ -147,6 +147,7 @@ private slots:
     void insertVerticalSpaceOnRotatedPage();
     void eraserCutsStrokesOfTheNoteLayer();
     void strokeEraserRemovesWholeStrokes();
+    void strokeEraserRemovesObjectsOfTheLayer();
     void eraserIgnoresHiddenNoteLayer();
     void penKeepsEveryPreciseMove();
     void annotationIsHiddenWithItsLayer();
@@ -3719,6 +3720,58 @@ void AnnotationSelectionTest::strokeEraserRemovesWholeStrokes()
     driver.drag(QPointF(200, 195), QPointF(200, 255));
     QCOMPARE(fixture.modificationCount, 2);
     QVERIFY(fixture.pageAnnotations().empty());
+}
+
+void AnnotationSelectionTest::strokeEraserRemovesObjectsOfTheLayer()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    PDFFreeTextStyle style;
+    const PDFObjectReference text = builder.createAnnotationFreeText(page, QRectF(50, 200, 100, 30), "Title", QString(), "Text", style, false);
+    const PDFObjectReference note = builder.createAnnotationText(page, QRectF(200, 200, 20, 20), TextAnnotationIcon::Note, "Title", QString(), "Note", false);
+    const PDFObjectReference otherLayerText = builder.createAnnotationFreeText(page, QRectF(50, 100, 100, 30), "Title", QString(), "Other", style, false);
+    const PDFObjectReference readOnlyText = builder.createAnnotationFreeText(page, QRectF(200, 100, 60, 30), "Title", QString(), "Read only", style, false);
+    builder.setAnnotationNoteLayer(text);
+    builder.setAnnotationNoteLayer(note);
+    builder.setAnnotationNoteLayer(readOnlyText);
+    {
+        PDFObjectFactory factory;
+        factory.beginDictionary();
+        factory.beginDictionaryItem("F");
+        factory << PDFInteger(PDFAnnotation::Print | PDFAnnotation::ReadOnly);
+        factory.endDictionaryItem();
+        factory.endDictionary();
+        builder.mergeTo(readOnlyText, factory.takeObject());
+    }
+    SelectionFixture fixture(builder.build());
+
+    QAction action;
+    action.setCheckable(true);
+    PDFEraserTool tool(fixture.widget.getDrawWidgetProxy(), &fixture.tools, &action, nullptr, PDFEraserTool::Mode::WholeStroke);
+    connectTool(fixture, &tool);
+    tool.setEraserSize(10.0);
+    EraserDriver driver{ fixture, tool };
+
+    auto has = [&fixture](PDFObjectReference annotation)
+    {
+        const std::vector<PDFObjectReference> annotations = fixture.pageAnnotations();
+        return std::find(annotations.cbegin(), annotations.cend(), annotation) != annotations.cend();
+    };
+
+    // A click inside the inline text deletes it whole, the sticky note is erased by a drag over it
+    driver.drag(QPointF(100, 215), QPointF(100, 215));
+    QCOMPARE(fixture.modificationCount, 1);
+    QVERIFY(!has(text));
+    QVERIFY(has(note));
+    driver.drag(QPointF(190, 210), QPointF(230, 210));
+    QCOMPARE(fixture.modificationCount, 2);
+    QVERIFY(!has(note));
+
+    // A text outside of the active layer and a read-only text are not erased
+    driver.drag(QPointF(100, 115), QPointF(230, 115));
+    QCOMPARE(fixture.modificationCount, 2);
+    QVERIFY(has(otherLayerText));
+    QVERIFY(has(readOnlyText));
 }
 
 void AnnotationSelectionTest::eraserIgnoresHiddenNoteLayer()

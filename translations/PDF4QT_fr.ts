@@ -1201,13 +1201,13 @@
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1103"/>
-        <source>S&amp;troke Eraser</source>
-        <translation>Gomme à trait&amp;s</translation>
+        <source>S&amp;troke and Object Eraser</source>
+        <translation>Gomme à traits et &amp;objets</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1106"/>
-        <source>Stroke Eraser - erase the whole strokes of the note layer touched by the eraser</source>
-        <translation>Gomme à traits - efface entièrement les traits du calque de notes touchés par la gomme</translation>
+        <source>Stroke and Object Eraser - erase the whole strokes, shapes, texts, notes and images of the active layer touched by the eraser</source>
+        <translation>Gomme à traits et objets - efface entièrement les traits, formes, textes, notes et images du calque actif touchés par la gomme</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1118"/>
@@ -5656,7 +5656,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFDeleteAnnotationTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="2913"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="2928"/>
         <source>Click on an annotation to delete it. Drag a rectangle to delete all annotations inside it.</source>
         <translation>Cliquez sur une annotation pour la supprimer. Tracez un rectangle pour supprimer toutes les annotations qu&apos;il contient.</translation>
     </message>
@@ -14255,17 +14255,17 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Copier les annotations sur plusieurs pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6063"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6074"/>
         <source>Write a reply...</source>
         <translation>Écrire une réponse...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6067"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6078"/>
         <source>Reply</source>
         <translation>Répondre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6465"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6499"/>
         <source>%1 | length %2 pt, angle %3°</source>
         <translation>%1 | longueur %2 pt, angle %3°</translation>
     </message>
@@ -16126,128 +16126,128 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
         <translation>Gommes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="811"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="810"/>
         <source>&amp;Plain</source>
         <translation>&amp;Uni</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="813"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="812"/>
         <source>&amp;Ruled</source>
         <translation>&amp;Réglé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="815"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="814"/>
         <source>&amp;Lines</source>
         <translation>&amp;Lignes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="817"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="816"/>
         <source>Lines with &amp;Margin</source>
         <translation>Lignes avec &amp;marge</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="819"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="818"/>
         <source>Lines with Margin on the Righ&amp;t</source>
         <translation>Lignes avec marge à droi&amp;te</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="821"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="820"/>
         <source>&amp;Graph</source>
         <translation>&amp;Quadrillage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="823"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="822"/>
         <source>Graph with &amp;Border</source>
         <translation>Quadrillage avec &amp;bordure</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="825"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="824"/>
         <source>Graph with Border, Every 5th Line B&amp;old</source>
         <translation>Quadrillage avec bordure, une ligne sur 5 en gr&amp;as</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="827"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="826"/>
         <source>&amp;Dotted</source>
         <translation>&amp;Pointillé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="829"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="828"/>
         <source>&amp;Isometric Dotted</source>
         <translation>Pointillé &amp;isométrique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="831"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="830"/>
         <source>Isometric Grap&amp;h</source>
         <translation>Quadrillage isométri&amp;que</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="833"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="832"/>
         <source>&amp;Staves</source>
         <translation>P&amp;ortées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="845"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="844"/>
         <source>Find Action</source>
         <translation>Rechercher une action</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="950"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="949"/>
         <source>Page number</source>
         <translation>Numéro de page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="961"/>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="965"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="960"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="964"/>
         <source>Detach the sidebar</source>
         <translation>Détacher la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="965"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="964"/>
         <source>Attach the sidebar</source>
         <translation>Attacher la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="967"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="966"/>
         <source>Close the sidebar</source>
         <translation>Fermer la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="998"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="997"/>
         <source>Expand the sidebar</source>
         <translation>Déplier la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="998"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="997"/>
         <source>Collapse the sidebar</source>
         <translation>Replier la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1055"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1054"/>
         <source> of %1 </source>
         <translation> sur %1 </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1066"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1065"/>
         <source>Status &amp;Bar</source>
         <translation>&amp;Barre d&apos;état</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1070"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1069"/>
         <source>Show or hide the status bar</source>
         <translation>Afficher ou masquer la barre d&apos;état</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1084"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1083"/>
         <source>&amp;Toolbar Position</source>
         <translation>&amp;Position des barres d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1086"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1085"/>
         <source>&amp;Top</source>
         <translation>En &amp;haut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1090"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1089"/>
         <source>&amp;Right</source>
         <translation>À &amp;droite</translation>
     </message>
@@ -19991,133 +19991,133 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
 <context>
     <name>pdfviewer::PDFProgramController</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="955"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="956"/>
         <source>Printing document</source>
         <translation>Impression du document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1016"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1017"/>
         <source>Go to action</source>
         <translation>Accéder à l&apos;action</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1016"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1017"/>
         <source>Failed to go to destination &apos;%1&apos;. Destination wasn&apos;t found.</source>
         <translation>échec de l&apos;accès à la destination « %1 ». La destination n&apos;a pas été trouvée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1042"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1043"/>
         <source>Would you like to launch application &apos;%1&apos; in working directory &apos;%2&apos; with parameters &apos;%3&apos;?</source>
         <translation>Souhaitez-vous lancer l&apos;application &apos;%1&apos; dans le répertoire de travail &apos;%2&apos; avec les paramètres &apos;%3&apos;&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1043"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1058"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1071"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1077"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1044"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1059"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1072"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1078"/>
         <source>Launch application</source>
         <translation>Lancer l&apos;application</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1058"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1077"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1059"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1078"/>
         <source>Executing application failed. Error code is %1.</source>
         <translation>échec de l&apos;exécution de l&apos;application. Le code d&apos;erreur est %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1070"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1071"/>
         <source>Would you like to launch application &apos;%1&apos;?</source>
         <translation>Souhaitez-vous lancer l&apos;application «&#xa0;%1&#xa0;»&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1099"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1100"/>
         <source>Would you like to open URL &apos;%1&apos;?</source>
         <translation>souhaitez-vous ouvrir l&apos;URL «&#xa0;%1&#xa0;»&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1100"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1105"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1101"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1106"/>
         <source>Open URL</source>
         <translation>Ouvrir l&apos;URL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1105"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1106"/>
         <source>Opening url &apos;%1&apos; failed.</source>
         <translation>échec de l&apos;ouverture de l&apos;URL « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1405"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1406"/>
         <source>Save As</source>
         <translation>Enregistrer sous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1405"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1406"/>
         <source>Portable Document (*.pdf);;All files (*.*)</source>
         <translation>Document portable (*.pdf);&#xa0;Tous les fichiers (*.*)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1499"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1766"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1809"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1500"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1767"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1810"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1421"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1440"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1547"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1422"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1441"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1548"/>
         <source>Save Document</source>
         <translation>Enregistrer le document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1421"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1422"/>
         <source>The file &apos;%1&apos; was changed by another program after it was opened. Do you want to overwrite it?</source>
         <translation>Le fichier « %1 » a été modifié par un autre programme après son ouverture. Voulez-vous l’écraser ?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1441"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1442"/>
         <source>Changes made by the plugin &apos;%1&apos; have not been written to the document yet and they will not be saved. Do you wish to write them to the document before it is saved?</source>
         <translation>Les modifications faites par le module « %1 » n&apos;ont pas encore été écrites dans le document et elles ne seront pas enregistrées. Voulez-vous les écrire dans le document avant de l&apos;enregistrer ?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1548"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1549"/>
         <source>Do you wish to save modified document before it is closed?</source>
         <translation>Souhaitez-vous enregistrer le document modifié avant sa fermeture&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1719"/>
         <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1720"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1721"/>
         <source>No external link annotations found.</source>
         <translation>aucune annotation de lien externe trouvée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1737"/>
         <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1738"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1739"/>
         <source>External link annotations removed: %1.</source>
         <translation>annotations de lien externe supprimées&#xa0;: %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1920"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1921"/>
         <source>Recognize Text</source>
         <translation>Reconnaître le texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1939"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1940"/>
         <source>Recognize Text (Advanced)...</source>
         <translation>Reconnaître le texte (avancé)...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1950"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1951"/>
         <source>Preparing the pages...</source>
         <translation>Préparation des pages...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1950"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1951"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1965"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1966"/>
         <source>Recognizing the text: %1 of %n page(s)</source>
         <translation>
             <numerusform>Reconnaissance du texte : %1 sur %n page</numerusform>
@@ -20125,22 +20125,22 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1995"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1996"/>
         <source>Put OCR Text in a Layer</source>
         <translation>Mettre le texte OCR dans un calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1999"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2000"/>
         <source>No recognized text outside of a layer was found in the document.</source>
         <translation>Aucun texte reconnu hors d&apos;un calque n&apos;a été trouvé dans le document.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2004"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2005"/>
         <source>The document is signed. Changing it invalidates the signatures. Do you want to continue?</source>
         <translation>Le document est signé. Le modifier invalide les signatures. Voulez-vous continuer ?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2020"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2021"/>
         <source>The recognized text of %n page(s) is now in the layer &quot;%1&quot; of the Layers page.</source>
         <translation>
             <numerusform>Le texte reconnu de %n page est maintenant dans le calque « %1 » de la page Calques.</numerusform>
@@ -20148,120 +20148,120 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2066"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2067"/>
         <source>Permission to change document security is denied.</source>
         <translation>l&apos;autorisation de modifier la sécurité du document est refusée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2085"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2086"/>
         <source>Failed to create security handler.</source>
         <translation>échec de la création du gestionnaire de sécurité.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2098"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2109"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2099"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2110"/>
         <source>Reauthorization is required to change document encryption.</source>
         <translation>une nouvelle autorisation est requise pour modifier le cryptage des documents.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2198"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2199"/>
         <source>Encrypted document</source>
         <translation>Document chiffré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2198"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2199"/>
         <source>Enter password to access document content</source>
         <translation>saisissez le mot de passe pour accéder au contenu du document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2487"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2488"/>
         <source>The file &apos;%1&apos; was changed by another program, but it cannot be read.</source>
         <translation>Le fichier « %1 » a été modifié par un autre programme, mais il ne peut pas être lu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2538"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2539"/>
         <source>The file &apos;%1&apos; was changed by another program. It is not reloaded, because the document has unsaved changes.</source>
         <translation>Le fichier « %1 » a été modifié par un autre programme. Il n’est pas rechargé, car le document contient des modifications non enregistrées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2570"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2571"/>
         <source>The file &apos;%1&apos; was changed by another program. It is not reloaded, because it needs a password.</source>
         <translation>Le fichier « %1 » a été modifié par un autre programme. Il n’est pas rechargé, car il nécessite un mot de passe.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2730"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2731"/>
         <source>The form contains fields, whose values are calculated by scripts. Scripts are not executed, so these fields were unlocked and you have to fill in their values manually.</source>
         <translation>Le formulaire contient des champs dont les valeurs sont calculées par des scripts. Les scripts ne sont pas exécutés : ces champs ont été déverrouillés et vous devez saisir leurs valeurs à la main.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2744"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2745"/>
         <source>Document &apos;%1&apos; was successfully loaded!</source>
         <translation>le document &apos;%1&apos; a été chargé avec succès&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2750"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2751"/>
         <source>Document read error: %1</source>
         <translation>Erreur de lecture du document&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2956"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2957"/>
         <source>%1 - %2</source>
         <translation>%1 - %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3234"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3241"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3235"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3242"/>
         <source>Reset Settings</source>
         <translation>Réinitialiser les paramètres</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3234"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3235"/>
         <source>Do you wish to restore the default factory settings of the program? All settings changed by the user will be deleted. Application will be closed.</source>
         <translation>Souhaitez-vous restaurer les paramètres d&apos;usine par défaut du programme&#xa0;? Tous les paramètres modifiés par l&apos;utilisateur seront supprimés. La candidature sera close.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3241"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3242"/>
         <source>Default factory settings were restored. Application will be now closed.</source>
         <translation>les paramètres d&apos;usine par défaut ont été restaurés. La candidature sera désormais close.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3283"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3284"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3283"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3284"/>
         <source>Plugin on/off state has been changed. Please restart application to apply settings.</source>
         <translation>l&apos;état d&apos;activation/désactivation du plug-in a été modifié. Veuillez redémarrer l&apos;application pour appliquer les paramètres.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3311"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3381"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3312"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3382"/>
         <source>Select PDF document</source>
         <translation>Sélectionnez le document PDF</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3311"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3312"/>
         <source>PDF document (*.pdf *.PDF)</source>
         <translation>Document PDF (*.pdf *.PDF)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3366"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3367"/>
         <source>Export Bookmarks As</source>
         <translation>Exporter les signets sous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3366"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3367"/>
         <source>JSON (*.json);;All files (*.*)</source>
         <translation>JSON (*.json);;Tous les fichiers (*.*)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3381"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3382"/>
         <source>JSON (*.json)</source>
         <translation>JSON (*.json)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3400"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3401"/>
         <source>Rendering of page %1: %2 errors occured.</source>
         <translation>rendu de la page %1&#xa0;: des erreurs %2 se sont produites.</translation>
     </message>

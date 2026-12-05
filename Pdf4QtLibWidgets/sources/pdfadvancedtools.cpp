@@ -1622,6 +1622,21 @@ void PDFEraserTool::startErasing(PDFInteger pageIndex, const QPointF& pagePoint)
         PDFAnnotationManipulator::EraserStrokes strokes = PDFAnnotationManipulator::getEraserStrokes(annotation.data());
         if (!strokes.isSupported || strokes.strokes.empty())
         {
+            // inkpage: the stroke eraser also erases the other objects of the layer (inline
+            // text, sticky note, image...) whole: the object is a filled shape, its rectangle.
+            // A popup and a reply are deleted with the annotation, which owns them.
+            const QRectF rectangle = annotation->getRectangle().normalized();
+            if (m_mode != Mode::WholeStroke || flags.testFlag(PDFAnnotation::ReadOnly) || annotation->getType() == AnnotationType::Popup ||
+                annotation->isReplyTo() || !rectangle.isValid())
+            {
+                continue;
+            }
+
+            Item item;
+            item.annotation = reference;
+            item.strokes = { QPolygonF(rectangle) };
+            item.isFilled = true;
+            m_items.push_back(std::move(item));
             continue;
         }
 
