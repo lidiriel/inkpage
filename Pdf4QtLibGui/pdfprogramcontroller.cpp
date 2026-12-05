@@ -281,9 +281,9 @@ void PDFActionManager::initActions(QSize iconSize, bool initializeStampActions)
         getAction(CreateStickyNoteHelp)->setData(int(pdf::TextAnnotationIcon::Help));
         getAction(CreateStickyNoteNote)->setData(int(pdf::TextAnnotationIcon::Note));
 
-        // inkpage: Papirus icons for the comment and the note (the help keeps its question mark)
+        // inkpage: icons in the style of Delete Annotations (yellow note, blue mark)
         getAction(CreateStickyNoteComment)->setIcon(QIcon(":/resources/sticky-note-comment.svg"));
-        getAction(CreateStickyNoteHelp)->setIcon(pdf::PDFTextAnnotation::createIcon("Help", iconSize));
+        getAction(CreateStickyNoteHelp)->setIcon(QIcon(":/resources/sticky-note-help.svg"));
         getAction(CreateStickyNoteNote)->setIcon(QIcon(":/resources/sticky-note-note.svg"));
     }
 

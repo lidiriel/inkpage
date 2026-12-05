@@ -1,11 +1,4 @@
-<!-- inkpage icon: Papirus icon theme (Debian), 24x24/actions/edit-comment.svg -> dialog-messages.svg. License: GPL-3.0-only (Papirus, Alexey Varfolomeev). See 3rdparty_licenses/icons_origin.txt -->
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" version="1.1">
- <defs>
-  <style id="current-color-scheme" type="text/css">
-   .ColorScheme-Text { color:#444444; } .ColorScheme-Highlight { color:#4285f4; } .ColorScheme-NeutralText { color:#ff9800; } .ColorScheme-PositiveText { color:#4caf50; } .ColorScheme-NegativeText { color:#f44336; }
-  </style>
- </defs>
- <g transform="translate(4,4)">
-  <path style="fill:currentColor" class="ColorScheme-Text" d="M 3,2 C 3,2 1,2 1,4 V 10 C 1,12 3,12 3,12 H 8 L 10,15 12,12 H 13 C 13,12 15,12 15,10 V 4 C 15,2 13,2 13,2 Z"/>
- </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- inkpage icon, drawn for inkpage (sticky note: yellow speech bubble, blue dots).
+     Copyright (C) 2026 Ludovic Mercier, GPL-3.0-or-later -->
+<path d="M3 3.500h18v12.500h-9.500l-4.500 4.500v-4.500H3z" fill="#f9c440" fill-opacity=".5" stroke="#555761" stroke-width="1.400"/><g fill="#3689e6"><circle cx="8" cy="9.800" r="1.400"/><circle cx="12" cy="9.800" r="1.400"/><circle cx="16" cy="9.800" r="1.400"/></g></svg>

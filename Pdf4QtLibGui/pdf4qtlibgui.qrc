@@ -79,6 +79,7 @@
         <file>resources/layer-add.svg</file>
         <file>resources/layer-remove.svg</file>
         <file>resources/sticky-note-comment.svg</file>
+        <file>resources/sticky-note-help.svg</file>
         <file>resources/sticky-note-note.svg</file>
         <file>resources/bookmark-item.svg</file>
         <file>resources/annot-inline-text.svg</file>
