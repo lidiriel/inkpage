@@ -5766,8 +5766,16 @@ void PDFWidgetAnnotationManager::updateInlineTextEditorGeometry()
         frameFormat.setTopMargin(topMargin);
         rootFrame->setFrameFormat(frameFormat);
     }
-    editor->setGeometry(deviceRectangle.left(), deviceRectangle.top(), width, height);
+    const QRect geometry(deviceRectangle.left(), deviceRectangle.top(), width, height);
+    const bool isGeometryChanged = editor->geometry() != geometry || !editor->isVisible();
+    editor->setGeometry(geometry);
     editor->show();
+
+    if (isGeometryChanged)
+    {
+        // The frame around the editor is painted by the page widget
+        m_proxy->getWidget()->getDrawWidget()->getWidget()->update();
+    }
 }
 
 void PDFWidgetAnnotationManager::finishInlineTextEditing(bool apply)
@@ -5787,6 +5795,9 @@ void PDFWidgetAnnotationManager::finishInlineTextEditing(bool apply)
     disconnect(editor, nullptr, this, nullptr);
     editor->hide();
     editor->deleteLater();
+
+    // The frame of the editor disappears, the selection is drawn again
+    m_proxy->getWidget()->getDrawWidget()->getWidget()->update();
 
     if (hadFocus)
     {
@@ -6114,6 +6125,22 @@ void PDFWidgetAnnotationManager::drawPostRendering(QPainter* painter, QRect rect
         drawSelection(painter, snapshotItem.pageIndex, snapshotItem.pageToDeviceMatrix, convertor);
     }
 
+    // inkpage: frame of the inline text edited in place (a new text is visible before
+    // it has any character). It is drawn just outside of the editor, which covers the page.
+    if (QTextEdit* editor = m_inlineTextEditing.editor; editor && editor->isVisible())
+    {
+        // Two pixels wide, around the editor (the line is centered on the drawn rectangle)
+        QPen framePen(convertor.convert(QColor(0, 120, 215), false, true), 2.0);
+        framePen.setCosmetic(true);
+        framePen.setJoinStyle(Qt::MiterJoin);
+        painter->save();
+        painter->setPen(framePen);
+        painter->setBrush(Qt::NoBrush);
+        painter->setRenderHint(QPainter::Antialiasing, false);
+        painter->drawRect(QRectF(editor->geometry()).adjusted(-1.0, -1.0, 1.0, 1.0));
+        painter->restore();
+    }
+
     if (m_dropFeedback.isActive)
     {
         // Jakub Melka: feedback of the drag and drop operation - the place, to which the dragged
@@ -6200,6 +6227,13 @@ void PDFWidgetAnnotationManager::drawSelection(QPainter* painter,
                                                const QTransform& pagePointToDevicePointMatrix,
                                                const PDFColorConvertor& convertor) const
 {
+    // inkpage: the inline text edited in place has its own frame, its selection (the
+    // handles would be covered by the editor) is not drawn
+    if (isInlineTextEditing())
+    {
+        return;
+    }
+
     const std::vector<const PageAnnotation*> selectedAnnotations = getSelectedAnnotations(pageIndex, false);
     const bool hasRubberBand = m_interaction.type == Interaction::RubberBand && m_interaction.pageIndex == pageIndex;
     const bool hasHandlePreview = m_interaction.type == Interaction::Handle && m_interaction.pageIndex == pageIndex && m_interaction.previewTransform.type() != QTransform::TxNone;

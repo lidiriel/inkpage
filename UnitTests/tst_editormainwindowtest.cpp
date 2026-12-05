@@ -1016,7 +1016,29 @@ void EditorMainWindowTest::inlineTextColor()
     QTextEdit* editor = annotationManager->getInlineTextEditor();
     QTRY_VERIFY(editor->hasFocus());
     QVERIFY(!annotationManager->hasSelection());
+
+    // The empty text box is visible: a frame (blue) is painted around the editor, not under it
+    auto isFramePixel = [&]()
+    {
+        const QImage image = pageWidget->grab().toImage();
+        const QRect geometry = editor->geometry();
+        const QColor left = image.pixelColor(geometry.left() - 1, geometry.center().y());
+        const QColor top = image.pixelColor(geometry.center().x(), geometry.top() - 1);
+        return left.blue() > 150 && left.red() < 100 && top.blue() > 150 && top.red() < 100;
+    };
+    QTRY_VERIFY(isFramePixel());
     QTest::keyClicks(editor, "Hello");
+    QTRY_VERIFY(isFramePixel());
+    const QPoint textCenter = editor->geometry().topLeft() + QPoint(10, 8);
+    QTest::keyClick(editor, Qt::Key_Escape);
+    QVERIFY(!annotationManager->isInlineTextEditing());
+
+    // An existing text edited in place has the same frame (its handles are not drawn under the editor)
+    QTest::mouseDClick(pageWidget, Qt::LeftButton, Qt::NoModifier, textCenter);
+    QTRY_VERIFY(annotationManager->isInlineTextEditing());
+    editor = annotationManager->getInlineTextEditor();
+    QCOMPARE(editor->toPlainText(), QString("Hello"));
+    QTRY_VERIFY(isFramePixel());
     QTest::keyClick(editor, Qt::Key_Escape);
     QVERIFY(!annotationManager->isInlineTextEditing());
 
