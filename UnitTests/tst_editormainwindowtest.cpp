@@ -317,6 +317,19 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
     QTRY_COMPARE(sidebar->width(), sidebarWidget->getPageButtonsWidth());
     QVERIFY(sidebar->width() < expandedWidth);
 
+    // The collapse button is above the buttons of the pages, with their width
+    QToolButton* collapseButton = titleBar->findChild<QToolButton*>("sidebarCollapseButton");
+    QWidget* pageButtons = sidebarWidget->findChild<QWidget*>("scrollArea");
+    QVERIFY(collapseButton && pageButtons);
+    auto checkCollapseButton = [&]()
+    {
+        const QRect buttonRect(collapseButton->mapToGlobal(QPoint(0, 0)), collapseButton->size());
+        const QRect columnRect(pageButtons->mapToGlobal(QPoint(0, 0)), pageButtons->size());
+        QCOMPARE(buttonRect.width(), columnRect.width());
+        QCOMPARE(buttonRect.left(), columnRect.left());
+    };
+    checkCollapseButton();
+
     // A new window is collapsed too
     {
         PDFEditorMainWindow otherWindow;
@@ -331,6 +344,7 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
     QCOMPARE(sidebarWidget->getCurrentPage(), PDFSidebarWidget::Thumbnails);
     QVERIFY(pageEdit->isVisible());
     QTRY_COMPARE(sidebar->width(), expandedWidth);
+    checkCollapseButton();
 
     // Closed before its destruction, as in the application (the window is active)
     window.close();

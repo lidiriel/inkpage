@@ -900,7 +900,8 @@ void PDFEditorMainWindow::initializeSidebarTitleBar()
     QWidget* titleBar = new QWidget(m_sidebarDockWidget);
     titleBar->setObjectName("SidebarTitleBar");
     QHBoxLayout* layout = new QHBoxLayout(titleBar);
-    layout->setContentsMargins(2, 2, 2, 2);
+    // No left margin: the collapse button is above the buttons of the pages of the sidebar
+    layout->setContentsMargins(0, 2, 2, 2);
     layout->setSpacing(1);
 
     const QSize iconSize = pdf::PDFWidgetUtils::scaleDPI(this, QSize(16, 16));
@@ -1000,6 +1001,12 @@ void PDFEditorMainWindow::updateSidebarCollapsedWidth()
     QWidget* titleBar = m_sidebarDockWidget->titleBarWidget();
     titleBar->setMinimumWidth(0);
     titleBar->setMaximumWidth(collapsed ? m_sidebarWidget->getPageButtonsWidth() : QWIDGETSIZE_MAX);
+
+    // The collapse button has the width of the buttons of the pages, it is above them
+    if (QToolButton* collapseButton = titleBar->findChild<QToolButton*>("sidebarCollapseButton"))
+    {
+        collapseButton->setFixedWidth(m_sidebarWidget->getPageButtonsWidth());
+    }
     m_sidebarWidget->setMaximumWidth(collapsed ? m_sidebarWidget->getPageButtonsWidth() : QWIDGETSIZE_MAX);
     m_sidebarDockWidget->setMaximumWidth(collapsed ? m_sidebarWidget->getPageButtonsWidth() : QWIDGETSIZE_MAX);
 }
