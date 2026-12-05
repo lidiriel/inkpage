@@ -90,6 +90,7 @@ private slots:
     void navigationToolBar();
     void sidebarTitleBarHasNavigation();
     void stickyNoteIsInInsertToolBar();
+    void shapesAreGroupedInInsertToolBar();
     void customizedToolBarsAreRestored();
     void toolBarsPageOfOptions();
     void ocrActionsInEditMenu();
@@ -347,6 +348,56 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
     checkCollapseButton();
 
     // Closed before its destruction, as in the application (the window is active)
+    window.close();
+}
+
+void EditorMainWindowTest::shapesAreGroupedInInsertToolBar()
+{
+    PDFEditorMainWindow window;
+    QToolBar* insertToolBar = window.findChild<QToolBar*>("InsertToolBar");
+    QVERIFY(insertToolBar);
+
+    // One button for the shapes, the shapes are in its menu
+    const QStringList shapes = { "actionCreateStraightLine", "actionCreatePolyline", "actionCreateRectangle", "actionCreatePolygon", "actionCreateEllipse" };
+    QStringList layout = PDFToolBarManager::getLayout(insertToolBar);
+    QVERIFY(layout.contains("widgetShapes"));
+    for (const QString& shape : shapes)
+    {
+        QVERIFY2(!layout.contains(shape), qPrintable(shape));
+    }
+    QToolButton* shapeButton = insertToolBar->findChild<QToolButton*>("insertShapeButton");
+    QVERIFY(shapeButton);
+    QCOMPARE(shapeButton->popupMode(), QToolButton::MenuButtonPopup);
+    QStringList menuShapes;
+    for (QAction* action : shapeButton->menu()->actions())
+    {
+        menuShapes << action->objectName();
+    }
+    QCOMPARE(menuShapes, shapes);
+    QCOMPARE(shapeButton->defaultAction()->objectName(), shapes.front());
+
+    // The button shows the last used shape
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("page.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        builder.appendPage(QRectF(0, 0, 595, 842));
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    window.getProgramController()->openDocument(fileName);
+    QTRY_VERIFY(window.findChild<QAction*>("actionCreateEllipse")->isEnabled());
+    window.findChild<QAction*>("actionCreateEllipse")->trigger();
+    QVERIFY(window.findChild<QAction*>("actionCreateEllipse")->isChecked());
+    QCOMPARE(shapeButton->defaultAction()->objectName(), QString("actionCreateEllipse"));
+    window.findChild<QAction*>("actionCreatePolyline")->trigger();
+    QCOMPARE(shapeButton->defaultAction()->objectName(), QString("actionCreatePolyline"));
+    QVERIFY(shapeButton->isChecked());
+
     window.close();
 }
 

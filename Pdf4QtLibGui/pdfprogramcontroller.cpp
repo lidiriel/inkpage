@@ -266,6 +266,17 @@ void PDFActionManager::initActions(QSize iconSize, bool initializeStampActions)
         getAction(CreateStickyNoteNote)->setIcon(QIcon(":/resources/sticky-note-note.svg"));
     }
 
+    // inkpage: the shapes are grouped in one button of the Insert toolbar
+    if (hasActions({ CreateStraightLine, CreatePolyline, CreateRectangle, CreatePolygon, CreateEllipse }))
+    {
+        m_actionGroups[CreateShapeGroup] = new QActionGroup(this);
+        m_actionGroups[CreateShapeGroup]->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
+        for (const Action action : { CreateStraightLine, CreatePolyline, CreateRectangle, CreatePolygon, CreateEllipse })
+        {
+            m_actionGroups[CreateShapeGroup]->addAction(getAction(action));
+        }
+    }
+
     if (hasActions({ CreateTextHighlight, CreateTextUnderline, CreateTextStrikeout, CreateTextSquiggly }))
     {
         m_actionGroups[CreateTextHighlightGroup] = new QActionGroup(this);

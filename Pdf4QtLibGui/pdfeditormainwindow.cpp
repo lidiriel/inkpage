@@ -771,11 +771,14 @@ QToolBar* PDFEditorMainWindow::createInsertToolBar()
         insertToolBar->addAction(m_toolBarManager->createWidgetItem("widgetStickyNotes", tr("Sticky Notes"), icon, insertStickyNoteButton));
     }
     insertToolBar->addSeparator();
-    insertToolBar->addAction(ui->actionCreateStraightLine);
-    insertToolBar->addAction(ui->actionCreatePolyline);
-    insertToolBar->addAction(ui->actionCreateRectangle);
-    insertToolBar->addAction(ui->actionCreatePolygon);
-    insertToolBar->addAction(ui->actionCreateEllipse);
+
+    // The shapes are grouped in one button, it shows the last used shape
+    if (QToolButton* insertShapeButton = m_actionManager->createToolButtonForActionGroup(PDFActionManager::CreateShapeGroup, insertToolBar))
+    {
+        insertShapeButton->setObjectName("insertShapeButton");
+        const QIcon icon = insertShapeButton->defaultAction() ? insertShapeButton->defaultAction()->icon() : QIcon();
+        insertToolBar->addAction(m_toolBarManager->createWidgetItem("widgetShapes", tr("Shapes"), icon, insertShapeButton));
+    }
     insertToolBar->addSeparator();
     insertToolBar->addAction(ui->actionCreateFreehandCurve);
     insertToolBar->addAction(ui->actionCreateHighlighter);
