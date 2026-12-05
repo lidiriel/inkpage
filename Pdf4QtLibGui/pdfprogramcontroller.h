@@ -166,6 +166,8 @@ public:
         CreateInlineText,
         CreateImage,
         CreateStraightLine,
+        CreateArrow,
+        CreateDoubleArrow,
         CreatePolyline,
         CreateRectangle,
         CreatePolygon,

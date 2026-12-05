@@ -224,6 +224,8 @@
     <addaction name="actionInlineText"/>
     <addaction name="actionCreateImage"/>
     <addaction name="actionCreateStraightLine"/>
+    <addaction name="actionCreateArrow"/>
+    <addaction name="actionCreateDoubleArrow"/>
     <addaction name="actionCreatePolyline"/>
     <addaction name="actionCreateRectangle"/>
     <addaction name="actionCreatePolygon"/>
@@ -960,6 +962,30 @@
    </property>
    <property name="text">
     <string>Str&amp;aight Line</string>
+   </property>
+  </action>
+  <action name="actionCreateArrow">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="pdf4qtlibgui.qrc">
+     <normaloff>:/resources/annot-arrow.svg</normaloff>:/resources/annot-arrow.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Arro&amp;w</string>
+   </property>
+  </action>
+  <action name="actionCreateDoubleArrow">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="pdf4qtlibgui.qrc">
+     <normaloff>:/resources/annot-double-arrow.svg</normaloff>:/resources/annot-double-arrow.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Dou&amp;ble Arrow</string>
    </property>
   </action>
   <action name="actionCreatePolyline">

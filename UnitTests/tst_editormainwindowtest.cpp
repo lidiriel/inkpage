@@ -358,7 +358,7 @@ void EditorMainWindowTest::shapesAreGroupedInInsertToolBar()
     QVERIFY(insertToolBar);
 
     // One button for the shapes, the shapes are in its menu
-    const QStringList shapes = { "actionCreateStraightLine", "actionCreatePolyline", "actionCreateRectangle", "actionCreatePolygon", "actionCreateEllipse" };
+    const QStringList shapes = { "actionCreateStraightLine", "actionCreateArrow", "actionCreateDoubleArrow", "actionCreatePolyline", "actionCreateRectangle", "actionCreatePolygon", "actionCreateEllipse" };
     QStringList layout = PDFToolBarManager::getLayout(insertToolBar);
     QVERIFY(layout.contains("widgetShapes"));
     for (const QString& shape : shapes)

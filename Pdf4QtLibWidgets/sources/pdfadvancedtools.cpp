@@ -58,6 +58,7 @@
 #include <limits>
 #include <algorithm>
 #include <cmath>
+#include <QtMath>
 
 #include "pdfdbgheap.h"
 
@@ -717,7 +718,8 @@ void PDFCreateLineTypeTool::onPointPicked(PDFInteger pageIndex, QPointF pagePoin
         m_pickTool->makeLastPointOrthogonal();
     }
 
-    if (m_type == Type::Line && m_pickTool->getPickedPoints().size() == 2)
+    const bool isStraightLine = m_type == Type::Line || m_type == Type::Arrow || m_type == Type::DoubleArrow;
+    if (isStraightLine && m_pickTool->getPickedPoints().size() == 2)
     {
         finishDefinition();
     }
@@ -743,14 +745,20 @@ void PDFCreateLineTypeTool::finishDefinition()
     switch (m_type)
     {
         case Type::Line:
+        case Type::Arrow:
+        case Type::DoubleArrow:
         {
             if (pickedPoints.size() >= 2)
             {
                 PDFDocumentModifier modifier(getDocument());
 
+                // inkpage: the arrows are open arrows, they are not filled with the fill color
+                const AnnotationLineEnding startLineEnding = (m_type == Type::DoubleArrow) ? AnnotationLineEnding::OpenArrow : AnnotationLineEnding::None;
+                const AnnotationLineEnding endLineEnding = (m_type != Type::Line) ? AnnotationLineEnding::OpenArrow : AnnotationLineEnding::None;
+
                 QString author = PDFAuthorSettings::getAuthorName();
                 PDFObjectReference page = getDocument()->getCatalog()->getPage(m_pickTool->getPageIndex())->getPageReference();
-                const PDFObjectReference annotation = modifier.getBuilder()->createAnnotationLine(page, QRectF(), pickedPoints.front(), pickedPoints.back(), penWidth, fillColor, strokeColor, author, QString(), QString(), AnnotationLineEnding::None, AnnotationLineEnding::None);
+                const PDFObjectReference annotation = modifier.getBuilder()->createAnnotationLine(page, QRectF(), pickedPoints.front(), pickedPoints.back(), penWidth, fillColor, strokeColor, author, QString(), QString(), startLineEnding, endLineEnding);
                 modifier.getBuilder()->setAnnotationNoteLayer(annotation, getProxy()->getActiveLayer());
                 modifier.markAnnotationsChanged();
 
@@ -890,6 +898,8 @@ bool PDFCreateLineTypeTool::canHaveOrthogonalMode() const
     case Type::Line:
     case Type::PolyLine:
     case Type::Polygon:
+    case Type::Arrow:
+    case Type::DoubleArrow:
         return true;
 
     case Type::Rectangle:
@@ -1067,6 +1077,37 @@ void PDFCreateLineTypeTool::drawPage(QPainter* painter,
                 painter->drawLine(points[i - 1], points[i]);
             }
             painter->drawLine(points.back(), mousePoint);
+            break;
+        }
+
+        case Type::Arrow:
+        case Type::DoubleArrow:
+        {
+            // The arrows as the open arrows of the line annotation (30 degrees, size 5 x pen width)
+            const QLineF line(points.front(), mousePoint);
+            auto drawArrow = [painter, &style, &line](QPointF tip, QPointF from)
+            {
+                const QLineF axis(tip, from);
+                if (qFuzzyIsNull(axis.length()))
+                {
+                    return;
+                }
+
+                const PDFReal lineEndingHalfSize = qMin(style.penWidth * 5.0, line.length() * 0.5) * 0.5;
+                const PDFReal arrowAxisLength = lineEndingHalfSize / qTan(qDegreesToRadians(30.0));
+                const QPointF axisVector = axis.unitVector().p2() - axis.p1();
+                const QPointF normalVector(-axisVector.y(), axisVector.x());
+                const QPointF base = tip + axisVector * arrowAxisLength;
+                painter->drawLine(tip, base + normalVector * lineEndingHalfSize);
+                painter->drawLine(tip, base - normalVector * lineEndingHalfSize);
+            };
+
+            painter->drawLine(line);
+            drawArrow(line.p2(), line.p1());
+            if (m_type == Type::DoubleArrow)
+            {
+                drawArrow(line.p1(), line.p2());
+            }
             break;
         }
 

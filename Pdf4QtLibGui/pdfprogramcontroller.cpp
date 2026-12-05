@@ -267,11 +267,11 @@ void PDFActionManager::initActions(QSize iconSize, bool initializeStampActions)
     }
 
     // inkpage: the shapes are grouped in one button of the Insert toolbar
-    if (hasActions({ CreateStraightLine, CreatePolyline, CreateRectangle, CreatePolygon, CreateEllipse }))
+    if (hasActions({ CreateStraightLine, CreateArrow, CreateDoubleArrow, CreatePolyline, CreateRectangle, CreatePolygon, CreateEllipse }))
     {
         m_actionGroups[CreateShapeGroup] = new QActionGroup(this);
         m_actionGroups[CreateShapeGroup]->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
-        for (const Action action : { CreateStraightLine, CreatePolyline, CreateRectangle, CreatePolygon, CreateEllipse })
+        for (const Action action : { CreateStraightLine, CreateArrow, CreateDoubleArrow, CreatePolyline, CreateRectangle, CreatePolygon, CreateEllipse })
         {
             m_actionGroups[CreateShapeGroup]->addAction(getAction(action));
         }
@@ -1221,6 +1221,16 @@ void PDFProgramController::initializeToolManager()
     {
         pdf::PDFCreateLineTypeTool* createStraightLineTool = new pdf::PDFCreateLineTypeTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, pdf::PDFCreateLineTypeTool::Type::Line, action, this);
         m_toolManager->addTool(createStraightLineTool);
+    }
+    if (QAction* action = m_actionManager->getAction(PDFActionManager::CreateArrow))
+    {
+        pdf::PDFCreateLineTypeTool* createArrowTool = new pdf::PDFCreateLineTypeTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, pdf::PDFCreateLineTypeTool::Type::Arrow, action, this);
+        m_toolManager->addTool(createArrowTool);
+    }
+    if (QAction* action = m_actionManager->getAction(PDFActionManager::CreateDoubleArrow))
+    {
+        pdf::PDFCreateLineTypeTool* createDoubleArrowTool = new pdf::PDFCreateLineTypeTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, pdf::PDFCreateLineTypeTool::Type::DoubleArrow, action, this);
+        m_toolManager->addTool(createDoubleArrowTool);
     }
     if (QAction* action = m_actionManager->getAction(PDFActionManager::CreatePolyline))
     {

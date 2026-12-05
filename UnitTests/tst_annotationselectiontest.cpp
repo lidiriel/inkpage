@@ -3917,10 +3917,33 @@ void AnnotationSelectionTest::drawingToolsPutTheirAnnotationsInTheNoteLayer()
     useTool(&highlighterTool, [&]() { drag(&highlighterTool, 200); });
     QCOMPARE(fixture.pageAnnotations().size(), size_t(5));
 
+    // The arrows are lines with open arrows at their end, or at both ends
+    PDFCreateLineTypeTool arrowTool(fixture.widget.getDrawWidgetProxy(), &fixture.tools, PDFCreateLineTypeTool::Type::Arrow, &action, nullptr);
+    useTool(&arrowTool, [&]() { clickTwice(&arrowTool, QPointF(20, 230), QPointF(120, 250)); });
+    QCOMPARE(fixture.pageAnnotations().size(), size_t(6));
+
+    PDFCreateLineTypeTool doubleArrowTool(fixture.widget.getDrawWidgetProxy(), &fixture.tools, PDFCreateLineTypeTool::Type::DoubleArrow, &action, nullptr);
+    useTool(&doubleArrowTool, [&]() { clickTwice(&doubleArrowTool, QPointF(150, 230), QPointF(250, 250)); });
+    QCOMPARE(fixture.pageAnnotations().size(), size_t(7));
+
+    std::vector<std::pair<AnnotationLineEnding, AnnotationLineEnding>> lineEndings;
+    for (const PDFObjectReference& reference : fixture.pageAnnotations())
+    {
+        const PDFAnnotationPtr annotation = PDFAnnotation::parse(&fixture.document->getStorage(), reference);
+        if (const PDFLineAnnotation* line = dynamic_cast<const PDFLineAnnotation*>(annotation.data()))
+        {
+            lineEndings.emplace_back(line->getStartLineEnding(), line->getEndLineEnding());
+        }
+    }
+    QCOMPARE(lineEndings.size(), size_t(3));
+    QVERIFY(lineEndings[0] == std::make_pair(AnnotationLineEnding::None, AnnotationLineEnding::None));
+    QVERIFY(lineEndings[1] == std::make_pair(AnnotationLineEnding::None, AnnotationLineEnding::OpenArrow));
+    QVERIFY(lineEndings[2] == std::make_pair(AnnotationLineEnding::OpenArrow, AnnotationLineEnding::OpenArrow));
+
     // Pasted text becomes an inline text
     QApplication::clipboard()->setText("Pasted text");
     fixture.annotations.paste(fixture.device(QPointF(20, 280)));
-    QCOMPARE(fixture.pageAnnotations().size(), size_t(6));
+    QCOMPARE(fixture.pageAnnotations().size(), size_t(8));
 
     // One "Notes" layer, created by the first annotation, holds every annotation
     const PDFOptionalContentProperties* properties = fixture.document->getCatalog()->getOptionalContentProperties();

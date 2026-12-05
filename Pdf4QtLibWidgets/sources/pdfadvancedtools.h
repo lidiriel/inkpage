@@ -207,7 +207,9 @@ public:
         Line,
         PolyLine,
         Polygon,
-        Rectangle
+        Rectangle,
+        Arrow,          ///< inkpage: straight line with an arrow at its end
+        DoubleArrow     ///< inkpage: straight line with an arrow at both ends
     };
 
     explicit PDFCreateLineTypeTool(PDFDrawWidgetProxy* proxy, PDFToolManager* toolManager, Type type, QAction* action, QObject* parent);
