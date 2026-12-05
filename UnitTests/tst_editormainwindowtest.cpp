@@ -97,6 +97,7 @@ private slots:
     void erasersAreGroupedInInsertToolBar();
     void textSelectionToolsAreGrouped();
     void textMarkupToolsAreGrouped();
+    void lineStyleOfNewStrokes();
     void customizedToolBarsAreRestored();
     void toolBarsPageOfOptions();
     void ocrActionsInEditMenu();
@@ -444,6 +445,63 @@ void EditorMainWindowTest::erasersAreGroupedInInsertToolBar()
         QCOMPARE(eraserButton->defaultAction()->objectName(), lastEraser);
     }
     settings().remove("insertEraserButtonAction");
+}
+
+void EditorMainWindowTest::lineStyleOfNewStrokes()
+{
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("pages.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        builder.appendPage(QRectF(0, 0, 595, 842));
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.resize(1000, 800);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    QAction* pen = window.findChild<QAction*>("actionCreateFreehandCurve");
+    QAction* dashed = window.findChild<QAction*>("actionStyleLineDashed");
+    QAction* lineStyle = window.findChild<QAction*>("actionStyleLineStyle");
+    QVERIFY(pen && dashed && lineStyle);
+    pen->trigger();
+    QVERIFY(pen->isChecked());
+    QVERIFY(lineStyle->isEnabled());
+    dashed->trigger();
+    QVERIFY(dashed->isChecked());
+
+    // A stroke drawn with the pen is dashed (the pattern of its width)
+    QWidget* pageWidget = controller->getPdfWidget()->getDrawWidget()->getWidget();
+    const QPoint start = pageWidget->rect().center() - QPoint(100, 0);
+    QTest::mouseMove(pageWidget, start);
+    QTest::mousePress(pageWidget, Qt::LeftButton, Qt::NoModifier, start);
+    for (int i = 1; i <= 10; ++i)
+    {
+        QTest::mouseMove(pageWidget, start + QPoint(20 * i, (i % 2) * 5));
+    }
+    QTest::mouseRelease(pageWidget, Qt::LeftButton, Qt::NoModifier, start + QPoint(200, 0));
+
+    const pdf::PDFDocument* document = controller->getDocument();
+    const std::vector<pdf::PDFObjectReference> annotations = document->getCatalog()->getPage(0)->getAnnotations();
+    QCOMPARE(annotations.size(), size_t(1));
+    const pdf::PDFAnnotationPtr annotation = pdf::PDFAnnotation::parse(&document->getStorage(), annotations.front());
+    QVERIFY(annotation);
+    QCOMPARE(annotation->getBorder().getLineStyle(), pdf::PDFAnnotationBorder::LineStyle::Dashed);
+    QVERIFY(annotation->getBorder().getDashPattern() == pdf::PDFAnnotationBorder::createDashPattern(pdf::PDFAnnotationBorder::LineStyle::Dashed, annotation->getBorder().getWidth()));
+
+    // The next strokes are solid again, when the solid line is chosen
+    QAction* solid = window.findChild<QAction*>("actionStyleLineSolid");
+    QVERIFY(solid);
+    solid->trigger();
+    pen->trigger();
 }
 
 void EditorMainWindowTest::textMarkupToolsAreGrouped()

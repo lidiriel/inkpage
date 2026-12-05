@@ -82,6 +82,7 @@ private slots:
     void fillOfSelectedAnnotations();
     void backgroundOfInlineText();
     void lineStyleOfSelectedStrokes();
+    void dashedStrokeIsDrawnByRenderers();
 
 private:
     QTemporaryDir m_settingsDirectory;
@@ -753,6 +754,47 @@ void AnnotationIntegrationTest::lineStyleOfSelectedStrokes()
     toolBar.applyLineStyle(PDFAnnotationBorder::LineStyle::Solid);
     QVERIFY(border(ink).getDashPattern().empty());
     QCOMPARE(border(ink).getWidth(), 4.0);
+}
+
+void AnnotationIntegrationTest::dashedStrokeIsDrawnByRenderers()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    const PDFObjectReference ink = builder.createAnnotationInk(page, QPolygonF({ QPointF(20, 200), QPointF(120, 200), QPointF(220, 200) }), 3.0, Qt::blue, "Title", QString(), QString());
+    builder.setAnnotationLineStyle(ink, PDFAnnotationBorder::LineStyle::Dashed);
+    IntegrationFixture fixture(builder.build());
+
+    // The renderer draws the annotations with the optional content of the document
+    fixture.document.reset(new PDFDocument(*fixture.document));
+    PDFOptionalContentActivity activity(fixture.document.data(), OCUsage::View, nullptr);
+    fixture.apply(PDFModifiedDocument(fixture.document, &activity));
+    fixture.widget.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&fixture.widget));
+
+    // Count of the blue dashes along the middle of the stroke (the line is 200 points
+    // long, a dash and a gap are 9 points long each: about 11 dashes)
+    auto countDashes = [&fixture]()
+    {
+        const QTransform matrix = fixture.widget.getDrawWidgetProxy()->getSnapshot().items.front().pageToDeviceMatrix;
+        const QImage image = fixture.widget.getDrawWidget()->getWidget()->grab().toImage();
+        const int y = matrix.map(QPointF(0, 200)).toPoint().y();
+        int dashes = 0;
+        bool isInDash = false;
+        for (int x = matrix.map(QPointF(25, 200)).toPoint().x(); x < matrix.map(QPointF(215, 200)).toPoint().x(); ++x)
+        {
+            const QColor color = image.pixelColor(x, y);
+            const bool isBlue = color.blue() > 200 && color.red() < 100;
+            dashes += (isBlue && !isInDash) ? 1 : 0;
+            isInDash = isBlue;
+        }
+        return dashes;
+    };
+
+    // QPainter and Blend2D (the dash pattern of a pen is in units of its width)
+    QTRY_VERIFY(countDashes() >= 8);
+    fixture.widget.updateRenderer(RendererEngine::Blend2D_SingleThread);
+    QTRY_VERIFY(countDashes() >= 8);
+    QVERIFY(countDashes() <= 14);
 }
 
 QTEST_MAIN(AnnotationIntegrationTest)

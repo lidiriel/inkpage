@@ -640,6 +640,13 @@ private:
 
     void drawPathImpl(const QPainterPath& path, bool enableStroke, bool enableFill, bool forceFill = false);
 
+    /// Returns true, if the current pen draws dashes (Blend2D does not dash its strokes)
+    bool isDashedStroke() const;
+
+    /// Draws the stroke of the path by the current pen, the dashes are made by Qt: the
+    /// outline of the dashed stroke is filled by the color of the pen
+    void strokeDashedPath(const QPainterPath& path);
+
     void setFillRule(Qt::FillRule fillRule);
     void updateFont(QFont newFont);
     void setPathFillMode(PolygonDrawMode mode, QPainterPath& path);
@@ -940,7 +947,19 @@ void PDFBLPaintEngine::drawRects(const QRect* rects, int rectCount)
 
     if (isStrokeActive())
     {
-        blcompat::stroke_rect_array(*m_blContext, blRects.view());
+        if (isDashedStroke())
+        {
+            QPainterPath path;
+            for (int i = 0; i < rectCount; ++i)
+            {
+                path.addRect(rects[i]);
+            }
+            strokeDashedPath(path);
+        }
+        else
+        {
+            blcompat::stroke_rect_array(*m_blContext, blRects.view());
+        }
     }
 }
 
@@ -986,7 +1005,19 @@ void PDFBLPaintEngine::drawRects(const QRectF* rects, int rectCount)
 
     if (isStrokeActive())
     {
-        blcompat::stroke_rect_array(*m_blContext, blRects.view());
+        if (isDashedStroke())
+        {
+            QPainterPath path;
+            for (int i = 0; i < rectCount; ++i)
+            {
+                path.addRect(rects[i]);
+            }
+            strokeDashedPath(path);
+        }
+        else
+        {
+            blcompat::stroke_rect_array(*m_blContext, blRects.view());
+        }
     }
 }
 
@@ -1025,6 +1056,15 @@ void PDFBLPaintEngine::drawLines(const QLine* lines, int lineCount)
                 qreal widthF = m_currentPen.widthF() * 0.5;
 
                 QPainterPath path;
+                if (isDashedStroke())
+                {
+                    // inkpage: the dashes are made by the stroker of the path
+                    path.moveTo(lineF.p1());
+                    path.lineTo(lineF.p2());
+                    drawPathImpl(path, true, false);
+                    return;
+                }
+
                 path.moveTo(lineF.p1() + normalVector * widthF);
                 path.lineTo(lineF.p2() + normalVector * widthF);
                 path.lineTo(lineF.p2() - normalVector * widthF);
@@ -1036,7 +1076,17 @@ void PDFBLPaintEngine::drawLines(const QLine* lines, int lineCount)
             }
         }
 
-        blcompat::stroke_line(*m_blContext, line.x1(), line.y1(), line.x2(), line.y2());
+        if (isDashedStroke())
+        {
+            QPainterPath path;
+            path.moveTo(line.p1());
+            path.lineTo(line.p2());
+            strokeDashedPath(path);
+        }
+        else
+        {
+            blcompat::stroke_line(*m_blContext, line.x1(), line.y1(), line.x2(), line.y2());
+        }
     }
 }
 
@@ -1074,6 +1124,15 @@ void PDFBLPaintEngine::drawLines(const QLineF* lines, int lineCount)
                 qreal widthF = m_currentPen.widthF() * 0.5;
 
                 QPainterPath path;
+                if (isDashedStroke())
+                {
+                    // inkpage: the dashes are made by the stroker of the path
+                    path.moveTo(line.p1());
+                    path.lineTo(line.p2());
+                    drawPathImpl(path, true, false);
+                    return;
+                }
+
                 path.moveTo(line.p1() + normalVector * widthF);
                 path.lineTo(line.p2() + normalVector * widthF);
                 path.lineTo(line.p2() - normalVector * widthF);
@@ -1085,7 +1144,17 @@ void PDFBLPaintEngine::drawLines(const QLineF* lines, int lineCount)
             }
         }
 
-        blcompat::stroke_line(*m_blContext, line.x1(), line.y1(), line.x2(), line.y2());
+        if (isDashedStroke())
+        {
+            QPainterPath path;
+            path.moveTo(line.p1());
+            path.lineTo(line.p2());
+            strokeDashedPath(path);
+        }
+        else
+        {
+            blcompat::stroke_line(*m_blContext, line.x1(), line.y1(), line.x2(), line.y2());
+        }
     }
 }
 
@@ -1175,8 +1244,47 @@ void PDFBLPaintEngine::drawPathImpl(const QPainterPath& path, bool enableStroke,
 
     if (isStrokeActive() && enableStroke)
     {
-        blcompat::stroke_path(*m_blContext, blPath);
+        if (isDashedStroke())
+        {
+            strokeDashedPath(path);
+        }
+        else
+        {
+            blcompat::stroke_path(*m_blContext, blPath);
+        }
     }
+}
+
+bool PDFBLPaintEngine::isDashedStroke() const
+{
+    const Qt::PenStyle style = m_currentPen.style();
+    return style != Qt::SolidLine && style != Qt::NoPen && !m_currentPen.dashPattern().isEmpty();
+}
+
+void PDFBLPaintEngine::strokeDashedPath(const QPainterPath& path)
+{
+    // inkpage: Blend2D draws the strokes of a pen with dashes as solid lines, so the
+    // outline of the dashed stroke is made by Qt (the dashes are in units of the width)
+    QPainterPathStroker stroker(m_currentPen);
+    stroker.setWidth(m_currentPen.widthF() > 0.0 ? m_currentPen.widthF() : 1.0);
+
+    m_blContext->save();
+    setBLBrush(m_blContext.value(), m_currentPen.brush());
+
+    QPainterPath outline;
+    if (m_currentPen.isCosmetic())
+    {
+        // The width and the dashes of a cosmetic pen are in the pixels of the device
+        outline = stroker.createStroke(m_currentTransform.map(path));
+        blcompat::reset_transform(*m_blContext);
+    }
+    else
+    {
+        outline = stroker.createStroke(path);
+    }
+
+    blcompat::fill_path(*m_blContext, getBLPath(outline));
+    m_blContext->restore();
 }
 
 void PDFBLPaintEngine::drawPoints(const QPointF* points, int pointCount)
@@ -1469,14 +1577,17 @@ void PDFBLPaintEngine::setBLPen(BLContext& context, const QPen& pen)
         break;
     }
 
+    // inkpage: the dash pattern (and its offset) of a QPen is in units of the width of
+    // the pen, Blend2D uses lengths. A pen of zero width is one unit wide for Qt.
+    const qreal dashUnit = width > 0.0 ? width : 1.0;
     BLArray<double> dashArray;
 
     for (double value : customDashPattern)
     {
-        dashArray.append(value);
+        dashArray.append(value * dashUnit);
     }
 
-    blcompat::set_stroke_dash_offset(context, dashOffset);
+    blcompat::set_stroke_dash_offset(context, dashOffset * dashUnit);
     blcompat::set_stroke_dash_array(context, dashArray);
 
     switch (joinStyle)
