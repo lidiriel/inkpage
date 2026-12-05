@@ -133,6 +133,7 @@ private slots:
     void doubleClickEditsAnnotation();
     void inlineTextFrameFitsItsText();
     void doubleClickEditsInlineTextInPlace();
+    void newInlineTextIsTypedInPlace();
     void fontOfSelectedInlineTextIsChanged();
     void replyMenuEntryOpensPopup();
     void pastedTextBecomesInlineText();
@@ -2789,6 +2790,55 @@ void AnnotationSelectionTest::fontOfSelectedInlineTextIsChanged()
     QCOMPARE(rectangle.left(), 50.0);
     QCOMPARE(rectangle.bottom(), 220.0);
     QCOMPARE(PDFAnnotation::parse(&fixture.document->getStorage(), square)->getRectangle(), QRectF(50, 50, 60, 40));
+}
+
+void AnnotationSelectionTest::newInlineTextIsTypedInPlace()
+{
+    PDFDocumentBuilder builder;
+    builder.appendPage(QRectF(0, 0, 300, 300));
+    SelectionFixture fixture(builder.build());
+
+    PDFFreeTextStyle style;
+    style.fontSize = 12.0;
+    style.textColor = Qt::blue;
+    style.backgroundColor = Qt::white;
+
+    // An empty text creates nothing
+    QVERIFY(fixture.annotations.startNewInlineTextEditing(0, QRectF(50, 200, 100, 30), style));
+    QVERIFY(fixture.annotations.isInlineTextEditing());
+    fixture.annotations.finishInlineTextEditing(true);
+    QCOMPARE(fixture.modificationCount, 0);
+
+    // The text is typed in the editor, the annotation is created at the validation (one change)
+    QVERIFY(fixture.annotations.startNewInlineTextEditing(0, QRectF(50, 200, 100, 30), style));
+    QTextEdit* editor = fixture.annotations.getInlineTextEditor();
+    QVERIFY(editor);
+    QCOMPARE(editor->palette().color(QPalette::Text).rgb(), QColor(Qt::blue).rgb());
+    editor->setPlainText("New text");
+    fixture.annotations.finishInlineTextEditing(true);
+    QCOMPARE(fixture.modificationCount, 1);
+    QVERIFY(fixture.annotations.hasSelection());
+
+    const std::vector<PDFObjectReference> annotations = fixture.document->getCatalog()->getPage(0)->getAnnotations();
+    QCOMPARE(annotations.size(), size_t(1));
+    const PDFObjectReference freeText = annotations.front();
+    QCOMPARE(fixture.contents(freeText), QString("New text"));
+    QVERIFY(!fixture.numbers(freeText, "IC").empty());
+    const PDFDictionary* dictionary = fixture.document->getDictionaryFromObject(fixture.document->getObjectByReference(freeText));
+    QCOMPARE(PDFDocumentBuilder::getDefaultFreeTextAppearance(dictionary).getFontColor().rgb(), QColor(Qt::blue).rgb());
+
+    // The text box starts at the top left corner of the drawn rectangle and fits the text
+    const QRectF rectangle = PDFAnnotationManipulator::getFreeTextRectangle(&fixture.document->getStorage(), freeText).normalized();
+    QVERIFY(qAbs(rectangle.left() - 50.0) < 0.01);
+    QVERIFY(qAbs(rectangle.bottom() - 230.0) < 0.01);
+    const QSizeF size = PDFAnnotationManipulator::getFreeTextSize("New text", style.fontFamily, style.fontSize);
+    QVERIFY(qAbs(rectangle.width() - size.width()) < 1.0);
+
+    // Cancelled editing creates nothing
+    QVERIFY(fixture.annotations.startNewInlineTextEditing(0, QRectF(50, 100, 100, 30), style));
+    fixture.annotations.getInlineTextEditor()->setPlainText("Cancelled");
+    fixture.annotations.finishInlineTextEditing(false);
+    QCOMPARE(fixture.modificationCount, 1);
 }
 
 void AnnotationSelectionTest::doubleClickEditsInlineTextInPlace()

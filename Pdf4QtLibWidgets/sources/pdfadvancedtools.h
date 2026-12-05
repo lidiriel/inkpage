@@ -155,14 +155,12 @@ public:
     const PDFAnnotationStyle& getStyle() const;
 
 private:
-    bool configureFreeText(QString& text);
     void onRectanglePicked(pdf::PDFInteger pageIndex, QRectF pageRectangle);
 
     PDFToolManager* m_toolManager;
     PDFPickTool* m_pickTool;
     PDFAnnotationStyleManager* m_styleManager;
     PDFFreeTextStyle m_style;
-    bool m_autoResizeToContents = true;
 };
 
 /// Tool that inserts an image (a stamp annotation displaying the image, see

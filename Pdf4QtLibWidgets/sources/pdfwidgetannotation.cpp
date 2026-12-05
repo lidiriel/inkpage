@@ -5546,21 +5546,7 @@ bool PDFWidgetAnnotationManager::startInlineTextEditing(PDFObjectReference annot
 
     const PDFAnnotationDefaultAppearance appearance = PDFAnnotationDefaultAppearance::parse(freeTextAnnotation->getDefaultAppearance());
     const QColor textColor = appearance.getFontColor().isValid() ? appearance.getFontColor() : QColor(Qt::black);
-
-    QTextEdit* editor = new QTextEdit(m_proxy->getWidget()->getDrawWidget()->getWidget());
-    editor->setObjectName("inlineTextEditor");
-    editor->setAcceptRichText(false);
-    editor->setLineWrapMode(QTextEdit::NoWrap);
-    editor->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    editor->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    editor->setFrameShape(QFrame::NoFrame);
-    editor->document()->setDocumentMargin(0);
-
-    // Opaque background: the text of the annotation is not seen below the edited text
-    QPalette palette = editor->palette();
-    palette.setColor(QPalette::Base, Qt::white);
-    palette.setColor(QPalette::Text, textColor);
-    editor->setPalette(palette);
+    const QColor backgroundColor = PDFAnnotation::getFillColorFromAnnotationColor(freeTextAnnotation->getInteriorColor(), 1.0);
 
     Qt::Alignment alignment = Qt::AlignLeft;
     switch (freeTextAnnotation->getJustification())
@@ -5576,9 +5562,7 @@ bool PDFWidgetAnnotationManager::startInlineTextEditing(PDFObjectReference annot
         default:
             break;
     }
-    QTextOption textOption = editor->document()->defaultTextOption();
-    textOption.setAlignment(alignment);
-    editor->document()->setDefaultTextOption(textOption);
+    QTextEdit* editor = createInlineTextEditor(textColor, backgroundColor, alignment);
 
     m_inlineTextEditing = InlineTextEditing();
     m_inlineTextEditing.editor = editor;
@@ -5597,6 +5581,71 @@ bool PDFWidgetAnnotationManager::startInlineTextEditing(PDFObjectReference annot
     updateInlineTextEditorGeometry();
     editor->setFocus(Qt::OtherFocusReason);
     return true;
+}
+
+bool PDFWidgetAnnotationManager::startNewInlineTextEditing(PDFInteger pageIndex, const QRectF& textRectangle, const PDFFreeTextStyle& style)
+{
+    finishInlineTextEditing();
+
+    const PDFPage* page = (m_document && pageIndex >= 0) ? m_document->getCatalog()->getPage(pageIndex) : nullptr;
+    if (!page || !isModificationAllowed())
+    {
+        return false;
+    }
+
+    // The text box has at least the height of one line (a click without a drag)
+    QRectF rectangle = textRectangle.normalized();
+    const QSizeF lineSize = PDFAnnotationManipulator::getFreeTextSize(QStringLiteral("M"), style.fontFamily, style.fontSize);
+    if (rectangle.height() < lineSize.height())
+    {
+        rectangle.setTop(rectangle.bottom() - lineSize.height());
+    }
+    if (rectangle.width() < lineSize.width())
+    {
+        rectangle.setWidth(lineSize.width());
+    }
+
+    QTextEdit* editor = createInlineTextEditor(style.textColor.isValid() ? style.textColor : QColor(Qt::black), style.backgroundColor,
+                                               Qt::Alignment(style.textAlignment) & Qt::AlignHorizontal_Mask);
+
+    m_inlineTextEditing = InlineTextEditing();
+    m_inlineTextEditing.editor = editor;
+    m_inlineTextEditing.pageIndex = pageIndex;
+    m_inlineTextEditing.textRectangle = rectangle;
+    m_inlineTextEditing.fontFamily = style.fontFamily;
+    m_inlineTextEditing.fontSize = style.fontSize > 0.0 ? style.fontSize : PDFFreeTextStyle().fontSize;
+    m_inlineTextEditing.isNew = true;
+    m_inlineTextEditing.newStyle = style;
+
+    editor->installEventFilter(this);
+    connect(editor, &QTextEdit::textChanged, this, &PDFWidgetAnnotationManager::updateInlineTextEditorGeometry);
+
+    updateInlineTextEditorGeometry();
+    editor->setFocus(Qt::OtherFocusReason);
+    return true;
+}
+
+QTextEdit* PDFWidgetAnnotationManager::createInlineTextEditor(const QColor& textColor, const QColor& backgroundColor, Qt::Alignment alignment)
+{
+    QTextEdit* editor = new QTextEdit(m_proxy->getWidget()->getDrawWidget()->getWidget());
+    editor->setObjectName("inlineTextEditor");
+    editor->setAcceptRichText(false);
+    editor->setLineWrapMode(QTextEdit::NoWrap);
+    editor->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    editor->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    editor->setFrameShape(QFrame::NoFrame);
+    editor->document()->setDocumentMargin(0);
+
+    // Opaque background: the text of the annotation is not seen below the edited text
+    QPalette palette = editor->palette();
+    palette.setColor(QPalette::Base, backgroundColor.isValid() ? QColor(backgroundColor.rgb()) : QColor(Qt::white));
+    palette.setColor(QPalette::Text, textColor);
+    editor->setPalette(palette);
+
+    QTextOption textOption = editor->document()->defaultTextOption();
+    textOption.setAlignment(alignment ? alignment : Qt::AlignLeft);
+    editor->document()->setDefaultTextOption(textOption);
+    return editor;
 }
 
 void PDFWidgetAnnotationManager::updateInlineTextEditorGeometry()
@@ -5670,6 +5719,30 @@ void PDFWidgetAnnotationManager::finishInlineTextEditing(bool apply)
     const PDFPage* page = (m_document && editing.pageIndex >= 0) ? m_document->getCatalog()->getPage(editing.pageIndex) : nullptr;
     if (!apply || text == editing.originalText || !page)
     {
+        return;
+    }
+
+    if (editing.isNew)
+    {
+        // inkpage: the new inline text is created with its text (one change of the document)
+        if (text.trimmed().isEmpty())
+        {
+            return;
+        }
+
+        PDFDocumentModifier modifier(m_document);
+        modifier.markAnnotationsChanged();
+        PDFDocumentBuilder* builder = modifier.getBuilder();
+        const PDFObjectReference annotation = builder->createAnnotationFreeText(page->getPageReference(), editing.textRectangle, PDFAuthorSettings::getAuthorName(),
+                                                                                QString(), text, editing.newStyle, false);
+        builder->setAnnotationNoteLayer(annotation, m_proxy->getActiveLayer());
+        fitInlineText(builder, annotation, editing.pageIndex);
+
+        if (annotation.isValid() && modifier.finalize())
+        {
+            Q_EMIT documentModified(PDFModifiedDocument(modifier.getDocument(), nullptr, modifier.getFlags()));
+            setSelectedAnnotations({ annotation });
+        }
         return;
     }
 

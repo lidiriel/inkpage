@@ -453,134 +453,21 @@ const PDFAnnotationStyle& PDFCreateFreeTextTool::getStyle() const
     return m_styleManager->getStyle();
 }
 
-bool PDFCreateFreeTextTool::configureFreeText(QString& text)
+void PDFCreateFreeTextTool::onRectanglePicked(PDFInteger pageIndex, QRectF pageRectangle)
 {
-    // The dialog starts with the style of the tool
+    // inkpage: no dialog, the user types the text in the rectangle (style of the style toolbar)
     const PDFAnnotationStyle& toolStyle = m_styleManager->getStyle();
     m_style.fontFamily = toolStyle.fontFamily;
     m_style.fontSize = toolStyle.fontSize;
     m_style.textColor = toolStyle.strokeColor.isValid() ? toolStyle.strokeColor : QColor(Qt::black);
     m_style.backgroundColor = toolStyle.fillColor;
 
-    QDialog dialog(getProxy()->getWidget());
-    dialog.setWindowTitle(tr("Free text annotation"));
-
-    QVBoxLayout* rootLayout = new QVBoxLayout(&dialog);
-    QFormLayout* formLayout = new QFormLayout();
-
-    QTextEdit* textEdit = new QTextEdit(text, &dialog);
-    textEdit->setMinimumHeight(140);
-
-    QFontComboBox* fontCombo = new QFontComboBox(&dialog);
-    if (!m_style.fontFamily.isEmpty())
-    {
-        fontCombo->setCurrentFont(QFont(m_style.fontFamily));
-    }
-
-    QDoubleSpinBox* fontSizeSpinBox = new QDoubleSpinBox(&dialog);
-    fontSizeSpinBox->setRange(1.0, 512.0);
-    fontSizeSpinBox->setDecimals(1);
-    fontSizeSpinBox->setValue(m_style.fontSize);
-
-    QPushButton* colorButton = new QPushButton(tr("Select"), &dialog);
-    auto updateColorButton = [colorButton](const QColor& color)
-    {
-        const QColor effectiveColor = color.isValid() ? color : QColor(Qt::black);
-        colorButton->setText(effectiveColor.name(QColor::HexRgb));
-        colorButton->setStyleSheet(QString("background-color: %1;").arg(effectiveColor.name(QColor::HexRgb)));
-    };
-    updateColorButton(m_style.textColor);
-
-    QComboBox* alignmentCombo = new QComboBox(&dialog);
-    alignmentCombo->addItem(tr("Left"), static_cast<int>(Qt::AlignLeft));
-    alignmentCombo->addItem(tr("Center"), static_cast<int>(Qt::AlignHCenter));
-    alignmentCombo->addItem(tr("Right"), static_cast<int>(Qt::AlignRight));
-
-    const Qt::Alignment horizontalAlignment = Qt::Alignment(m_style.textAlignment) & Qt::AlignHorizontal_Mask;
-    int alignmentIndex = alignmentCombo->findData(static_cast<int>(horizontalAlignment));
-    if (alignmentIndex < 0)
-    {
-        alignmentIndex = 0;
-    }
-    alignmentCombo->setCurrentIndex(alignmentIndex);
-
-    QCheckBox* autoResizeCheckBox = new QCheckBox(tr("Automatically expand annotation to fit text"), &dialog);
-    autoResizeCheckBox->setChecked(m_autoResizeToContents);
-
-    formLayout->addRow(tr("Text:"), textEdit);
-    formLayout->addRow(tr("Font:"), fontCombo);
-    formLayout->addRow(tr("Size:"), fontSizeSpinBox);
-    formLayout->addRow(tr("Color:"), colorButton);
-    formLayout->addRow(tr("Alignment:"), alignmentCombo);
-    formLayout->addRow(QString(), autoResizeCheckBox);
-    rootLayout->addLayout(formLayout);
-
-    QDialogButtonBox* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog);
-    rootLayout->addWidget(buttons);
-    connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-
-    QColor selectedColor = m_style.textColor;
-    connect(colorButton, &QPushButton::clicked, &dialog, [&dialog, &selectedColor, updateColorButton]()
-    {
-        QColor color = QColorDialog::getColor(selectedColor, &dialog, QObject::tr("Text color"));
-        if (color.isValid())
-        {
-            selectedColor = color;
-            updateColorButton(selectedColor);
-        }
-    });
-
-    if (dialog.exec() != QDialog::Accepted)
-    {
-        return false;
-    }
-
-    text = textEdit->toPlainText();
-    m_style.fontFamily = fontCombo->currentFont().family();
-    m_style.fontSize = fontSizeSpinBox->value();
-    m_style.textColor = selectedColor.isValid() ? selectedColor : QColor(Qt::black);
-    m_style.textAlignment = TextAlignment(Qt::AlignTop | Qt::Alignment(alignmentCombo->currentData().toInt()));
-    m_autoResizeToContents = autoResizeCheckBox->isChecked();
-
-    // The choice of the dialog becomes the style of the tool (shown in the style toolbar)
-    PDFAnnotationStyle updatedStyle = m_styleManager->getStyle();
-    updatedStyle.fontFamily = m_style.fontFamily;
-    updatedStyle.fontSize = m_style.fontSize;
-    updatedStyle.strokeColor = m_style.textColor;
-    m_styleManager->setStyle(updatedStyle);
-
-    return !text.trimmed().isEmpty();
-}
-
-void PDFCreateFreeTextTool::onRectanglePicked(PDFInteger pageIndex, QRectF pageRectangle)
-{
-    QString text;
-    if (!configureFreeText(text))
-    {
-        return;
-    }
-
-    PDFDocumentModifier modifier(getDocument());
-
-    QString author = PDFAuthorSettings::getAuthorName();
-    PDFObjectReference page = getDocument()->getCatalog()->getPage(pageIndex)->getPageReference();
-    const PDFObjectReference annotation = modifier.getBuilder()->createAnnotationFreeText(page, pageRectangle, author, QString(), text, m_style, m_autoResizeToContents);
-    modifier.getBuilder()->setAnnotationNoteLayer(annotation, getProxy()->getActiveLayer());
-    modifier.markAnnotationsChanged();
-
-    if (modifier.finalize())
-    {
-        Q_EMIT m_toolManager->documentModified(PDFModifiedDocument(modifier.getDocument(), nullptr, modifier.getFlags()));
-    }
-
+    PDFWidgetAnnotationManager* annotationManager = getProxy()->getAnnotationManager();
     setActive(false);
 
-    // inkpage: the new inline text is selected, so the style toolbar shows its
-    // color and changes it
-    if (PDFWidgetAnnotationManager* annotationManager = getProxy()->getAnnotationManager())
+    if (annotationManager)
     {
-        annotationManager->selectAnnotation(annotation, true);
+        annotationManager->startNewInlineTextEditing(pageIndex, pageRectangle, m_style);
     }
 }
 

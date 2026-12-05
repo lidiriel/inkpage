@@ -291,6 +291,15 @@ public:
     /// \returns true, if the editing has started
     bool startInlineTextEditing(PDFObjectReference annotation, PDFInteger pageIndex);
 
+    /// inkpage: starts the editing of a new inline text in place: the text editor is shown in
+    /// the rectangle drawn by the user. The annotation is created, when the text is validated
+    /// (one change of the document, in the active layer); nothing is created for an empty text.
+    /// \param pageIndex Index of the page
+    /// \param textRectangle Text box (page coordinates)
+    /// \param style Font, colors and alignment of the new inline text
+    /// \returns true, if the editing has started
+    bool startNewInlineTextEditing(PDFInteger pageIndex, const QRectF& textRectangle, const PDFFreeTextStyle& style);
+
     /// Finishes the editing of an inline text. When \p apply is set and the text has changed,
     /// the text is written into the annotation and its frame fits the new text (one change
     /// of the document); an empty text deletes the annotation.
@@ -889,6 +898,12 @@ private:
     /// at the current zoom, size fitting the text)
     void updateInlineTextEditorGeometry();
 
+    /// Creates the editor of an inline text (the editing is started by the caller)
+    /// \param textColor Color of the text
+    /// \param backgroundColor Background of the editor (invalid: white)
+    /// \param alignment Horizontal alignment of the text
+    QTextEdit* createInlineTextEditor(const QColor& textColor, const QColor& backgroundColor, Qt::Alignment alignment);
+
     /// Makes the frame of an inline text fit its text (the frame does not go out of the page)
     /// \param builder Document builder
     /// \param annotation Free text annotation
@@ -933,6 +948,8 @@ private:
         QString fontFamily;
         PDFReal fontSize = 0.0;
         QString originalText;
+        bool isNew = false;         ///< The annotation is created, when the text is validated
+        PDFFreeTextStyle newStyle;  ///< Style of the new annotation
     };
     InlineTextEditing m_inlineTextEditing;
     bool m_suppressLinkActivationOnRelease = false;

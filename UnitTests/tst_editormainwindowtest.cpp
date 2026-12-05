@@ -31,6 +31,7 @@
 #include "pdfactioncombobox.h"
 #include "pdfwidgettool.h"
 #include "pdfwidgetannotation.h"
+#include "pdfannotationstyletoolbar.h"
 #include "pdfviewersettings.h"
 
 #include <QtTest>
@@ -994,40 +995,13 @@ void EditorMainWindowTest::inlineTextColor()
     redAction->trigger();
     QVERIFY(redAction->isChecked());
 
-    // The dialog of the inline text: a text and another color
+    // Another color (not a predefined one) for the new text
     const QColor textColor(10, 120, 30);
-    bool isDialogShown = false;
-    QTimer* timer = new QTimer(&window);
-    connect(timer, &QTimer::timeout, qApp, [&isDialogShown, &textColor, timer]()
-    {
-        QDialog* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
-        if (!dialog)
-        {
-            return;
-        }
+    PDFAnnotationStyleToolBar* styleToolBar = window.findChild<PDFAnnotationStyleToolBar*>();
+    QVERIFY(styleToolBar);
+    styleToolBar->applyColor(textColor);
 
-        timer->stop();
-        isDialogShown = true;
-        dialog->findChild<QTextEdit*>()->setPlainText("Hello");
-        QTimer::singleShot(100, qApp, [&textColor]()
-        {
-            if (QColorDialog* colorDialog = qobject_cast<QColorDialog*>(QApplication::activeModalWidget()))
-            {
-                colorDialog->setCurrentColor(textColor);
-                colorDialog->accept();
-            }
-        });
-        for (QPushButton* button : dialog->findChildren<QPushButton*>())
-        {
-            if (button->text().startsWith('#'))
-            {
-                button->click();
-            }
-        }
-        dialog->accept();
-    });
-    timer->start(50);
-
+    // Two clicks give the text box, the text is typed in it at once (no dialog), Esc validates it
     QWidget* pageWidget = controller->getPdfWidget()->getDrawWidget()->getWidget();
     const QPoint start = pageWidget->rect().center() - QPoint(60, 20);
     const QPoint end = pageWidget->rect().center() + QPoint(60, 20);
@@ -1037,7 +1011,14 @@ void EditorMainWindowTest::inlineTextColor()
     QTest::mouseRelease(pageWidget, Qt::LeftButton, Qt::NoModifier, end);
     QTest::mousePress(pageWidget, Qt::LeftButton, Qt::NoModifier, end);
     QTest::mouseRelease(pageWidget, Qt::LeftButton, Qt::NoModifier, end);
-    QTRY_VERIFY(isDialogShown);
+    QVERIFY(!QApplication::activeModalWidget());
+    QTRY_VERIFY(annotationManager->isInlineTextEditing());
+    QTextEdit* editor = annotationManager->getInlineTextEditor();
+    QTRY_VERIFY(editor->hasFocus());
+    QVERIFY(!annotationManager->hasSelection());
+    QTest::keyClicks(editor, "Hello");
+    QTest::keyClick(editor, Qt::Key_Escape);
+    QVERIFY(!annotationManager->isInlineTextEditing());
 
     // The new inline text is selected, the color selector shows its color
     QTRY_VERIFY(annotationManager->hasSelection());
