@@ -1,3 +1,27 @@
+inkpage (0.4.0) unstable; urgency=medium
+
+  * OCR with the Tesseract models of the system packages; simplified mode:
+    Edit > Recognize Text (Ctrl+Alt+R), recognized text in the layer
+    "text (OCR)"; the Debian package is built with OCR.
+  * Toolbar manager: Options > "UI - Toolbars".
+  * Inline text: typed in the drawn box without a dialog, white,
+    transparent or colored background, left, center or right alignment,
+    vertical centering, text cursor at once, the drawn size is kept, the
+    resizing stops at the size of the text.
+  * Style toolbar: fill of the selected annotations, line style (solid,
+    dashed, dash-dotted, dotted) of the pen and the shapes.
+  * Insert toolbar: shapes button (with arrow and double arrow), eraser
+    button with the Stroke and Object Eraser and Delete Annotations,
+    Insert Vertical Space tool, closed and filled freehand shapes.
+  * Text selection tools grouped, Select Text in Rectangle.
+  * Search field in the menu bar, Find Action in the Help menu, reliable
+    automatic document refresh, author of new annotations: the Linux user.
+  * New icons (Numix, Papirus, Xournal++ styles), sidebar collapse button.
+  * The screenshot tool is removed.
+  * French translation of the new strings.
+
+ -- Ludovic Mercier <ludovic@scilink.net>  Sat, 05 Dec 2026 16:00:10 +0100
+
 inkpage (0.3.1) unstable; urgency=medium
 
   * Fix the crash of File > Open (std::bad_function_call).
