@@ -526,14 +526,12 @@ PDFObjectEditorAnnotationsModel::PDFObjectEditorAnnotationsModel(QObject* parent
     annotationFlagItems.emplace_back(tr("Locked Contents"), 1 << 9, PDFObject());
     m_attributes.back().enumItems = qMove(annotationFlagItems);
 
-    size_t appearanceSelector = createSelectorAttribute(tr("General"), tr("Options"), tr("Modify appearance"));
+    // inkpage: the appearance and the border attributes are always editable (upstream
+    // shows them only after the "Modify appearance" / "Modify border" check boxes)
     createAttribute(ObjectEditorAttributeType::Color, "C", tr("Appearance"), tr("Colors"), tr("Color"), getDefaultColor());
-    m_attributes.back().selectorAttribute = appearanceSelector;
     createAttribute(ObjectEditorAttributeType::Color, "IC", tr("Appearance"), tr("Colors"), tr("Interior color"), getDefaultColor(), Line | Circle | Square | Polygon | PolyLine | Redact);
-    m_attributes.back().selectorAttribute = appearanceSelector;
 
     createAttribute(ObjectEditorAttributeType::ComboBox, "BM", tr("Appearance"), tr("Transparency"), tr("Blend mode"), PDFObject::createName("Normal"));
-    m_attributes.back().selectorAttribute = appearanceSelector;
 
     PDFObjectEditorModelAttributeEnumItems blendModeEnumItems;
     for (BlendMode mode : PDFBlendModeInfo::getBlendModes())
@@ -543,21 +541,17 @@ PDFObjectEditorAnnotationsModel::PDFObjectEditorAnnotationsModel(QObject* parent
     m_attributes.back().enumItems = qMove(blendModeEnumItems);
 
     createAttribute(ObjectEditorAttributeType::Double, "ca", tr("Appearance"), tr("Transparency"), tr("Fill opacity"), PDFObject::createReal(1.0));
-    m_attributes.back().selectorAttribute = appearanceSelector;
     m_attributes.back().minValue = 0.0;
     m_attributes.back().maxValue = 1.0;
     createAttribute(ObjectEditorAttributeType::Double, "CA", tr("Appearance"), tr("Transparency"), tr("Stroke opacity"), PDFObject::createReal(1.0));
-    m_attributes.back().selectorAttribute = appearanceSelector;
     m_attributes.back().minValue = 0.0;
     m_attributes.back().maxValue = 1.0;
 
     createAttribute(ObjectEditorAttributeType::TextLine, "Lang", tr("General"), tr("General"), tr("Language"));
 
     // Border style/effect
-    size_t borderSelector = createSelectorAttribute(tr("General"), tr("Options"), tr("Modify border"));
     // Free text annotation draws the border of its text box and its callout line by the border style
     createAttribute(ObjectEditorAttributeType::Double, QByteArrayList() << "BS" << "W", tr("Border"), tr("Border Style"), tr("Width"), PDFObject::createReal(0.0), Link | FreeText | Line | Circle | Square | Polygon | PolyLine | Ink);
-    m_attributes.back().selectorAttribute = borderSelector;
     m_attributes.back().minValue = 0.0;
 
     createAttribute(ObjectEditorAttributeType::ComboBox, QByteArrayList() << "BS" << "S", tr("Border"), tr("Border Style"), tr("Style"), PDFObject::createName("S"), Link | FreeText | Line | Circle | Square | Polygon | PolyLine | Ink);
@@ -567,18 +561,15 @@ PDFObjectEditorAnnotationsModel::PDFObjectEditorAnnotationsModel(QObject* parent
     borderStyleEnumItems.emplace_back(tr("Beveled"), 3, PDFObject::createName("B"));
     borderStyleEnumItems.emplace_back(tr("Inset"), 4, PDFObject::createName("I"));
     borderStyleEnumItems.emplace_back(tr("Underline"), 5, PDFObject::createName("U"));
-    m_attributes.back().selectorAttribute = borderSelector;
     m_attributes.back().enumItems = qMove(borderStyleEnumItems);
 
     createAttribute(ObjectEditorAttributeType::ComboBox, QByteArrayList() << "BE" << "S", tr("Border"), tr("Border Effect"), tr("Style"), PDFObject::createName("S"), FreeText | Circle | Square | Polygon);
     PDFObjectEditorModelAttributeEnumItems borderEffectEnumItems;
     borderEffectEnumItems.emplace_back(tr("Cloudy"), 1, PDFObject::createName("C"));
     borderEffectEnumItems.emplace_back(tr("None"), 2, PDFObject::createName("S"));
-    m_attributes.back().selectorAttribute = borderSelector;
     m_attributes.back().enumItems = qMove(borderEffectEnumItems);
 
     createAttribute(ObjectEditorAttributeType::Double, QByteArrayList() << "BE" << "I", tr("Border"), tr("Border Effect"), tr("Intensity"), PDFObject::createReal(0.0), FreeText | Circle | Square | Polygon);
-    m_attributes.back().selectorAttribute = borderSelector;
     m_attributes.back().minValue = 0.0;
     m_attributes.back().maxValue = 2.0;
 

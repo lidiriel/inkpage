@@ -2302,7 +2302,7 @@ void AnnotationSelectionTest::propertiesModelAttributes()
     QVERIFY(captionPerpendicular < model.getAttributeCount());
 
     // The attribute belongs to the annotation, if the type of the annotation
-    // has it, and if its selector (the border style is optional) is switched on
+    // has it (inkpage: the annotation model has no selector, the loop is kept for other models)
     auto setEditedObject = [&model](const PDFObject& object)
     {
         model.setEditedObject(object);
