@@ -298,6 +298,15 @@ void PDFActionManager::initActions(QSize iconSize, bool initializeStampActions)
         }
     }
 
+    // inkpage: the erasers are grouped in one button of the Insert toolbar
+    if (hasActions({ Eraser, StrokeEraser }))
+    {
+        m_actionGroups[EraserGroup] = new QActionGroup(this);
+        m_actionGroups[EraserGroup]->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
+        m_actionGroups[EraserGroup]->addAction(getAction(Eraser));
+        m_actionGroups[EraserGroup]->addAction(getAction(StrokeEraser));
+    }
+
     if (hasActions({ CreateTextHighlight, CreateTextUnderline, CreateTextStrikeout, CreateTextSquiggly }))
     {
         m_actionGroups[CreateTextHighlightGroup] = new QActionGroup(this);

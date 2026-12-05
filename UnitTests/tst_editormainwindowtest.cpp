@@ -91,6 +91,7 @@ private slots:
     void sidebarTitleBarHasNavigation();
     void stickyNoteIsInInsertToolBar();
     void shapesAreGroupedInInsertToolBar();
+    void erasersAreGroupedInInsertToolBar();
     void customizedToolBarsAreRestored();
     void toolBarsPageOfOptions();
     void ocrActionsInEditMenu();
@@ -405,6 +406,38 @@ void EditorMainWindowTest::shapesAreGroupedInInsertToolBar()
     QToolButton* otherShapeButton = otherWindow.findChild<QToolButton*>("insertShapeButton");
     QVERIFY(otherShapeButton);
     QCOMPARE(otherShapeButton->defaultAction()->objectName(), QString("actionCreatePolyline"));
+}
+
+void EditorMainWindowTest::erasersAreGroupedInInsertToolBar()
+{
+    const QStringList erasers = { "actionEraser", "actionStrokeEraser" };
+    for (const QString& lastEraser : erasers)
+    {
+        // The button shows the eraser used last time
+        QSettings toolSettings = settings();
+        toolSettings.setValue("insertEraserButtonAction", lastEraser);
+        toolSettings.sync();
+
+        PDFEditorMainWindow window;
+        QToolBar* insertToolBar = window.findChild<QToolBar*>("InsertToolBar");
+        QVERIFY(insertToolBar);
+        const QStringList layout = PDFToolBarManager::getLayout(insertToolBar);
+        QVERIFY(layout.contains("widgetErasers"));
+        QVERIFY(!layout.contains("actionEraser"));
+        QVERIFY(!layout.contains("actionStrokeEraser"));
+
+        QToolButton* eraserButton = insertToolBar->findChild<QToolButton*>("insertEraserButton");
+        QVERIFY(eraserButton);
+        QCOMPARE(eraserButton->popupMode(), QToolButton::MenuButtonPopup);
+        QStringList menuErasers;
+        for (QAction* action : eraserButton->menu()->actions())
+        {
+            menuErasers << action->objectName();
+        }
+        QCOMPARE(menuErasers, erasers);
+        QCOMPARE(eraserButton->defaultAction()->objectName(), lastEraser);
+    }
+    settings().remove("insertEraserButtonAction");
 }
 
 void EditorMainWindowTest::stickyNoteIsInInsertToolBar()
