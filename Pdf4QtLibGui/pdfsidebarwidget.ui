@@ -83,6 +83,9 @@
            <property name="text">
             <string>Outline</string>
            </property>
+           <property name="toolTip">
+            <string>Outline - table of contents of the document: click an item to go to it, edit it from the context menu</string>
+           </property>
            <property name="icon">
             <iconset resource="pdf4qtlibgui.qrc">
              <normaloff>:/resources/sidebar-outline.svg</normaloff>:/resources/sidebar-outline.svg</iconset>
@@ -114,6 +117,9 @@
            </property>
            <property name="text">
             <string>Thumbnails</string>
+           </property>
+           <property name="toolTip">
+            <string>Thumbnails - small images of the pages: click one to go to its page</string>
            </property>
            <property name="icon">
             <iconset resource="pdf4qtlibgui.qrc">
@@ -182,6 +188,9 @@
            <property name="text">
             <string>Attachments</string>
            </property>
+           <property name="toolTip">
+            <string>Attachments - files embedded in the document: double click to open one, save it from the context menu</string>
+           </property>
            <property name="icon">
             <iconset resource="pdf4qtlibgui.qrc">
              <normaloff>:/resources/sidebar-attachment.svg</normaloff>:/resources/sidebar-attachment.svg</iconset>
@@ -213,6 +222,9 @@
            </property>
            <property name="text">
             <string>Signatures</string>
+           </property>
+           <property name="toolTip">
+            <string>Signatures - digital signatures of the document and their validation</string>
            </property>
            <property name="icon">
             <iconset resource="pdf4qtlibgui.qrc">
@@ -246,6 +258,9 @@
            <property name="text">
             <string>Bookmarks</string>
            </property>
+           <property name="toolTip">
+            <string>Bookmarks - your bookmarked pages (Ctrl+M to bookmark the current page)</string>
+           </property>
            <property name="icon">
             <iconset resource="pdf4qtlibgui.qrc">
              <normaloff>:/resources/sidebar-favourites.svg</normaloff>:/resources/sidebar-favourites.svg</iconset>
@@ -274,6 +289,9 @@
            </property>
            <property name="text">
             <string>Notes</string>
+           </property>
+           <property name="toolTip">
+            <string>Notes - annotations of the document by page and author: click one to go to it</string>
            </property>
            <property name="icon">
             <iconset resource="pdf4qtlibgui.qrc">

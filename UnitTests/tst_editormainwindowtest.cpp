@@ -236,6 +236,21 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
         }
     }
     QCOMPARE(names, (QStringList{ "actionSidebarCollapse", "actionGoToDocumentStart", "sidebarPageEdit", "sidebarPageCountLabel", "actionGoToDocumentEnd", "actionSidebarFloat", "actionSidebarClose" }));
+
+    // Each button of the title bar and of the pages of the sidebar has a help text
+    for (QToolButton* button : sidebar->findChildren<QToolButton*>())
+    {
+        if (button->isVisibleTo(sidebar) || button->objectName().endsWith("Button"))
+        {
+            QVERIFY2(!button->toolTip().isEmpty(), qPrintable(button->objectName()));
+        }
+    }
+    for (const char* name : { "outlineButton", "thumbnailsButton", "optionalContentButton", "attachmentsButton", "signaturesButton", "bookmarksButton", "notesButton" })
+    {
+        QToolButton* button = sidebar->findChild<QToolButton*>(name);
+        QVERIFY2(button, name);
+        QVERIFY2(button->toolTip().startsWith(button->text() + " - "), name);
+    }
     QVERIFY(!pageEdit->isEnabled());
     QVERIFY(pageCountLabel->text().isEmpty());
 
