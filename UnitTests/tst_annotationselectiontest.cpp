@@ -135,6 +135,7 @@ private slots:
     void inlineTextFrameFitsItsText();
     void newInlineTextToolShowsTextCursor();
     void inlineTextIsNotResizedBelowItsText();
+    void editedInlineTextKeepsItsSize();
     void doubleClickEditsInlineTextInPlace();
     void newInlineTextIsTypedInPlace();
     void fontOfSelectedInlineTextIsChanged();
@@ -5046,6 +5047,40 @@ void AnnotationSelectionTest::inlineTextIsNotResizedBelowItsText()
     QVERIFY(fixture.move(frame.topLeft().toPoint() + QPoint(-20, -20), Qt::ControlModifier));
     QVERIFY(fixture.release(frame.topLeft().toPoint() + QPoint(-20, -20), Qt::ControlModifier));
     QVERIFY(fixture.rectangle(square).width() < 10.0);
+}
+
+void AnnotationSelectionTest::editedInlineTextKeepsItsSize()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    PDFFreeTextStyle style;
+    style.fontSize = 12.0;
+    const PDFObjectReference freeText = builder.createAnnotationFreeText(page, QRectF(50, 150, 150, 60), "Title", QString(), "A text", style, false);
+    SelectionFixture fixture(builder.build());
+    auto textBox = [&fixture, freeText]()
+    {
+        return PDFAnnotationManipulator::getFreeTextRectangle(&fixture.document->getStorage(), freeText).normalized();
+    };
+
+    // A shorter text: the box keeps its size
+    QVERIFY(fixture.annotations.startInlineTextEditing(freeText, 0));
+    fixture.annotations.getInlineTextEditor()->setPlainText("Hi");
+    fixture.annotations.finishInlineTextEditing(true);
+    QCOMPARE(fixture.modificationCount, 1);
+    QCOMPARE(fixture.contents(freeText), QString("Hi"));
+    QVERIFY(SelectionFixture::fuzzyCompare(textBox(), QRectF(50, 150, 150, 60), 0.01));
+
+    // A text, which does not fit: the box grows, its top left corner stays
+    const QString longText = "A much longer line of text, wider than the box\nSecond line\nThird line\nFourth line";
+    QVERIFY(fixture.annotations.startInlineTextEditing(freeText, 0));
+    fixture.annotations.getInlineTextEditor()->setPlainText(longText);
+    fixture.annotations.finishInlineTextEditing(true);
+    const QSizeF size = PDFAnnotationManipulator::getFreeTextSize(longText, style.fontFamily, style.fontSize, 250.0);
+    const QRectF grown = textBox();
+    QVERIFY(qAbs(grown.left() - 50.0) < 0.01);
+    QVERIFY(qAbs(grown.bottom() - 210.0) < 0.01);
+    QVERIFY(grown.width() > 150.0 && qAbs(grown.width() - size.width()) < 0.01);
+    QVERIFY(grown.height() > 60.0 && qAbs(grown.height() - size.height()) < 0.01);
 }
 
 QTEST_MAIN(AnnotationSelectionTest)

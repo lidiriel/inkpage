@@ -5944,7 +5944,8 @@ void PDFWidgetAnnotationManager::finishInlineTextEditing(bool apply)
     {
         builder->setAnnotationContents(editing.annotation, text);
         builder->updateAnnotationAppearanceStreams(editing.annotation);
-        fitInlineText(builder, editing.annotation, editing.pageIndex);
+        // inkpage: the size of the text box is kept, it grows only if the text does not fit
+        fitInlineText(builder, editing.annotation, editing.pageIndex, true);
     }
 
     if (modifier.finalize())
