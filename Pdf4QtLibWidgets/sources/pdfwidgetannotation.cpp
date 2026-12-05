@@ -2910,39 +2910,12 @@ void PDFWidgetAnnotationManager::showSelectionMenu(QPoint globalPosition, std::o
             connect(replaceAreaAction, &QAction::triggered, this, [this]() { beginPartEdit(PartEdit::ReplaceMarkedAreas); });
         }
 
-        if (singleAnnotation->annotation->getType() == AnnotationType::FreeText)
+        // inkpage: no "Add Callout Line" (an inline text is a simple text box); the callout
+        // line of a free text annotation made by another program can still be removed
+        if (singleAnnotation->annotation->getType() == AnnotationType::FreeText && getTextBoxInfo().isValid())
         {
-            if (getTextBoxInfo().isValid())
-            {
-                QAction* removeCalloutAction = menu.addAction(tr("Remove Callout Line"));
-                connect(removeCalloutAction, &QAction::triggered, this, [this, annotation]() { removeAnnotationCalloutLine(annotation); });
-            }
-            else
-            {
-                // The callout line points to the place, where the menu was opened (if it is
-                // outside of the text box), otherwise to a place next to the text box
-                const QRectF textRectangle = PDFAnnotationManipulator::getFreeTextRectangle(&m_document->getStorage(), annotation);
-                const QRectF mediaBox = m_document->getCatalog()->getPage(annotationPageIndex)->getMediaBox().normalized();
-                QPointF tip = textRectangle.topLeft() + QPointF(-40.0, -40.0);
-                for (const QPointF& candidate : { textRectangle.topLeft() + QPointF(-40.0, -40.0), textRectangle.topRight() + QPointF(40.0, -40.0),
-                                                  textRectangle.bottomLeft() + QPointF(-40.0, 40.0), textRectangle.bottomRight() + QPointF(40.0, 40.0) })
-                {
-                    if (mediaBox.contains(candidate))
-                    {
-                        tip = candidate;
-                        break;
-                    }
-                }
-
-                QPointF pagePoint;
-                if (widgetPosition && m_proxy->getPageUnderPoint(*widgetPosition, &pagePoint) == annotationPageIndex && !textRectangle.contains(pagePoint))
-                {
-                    tip = pagePoint;
-                }
-
-                QAction* addCalloutAction = menu.addAction(tr("Add Callout Line"));
-                connect(addCalloutAction, &QAction::triggered, this, [this, annotation, tip]() { addAnnotationCalloutLine(annotation, tip); });
-            }
+            QAction* removeCalloutAction = menu.addAction(tr("Remove Callout Line"));
+            connect(removeCalloutAction, &QAction::triggered, this, [this, annotation]() { removeAnnotationCalloutLine(annotation); });
         }
     }
 

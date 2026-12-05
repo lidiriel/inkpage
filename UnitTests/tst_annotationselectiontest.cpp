@@ -1695,7 +1695,8 @@ void AnnotationSelectionTest::calloutLineCanBeAddedAndRemoved()
     fixture.annotations.setSelectedAnnotations({ freeText });
 
     std::map<QString, bool> actions = SelectionFixture::menuActions([&]() { fixture.press(fixture.device(QPointF(200, 225)), Qt::NoModifier, Qt::RightButton); });
-    QVERIFY(actions.count("Add Callout Line"));
+    // inkpage: the menu does not add a callout line to an inline text
+    QVERIFY(!actions.count("Add Callout Line"));
     QVERIFY(!actions.count("Remove Callout Line"));
 
     // The callout line ends at the nearest edge of the text box
