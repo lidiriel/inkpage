@@ -1,3 +1,16 @@
+inkpage (0.4.1) unstable; urgency=medium
+
+  * Dashed and dotted lines are drawn by the Blend2D renderer (line style
+    of the pen and the shapes, dashed lines of PDF files).
+  * Main toolbar: highlight, underline, strikeout and squiggly grouped in
+    one Text Markup button (last used markup remembered).
+  * Inline text: an edited text box keeps its size (it grows only if the
+    text does not fit).
+  * Options > UI - General: font and alignment of the inline text.
+  * French translation of the new strings.
+
+ -- Ludovic Mercier <ludovic@scilink.net>  Sat, 05 Dec 2026 22:33:59 +0100
+
 inkpage (0.4.0) unstable; urgency=medium
 
   * OCR with the Tesseract models of the system packages; simplified mode:
