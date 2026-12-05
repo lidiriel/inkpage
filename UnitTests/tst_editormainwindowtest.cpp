@@ -33,6 +33,9 @@
 #include "pdfwidgetannotation.h"
 #include "pdfannotationstyletoolbar.h"
 #include "pdfviewersettings.h"
+#include "pdffontdialog.h"
+#include "pdfadvancedtools.h"
+#include "pdfannotationstyle.h"
 
 #include <QtTest>
 #include <QMenuBar>
@@ -98,6 +101,7 @@ private slots:
     void textSelectionToolsAreGrouped();
     void textMarkupToolsAreGrouped();
     void lineStyleOfNewStrokes();
+    void inlineTextFontAndAlignmentInOptions();
     void customizedToolBarsAreRestored();
     void toolBarsPageOfOptions();
     void ocrActionsInEditMenu();
@@ -445,6 +449,77 @@ void EditorMainWindowTest::erasersAreGroupedInInsertToolBar()
         QCOMPARE(eraserButton->defaultAction()->objectName(), lastEraser);
     }
     settings().remove("insertEraserButtonAction");
+}
+
+void EditorMainWindowTest::inlineTextFontAndAlignmentInOptions()
+{
+    // A stored style of the inline text (a color chosen in the style toolbar)
+    pdf::PDFAnnotationStyle storedStyle = pdf::PDFCreateFreeTextTool::createDefaultStyle();
+    storedStyle.strokeColor = Qt::darkGreen;
+    pdf::PDFAnnotationStyleSettings::setStyle(pdf::PDFAnnotationStyleSettings::STYLE_INLINE_TEXT, storedStyle);
+
+    PDFEditorMainWindow window;
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+
+    QString fontButtonText;
+    QString alignmentText;
+    QTimer::singleShot(500, [&]()
+    {
+        QDialog* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        QPushButton* fontButton = dialog ? dialog->findChild<QPushButton*>("inlineTextFontButton") : nullptr;
+        QComboBox* alignment = dialog ? dialog->findChild<QComboBox*>("inlineTextAlignmentComboBox") : nullptr;
+        if (!fontButton || !alignment)
+        {
+            if (dialog)
+            {
+                dialog->reject();
+            }
+            return;
+        }
+
+        fontButtonText = fontButton->text();
+        alignmentText = alignment->currentText();
+
+        // The font window of the style toolbar: Times 16
+        QTimer::singleShot(300, [&]()
+        {
+            if (PDFFontDialog* fontDialog = qobject_cast<PDFFontDialog*>(QApplication::activeModalWidget()))
+            {
+                fontDialog->setFontFamily("Times");
+                fontDialog->setFontSize(16.0);
+                fontDialog->accept();
+            }
+        });
+        fontButton->click();
+        fontButtonText += " -> " + fontButton->text();
+
+        alignment->setCurrentIndex(alignment->findData(int(Qt::AlignHCenter)));
+        dialog->findChild<QDialogButtonBox*>()->button(QDialogButtonBox::Ok)->click();
+    });
+    window.findChild<QAction*>("actionOptions")->trigger();
+
+    // Shown, changed and stored (the color is kept)
+    QCOMPARE(fontButtonText, QString("Helvetica 10 -> Times 16"));
+    QCOMPARE(alignmentText, QString("Left"));
+    const pdf::PDFAnnotationStyle style = pdf::PDFAnnotationStyleSettings::getStyle(pdf::PDFAnnotationStyleSettings::STYLE_INLINE_TEXT, pdf::PDFCreateFreeTextTool::createDefaultStyle());
+    QCOMPARE(style.fontFamily, QString("Times"));
+    QCOMPARE(style.fontSize, 16.0);
+    QCOMPARE(style.textAlignment, int(Qt::AlignHCenter));
+    QCOMPARE(style.strokeColor, QColor(Qt::darkGreen));
+
+    // The inline text tool uses it, the style toolbar shows it
+    QAction* inlineText = window.findChild<QAction*>("actionInlineText");
+    QVERIFY(inlineText);
+    inlineText->setEnabled(true);
+    inlineText->trigger();
+    QAction* fontAction = window.findChild<QAction*>("actionStyleFont");
+    QVERIFY(fontAction);
+    QCOMPARE(fontAction->text(), QString("Times 16"));
+    QVERIFY(window.findChild<QAction*>("actionStyleAlignCenter")->isChecked());
+    inlineText->trigger();
+
+    pdf::PDFAnnotationStyleSettings::setStyle(pdf::PDFAnnotationStyleSettings::STYLE_INLINE_TEXT, pdf::PDFCreateFreeTextTool::createDefaultStyle());
 }
 
 void EditorMainWindowTest::lineStyleOfNewStrokes()

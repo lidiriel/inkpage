@@ -27,6 +27,8 @@
 #include "ui_pdfviewersettingsdialog.h"
 #include "pdftoolbarssettingswidget.h"
 #include "pdfocrquicksettingswidget.h"
+#include "pdffontdialog.h"
+#include "pdfadvancedtools.h"
 
 #include "pdfglobal.h"
 #include "pdfutils.h"
@@ -45,6 +47,10 @@
 #include <QStyledItemDelegate>
 #include <QVBoxLayout>
 #include <QGroupBox>
+#include <QGridLayout>
+#include <QLabel>
+#include <QPushButton>
+#include <QComboBox>
 
 #include "pdfdbgheap.h"
 
@@ -111,9 +117,12 @@ PDFViewerSettingsDialog::PDFViewerSettingsDialog(const PDFViewerSettings::Settin
     m_plugins(plugins),
     m_toolBarsPage(nullptr),
     m_toolBarsWidget(nullptr),
-    m_ocrQuickSettingsWidget(nullptr)
+    m_ocrQuickSettingsWidget(nullptr),
+    m_inlineTextFontButton(nullptr),
+    m_inlineTextAlignmentComboBox(nullptr)
 {
     ui->setupUi(this);
+    createInlineTextSettings();
 
     new QListWidgetItem(QIcon(":/resources/engine.svg"), tr("Engine"), ui->optionsPagesWidget, EngineSettings);
     new QListWidgetItem(QIcon(":/resources/rendering.svg"), tr("Rendering"), ui->optionsPagesWidget, RenderingSettings);
@@ -966,11 +975,80 @@ void PDFViewerSettingsDialog::accept()
     if (saveActionShortcutsTable())
     {
         savePluginsTable();
+        saveInlineTextSettings();
         if (m_toolBarsWidget)
         {
             m_toolBarsWidget->apply();
         }
         QDialog::accept();
+    }
+}
+
+void PDFViewerSettingsDialog::createInlineTextSettings()
+{
+    // inkpage: font and alignment of a new inline text, at the end of the UI - General page
+    m_inlineTextStyle = pdf::PDFAnnotationStyleSettings::getStyle(pdf::PDFAnnotationStyleSettings::STYLE_INLINE_TEXT, pdf::PDFCreateFreeTextTool::createDefaultStyle());
+
+    QGridLayout* layout = ui->uiGroupBoxLayout;
+    const int row = layout->rowCount();
+
+    QLabel* fontLabel = new QLabel(tr("Font of the inline text"), ui->uiGroupBox);
+    fontLabel->setObjectName("inlineTextFontLabel");
+    m_inlineTextFontButton = new QPushButton(ui->uiGroupBox);
+    m_inlineTextFontButton->setObjectName("inlineTextFontButton");
+    m_inlineTextFontButton->setToolTip(tr("Font and size of a new inline text (also set by the Font button of the style toolbar)"));
+    layout->addWidget(fontLabel, row, 0);
+    layout->addWidget(m_inlineTextFontButton, row, 1);
+    updateInlineTextFontButton();
+
+    connect(m_inlineTextFontButton, &QPushButton::clicked, this, [this]()
+    {
+        PDFFontDialog dialog(this);
+        dialog.setFontFamily(m_inlineTextStyle.fontFamily);
+        dialog.setFontSize(m_inlineTextStyle.fontSize);
+        if (dialog.exec() == QDialog::Accepted && !dialog.getFontFamily().isEmpty() && dialog.getFontSize() > 0.0)
+        {
+            m_inlineTextStyle.fontFamily = dialog.getFontFamily();
+            m_inlineTextStyle.fontSize = dialog.getFontSize();
+            updateInlineTextFontButton();
+        }
+    });
+
+    QLabel* alignmentLabel = new QLabel(tr("Alignment of the inline text"), ui->uiGroupBox);
+    alignmentLabel->setObjectName("inlineTextAlignmentLabel");
+    m_inlineTextAlignmentComboBox = new QComboBox(ui->uiGroupBox);
+    m_inlineTextAlignmentComboBox->setObjectName("inlineTextAlignmentComboBox");
+    m_inlineTextAlignmentComboBox->addItem(tr("Left"), int(Qt::AlignLeft));
+    m_inlineTextAlignmentComboBox->addItem(tr("Center"), int(Qt::AlignHCenter));
+    m_inlineTextAlignmentComboBox->addItem(tr("Right"), int(Qt::AlignRight));
+    m_inlineTextAlignmentComboBox->setCurrentIndex(qMax(m_inlineTextAlignmentComboBox->findData(m_inlineTextStyle.textAlignment), 0));
+    layout->addWidget(alignmentLabel, row + 1, 0);
+    layout->addWidget(m_inlineTextAlignmentComboBox, row + 1, 1);
+
+    connect(m_inlineTextAlignmentComboBox, &QComboBox::currentIndexChanged, this, [this]()
+    {
+        m_inlineTextStyle.textAlignment = m_inlineTextAlignmentComboBox->currentData().toInt();
+    });
+}
+
+void PDFViewerSettingsDialog::updateInlineTextFontButton()
+{
+    m_inlineTextFontButton->setText(QString("%1 %2").arg(m_inlineTextStyle.fontFamily, QLocale().toString(m_inlineTextStyle.fontSize)));
+}
+
+void PDFViewerSettingsDialog::saveInlineTextSettings()
+{
+    // Only the font and the alignment are changed (the colors are kept)
+    pdf::PDFAnnotationStyle style = pdf::PDFAnnotationStyleSettings::getStyle(pdf::PDFAnnotationStyleSettings::STYLE_INLINE_TEXT, pdf::PDFCreateFreeTextTool::createDefaultStyle());
+    style.fontFamily = m_inlineTextStyle.fontFamily;
+    style.fontSize = m_inlineTextStyle.fontSize;
+    style.textAlignment = m_inlineTextStyle.textAlignment;
+    pdf::PDFAnnotationStyleSettings::setStyle(pdf::PDFAnnotationStyleSettings::STYLE_INLINE_TEXT, style);
+
+    // The active tool (if it is the inline text tool) uses the new style at once
+    if (pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager())
+    {
+        manager->reloadStyle();
     }
 }
 

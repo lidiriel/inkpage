@@ -25,11 +25,14 @@
 
 #include "pdfviewersettings.h"
 #include "pdfplugin.h"
+#include "pdfannotationstyle.h"
 
 #include <QDialog>
 
 class QListWidgetItem;
 class QMenuBar;
+class QPushButton;
+class QComboBox;
 
 namespace Ui
 {
@@ -152,6 +155,16 @@ private:
     QWidget* m_toolBarsPage;
     PDFToolBarsSettingsWidget* m_toolBarsWidget;
     PDFOCRQuickSettingsWidget* m_ocrQuickSettingsWidget;
+
+    /// inkpage: style of the inline text tool (font and alignment are edited on the
+    /// UI - General page, the style toolbar edits the same stored style)
+    pdf::PDFAnnotationStyle m_inlineTextStyle;
+    QPushButton* m_inlineTextFontButton;
+    QComboBox* m_inlineTextAlignmentComboBox;
+
+    void createInlineTextSettings();
+    void updateInlineTextFontButton();
+    void saveInlineTextSettings();
 };
 
 }   // namespace pdfviewer

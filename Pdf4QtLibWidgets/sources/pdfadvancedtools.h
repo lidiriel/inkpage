@@ -154,6 +154,10 @@ public:
     /// Returns the style of the text (font, size and color are set by the style toolbar)
     const PDFAnnotationStyle& getStyle() const;
 
+    /// Returns the style of the tool, when no style is stored in the settings (black
+    /// text on a white background, font of PDFFreeTextStyle, left aligned)
+    static PDFAnnotationStyle createDefaultStyle();
+
 private:
     void onRectanglePicked(pdf::PDFInteger pageIndex, QRectF pageRectangle);
 

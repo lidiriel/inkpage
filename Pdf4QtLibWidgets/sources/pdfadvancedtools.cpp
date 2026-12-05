@@ -415,13 +415,8 @@ PDFCreateFreeTextTool::PDFCreateFreeTextTool(PDFDrawWidgetProxy* proxy, PDFToolM
 {
     // inkpage: the font, its size, the color of the text and the background (the fill,
     // white by default, turned off for a transparent background) are set by the style toolbar
-    PDFAnnotationStyle defaultStyle;
-    defaultStyle.strokeColor = Qt::black;
-    defaultStyle.fillColor = Qt::white;
-    defaultStyle.fontFamily = m_style.fontFamily;
-    defaultStyle.fontSize = m_style.fontSize;
     m_styleManager = new PDFAnnotationStyleManager(this, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::Font,
-                                                   defaultStyle, PDFAnnotationStyleSettings::STYLE_INLINE_TEXT);
+                                                   createDefaultStyle(), PDFAnnotationStyleSettings::STYLE_INLINE_TEXT);
     m_styleManager->setDefaultFillColor(Qt::white);
 
     // inkpage: only the text cursor, the text box is where the user clicks
@@ -455,6 +450,18 @@ void PDFCreateFreeTextTool::setActiveImpl(bool active)
 const PDFAnnotationStyle& PDFCreateFreeTextTool::getStyle() const
 {
     return m_styleManager->getStyle();
+}
+
+PDFAnnotationStyle PDFCreateFreeTextTool::createDefaultStyle()
+{
+    const PDFFreeTextStyle freeTextStyle;
+    PDFAnnotationStyle style;
+    style.strokeColor = Qt::black;
+    style.fillColor = Qt::white;
+    style.fontFamily = freeTextStyle.fontFamily;
+    style.fontSize = freeTextStyle.fontSize;
+    style.textAlignment = Qt::AlignLeft;
+    return style;
 }
 
 void PDFCreateFreeTextTool::onRectanglePicked(PDFInteger pageIndex, QRectF pageRectangle)
