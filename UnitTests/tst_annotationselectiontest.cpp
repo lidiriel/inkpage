@@ -46,6 +46,7 @@
 #include <QPushButton>
 #include <QDoubleSpinBox>
 #include <QTextEdit>
+#include <QTextFrame>
 #include <QLabel>
 #include <QScopeGuard>
 
@@ -2833,6 +2834,16 @@ void AnnotationSelectionTest::newInlineTextIsTypedInPlace()
     QVERIFY(qAbs(rectangle.bottom() - 230.0) < 0.01);
     const QSizeF size = PDFAnnotationManipulator::getFreeTextSize("New text", style.fontFamily, style.fontSize);
     QVERIFY(qAbs(rectangle.width() - size.width()) < 1.0);
+
+    // The text is centered vertically in a tall box
+    QVERIFY(fixture.annotations.startNewInlineTextEditing(0, QRectF(50, 20, 100, 150), style));
+    editor = fixture.annotations.getInlineTextEditor();
+    editor->setPlainText("Centered");
+    const qreal topMargin = editor->document()->rootFrame()->frameFormat().topMargin();
+    const qreal textHeight = editor->document()->size().height() - topMargin;
+    QVERIFY(topMargin > 0.0);
+    QVERIFY(qAbs(topMargin - (editor->height() - textHeight) / 2.0) <= 1.0);
+    fixture.annotations.finishInlineTextEditing(false);
 
     // Cancelled editing creates nothing
     QVERIFY(fixture.annotations.startNewInlineTextEditing(0, QRectF(50, 100, 100, 30), style));

@@ -2999,7 +2999,9 @@ void PDFFreeTextAnnotation::draw(AnnotationDrawParameters& parameters) const
     painter.setFont(font);
     painter.setPen(parameters.colorConvertor.convert(defaultAppearance.getFontColor(), false, true));
 
-    Qt::Alignment alignment = Qt::AlignTop;
+    // inkpage: the text is centered vertically in its box (the free text annotation has
+    // no vertical alignment entry, upstream puts the text at the top)
+    Qt::Alignment alignment = Qt::AlignVCenter;
     switch (getJustification())
     {
         case PDFFreeTextAnnotation::Justification::Left:

@@ -52,6 +52,9 @@
 #include <QGroupBox>
 #include <QScrollArea>
 #include <QTextEdit>
+#include <QTextFrame>
+#include <QSignalBlocker>
+#include <QTextDocument>
 #include <QTimer>
 #include <QVBoxLayout>
 #include <QLabel>
@@ -5688,7 +5691,20 @@ void PDFWidgetAnnotationManager::updateInlineTextEditorGeometry()
     const QRect deviceRectangle = pageToDevice.mapRect(m_inlineTextEditing.textRectangle).toAlignedRect();
     const int cursorWidth = 2 * editor->cursorWidth();
     const int width = qMax(deviceRectangle.width(), int(std::ceil(editor->document()->idealWidth())) + cursorWidth);
-    const int height = qMax(deviceRectangle.height(), int(std::ceil(editor->document()->size().height())));
+    // The text is centered vertically, as in the annotation: the top margin of the root
+    // frame (it is a part of the height of the document) is the half of the free space
+    QTextFrame* rootFrame = editor->document()->rootFrame();
+    QTextFrameFormat frameFormat = rootFrame->frameFormat();
+    const qreal textHeight = editor->document()->size().height() - frameFormat.topMargin();
+    const int height = qMax(deviceRectangle.height(), int(std::ceil(textHeight)));
+    const qreal topMargin = qMax<qreal>((height - textHeight) / 2.0, 0.0);
+    if (!qFuzzyCompare(frameFormat.topMargin() + 1.0, topMargin + 1.0))
+    {
+        // The change of the format emits textChanged, which calls this function again
+        const QSignalBlocker blocker(editor);
+        frameFormat.setTopMargin(topMargin);
+        rootFrame->setFrameFormat(frameFormat);
+    }
     editor->setGeometry(deviceRectangle.left(), deviceRectangle.top(), width, height);
     editor->show();
 }
