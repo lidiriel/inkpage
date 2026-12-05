@@ -327,23 +327,28 @@ void PDFAnnotationStyleToolBar::updateActions()
     const bool canSetFill = items.testFlag(pdf::PDFAnnotationStyleManager::FillColor) || (isSelection && m_annotationManager->canFillSelectedAnnotations());
     const bool canSetWidth = isSelection || items.testFlag(pdf::PDFAnnotationStyleManager::PenWidth);
 
-    // The actions display the style of the active tool; the selected annotations
-    // can have different styles, so nothing is checked for them.
-    const pdf::PDFAnnotationStyle style = manager ? manager->getStyle() : pdf::PDFAnnotationStyle();
+    // The actions display the style of the active tool, or the color of the selected
+    // annotations, when they have the same color
+    pdf::PDFAnnotationStyle style = manager ? manager->getStyle() : pdf::PDFAnnotationStyle();
+    const bool showColor = manager || isSelection;
+    if (isSelection)
+    {
+        style.strokeColor = m_annotationManager->getSelectedAnnotationsColor();
+    }
 
     bool isPredefinedColor = false;
     for (QAction* action : m_colorActions)
     {
-        const bool isChecked = manager && canSetColor && action->data().value<QColor>().rgb() == style.strokeColor.rgb();
+        const bool isChecked = showColor && canSetColor && style.strokeColor.isValid() && action->data().value<QColor>().rgb() == style.strokeColor.rgb();
         action->setEnabled(canSetColor);
         action->setChecked(isChecked);
         isPredefinedColor = isPredefinedColor || isChecked;
     }
 
-    // The "other color" button is checked when the color of the tool is not
-    // a predefined color. It keeps showing the last other color, also when
-    // a predefined color is selected afterwards.
-    const bool isOtherColor = manager && canSetColor && style.strokeColor.isValid() && !isPredefinedColor;
+    // The "other color" button is checked when the color of the tool (or of the
+    // selection) is not a predefined color. It keeps showing the last other color,
+    // also when a predefined color is selected afterwards.
+    const bool isOtherColor = showColor && canSetColor && style.strokeColor.isValid() && !isPredefinedColor;
     if (isOtherColor)
     {
         m_otherColor = style.strokeColor;
@@ -381,7 +386,11 @@ void PDFAnnotationStyleToolBar::onOtherColorTriggered()
     // The modifier is read at the click, before the dialog is shown
     const bool isFillColor = isFillColorModifier(QGuiApplication::keyboardModifiers());
     const pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
-    QColor initialColor = manager ? manager->getStyle().strokeColor : QColor(Qt::red);
+    QColor initialColor = manager ? manager->getStyle().strokeColor : (hasSelection() ? m_annotationManager->getSelectedAnnotationsColor() : QColor());
+    if (!initialColor.isValid())
+    {
+        initialColor = Qt::red;
+    }
     const QColor fillColor = manager ? manager->getStyle().fillColor : (hasSelection() ? m_annotationManager->getSelectedAnnotationsFillColor() : QColor());
     if (isFillColor && fillColor.isValid())
     {

@@ -428,6 +428,10 @@ public:
     /// Sets the color of the selected annotations
     void setSelectedAnnotationsColor(const QColor& color);
 
+    /// inkpage: returns the color of the selected annotations (the color of the text
+    /// of an inline text), or an invalid color, if their colors are different
+    QColor getSelectedAnnotationsColor() const;
+
     /// inkpage: returns true, if the annotation can be filled (rectangle, ellipse, polygon
     /// and freehand curve; not the stroke of the highlighter)
     static bool isFillSupported(const PDFAnnotation* annotation);

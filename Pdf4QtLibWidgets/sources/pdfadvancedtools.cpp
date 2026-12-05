@@ -568,6 +568,13 @@ void PDFCreateFreeTextTool::onRectanglePicked(PDFInteger pageIndex, QRectF pageR
     }
 
     setActive(false);
+
+    // inkpage: the new inline text is selected, so the style toolbar shows its
+    // color and changes it
+    if (PDFWidgetAnnotationManager* annotationManager = getProxy()->getAnnotationManager())
+    {
+        annotationManager->selectAnnotation(annotation, true);
+    }
 }
 
 PDFCreateImageTool::PDFCreateImageTool(PDFDrawWidgetProxy* proxy, PDFToolManager* toolManager, QAction* action, QObject* parent) :

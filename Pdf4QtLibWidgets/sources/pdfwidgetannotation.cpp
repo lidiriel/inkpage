@@ -614,6 +614,45 @@ void PDFWidgetAnnotationManager::setSelectedAnnotationsColor(const QColor& color
     });
 }
 
+QColor PDFWidgetAnnotationManager::getSelectedAnnotationsColor() const
+{
+    QColor result;
+    if (!m_document)
+    {
+        return result;
+    }
+
+    PDFDocumentDataLoaderDecorator loader(m_document);
+    for (const SelectedAnnotation& item : m_selection)
+    {
+        const PageAnnotation* pageAnnotation = findPageAnnotation(item.pageIndex, item.annotation);
+        if (!pageAnnotation || !canModifyAnnotation(*pageAnnotation))
+        {
+            continue;
+        }
+
+        QColor color;
+        if (const PDFFreeTextAnnotation* freeTextAnnotation = dynamic_cast<const PDFFreeTextAnnotation*>(pageAnnotation->annotation.data()))
+        {
+            color = PDFAnnotationDefaultAppearance::parse(freeTextAnnotation->getDefaultAppearance()).getFontColor();
+        }
+        else
+        {
+            const PDFDictionary* dictionary = m_document->getDictionaryFromObject(m_document->getObjectByReference(item.annotation));
+            const std::vector<PDFReal> annotationColor = dictionary ? loader.readNumberArrayFromDictionary(dictionary, "C") : std::vector<PDFReal>();
+            color = PDFAnnotation::getDrawColorFromAnnotationColor(annotationColor, 1.0);
+        }
+
+        if (!color.isValid() || (result.isValid() && result.rgb() != color.rgb()))
+        {
+            return QColor();
+        }
+        result = color;
+    }
+
+    return result;
+}
+
 bool PDFWidgetAnnotationManager::isFillSupported(const PDFAnnotation* annotation)
 {
     if (!annotation)

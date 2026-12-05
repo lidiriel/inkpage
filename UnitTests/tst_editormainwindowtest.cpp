@@ -29,6 +29,7 @@
 #include "pdfocrquicksettingswidget.h"
 #include "pdfactioncombobox.h"
 #include "pdfwidgettool.h"
+#include "pdfwidgetannotation.h"
 #include "pdfviewersettings.h"
 
 #include <QtTest>
@@ -51,6 +52,8 @@
 #include <QTimer>
 #include <QComboBox>
 #include <QDialog>
+#include <QColorDialog>
+#include <QTextEdit>
 #include <QDir>
 #include <QMessageBox>
 #include <QDialogButtonBox>
@@ -95,6 +98,7 @@ private slots:
     void openFromMenu();
     void findText();
     void automaticDocumentRefresh();
+    void inlineTextColor();
     void searchField();
     void findActionWithoutMnemonics();
     void sidebarPageKeptByModification();
@@ -743,6 +747,109 @@ void EditorMainWindowTest::findText()
     window.findChild<QAction*>("actionFindNext")->trigger();
     QTRY_COMPARE(dialog->windowTitle(), QString("Find (2/2)"));
 
+    window.close();
+}
+
+void EditorMainWindowTest::inlineTextColor()
+{
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("pages.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        builder.appendPage(QRectF(0, 0, 595, 842));
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.resize(1000, 800);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    pdf::PDFWidgetAnnotationManager* annotationManager = controller->getPdfWidget()->getDrawWidgetProxy()->getAnnotationManager();
+    QAction* inlineText = window.findChild<QAction*>("actionInlineText");
+    QAction* redAction = window.findChild<QAction*>("actionStyleColor6");
+    QAction* blueAction = window.findChild<QAction*>("actionStyleColor4");
+    QAction* otherColorAction = window.findChild<QAction*>("actionStyleOtherColor");
+    QVERIFY(inlineText && redAction && blueAction && otherColorAction);
+
+    inlineText->trigger();
+    redAction->trigger();
+    QVERIFY(redAction->isChecked());
+
+    // The dialog of the inline text: a text and another color
+    const QColor textColor(10, 120, 30);
+    bool isDialogShown = false;
+    QTimer* timer = new QTimer(&window);
+    connect(timer, &QTimer::timeout, qApp, [&isDialogShown, &textColor, timer]()
+    {
+        QDialog* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+        if (!dialog)
+        {
+            return;
+        }
+
+        timer->stop();
+        isDialogShown = true;
+        dialog->findChild<QTextEdit*>()->setPlainText("Hello");
+        QTimer::singleShot(100, qApp, [&textColor]()
+        {
+            if (QColorDialog* colorDialog = qobject_cast<QColorDialog*>(QApplication::activeModalWidget()))
+            {
+                colorDialog->setCurrentColor(textColor);
+                colorDialog->accept();
+            }
+        });
+        for (QPushButton* button : dialog->findChildren<QPushButton*>())
+        {
+            if (button->text().startsWith('#'))
+            {
+                button->click();
+            }
+        }
+        dialog->accept();
+    });
+    timer->start(50);
+
+    QWidget* pageWidget = controller->getPdfWidget()->getDrawWidget()->getWidget();
+    const QPoint start = pageWidget->rect().center() - QPoint(60, 20);
+    const QPoint end = pageWidget->rect().center() + QPoint(60, 20);
+    QTest::mouseMove(pageWidget, start);
+    QTest::mousePress(pageWidget, Qt::LeftButton, Qt::NoModifier, start);
+    QTest::mouseMove(pageWidget, end);
+    QTest::mouseRelease(pageWidget, Qt::LeftButton, Qt::NoModifier, end);
+    QTest::mousePress(pageWidget, Qt::LeftButton, Qt::NoModifier, end);
+    QTest::mouseRelease(pageWidget, Qt::LeftButton, Qt::NoModifier, end);
+    QTRY_VERIFY(isDialogShown);
+
+    // The new inline text is selected, the color selector shows its color
+    QTRY_VERIFY(annotationManager->hasSelection());
+    QCOMPARE(annotationManager->getSelectedAnnotationsColor().rgb(), textColor.rgb());
+    QVERIFY(!inlineText->isChecked());
+    QVERIFY(otherColorAction->isEnabled());
+    QVERIFY(otherColorAction->isChecked());
+    QVERIFY(!redAction->isChecked());
+    QCOMPARE(otherColorAction->icon().pixmap(32).toImage().pixelColor(16, 28).rgb(), textColor.rgb());
+
+    // A predefined color changes the color of the text
+    blueAction->trigger();
+    QTRY_COMPARE(annotationManager->getSelectedAnnotationsColor().rgb(), blueAction->data().value<QColor>().rgb());
+    QVERIFY(blueAction->isChecked());
+    QVERIFY(!otherColorAction->isChecked());
+
+    // The changes are not saved
+    QTimer::singleShot(200, qApp, []()
+    {
+        if (QMessageBox* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget()))
+        {
+            box->button(box->button(QMessageBox::Discard) ? QMessageBox::Discard : QMessageBox::No)->click();
+        }
+    });
     window.close();
 }
 
