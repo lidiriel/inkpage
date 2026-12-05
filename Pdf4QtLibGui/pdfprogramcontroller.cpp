@@ -108,7 +108,7 @@ PDFActionManager::PDFActionManager(QObject* parent) :
 
 }
 
-QToolButton* PDFActionManager::createToolButtonForActionGroup(ActionGroup group, QWidget* parent) const
+QToolButton* PDFActionManager::createToolButtonForActionGroup(ActionGroup group, QWidget* parent, const QString& settingsKey) const
 {
     QActionGroup* actionGroup = getActionGroup(group);
 
@@ -121,11 +121,17 @@ QToolButton* PDFActionManager::createToolButtonForActionGroup(ActionGroup group,
     toolButton->setPopupMode(QToolButton::MenuButtonPopup);
     toolButton->setMenu(new QMenu(toolButton));
     QList<QAction*> actions = actionGroup->actions();
-    auto onInsertStickyNotesActionTriggered = [toolButton](QAction* action)
+    auto onInsertStickyNotesActionTriggered = [toolButton, settingsKey](QAction* action)
     {
         if (action)
         {
             toolButton->setDefaultAction(action);
+
+            if (!settingsKey.isEmpty())
+            {
+                QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
+                settings.setValue(settingsKey, action->objectName());
+            }
         }
     };
     connect(actionGroup, &QActionGroup::triggered, toolButton, onInsertStickyNotesActionTriggered);
@@ -134,6 +140,21 @@ QToolButton* PDFActionManager::createToolButtonForActionGroup(ActionGroup group,
         toolButton->menu()->addAction(action);
     }
     toolButton->setDefaultAction(actions.front());
+
+    // inkpage: the button shows the action used last time
+    if (!settingsKey.isEmpty())
+    {
+        QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
+        const QString lastActionName = settings.value(settingsKey).toString();
+        for (QAction* action : actions)
+        {
+            if (!lastActionName.isEmpty() && action->objectName() == lastActionName)
+            {
+                toolButton->setDefaultAction(action);
+                break;
+            }
+        }
+    }
 
     return toolButton;
 }

@@ -256,7 +256,9 @@ public:
     /// doesn't exist, then nullptr is returned.
     /// \param group Action group
     /// \param parent Tool button's parent
-    QToolButton* createToolButtonForActionGroup(ActionGroup group, QWidget* parent) const;
+    /// \param settingsKey inkpage: if not empty, the last used action of the group is
+    ///        stored in the settings under this key, the button shows it at the next start
+    QToolButton* createToolButtonForActionGroup(ActionGroup group, QWidget* parent, const QString& settingsKey = QString()) const;
 
     /// Sets shortcut for given action. If action is nullptr,
     /// then nothing happens.

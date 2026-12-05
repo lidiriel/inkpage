@@ -353,6 +353,7 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
 
 void EditorMainWindowTest::shapesAreGroupedInInsertToolBar()
 {
+    settings().remove("insertShapeButtonAction");
     PDFEditorMainWindow window;
     QToolBar* insertToolBar = window.findChild<QToolBar*>("InsertToolBar");
     QVERIFY(insertToolBar);
@@ -397,8 +398,13 @@ void EditorMainWindowTest::shapesAreGroupedInInsertToolBar()
     window.findChild<QAction*>("actionCreatePolyline")->trigger();
     QCOMPARE(shapeButton->defaultAction()->objectName(), QString("actionCreatePolyline"));
     QVERIFY(shapeButton->isChecked());
-
     window.close();
+
+    // The last used shape is shown after a restart
+    PDFEditorMainWindow otherWindow;
+    QToolButton* otherShapeButton = otherWindow.findChild<QToolButton*>("insertShapeButton");
+    QVERIFY(otherShapeButton);
+    QCOMPARE(otherShapeButton->defaultAction()->objectName(), QString("actionCreatePolyline"));
 }
 
 void EditorMainWindowTest::stickyNoteIsInInsertToolBar()

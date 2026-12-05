@@ -774,8 +774,8 @@ QToolBar* PDFEditorMainWindow::createInsertToolBar()
     }
     insertToolBar->addSeparator();
 
-    // The shapes are grouped in one button, it shows the last used shape
-    if (QToolButton* insertShapeButton = m_actionManager->createToolButtonForActionGroup(PDFActionManager::CreateShapeGroup, insertToolBar))
+    // The shapes are grouped in one button, it shows the last used shape (also after a restart)
+    if (QToolButton* insertShapeButton = m_actionManager->createToolButtonForActionGroup(PDFActionManager::CreateShapeGroup, insertToolBar, "insertShapeButtonAction"))
     {
         insertShapeButton->setObjectName("insertShapeButton");
         const QIcon icon = insertShapeButton->defaultAction() ? insertShapeButton->defaultAction()->icon() : QIcon();
