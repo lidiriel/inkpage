@@ -311,10 +311,14 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
         const QIcon icon = selectTextButton->defaultAction() ? selectTextButton->defaultAction()->icon() : QIcon();
         ui->mainToolBar->addAction(m_toolBarManager->createWidgetItem("widgetSelectText", tr("Text Selection"), icon, selectTextButton));
     }
-    ui->mainToolBar->addAction(ui->actionCreateTextHighlight);
-    ui->mainToolBar->addAction(ui->actionCreateTextUnderline);
-    ui->mainToolBar->addAction(ui->actionCreateTextStrikeout);
-    ui->mainToolBar->addAction(ui->actionCreateTextSquiggly);
+    // The text markups (highlight, underline, strikeout, squiggly) are grouped in one
+    // button, it shows the last used one (also after a restart)
+    if (QToolButton* textMarkupButton = m_actionManager->createToolButtonForActionGroup(PDFActionManager::CreateTextHighlightGroup, ui->mainToolBar, "textMarkupButtonAction"))
+    {
+        textMarkupButton->setObjectName("textMarkupButton");
+        const QIcon icon = textMarkupButton->defaultAction() ? textMarkupButton->defaultAction()->icon() : QIcon();
+        ui->mainToolBar->addAction(m_toolBarManager->createWidgetItem("widgetTextMarkup", tr("Text Markup"), icon, textMarkupButton));
+    }
     ui->mainToolBar->addAction(ui->actionMagnifier);
     ui->mainToolBar->addAction(ui->actionExtractImage);
     ui->mainToolBar->addSeparator();

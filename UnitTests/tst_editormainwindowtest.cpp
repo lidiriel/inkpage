@@ -96,6 +96,7 @@ private slots:
     void shapesAreGroupedInInsertToolBar();
     void erasersAreGroupedInInsertToolBar();
     void textSelectionToolsAreGrouped();
+    void textMarkupToolsAreGrouped();
     void customizedToolBarsAreRestored();
     void toolBarsPageOfOptions();
     void ocrActionsInEditMenu();
@@ -443,6 +444,56 @@ void EditorMainWindowTest::erasersAreGroupedInInsertToolBar()
         QCOMPARE(eraserButton->defaultAction()->objectName(), lastEraser);
     }
     settings().remove("insertEraserButtonAction");
+}
+
+void EditorMainWindowTest::textMarkupToolsAreGrouped()
+{
+    const QStringList tools = { "actionCreateTextHighlight", "actionCreateTextUnderline", "actionCreateTextStrikeout", "actionCreateTextSquiggly" };
+    settings().remove("textMarkupButtonAction");
+    {
+        // One button for the four text markups, the highlight by default
+        PDFEditorMainWindow window;
+        QToolBar* mainToolBar = window.findChild<QToolBar*>("mainToolBar");
+        QVERIFY(mainToolBar);
+        const QStringList layout = PDFToolBarManager::getLayout(mainToolBar);
+        QVERIFY(layout.contains("widgetTextMarkup"));
+        for (const QString& tool : tools)
+        {
+            QVERIFY2(!layout.contains(tool), qPrintable(tool));
+        }
+
+        QToolButton* textMarkupButton = mainToolBar->findChild<QToolButton*>("textMarkupButton");
+        QVERIFY(textMarkupButton);
+        QCOMPARE(textMarkupButton->popupMode(), QToolButton::MenuButtonPopup);
+        QStringList menuTools;
+        for (QAction* action : textMarkupButton->menu()->actions())
+        {
+            menuTools << action->objectName();
+        }
+        QCOMPARE(menuTools, tools);
+        QCOMPARE(textMarkupButton->defaultAction()->objectName(), tools.front());
+
+        // The used markup is shown by the button (the tools are enabled with a document)
+        QAction* strikeout = window.findChild<QAction*>("actionCreateTextStrikeout");
+        QVERIFY(strikeout);
+        strikeout->actionGroup()->setEnabled(true);
+        strikeout->setEnabled(true);
+        strikeout->trigger();
+        QCOMPARE(textMarkupButton->defaultAction(), strikeout);
+        if (strikeout->isChecked())
+        {
+            strikeout->trigger();
+        }
+    }
+
+    {
+        // ...also after a restart
+        PDFEditorMainWindow window;
+        QToolButton* textMarkupButton = window.findChild<QToolButton*>("textMarkupButton");
+        QVERIFY(textMarkupButton);
+        QCOMPARE(textMarkupButton->defaultAction()->objectName(), QString("actionCreateTextStrikeout"));
+    }
+    settings().remove("textMarkupButtonAction");
 }
 
 void EditorMainWindowTest::textSelectionToolsAreGrouped()
