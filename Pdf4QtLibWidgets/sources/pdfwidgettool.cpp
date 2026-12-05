@@ -1482,7 +1482,8 @@ PDFPickTool::PDFPickTool(PDFDrawWidgetProxy* proxy, PDFPickTool::Mode mode, QObj
     m_selectionRectangleColor(Qt::blue),
     m_isSelectionRectangleAnnotationColor(false),
     m_hideLargeCross(false),
-    m_snapToAnnotations(false)
+    m_snapToAnnotations(false),
+    m_simplePointer(false)
 {
     switch (m_mode)
     {
@@ -1562,7 +1563,7 @@ void PDFPickTool::drawPostRendering(QPainter* painter, QRect rect) const
         return;
     }
 
-    if (m_mode != Mode::Images)
+    if (m_mode != Mode::Images && !m_simplePointer)
     {
         m_snapper.drawSnapPoints(painter);
 
@@ -1701,7 +1702,7 @@ void PDFPickTool::mouseMoveEvent(QWidget* widget, QMouseEvent* event)
 
 void PDFPickTool::keyPressEvent(QWidget* widget, QKeyEvent* event)
 {
-    if (event->key() == Qt::Key_C)
+    if (event->key() == Qt::Key_C && !m_simplePointer)
     {
         m_hideLargeCross = !m_hideLargeCross;
         Q_EMIT getProxy()->repaintNeeded();
@@ -1716,6 +1717,12 @@ void PDFPickTool::setPointerCursor(const QCursor& cursor)
 {
     setCursor(cursor);
     m_hideLargeCross = true;
+}
+
+void PDFPickTool::setSimplePointer(bool simplePointer)
+{
+    m_simplePointer = simplePointer;
+    buildSnapData();
 }
 
 QPointF PDFPickTool::getSnappedPoint() const
@@ -1812,6 +1819,11 @@ void PDFPickTool::buildSnapData()
     {
         // Snap images
         m_snapper.buildSnapImages(getProxy()->getSnapshot());
+    }
+    else if (m_simplePointer)
+    {
+        // inkpage: no snapping, the point is under the mouse pointer
+        m_snapper.buildSnapPoints(PDFWidgetSnapshot());
     }
     else
     {

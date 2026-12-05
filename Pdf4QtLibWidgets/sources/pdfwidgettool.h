@@ -492,6 +492,12 @@ public:
     /// \param cursor Mouse pointer
     void setPointerCursor(const QCursor& cursor);
 
+    /// inkpage: only the mouse pointer is shown (no snap points, no cross at the picked
+    /// point, key 'C' does nothing) and the points are not snapped. Used by the inline
+    /// text tool, whose pointer is the text cursor.
+    /// \param simplePointer Show only the mouse pointer?
+    void setSimplePointer(bool simplePointer);
+
 signals:
     void pointPicked(pdf::PDFInteger pageIndex, QPointF pagePoint);
     void rectanglePicked(pdf::PDFInteger pageIndex, QRectF pageRectangle);
@@ -519,6 +525,7 @@ private:
     bool m_isSelectionRectangleAnnotationColor;
     bool m_hideLargeCross;
     bool m_snapToAnnotations;
+    bool m_simplePointer;
 };
 
 /// Tool for selection of table in document. Rows and columns

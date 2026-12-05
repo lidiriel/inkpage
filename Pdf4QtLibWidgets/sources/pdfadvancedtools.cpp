@@ -424,11 +424,12 @@ PDFCreateFreeTextTool::PDFCreateFreeTextTool(PDFDrawWidgetProxy* proxy, PDFToolM
                                                    defaultStyle, PDFAnnotationStyleSettings::STYLE_INLINE_TEXT);
     m_styleManager->setDefaultFillColor(Qt::white);
 
+    // inkpage: only the text cursor, the text box is where the user clicks
     m_pickTool = new PDFPickTool(proxy, PDFPickTool::Mode::Rectangles, this);
-    m_pickTool->setSnapToAnnotations(true);
     addTool(m_pickTool);
     connect(m_pickTool, &PDFPickTool::rectanglePicked, this, &PDFCreateFreeTextTool::onRectanglePicked);
     m_pickTool->setPointerCursor(QCursor(Qt::IBeamCursor));
+    m_pickTool->setSimplePointer(true);
 
     updateActions();
 }
