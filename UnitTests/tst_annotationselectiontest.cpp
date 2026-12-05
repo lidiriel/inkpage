@@ -5005,6 +5005,24 @@ void AnnotationSelectionTest::newInlineTextToolShowsTextCursor()
     }
     QVERIFY(isCursorDrawn);
 
+    // The zoom changes the font of the editor (also the first update of a real window):
+    // the empty line is laid out again, the cursor is still drawn and centered
+    const PDFReal zoom = fixture.widget.getDrawWidgetProxy()->getZoom();
+    const int fontPixelSize = editor->font().pixelSize();
+    fixture.widget.getDrawWidgetProxy()->zoom(zoom * 1.6);
+    QTRY_VERIFY(editor->font().pixelSize() > fontPixelSize);
+    const QRect zoomedCursor = editor->cursorRect();
+    QVERIFY(zoomedCursor.height() >= editor->fontMetrics().height() - 2);
+    QVERIFY(qAbs(zoomedCursor.center().y() - editor->height() / 2) <= 2);
+    isCursorDrawn = false;
+    for (int i = 0; i < 8 && !isCursorDrawn; ++i)
+    {
+        const QImage image = editor->grab().toImage();
+        isCursorDrawn = QColor(image.pixel(zoomedCursor.center())).lightness() < 128;
+        QTest::qWait(100);
+    }
+    QVERIFY(isCursorDrawn);
+
     fixture.annotations.finishInlineTextEditing(false);
 }
 

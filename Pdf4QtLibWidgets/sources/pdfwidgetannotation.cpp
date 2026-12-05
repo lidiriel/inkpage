@@ -5776,11 +5776,6 @@ bool PDFWidgetAnnotationManager::startNewInlineTextEditing(PDFInteger pageIndex,
     connect(editor, &QTextEdit::textChanged, this, &PDFWidgetAnnotationManager::updateInlineTextEditorGeometry);
 
     updateInlineTextEditorGeometry();
-
-    // inkpage: the empty line of the new document is not laid out (no line, so no text
-    // cursor before the first character). It is laid out again in the font of the editor,
-    // textChanged centers it vertically.
-    editor->document()->markContentsDirty(0, editor->document()->characterCount());
     editor->setFocus(Qt::OtherFocusReason);
     return true;
 }
@@ -5839,9 +5834,20 @@ void PDFWidgetAnnotationManager::updateInlineTextEditorGeometry()
     const PDFReal scale = std::sqrt(std::abs(pageToDevice.determinant()));
     QFont font(m_inlineTextEditing.fontFamily);
     font.setPixelSize(qMax(qRound(m_inlineTextEditing.fontSize * scale), 1));
+
+    // inkpage: a change of the font or of the frame of an empty document leaves its empty
+    // line without a layout (no text cursor before the first character, wrong height), so
+    // the document is laid out again (the signals of the editor would call this function)
+    auto relayoutDocument = [editor]()
+    {
+        const QSignalBlocker blocker(editor);
+        editor->document()->markContentsDirty(0, editor->document()->characterCount());
+    };
+
     if (editor->font() != font)
     {
         editor->setFont(font);
+        relayoutDocument();
     }
 
     // The editor covers the text box of the annotation and grows with the text
@@ -5858,9 +5864,12 @@ void PDFWidgetAnnotationManager::updateInlineTextEditorGeometry()
     if (!qFuzzyCompare(frameFormat.topMargin() + 1.0, topMargin + 1.0))
     {
         // The change of the format emits textChanged, which calls this function again
-        const QSignalBlocker blocker(editor);
-        frameFormat.setTopMargin(topMargin);
-        rootFrame->setFrameFormat(frameFormat);
+        {
+            const QSignalBlocker blocker(editor);
+            frameFormat.setTopMargin(topMargin);
+            rootFrame->setFrameFormat(frameFormat);
+        }
+        relayoutDocument();
     }
     const QRect geometry(deviceRectangle.left(), deviceRectangle.top(), width, height);
     const bool isGeometryChanged = editor->geometry() != geometry || !editor->isVisible();
