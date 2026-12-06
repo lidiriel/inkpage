@@ -17,7 +17,7 @@
 #ifndef PDFFONTDIALOG_H
 #define PDFFONTDIALOG_H
 
-#include "pdfviewerglobal.h"
+#include "pdfwidgetsglobal.h"
 #include "pdfglobal.h"
 
 #include <QDialog>
@@ -29,13 +29,13 @@ class QLineEdit;
 class QListWidget;
 class QDoubleSpinBox;
 
-namespace pdfviewer
+namespace pdf
 {
 
 /// Window choosing the font of a text (like the font window of Xournal++): the
 /// families of the installed fonts with a search field, the size (with the common
 /// sizes) and a preview of the text in the chosen font.
-class PDF4QTLIBGUILIBSHARED_EXPORT PDFFontDialog : public QDialog
+class PDF4QTLIBWIDGETSSHARED_EXPORT PDFFontDialog : public QDialog
 {
     Q_OBJECT
 
@@ -79,6 +79,6 @@ private:
     QLabel* m_previewLabel;
 };
 
-}   // namespace pdfviewer
+}   // namespace pdf
 
 #endif // PDFFONTDIALOG_H

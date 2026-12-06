@@ -484,7 +484,7 @@ void EditorMainWindowTest::inlineTextFontAndAlignmentInOptions()
         // The font window of the style toolbar: Times 16
         QTimer::singleShot(300, [&]()
         {
-            if (PDFFontDialog* fontDialog = qobject_cast<PDFFontDialog*>(QApplication::activeModalWidget()))
+            if (pdf::PDFFontDialog* fontDialog = qobject_cast<pdf::PDFFontDialog*>(QApplication::activeModalWidget()))
             {
                 fontDialog->setFontFamily("Times");
                 fontDialog->setFontSize(16.0);

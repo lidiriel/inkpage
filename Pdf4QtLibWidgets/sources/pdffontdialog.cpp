@@ -28,7 +28,7 @@
 
 #include "pdfdbgheap.h"
 
-namespace pdfviewer
+namespace pdf
 {
 
 PDFFontDialog::PDFFontDialog(QWidget* parent) :
@@ -210,4 +210,4 @@ void PDFFontDialog::updatePreview()
     m_sizeList->clearSelection();
 }
 
-}   // namespace pdfviewer
+}   // namespace pdf

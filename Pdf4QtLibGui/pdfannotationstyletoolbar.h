@@ -126,8 +126,6 @@ private:
     QIcon createColorIcon(const QColor& color) const;
     QIcon createOtherColorIcon(const QColor& color) const;
     QIcon createColorBarIcon(const QString& iconFileName, const QColor& color) const;
-    static QIcon createAlignmentIcon(Qt::Alignment alignment);
-    static QIcon createLineStyleIcon(pdf::PDFAnnotationBorder::LineStyle lineStyle);
     void onColorTriggered(const QColor& color);
     bool hasSelection() const;
 

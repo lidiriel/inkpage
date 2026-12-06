@@ -1,0 +1,116 @@
+// inkpage - a simple PDF editor for Linux
+// Copyright (C) 2026 Ludovic Mercier
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
+#ifndef PDFANNOTATIONPROPERTIESDIALOG_H
+#define PDFANNOTATIONPROPERTIESDIALOG_H
+
+#include "pdfwidgetsglobal.h"
+#include "pdfannotationmanipulator.h"
+
+#include <QDialog>
+#include <QToolButton>
+
+#include <array>
+
+class QLabel;
+class QSlider;
+class QCheckBox;
+class QComboBox;
+class QFormLayout;
+class QPushButton;
+class QButtonGroup;
+class QPlainTextEdit;
+class QDoubleSpinBox;
+
+namespace pdf
+{
+
+/// inkpage: button showing a color, a click opens the color window
+class PDF4QTLIBWIDGETSSHARED_EXPORT PDFColorButton : public QToolButton
+{
+    Q_OBJECT
+
+private:
+    using BaseClass = QToolButton;
+
+public:
+    explicit PDFColorButton(QWidget* parent);
+
+    QColor getColor() const { return m_color; }
+    void setColor(const QColor& color);
+
+Q_SIGNALS:
+    void colorChanged(const QColor& color);
+
+private:
+    void onClicked();
+
+    QColor m_color;
+};
+
+/// inkpage: simplified window editing an annotation: the text, the font and the
+/// alignment of an inline text, the colors (text, background, border), the border
+/// width and line style, the opacity. Only the properties supported by the annotation
+/// are shown (see PDFAnnotationProperties); the border width and the line style are
+/// shown, when the annotation has a border.
+class PDF4QTLIBWIDGETSSHARED_EXPORT PDFAnnotationPropertiesDialog : public QDialog
+{
+    Q_OBJECT
+
+private:
+    using BaseClass = QDialog;
+
+public:
+    /// \param properties Properties of the annotation (PDFAnnotationManipulator::getProperties)
+    /// \param parent Parent widget
+    explicit PDFAnnotationPropertiesDialog(const PDFAnnotationProperties& properties, QWidget* parent);
+    virtual ~PDFAnnotationPropertiesDialog() override;
+
+    /// Returns the properties edited in the window
+    PDFAnnotationProperties getProperties() const;
+
+    /// Sets the font of the text (the font button opens the font window to choose it)
+    void setTextFont(const QString& fontFamily, PDFReal fontSize);
+
+private:
+    void onFontButtonClicked();
+    void updateTextFont();
+    void updateBorderRows();
+    void updateOpacityLabel();
+
+    PDFAnnotationProperties m_properties;
+    QString m_fontFamily;
+    PDFReal m_fontSize;
+
+    QFormLayout* m_appearanceLayout;
+    QPlainTextEdit* m_textEdit;
+    QPushButton* m_fontButton;
+    QButtonGroup* m_alignmentGroup;
+    PDFColorButton* m_textColorButton;
+    PDFColorButton* m_fillColorButton;
+    QCheckBox* m_noFillCheckBox;
+    PDFColorButton* m_strokeColorButton;
+    QCheckBox* m_noStrokeCheckBox;
+    QDoubleSpinBox* m_borderWidthSpinBox;
+    QComboBox* m_lineStyleComboBox;
+    QSlider* m_opacitySlider;
+    QLabel* m_opacityLabel;
+};
+
+}   // namespace pdf
+
+#endif // PDFANNOTATIONPROPERTIESDIALOG_H

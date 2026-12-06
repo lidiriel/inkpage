@@ -30,6 +30,7 @@
 
 #include <QColor>
 #include <QCursor>
+#include <QIcon>
 #include <QPen>
 #include <QPointer>
 
@@ -138,6 +139,20 @@ public:
     /// Delete annotations: a cross in a disc, red over an annotation, grey elsewhere
     /// \param isOverAnnotation Is an annotation under the cursor?
     static QCursor createDeleteCursor(bool isOverAnnotation);
+};
+
+/// Icons of the annotation styles, shared by the style toolbar and the annotation window
+class PDF4QTLIBWIDGETSSHARED_EXPORT PDFAnnotationStyleIcons
+{
+public:
+    PDFAnnotationStyleIcons() = delete;
+
+    /// A horizontal line with the dash pattern of the line style
+    static QIcon createLineStyleIcon(PDFAnnotationBorder::LineStyle lineStyle);
+
+    /// Lines of a paragraph aligned on the left, in the middle or on the right
+    /// \param alignment Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight
+    static QIcon createAlignmentIcon(Qt::Alignment alignment);
 };
 
 /// Central point of the annotation styles. The annotation tool, which is active,

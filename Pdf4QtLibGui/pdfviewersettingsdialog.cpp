@@ -1003,7 +1003,7 @@ void PDFViewerSettingsDialog::createInlineTextSettings()
 
     connect(m_inlineTextFontButton, &QPushButton::clicked, this, [this]()
     {
-        PDFFontDialog dialog(this);
+        pdf::PDFFontDialog dialog(this);
         dialog.setFontFamily(m_inlineTextStyle.fontFamily);
         dialog.setFontSize(m_inlineTextStyle.fontSize);
         if (dialog.exec() == QDialog::Accepted && !dialog.getFontFamily().isEmpty() && dialog.getFontSize() > 0.0)

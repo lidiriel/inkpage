@@ -3439,7 +3439,7 @@ void AnnotationManipulatorTest::annotationProperties()
     const PDFObjectReference number = builder.addObject(PDFObject::createInteger(5));
     const PDFDocument document = builder.build();
 
-    // An inline text has no border entry: it is drawn with the default border (1 point, black)
+    // A new inline text has no border
     const PDFAnnotationProperties read = PDFAnnotationManipulator::getProperties(&document.getStorage(), freeText);
     QCOMPARE(read.type, AnnotationType::FreeText);
     QCOMPARE(read.supported, PDFAnnotationProperties::Properties(Property::Text | Property::StrokeColor | Property::FillColor |
@@ -3450,9 +3450,8 @@ void AnnotationManipulatorTest::annotationProperties()
     QCOMPARE(read.textColor.rgb(), QColor(Qt::darkBlue).rgb());
     QCOMPARE(read.alignment, Qt::Alignment(Qt::AlignHCenter));
     QVERIFY(!read.fillColor.isValid());
-    QCOMPARE(read.strokeColor.rgb(), QColor(Qt::black).rgb());
-    QCOMPARE(read.borderWidth, 1.0);
-    QCOMPARE(read.lineStyle, PDFAnnotationBorder::LineStyle::Solid);
+    QVERIFY(!read.strokeColor.isValid());
+    QCOMPARE(read.borderWidth, 0.0);
     QCOMPARE(read.fillOpacity, 1.0);
 
     // Not an annotation, no builder

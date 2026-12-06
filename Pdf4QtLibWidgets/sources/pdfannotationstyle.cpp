@@ -27,6 +27,7 @@
 #include <QPainter>
 #include <QPixmap>
 
+#include <array>
 #include <cmath>
 
 #include "pdfdbgheap.h"
@@ -121,6 +122,55 @@ void PDFAnnotationStyle::applyLineStyle(QPen& pen) const
         penPattern << value / width;
     }
     pen.setDashPattern(penPattern);
+}
+
+QIcon PDFAnnotationStyleIcons::createLineStyleIcon(PDFAnnotationBorder::LineStyle lineStyle)
+{
+    const int size = 64;
+    QPixmap pixmap(size, size);
+    pixmap.fill(Qt::transparent);
+
+    PDFAnnotationStyle style;
+    style.lineStyle = int(lineStyle);
+    QPen pen(QColor(60, 60, 60), 7.0, Qt::SolidLine, Qt::RoundCap);
+    style.applyLineStyle(pen);
+
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setPen(pen);
+    painter.drawLine(QPointF(7, size / 2), QPointF(size - 7, size / 2));
+    painter.end();
+
+    return QIcon(pixmap);
+}
+
+QIcon PDFAnnotationStyleIcons::createAlignmentIcon(Qt::Alignment alignment)
+{
+    // Lines of a paragraph, long and short
+    const int size = 64;
+    QPixmap pixmap(size, size);
+    pixmap.fill(Qt::transparent);
+
+    QPainter painter(&pixmap);
+    painter.setPen(QPen(QColor(60, 60, 60), 5.0, Qt::SolidLine, Qt::RoundCap));
+    const std::array<int, 4> lengths = { 52, 34, 52, 34 };
+    for (size_t i = 0; i < lengths.size(); ++i)
+    {
+        const int y = 14 + int(i) * 12;
+        int left = 6;
+        if (alignment.testFlag(Qt::AlignHCenter))
+        {
+            left = (size - lengths[i]) / 2;
+        }
+        else if (alignment.testFlag(Qt::AlignRight))
+        {
+            left = size - 6 - lengths[i];
+        }
+        painter.drawLine(left, y, left + lengths[i], y);
+    }
+    painter.end();
+
+    return QIcon(pixmap);
 }
 
 QCursor PDFAnnotationCursors::createPenCursor(QColor color, PDFReal penWidth)

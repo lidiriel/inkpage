@@ -111,7 +111,7 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
     for (size_t i = 0; i < lineStyles.size(); ++i)
     {
         const pdf::PDFAnnotationBorder::LineStyle lineStyle = lineStyles[i];
-        QAction* action = lineStyleMenu->addAction(createLineStyleIcon(lineStyle), lineStyleNames[i]);
+        QAction* action = lineStyleMenu->addAction(pdf::PDFAnnotationStyleIcons::createLineStyleIcon(lineStyle), lineStyleNames[i]);
         action->setObjectName(lineStyleObjectNames[i]);
         action->setCheckable(true);
         action->setData(int(lineStyle));
@@ -120,7 +120,7 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
         m_lineStyleActions[i] = action;
     }
 
-    m_lineStyleAction = addAction(createLineStyleIcon(pdf::PDFAnnotationBorder::LineStyle::Solid), tr("Line Style"));
+    m_lineStyleAction = addAction(pdf::PDFAnnotationStyleIcons::createLineStyleIcon(pdf::PDFAnnotationBorder::LineStyle::Solid), tr("Line Style"));
     m_lineStyleAction->setObjectName("actionStyleLineStyle");
     m_lineStyleAction->setToolTip(tr("Style of the line: solid, dashed, dash-dotted or dotted"));
     m_lineStyleAction->setMenu(lineStyleMenu);
@@ -149,7 +149,7 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
     for (size_t i = 0; i < alignments.size(); ++i)
     {
         const Qt::Alignment alignment = alignments[i];
-        QAction* action = alignmentMenu->addAction(createAlignmentIcon(alignment), alignmentNames[i]);
+        QAction* action = alignmentMenu->addAction(pdf::PDFAnnotationStyleIcons::createAlignmentIcon(alignment), alignmentNames[i]);
         action->setObjectName(alignmentObjectNames[i]);
         action->setCheckable(true);
         action->setData(int(alignment));
@@ -158,7 +158,7 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
         m_alignmentActions[i] = action;
     }
 
-    m_alignmentAction = addAction(createAlignmentIcon(Qt::AlignLeft), tr("Text Alignment"));
+    m_alignmentAction = addAction(pdf::PDFAnnotationStyleIcons::createAlignmentIcon(Qt::AlignLeft), tr("Text Alignment"));
     m_alignmentAction->setObjectName("actionStyleAlignment");
     m_alignmentAction->setToolTip(tr("Alignment of the inline text"));
     m_alignmentAction->setMenu(alignmentMenu);
@@ -459,7 +459,7 @@ void PDFAnnotationStyleToolBar::onFontTriggered()
         return;
     }
 
-    PDFFontDialog dialog(this);
+    pdf::PDFFontDialog dialog(this);
     dialog.setFontFamily(fontFamily);
     dialog.setFontSize(fontSize);
     if (dialog.exec() == QDialog::Accepted)
@@ -535,7 +535,7 @@ void PDFAnnotationStyleToolBar::updateActions()
     pdf::PDFAnnotationBorder::LineStyle lineStyle = pdf::PDFAnnotationBorder::LineStyle::Solid;
     const bool canSetLineStyle = getCurrentLineStyle(&lineStyle);
     m_lineStyleAction->setEnabled(canSetLineStyle);
-    m_lineStyleAction->setIcon(createLineStyleIcon(canSetLineStyle ? lineStyle : pdf::PDFAnnotationBorder::LineStyle::Solid));
+    m_lineStyleAction->setIcon(pdf::PDFAnnotationStyleIcons::createLineStyleIcon(canSetLineStyle ? lineStyle : pdf::PDFAnnotationBorder::LineStyle::Solid));
     for (QAction* action : m_lineStyleActions)
     {
         action->setChecked(canSetLineStyle && action->data().toInt() == int(lineStyle));
@@ -545,7 +545,7 @@ void PDFAnnotationStyleToolBar::updateActions()
     Qt::Alignment alignment = Qt::AlignLeft;
     const bool canSetAlignment = getCurrentAlignment(&alignment);
     m_alignmentAction->setEnabled(canSetAlignment);
-    m_alignmentAction->setIcon(createAlignmentIcon(canSetAlignment ? alignment : Qt::AlignLeft));
+    m_alignmentAction->setIcon(pdf::PDFAnnotationStyleIcons::createAlignmentIcon(canSetAlignment ? alignment : Qt::AlignLeft));
     for (QAction* action : m_alignmentActions)
     {
         action->setChecked(canSetAlignment && action->data().toInt() == int(alignment));
@@ -623,56 +623,6 @@ QIcon PDFAnnotationStyleToolBar::createColorBarIcon(const QString& iconFileName,
     painter.setPen(QPen(QColor(90, 90, 90), 3.0));
     painter.setBrush(color);
     painter.drawRoundedRect(QRectF(4, 48, size - 8, 13), 3.0, 3.0);
-    painter.end();
-
-    return QIcon(pixmap);
-}
-
-QIcon PDFAnnotationStyleToolBar::createLineStyleIcon(pdf::PDFAnnotationBorder::LineStyle lineStyle)
-{
-    // A horizontal line with the dash pattern of the line style
-    const int size = 64;
-    QPixmap pixmap(size, size);
-    pixmap.fill(Qt::transparent);
-
-    pdf::PDFAnnotationStyle style;
-    style.lineStyle = int(lineStyle);
-    QPen pen(QColor(60, 60, 60), 7.0, Qt::SolidLine, Qt::RoundCap);
-    style.applyLineStyle(pen);
-
-    QPainter painter(&pixmap);
-    painter.setRenderHint(QPainter::Antialiasing);
-    painter.setPen(pen);
-    painter.drawLine(QPointF(7, size / 2), QPointF(size - 7, size / 2));
-    painter.end();
-
-    return QIcon(pixmap);
-}
-
-QIcon PDFAnnotationStyleToolBar::createAlignmentIcon(Qt::Alignment alignment)
-{
-    // Lines of a paragraph, long and short, aligned on the left, in the middle or on the right
-    const int size = 64;
-    QPixmap pixmap(size, size);
-    pixmap.fill(Qt::transparent);
-
-    QPainter painter(&pixmap);
-    painter.setPen(QPen(QColor(60, 60, 60), 5.0, Qt::SolidLine, Qt::RoundCap));
-    const std::array<int, 4> lengths = { 52, 34, 52, 34 };
-    for (size_t i = 0; i < lengths.size(); ++i)
-    {
-        const int y = 14 + int(i) * 12;
-        int left = 6;
-        if (alignment.testFlag(Qt::AlignHCenter))
-        {
-            left = (size - lengths[i]) / 2;
-        }
-        else if (alignment.testFlag(Qt::AlignRight))
-        {
-            left = size - 6 - lengths[i];
-        }
-        painter.drawLine(left, y, left + lengths[i], y);
-    }
     painter.end();
 
     return QIcon(pixmap);

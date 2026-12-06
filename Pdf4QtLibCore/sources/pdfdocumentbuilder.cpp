@@ -4606,6 +4606,15 @@ PDFObjectReference PDFDocumentBuilder::createAnnotationFreeText(PDFObjectReferen
         objectBuilder << WrapAnnotationColor(style.backgroundColor);
         objectBuilder.endDictionaryItem();
     }
+    // inkpage: an inline text has no border (without the border entry, it gets the default
+    // border of 1 point), the border is added in the annotation window
+    objectBuilder.beginDictionaryItem("BS");
+    objectBuilder.beginDictionary();
+    objectBuilder.beginDictionaryItem("W");
+    objectBuilder << 0.0;
+    objectBuilder.endDictionaryItem();
+    objectBuilder.endDictionary();
+    objectBuilder.endDictionaryItem();
     objectBuilder.endDictionary();
     PDFObjectReference annotationObject = addObject(objectBuilder.takeObject());
     objectBuilder.beginDictionary();

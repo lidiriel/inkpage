@@ -25,8 +25,6 @@ add_library(Pdf4QtLibGui SHARED
     pdfaboutdialog.h
     pdfannotationstyletoolbar.cpp
     pdfannotationstyletoolbar.h
-    pdffontdialog.cpp
-    pdffontdialog.h
     pdftoolbarmanager.cpp
     pdftoolbarmanager.h
     pdftoolbarssettingswidget.cpp
