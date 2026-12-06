@@ -153,6 +153,12 @@ public:
     /// Lines of a paragraph aligned on the left, in the middle or on the right
     /// \param alignment Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight
     static QIcon createAlignmentIcon(Qt::Alignment alignment);
+
+    /// A horizontal line with the line ending on its right end (end of the line) or
+    /// on its left end (start of the line)
+    /// \param lineEnding Line ending
+    /// \param isStart The line ending is the start of the line
+    static QIcon createLineEndingIcon(AnnotationLineEnding lineEnding, bool isStart);
 };
 
 /// Central point of the annotation styles. The annotation tool, which is active,

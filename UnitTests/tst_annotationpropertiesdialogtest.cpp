@@ -46,8 +46,29 @@ private slots:
     void fontButtonOpensFontWindow();
     void shapeWindowHasNoText();
     void lineStyleIcons();
+    void lineWindowHasArrows();
+    void closedShapesHaveNoArrows();
+    void shapeOpacityNeedsFill();
+    void penWindow();
+    void highlighterWindow();
 
 private:
+    /// Document with the annotations of the shape tools, the pen and the highlighter
+    struct Annotations
+    {
+        PDFDocument document;
+        PDFObjectReference line;
+        PDFObjectReference polyline;
+        PDFObjectReference polygon;
+        PDFObjectReference circle;
+        PDFObjectReference ink;
+        PDFObjectReference highlighter;
+    };
+    static Annotations createAnnotations();
+
+    /// Applies the properties of the window to the annotation and reads them again
+    static PDFAnnotationProperties apply(const PDFDocument& document, PDFObjectReference annotation, const PDFAnnotationPropertiesDialog& dialog);
+
     /// Creates a document with an inline text (centered, 12 pt Helvetica, dark blue text)
     /// and a rectangle, and returns the properties of the annotation
     static PDFAnnotationProperties properties(bool isInlineText);
@@ -221,7 +242,7 @@ void AnnotationPropertiesDialogTest::fontButtonOpensFontWindow()
 void AnnotationPropertiesDialogTest::shapeWindowHasNoText()
 {
     PDFAnnotationPropertiesDialog dialog(properties(false), nullptr);
-    QCOMPARE(dialog.windowTitle(), QString("Edit Annotation"));
+    QCOMPARE(dialog.windowTitle(), QString("Edit Shape"));
     QVERIFY(child<QPlainTextEdit>(dialog, "textEdit")->isHidden());
     QVERIFY(child<QPushButton>(dialog, "fontButton")->isHidden());
     QVERIFY(child<PDFColorButton>(dialog, "textColorButton")->isHidden());
@@ -246,6 +267,162 @@ void AnnotationPropertiesDialogTest::lineStyleIcons()
         QVERIFY(!PDFAnnotationStyleIcons::createLineStyleIcon(lineStyle).isNull());
     }
     QVERIFY(!PDFAnnotationStyleIcons::createAlignmentIcon(Qt::AlignRight).isNull());
+    QVERIFY(!PDFAnnotationStyleIcons::createLineEndingIcon(AnnotationLineEnding::ClosedArrow, true).isNull());
+}
+
+AnnotationPropertiesDialogTest::Annotations AnnotationPropertiesDialogTest::createAnnotations()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 400, 400));
+    const QPolygonF triangle = { QPointF(50, 50), QPointF(150, 50), QPointF(100, 150) };
+    const QPolygonF inkPoints = { QPointF(10, 10), QPointF(20, 30), QPointF(40, 15) };
+
+    Annotations annotations;
+    annotations.line = builder.createAnnotationLine(page, QRectF(0, 0, 200, 100), QPointF(10, 10), QPointF(110, 60), 2.0, Qt::red, Qt::blue,
+                                                    "Title", "Subject", "Contents", AnnotationLineEnding::None, AnnotationLineEnding::OpenArrow);
+    annotations.polyline = builder.createAnnotationPolyline(page, triangle, 2.0, Qt::yellow, Qt::black, "Title", "Subject", "Contents",
+                                                            AnnotationLineEnding::Circle, AnnotationLineEnding::None);
+    annotations.polygon = builder.createAnnotationPolygon(page, triangle, 2.0, Qt::yellow, Qt::black, "Title", "Subject", "Contents");
+    annotations.circle = builder.createAnnotationCircle(page, QRectF(200, 100, 50, 30), 2.0, QColor(), Qt::black, "Title", "Subject", "Contents");
+    annotations.ink = builder.createAnnotationInk(page, inkPoints, 2.0, Qt::red, "Title", "Subject", "Contents");
+    annotations.highlighter = builder.createAnnotationInk(page, inkPoints, 8.0, Qt::yellow, "Title", "Subject", "Contents");
+    builder.setAnnotationBlendMode(annotations.highlighter, BlendMode::Multiply);
+    annotations.document = builder.build();
+    return annotations;
+}
+
+PDFAnnotationProperties AnnotationPropertiesDialogTest::apply(const PDFDocument& document, PDFObjectReference annotation, const PDFAnnotationPropertiesDialog& dialog)
+{
+    PDFDocumentBuilder builder(&document);
+    PDFAnnotationManipulator::setProperties(&builder, annotation, dialog.getProperties());
+    const PDFDocument modified = builder.build();
+    return PDFAnnotationManipulator::getProperties(&modified.getStorage(), annotation);
+}
+
+void AnnotationPropertiesDialogTest::lineWindowHasArrows()
+{
+    const Annotations annotations = createAnnotations();
+    PDFAnnotationPropertiesDialog dialog(PDFAnnotationManipulator::getProperties(&annotations.document.getStorage(), annotations.line), nullptr);
+    QCOMPARE(dialog.windowTitle(), QString("Edit Line"));
+
+    // A line has no background, it has a start and an end with all the PDF line endings
+    QVERIFY(child<PDFColorButton>(dialog, "fillColorButton")->isHidden());
+    QVERIFY(child<QSlider>(dialog, "opacitySlider")->isHidden());
+    QComboBox* startComboBox = child<QComboBox>(dialog, "startLineEndingComboBox");
+    QComboBox* endComboBox = child<QComboBox>(dialog, "endLineEndingComboBox");
+    QVERIFY(isRowVisible(startComboBox));
+    QVERIFY(isRowVisible(endComboBox));
+    QCOMPARE(startComboBox->count(), 10);
+    QCOMPARE(AnnotationLineEnding(startComboBox->currentData().toInt()), AnnotationLineEnding::None);
+    QCOMPARE(AnnotationLineEnding(endComboBox->currentData().toInt()), AnnotationLineEnding::OpenArrow);
+    for (int i = 0; i < startComboBox->count(); ++i)
+    {
+        QVERIFY(!startComboBox->itemIcon(i).isNull());
+    }
+
+    // Double arrow, the interior color (fill of the closed arrows) is kept
+    startComboBox->setCurrentIndex(startComboBox->findData(int(AnnotationLineEnding::ClosedArrow)));
+    endComboBox->setCurrentIndex(endComboBox->findData(int(AnnotationLineEnding::ClosedArrow)));
+    child<PDFColorButton>(dialog, "strokeColorButton")->setColor(Qt::green);
+    child<QDoubleSpinBox>(dialog, "borderWidthSpinBox")->setValue(4.0);
+    QComboBox* lineStyleComboBox = child<QComboBox>(dialog, "lineStyleComboBox");
+    lineStyleComboBox->setCurrentIndex(lineStyleComboBox->findData(int(PDFAnnotationBorder::LineStyle::Dashed)));
+
+    const PDFAnnotationProperties result = apply(annotations.document, annotations.line, dialog);
+    QCOMPARE(result.startLineEnding, AnnotationLineEnding::ClosedArrow);
+    QCOMPARE(result.endLineEnding, AnnotationLineEnding::ClosedArrow);
+    QCOMPARE(result.strokeColor.rgb(), QColor(Qt::green).rgb());
+    QCOMPARE(result.fillColor.rgb(), QColor(Qt::red).rgb());
+    QCOMPARE(result.borderWidth, 4.0);
+    QCOMPARE(result.lineStyle, PDFAnnotationBorder::LineStyle::Dashed);
+
+    PDFAnnotationPropertiesDialog polylineDialog(PDFAnnotationManipulator::getProperties(&annotations.document.getStorage(), annotations.polyline), nullptr);
+    QCOMPARE(polylineDialog.windowTitle(), QString("Edit Line"));
+    QCOMPARE(AnnotationLineEnding(child<QComboBox>(polylineDialog, "startLineEndingComboBox")->currentData().toInt()), AnnotationLineEnding::Circle);
+    QVERIFY(child<PDFColorButton>(polylineDialog, "fillColorButton")->isHidden());
+}
+
+void AnnotationPropertiesDialogTest::closedShapesHaveNoArrows()
+{
+    const Annotations annotations = createAnnotations();
+    PDFAnnotationPropertiesDialog dialog(PDFAnnotationManipulator::getProperties(&annotations.document.getStorage(), annotations.polygon), nullptr);
+    QCOMPARE(dialog.windowTitle(), QString("Edit Shape"));
+    QVERIFY(child<QComboBox>(dialog, "startLineEndingComboBox")->isHidden());
+    QVERIFY(child<QComboBox>(dialog, "endLineEndingComboBox")->isHidden());
+    QVERIFY(!child<PDFColorButton>(dialog, "fillColorButton")->isHidden());
+    QVERIFY(!child<QSlider>(dialog, "opacitySlider")->isHidden());
+}
+
+void AnnotationPropertiesDialogTest::shapeOpacityNeedsFill()
+{
+    const Annotations annotations = createAnnotations();
+    PDFAnnotationPropertiesDialog dialog(PDFAnnotationManipulator::getProperties(&annotations.document.getStorage(), annotations.circle), nullptr);
+
+    // The circle has no fill: its opacity cannot be set
+    QCheckBox* noFillCheckBox = child<QCheckBox>(dialog, "noFillCheckBox");
+    QSlider* opacitySlider = child<QSlider>(dialog, "opacitySlider");
+    QVERIFY(noFillCheckBox->isChecked());
+    QVERIFY(!opacitySlider->isEnabled());
+
+    noFillCheckBox->setChecked(false);
+    QVERIFY(opacitySlider->isEnabled());
+    child<PDFColorButton>(dialog, "fillColorButton")->setColor(Qt::cyan);
+    opacitySlider->setValue(30);
+
+    // The opacity of a shape is the opacity of its background, the line stays opaque
+    const PDFAnnotationProperties result = apply(annotations.document, annotations.circle, dialog);
+    QCOMPARE(result.fillColor.rgb(), QColor(Qt::cyan).rgb());
+    QCOMPARE(result.fillOpacity, 0.3);
+    QCOMPARE(result.strokeOpacity, 1.0);
+}
+
+void AnnotationPropertiesDialogTest::penWindow()
+{
+    const Annotations annotations = createAnnotations();
+    PDFAnnotationPropertiesDialog dialog(PDFAnnotationManipulator::getProperties(&annotations.document.getStorage(), annotations.ink), nullptr);
+    QCOMPARE(dialog.windowTitle(), QString("Edit Pen Stroke"));
+    QCOMPARE(child<PDFColorButton>(dialog, "strokeColorButton")->getColor().rgb(), QColor(Qt::red).rgb());
+    QVERIFY(child<QCheckBox>(dialog, "noStrokeCheckBox")->isHidden());
+    QVERIFY(child<QCheckBox>(dialog, "noFillCheckBox")->isChecked());
+    QVERIFY(child<QComboBox>(dialog, "endLineEndingComboBox")->isHidden());
+
+    // The opacity of the pen is the opacity of the whole stroke, even without fill
+    QSlider* opacitySlider = child<QSlider>(dialog, "opacitySlider");
+    QVERIFY(opacitySlider->isEnabled());
+    opacitySlider->setValue(50);
+    child<PDFColorButton>(dialog, "strokeColorButton")->setColor(Qt::blue);
+    child<QDoubleSpinBox>(dialog, "borderWidthSpinBox")->setValue(3.0);
+    QComboBox* lineStyleComboBox = child<QComboBox>(dialog, "lineStyleComboBox");
+    lineStyleComboBox->setCurrentIndex(lineStyleComboBox->findData(int(PDFAnnotationBorder::LineStyle::Dotted)));
+
+    const PDFAnnotationProperties result = apply(annotations.document, annotations.ink, dialog);
+    QCOMPARE(result.strokeColor.rgb(), QColor(Qt::blue).rgb());
+    QCOMPARE(result.borderWidth, 3.0);
+    QCOMPARE(result.lineStyle, PDFAnnotationBorder::LineStyle::Dotted);
+    QCOMPARE(result.strokeOpacity, 0.5);
+    QCOMPARE(result.fillOpacity, 0.5);
+    QVERIFY(!result.fillColor.isValid());
+}
+
+void AnnotationPropertiesDialogTest::highlighterWindow()
+{
+    const Annotations annotations = createAnnotations();
+    PDFAnnotationPropertiesDialog dialog(PDFAnnotationManipulator::getProperties(&annotations.document.getStorage(), annotations.highlighter), nullptr);
+    QCOMPARE(dialog.windowTitle(), QString("Edit Highlighter Stroke"));
+
+    // Only the color and the opacity
+    QVERIFY(!child<PDFColorButton>(dialog, "strokeColorButton")->isHidden());
+    QVERIFY(child<PDFColorButton>(dialog, "fillColorButton")->isHidden());
+    QVERIFY(child<QDoubleSpinBox>(dialog, "borderWidthSpinBox")->isHidden());
+    QVERIFY(child<QComboBox>(dialog, "lineStyleComboBox")->isHidden());
+    QVERIFY(!child<QSlider>(dialog, "opacitySlider")->isHidden());
+
+    child<PDFColorButton>(dialog, "strokeColorButton")->setColor(Qt::green);
+    child<QSlider>(dialog, "opacitySlider")->setValue(60);
+    const PDFAnnotationProperties result = apply(annotations.document, annotations.highlighter, dialog);
+    QCOMPARE(result.strokeColor.rgb(), QColor(Qt::green).rgb());
+    QCOMPARE(result.strokeOpacity, 0.6);
+    QCOMPARE(result.borderWidth, 8.0);
 }
 
 QTEST_MAIN(AnnotationPropertiesDialogTest)

@@ -63,10 +63,13 @@ private:
 };
 
 /// inkpage: simplified window editing an annotation: the text, the font and the
-/// alignment of an inline text, the colors (text, background, border), the border
-/// width and line style, the opacity. Only the properties supported by the annotation
-/// are shown (see PDFAnnotationProperties); the border width and the line style are
-/// shown, when the annotation has a border.
+/// alignment of an inline text, the colors (text, background, border or line), the
+/// width and the style of the line, the opacity, the start and the end of a line
+/// (arrows). Only the properties supported by the annotation are shown (see
+/// PDFAnnotationProperties): the border width and the line style of an inline text
+/// are shown, when it has a border; the lines have no background; the opacity of
+/// a shape is the opacity of its background, the opacity of a pen stroke is the
+/// opacity of the whole stroke.
 class PDF4QTLIBWIDGETSSHARED_EXPORT PDFAnnotationPropertiesDialog : public QDialog
 {
     Q_OBJECT
@@ -91,6 +94,13 @@ private:
     void updateTextFont();
     void updateBorderRows();
     void updateOpacityLabel();
+    void updateOpacityRow();
+
+    /// Is the annotation an ink annotation (pen or highlighter)?
+    bool isInk() const;
+
+    /// Has the annotation a background (closed shapes, inline text, pen)?
+    bool hasBackground() const;
 
     PDFAnnotationProperties m_properties;
     QString m_fontFamily;
@@ -109,6 +119,8 @@ private:
     QComboBox* m_lineStyleComboBox;
     QSlider* m_opacitySlider;
     QLabel* m_opacityLabel;
+    QComboBox* m_startLineEndingComboBox;
+    QComboBox* m_endLineEndingComboBox;
 };
 
 }   // namespace pdf

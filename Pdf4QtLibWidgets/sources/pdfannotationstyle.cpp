@@ -173,6 +173,86 @@ QIcon PDFAnnotationStyleIcons::createAlignmentIcon(Qt::Alignment alignment)
     return QIcon(pixmap);
 }
 
+QIcon PDFAnnotationStyleIcons::createLineEndingIcon(AnnotationLineEnding lineEnding, bool isStart)
+{
+    const int width = 96;
+    const int height = 32;
+    QPixmap pixmap(width, height);
+    pixmap.fill(Qt::transparent);
+
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing);
+    if (isStart)
+    {
+        // The start of the line is on the left
+        painter.translate(width, 0);
+        painter.scale(-1, 1);
+    }
+
+    const QColor color(60, 60, 60);
+    painter.setPen(QPen(color, 3.0, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin));
+    painter.setBrush(Qt::NoBrush);
+
+    // The tip of the line, the size of the ending
+    const QPointF tip(width - 12, height / 2);
+    const qreal size = 9.0;
+    qreal lineEnd = tip.x();
+
+    switch (lineEnding)
+    {
+        case AnnotationLineEnding::Square:
+            painter.drawRect(QRectF(tip.x() - size, tip.y() - size, 2 * size, 2 * size));
+            lineEnd = tip.x() - size;
+            break;
+
+        case AnnotationLineEnding::Circle:
+            painter.drawEllipse(tip, size, size);
+            lineEnd = tip.x() - size;
+            break;
+
+        case AnnotationLineEnding::Diamond:
+            painter.drawPolygon(QPolygonF({ tip + QPointF(size, 0), tip + QPointF(0, size), tip - QPointF(size, 0), tip - QPointF(0, size) }));
+            lineEnd = tip.x() - size;
+            break;
+
+        case AnnotationLineEnding::OpenArrow:
+            painter.drawPolyline(QPolygonF({ tip + QPointF(-1.5 * size, -size), tip, tip + QPointF(-1.5 * size, size) }));
+            break;
+
+        case AnnotationLineEnding::ClosedArrow:
+            painter.setBrush(color);
+            painter.drawPolygon(QPolygonF({ tip + QPointF(-1.5 * size, -size), tip, tip + QPointF(-1.5 * size, size) }));
+            lineEnd = tip.x() - 1.5 * size;
+            break;
+
+        case AnnotationLineEnding::Butt:
+            painter.drawLine(tip + QPointF(0, -size), tip + QPointF(0, size));
+            break;
+
+        case AnnotationLineEnding::ROpenArrow:
+            painter.drawPolyline(QPolygonF({ tip + QPointF(1.5 * size, -size), tip, tip + QPointF(1.5 * size, size) }));
+            break;
+
+        case AnnotationLineEnding::RClosedArrow:
+            painter.setBrush(color);
+            painter.drawPolygon(QPolygonF({ tip + QPointF(1.5 * size, -size), tip, tip + QPointF(1.5 * size, size) }));
+            break;
+
+        case AnnotationLineEnding::Slash:
+            painter.drawLine(tip + QPointF(-0.6 * size, size), tip + QPointF(0.6 * size, -size));
+            break;
+
+        case AnnotationLineEnding::None:
+            break;
+    }
+
+    painter.setBrush(Qt::NoBrush);
+    painter.drawLine(QPointF(6, tip.y()), QPointF(lineEnd, tip.y()));
+    painter.end();
+
+    return QIcon(pixmap);
+}
+
 QCursor PDFAnnotationCursors::createPenCursor(QColor color, PDFReal penWidth)
 {
     const int size = 32;

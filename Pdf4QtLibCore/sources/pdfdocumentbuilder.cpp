@@ -5379,7 +5379,8 @@ PDFObjectReference PDFDocumentBuilder::createAnnotationPolyline(PDFObjectReferen
     objectBuilder.beginDictionaryItem("Subj");
     objectBuilder << subject;
     objectBuilder.endDictionaryItem();
-    objectBuilder.beginDictionaryItem("");
+    // inkpage: the line endings are the entry LE (upstream wrote them under an empty key)
+    objectBuilder.beginDictionaryItem("LE");
     objectBuilder.beginArray();
     objectBuilder << startLineType;
     objectBuilder << endLineType;

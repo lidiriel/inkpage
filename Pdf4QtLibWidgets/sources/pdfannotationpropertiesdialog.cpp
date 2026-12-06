@@ -105,14 +105,40 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
     m_borderWidthSpinBox(new QDoubleSpinBox(this)),
     m_lineStyleComboBox(new QComboBox(this)),
     m_opacitySlider(new QSlider(Qt::Horizontal, this)),
-    m_opacityLabel(new QLabel(this))
+    m_opacityLabel(new QLabel(this)),
+    m_startLineEndingComboBox(new QComboBox(this)),
+    m_endLineEndingComboBox(new QComboBox(this))
 {
     using Property = PDFAnnotationProperties::Property;
     const PDFAnnotationProperties::Properties supported = properties.supported;
     const bool isText = supported.testFlag(Property::Text);
 
     setObjectName("annotationPropertiesDialog");
-    setWindowTitle(isText ? tr("Edit Inline Text") : tr("Edit Annotation"));
+    switch (properties.type)
+    {
+        case AnnotationType::FreeText:
+            setWindowTitle(tr("Edit Inline Text"));
+            break;
+
+        case AnnotationType::Line:
+        case AnnotationType::Polyline:
+            setWindowTitle(tr("Edit Line"));
+            break;
+
+        case AnnotationType::Square:
+        case AnnotationType::Circle:
+        case AnnotationType::Polygon:
+            setWindowTitle(tr("Edit Shape"));
+            break;
+
+        case AnnotationType::Ink:
+            setWindowTitle(supported.testFlag(Property::BorderWidth) ? tr("Edit Pen Stroke") : tr("Edit Highlighter Stroke"));
+            break;
+
+        default:
+            setWindowTitle(tr("Edit Annotation"));
+            break;
+    }
 
     QVBoxLayout* layout = new QVBoxLayout(this);
 
@@ -179,6 +205,8 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
     m_lineStyleComboBox->setObjectName("lineStyleComboBox");
     m_opacitySlider->setObjectName("opacitySlider");
     m_opacityLabel->setObjectName("opacityLabel");
+    m_startLineEndingComboBox->setObjectName("startLineEndingComboBox");
+    m_endLineEndingComboBox->setObjectName("endLineEndingComboBox");
 
     auto addColorRow = [this](const QString& label, PDFColorButton* button, QCheckBox* noneCheckBox, const QColor& color, const QColor& defaultColor)
     {
@@ -206,25 +234,45 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
         m_textColorButton->hide();
     }
 
-    if (supported.testFlag(Property::FillColor))
+    auto addFillRow = [&]()
     {
-        addColorRow(isText ? tr("Background") : tr("Fill"), m_fillColorButton, m_noFillCheckBox, properties.fillColor, Qt::white);
-    }
-    else
-    {
-        m_fillColorButton->hide();
-        m_noFillCheckBox->hide();
-    }
+        if (supported.testFlag(Property::FillColor) && hasBackground())
+        {
+            addColorRow(isText ? tr("Background") : tr("Fill"), m_fillColorButton, m_noFillCheckBox, properties.fillColor, Qt::white);
+            connect(m_noFillCheckBox, &QCheckBox::toggled, this, &PDFAnnotationPropertiesDialog::updateOpacityRow);
+        }
+        else
+        {
+            m_fillColorButton->hide();
+            m_noFillCheckBox->hide();
+        }
+    };
 
-    if (supported.testFlag(Property::StrokeColor))
+    auto addStrokeRow = [&]()
     {
-        // The border of an inline text can be removed, the line of a shape cannot
-        addColorRow(isText ? tr("Border") : tr("Line color"), m_strokeColorButton, isText ? m_noStrokeCheckBox : nullptr, properties.strokeColor, Qt::black);
-        connect(m_noStrokeCheckBox, &QCheckBox::toggled, this, &PDFAnnotationPropertiesDialog::updateBorderRows);
+        if (supported.testFlag(Property::StrokeColor))
+        {
+            // The border of an inline text can be removed, the line of a shape cannot
+            const QString label = isText ? tr("Border") : (isInk() ? tr("Color") : tr("Line color"));
+            addColorRow(label, m_strokeColorButton, isText ? m_noStrokeCheckBox : nullptr, properties.strokeColor, Qt::black);
+            connect(m_noStrokeCheckBox, &QCheckBox::toggled, this, &PDFAnnotationPropertiesDialog::updateBorderRows);
+        }
+        else
+        {
+            m_strokeColorButton->hide();
+        }
+    };
+
+    // An inline text: text color, background, border; the other annotations: color of the line, fill
+    if (isText)
+    {
+        addFillRow();
+        addStrokeRow();
     }
     else
     {
-        m_strokeColorButton->hide();
+        addStrokeRow();
+        addFillRow();
     }
     if (!isText || !supported.testFlag(Property::StrokeColor))
     {
@@ -252,7 +300,7 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
 
     if (supported.testFlag(Property::BorderWidth))
     {
-        m_appearanceLayout->addRow(isText ? tr("Border width") : tr("Line width"), m_borderWidthSpinBox);
+        m_appearanceLayout->addRow(isText ? tr("Border width") : (isInk() ? tr("Width") : tr("Line width")), m_borderWidthSpinBox);
     }
     else
     {
@@ -268,16 +316,55 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
         m_lineStyleComboBox->hide();
     }
 
-    // The opacity of an inline text is the opacity of its background
-    if (supported.testFlag(Property::FillOpacity))
+    // Start and end of a line (arrows)
+    if (supported.testFlag(Property::LineEndings))
+    {
+        const std::array<std::pair<AnnotationLineEnding, QString>, 10> lineEndings = {
+            std::make_pair(AnnotationLineEnding::None, tr("None")),
+            std::make_pair(AnnotationLineEnding::OpenArrow, tr("Open arrow")),
+            std::make_pair(AnnotationLineEnding::ClosedArrow, tr("Closed arrow")),
+            std::make_pair(AnnotationLineEnding::ROpenArrow, tr("Reversed open arrow")),
+            std::make_pair(AnnotationLineEnding::RClosedArrow, tr("Reversed closed arrow")),
+            std::make_pair(AnnotationLineEnding::Square, tr("Square")),
+            std::make_pair(AnnotationLineEnding::Circle, tr("Circle")),
+            std::make_pair(AnnotationLineEnding::Diamond, tr("Diamond")),
+            std::make_pair(AnnotationLineEnding::Butt, tr("Butt")),
+            std::make_pair(AnnotationLineEnding::Slash, tr("Slash"))
+        };
+
+        for (QComboBox* comboBox : { m_startLineEndingComboBox, m_endLineEndingComboBox })
+        {
+            const bool isStart = comboBox == m_startLineEndingComboBox;
+            comboBox->setIconSize(QSize(48, 16));
+            for (const auto& lineEnding : lineEndings)
+            {
+                comboBox->addItem(PDFAnnotationStyleIcons::createLineEndingIcon(lineEnding.first, isStart), lineEnding.second, int(lineEnding.first));
+            }
+            const AnnotationLineEnding lineEnding = isStart ? properties.startLineEnding : properties.endLineEnding;
+            comboBox->setCurrentIndex(qMax(comboBox->findData(int(lineEnding)), 0));
+        }
+
+        m_appearanceLayout->addRow(tr("Start"), m_startLineEndingComboBox);
+        m_appearanceLayout->addRow(tr("End"), m_endLineEndingComboBox);
+    }
+    else
+    {
+        m_startLineEndingComboBox->hide();
+        m_endLineEndingComboBox->hide();
+    }
+
+    // The opacity of an inline text and of a shape is the opacity of its background,
+    // the opacity of a pen stroke is the opacity of the whole stroke
+    if (supported.testFlag(Property::FillOpacity) && (hasBackground() || isInk()))
     {
         m_opacitySlider->setRange(0, 100);
-        m_opacitySlider->setValue(qRound(properties.fillOpacity * 100.0));
+        m_opacitySlider->setValue(qRound((isInk() ? properties.strokeOpacity : properties.fillOpacity) * 100.0));
         m_opacityLabel->setMinimumWidth(m_opacityLabel->fontMetrics().horizontalAdvance(QStringLiteral("100 %")));
         QHBoxLayout* opacityLayout = new QHBoxLayout();
         opacityLayout->addWidget(m_opacitySlider, 1);
         opacityLayout->addWidget(m_opacityLabel);
-        m_appearanceLayout->addRow(isText ? tr("Background opacity") : tr("Fill opacity"), opacityLayout);
+        const QString label = isText ? tr("Background opacity") : (isInk() ? tr("Opacity") : tr("Fill opacity"));
+        m_appearanceLayout->addRow(label, opacityLayout);
         connect(m_opacitySlider, &QSlider::valueChanged, this, &PDFAnnotationPropertiesDialog::updateOpacityLabel);
         updateOpacityLabel();
     }
@@ -293,6 +380,7 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
     layout->addWidget(buttonBox);
 
     updateBorderRows();
+    updateOpacityRow();
     if (isText)
     {
         updateTextFont();
@@ -320,7 +408,7 @@ PDFAnnotationProperties PDFAnnotationPropertiesDialog::getProperties() const
         properties.textColor = m_textColorButton->getColor();
         properties.alignment = Qt::Alignment(m_alignmentGroup->checkedId());
     }
-    if (supported.testFlag(Property::FillColor))
+    if (supported.testFlag(Property::FillColor) && hasBackground())
     {
         properties.fillColor = m_noFillCheckBox->isChecked() ? QColor() : m_fillColorButton->getColor();
     }
@@ -336,9 +424,18 @@ PDFAnnotationProperties PDFAnnotationPropertiesDialog::getProperties() const
     {
         properties.lineStyle = PDFAnnotationBorder::LineStyle(m_lineStyleComboBox->currentData().toInt());
     }
-    if (supported.testFlag(Property::FillOpacity))
+    if (supported.testFlag(Property::FillOpacity) && (hasBackground() || isInk()))
     {
         properties.fillOpacity = m_opacitySlider->value() / 100.0;
+        if (isInk())
+        {
+            properties.strokeOpacity = properties.fillOpacity;
+        }
+    }
+    if (supported.testFlag(Property::LineEndings))
+    {
+        properties.startLineEnding = AnnotationLineEnding(m_startLineEndingComboBox->currentData().toInt());
+        properties.endLineEnding = AnnotationLineEnding(m_endLineEndingComboBox->currentData().toInt());
     }
     return properties;
 }
@@ -392,6 +489,33 @@ void PDFAnnotationPropertiesDialog::updateBorderRows()
     if (m_appearanceLayout->indexOf(m_lineStyleComboBox) != -1)
     {
         m_appearanceLayout->setRowVisible(m_lineStyleComboBox, hasStroke);
+    }
+}
+
+void PDFAnnotationPropertiesDialog::updateOpacityRow()
+{
+    // The opacity of the background of a shape cannot be set without background
+    if (!isInk() && hasBackground())
+    {
+        m_opacitySlider->setEnabled(!m_noFillCheckBox->isChecked());
+    }
+}
+
+bool PDFAnnotationPropertiesDialog::isInk() const
+{
+    return m_properties.type == AnnotationType::Ink;
+}
+
+bool PDFAnnotationPropertiesDialog::hasBackground() const
+{
+    switch (m_properties.type)
+    {
+        case AnnotationType::Line:
+        case AnnotationType::Polyline:
+            return false;
+
+        default:
+            return m_properties.supported.testFlag(PDFAnnotationProperties::FillColor);
     }
 }
 
