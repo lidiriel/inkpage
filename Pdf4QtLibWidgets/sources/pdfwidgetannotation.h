@@ -455,6 +455,10 @@ public:
     /// arrows, rectangles, ellipses, polygons and polylines)
     static bool hasPopupMenuEntries(const PDFAnnotation* annotation);
 
+    /// inkpage: Returns true, if the annotation has properties edited in the annotation
+    /// window (Edit..., F2, double click), see PDFAnnotationProperties
+    static bool hasEditableProperties(const PDFAnnotation* annotation);
+
     static bool isLineStyleSupported(const PDFAnnotation* annotation);
 
     /// inkpage: returns the line style of the first selected annotation, whose line can be dashed

@@ -63,11 +63,14 @@ struct PDF4QTLIBCORESHARED_EXPORT PDFAnnotationProperties
         StrokeOpacity   = 0x0020,   ///< Opacity of the line (CA)
         FillOpacity     = 0x0040,   ///< Opacity of the interior (ca)
         LineEndings     = 0x0080,   ///< Start and end of a line (arrows)
+        Comment         = 0x0100,   ///< Text of a sticky note or of a file attachment (no font)
     };
     Q_DECLARE_FLAGS(Properties, Property)
 
     /// Properties, which an annotation of the type has. Ink drawn with the multiply blend
-    /// mode (the highlighter) has only a color and an opacity.
+    /// mode (the highlighter) and the text markups have only a color and an opacity, the
+    /// sticky notes and the file attachments a comment, a color and an opacity. The other
+    /// annotations (stamps, images, links...) have no properties.
     static Properties getSupportedProperties(AnnotationType type, BlendMode blendMode = BlendMode::Normal);
 
     AnnotationType type = AnnotationType::Invalid;
@@ -79,7 +82,8 @@ struct PDF4QTLIBCORESHARED_EXPORT PDFAnnotationProperties
     Qt::Alignment alignment = Qt::AlignLeft;
     QColor textColor;
 
-    /// Color of the line or of the border, invalid color means no border (zero width)
+    /// Color of the line or of the border, invalid color means no border (zero width, only
+    /// for the annotations with a border width)
     QColor strokeColor;
 
     /// Color of the interior, invalid color means no interior (transparent)

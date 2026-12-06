@@ -27,7 +27,7 @@
 #include "pdfwidgettool.h"
 #include "pdfdrawspacecontroller.h"
 #include "pdfselectpagesdialog.h"
-#include "pdfobjecteditorwidget.h"
+#include "pdfannotationpropertiesdialog.h"
 #include "pdfannotationgeometrydialog.h"
 #include "pdfdocumentbuilder.h"
 #include "pdfannotationmanipulator.h"
@@ -2295,7 +2295,8 @@ void PDFWidgetAnnotationManager::keyPressEvent(QWidget* widget, QKeyEvent* event
         if (isEditKey && m_selection.size() == 1 && isModificationAllowed())
         {
             const SelectedAnnotation& item = m_selection.front();
-            if (const PageAnnotation* pageAnnotation = findPageAnnotation(item.pageIndex, item.annotation))
+            const PageAnnotation* pageAnnotation = findPageAnnotation(item.pageIndex, item.annotation);
+            if (pageAnnotation && hasEditableProperties(pageAnnotation->annotation.data()))
             {
                 m_editableAnnotation = item.annotation;
                 m_editableAnnotationPage = getPageReference(item.pageIndex, *pageAnnotation);
@@ -2739,15 +2740,24 @@ void PDFWidgetAnnotationManager::showUnselectableAnnotationMenu(const PageAnnota
         connect(replyAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onReplyAnnotation);
     }
 
-    QAction* editAction = menu.addAction(tr("Edit..."));
-    editAction->setEnabled(isModificationAllowed());
-    connect(editAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onEditAnnotation);
+    // inkpage: the annotations without properties (stamps, images, links...) have no Edit...
+    if (hasEditableProperties(annotation.annotation.data()))
+    {
+        QAction* editAction = menu.addAction(tr("Edit..."));
+        editAction->setEnabled(isModificationAllowed());
+        connect(editAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onEditAnnotation);
+    }
 
     QAction* deleteAction = menu.addAction(tr("Delete"));
     deleteAction->setEnabled(canModifyAnnotation(annotation));
     connect(deleteAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onDeleteAnnotation);
 
     menu.exec(globalPosition);
+}
+
+bool PDFWidgetAnnotationManager::hasEditableProperties(const PDFAnnotation* annotation)
+{
+    return annotation && PDFAnnotationProperties::getSupportedProperties(annotation->getType(), annotation->getBlendMode()) != PDFAnnotationProperties::None;
 }
 
 bool PDFWidgetAnnotationManager::hasPopupMenuEntries(const PDFAnnotation* annotation)
@@ -2835,10 +2845,13 @@ void PDFWidgetAnnotationManager::showSelectionMenu(QPoint globalPosition, std::o
             }
         }
 
-        QAction* editAction = menu.addAction(tr("Edit..."));
-        editAction->setShortcut(QKeySequence(Qt::Key_F2));
-        editAction->setEnabled(isModificationAllowed());
-        connect(editAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onEditAnnotation);
+        if (hasEditableProperties(singleAnnotation->annotation.data()))
+        {
+            QAction* editAction = menu.addAction(tr("Edit..."));
+            editAction->setShortcut(QKeySequence(Qt::Key_F2));
+            editAction->setEnabled(isModificationAllowed());
+            connect(editAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onEditAnnotation);
+        }
 
         // Exact position, size, rotation and coordinates of the points
         QAction* geometryAction = menu.addAction(tr("Geometry..."));
@@ -3164,8 +3177,9 @@ void PDFWidgetAnnotationManager::mouseDoubleClickEvent(QWidget* widget, QMouseEv
 
             // inkpage: a double click edits the annotation (as F2 or the Edit... entry of the
             // menu); the popup window with the replies is opened by the Reply... entry of the
-            // context menu. A document, which cannot be modified, still shows the popup window.
-            if (isModificationAllowed() && isAnnotationSelectable(pageAnnotation))
+            // context menu. A document, which cannot be modified, and an annotation without
+            // properties (stamp, image...) still show the popup window.
+            if (isModificationAllowed() && isAnnotationSelectable(pageAnnotation) && hasEditableProperties(pageAnnotation.annotation.data()))
             {
                 const PDFObjectReference annotationReference = pageAnnotation.annotation->getSelfReference();
                 m_selection = { SelectedAnnotation{ annotationReference, snapshotItem.pageIndex } };
@@ -3176,7 +3190,7 @@ void PDFWidgetAnnotationManager::mouseDoubleClickEvent(QWidget* widget, QMouseEv
                 m_editableAnnotationPage = getPageReference(snapshotItem.pageIndex, pageAnnotation);
                 event->accept();
 
-                // inkpage: the text of an inline text is edited in place (the dialog
+                // inkpage: the text of an inline text is edited in place (the window
                 // is still available in the context menu)
                 if (pageAnnotation.annotation->getType() == AnnotationType::FreeText &&
                     startInlineTextEditing(annotationReference, snapshotItem.pageIndex))
@@ -5634,58 +5648,44 @@ void PDFWidgetAnnotationManager::copySelectedAnnotationsToPages(const std::vecto
 
 void PDFWidgetAnnotationManager::onEditAnnotation()
 {
-    PDFEditObjectDialog dialog(EditObjectType::Annotation, m_proxy->getWidget());
-
-    PDFObject originalObject = m_document->getObjectByReference(m_editableAnnotation);
-    dialog.setObject(originalObject);
-
-    if (dialog.exec() == PDFEditObjectDialog::Accepted)
+    // inkpage: the simplified window of the annotation (text and font of an inline text,
+    // colors, line, opacity, arrows); the position and the size are in Geometry...
+    if (!m_document)
     {
-        PDFObject object = dialog.getObject();
-        if (object != originalObject)
-        {
-            // Jakub Melka: if the rectangle was edited, then it must not be just overwritten - the
-            // geometry of the annotation (points, callout line, ...) would stay at the old place.
-            // So the object is stored with the old rectangle and the annotation is transformed.
-            PDFDocumentDataLoaderDecorator loader(m_document);
-            const PDFDictionary* originalDictionary = m_document->getDictionaryFromObject(originalObject);
-            const PDFDictionary* editedDictionary = m_document->getDictionaryFromObject(object);
-            const QRectF oldRectangle = originalDictionary ? loader.readRectangle(originalDictionary->get("Rect"), QRectF()).normalized() : QRectF();
-            const QRectF newRectangle = editedDictionary ? loader.readRectangle(editedDictionary->get("Rect"), QRectF()).normalized() : QRectF();
-            const bool isRectangleChanged = oldRectangle.isValid() && newRectangle.isValid() && oldRectangle != newRectangle;
+        return;
+    }
 
-            if (isRectangleChanged)
-            {
-                PDFDictionaryBuilder dictionary(*editedDictionary);
-                dictionary.setEntry(PDFInplaceOrMemoryString("Rect"), PDFObject(originalDictionary->get("Rect")));
-                object = PDFObject::createDictionary(std::move(dictionary));
-            }
+    const PDFAnnotationProperties properties = PDFAnnotationManipulator::getProperties(&m_document->getStorage(), m_editableAnnotation);
+    if (properties.supported == PDFAnnotationProperties::None)
+    {
+        return;
+    }
 
-            PDFDocumentModifier modifier(m_document);
-            modifier.markAnnotationsChanged();
-            modifier.getBuilder()->setObject(m_editableAnnotation, object);
-            modifier.getBuilder()->updateAnnotationAppearanceStreams(m_editableAnnotation);
+    PDFAnnotationPropertiesDialog dialog(properties, m_proxy->getWidget());
+    if (dialog.exec() != QDialog::Accepted)
+    {
+        return;
+    }
 
-            if (isRectangleChanged)
-            {
-                PDFAnnotationManipulator::setRectangle(modifier.getBuilder(), m_editableAnnotation, newRectangle);
-            }
-            else
-            {
-                // inkpage: the frame of an inline text keeps its size, it grows only if the
-                // text (new text, font or size) does not fit
-                const PDFObject subtype = editedDictionary ? m_document->getObject(editedDictionary->get("Subtype")) : PDFObject();
-                if (subtype.isName() && subtype.getString() == "FreeText")
-                {
-                    fitInlineText(modifier.getBuilder(), m_editableAnnotation, findAnnotationPage(m_editableAnnotation), true);
-                }
-            }
+    // All the changes are one modification of the document (one undo step)
+    PDFDocumentModifier modifier(m_document);
+    modifier.markAnnotationsChanged();
+    PDFDocumentBuilder* builder = modifier.getBuilder();
+    if (!PDFAnnotationManipulator::setProperties(builder, m_editableAnnotation, dialog.getProperties()))
+    {
+        return;
+    }
 
-            if (modifier.finalize())
-            {
-                Q_EMIT documentModified(PDFModifiedDocument(modifier.getDocument(), nullptr, modifier.getFlags()));
-            }
-        }
+    // The frame of an inline text keeps its size, it grows only if the text (new text,
+    // font or size) does not fit
+    if (properties.type == AnnotationType::FreeText)
+    {
+        fitInlineText(builder, m_editableAnnotation, findAnnotationPage(m_editableAnnotation), true);
+    }
+
+    if (modifier.finalize())
+    {
+        Q_EMIT documentModified(PDFModifiedDocument(modifier.getDocument(), nullptr, modifier.getFlags()));
     }
 }
 

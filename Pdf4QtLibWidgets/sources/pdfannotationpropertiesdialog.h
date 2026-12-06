@@ -69,7 +69,8 @@ private:
 /// PDFAnnotationProperties): the border width and the line style of an inline text
 /// are shown, when it has a border; the lines have no background; the opacity of
 /// a shape is the opacity of its background, the opacity of a pen stroke is the
-/// opacity of the whole stroke.
+/// opacity of the whole stroke (as of a sticky note or a text markup). A sticky note
+/// and a file attachment have a comment.
 class PDF4QTLIBWIDGETSSHARED_EXPORT PDFAnnotationPropertiesDialog : public QDialog
 {
     Q_OBJECT
@@ -96,8 +97,9 @@ private:
     void updateOpacityLabel();
     void updateOpacityRow();
 
-    /// Is the annotation an ink annotation (pen or highlighter)?
-    bool isInk() const;
+    /// Is the opacity the opacity of the whole annotation (pen, highlighter, sticky
+    /// note, text markup, file attachment), not only of its background?
+    bool isWholeOpacity() const;
 
     /// Has the annotation a background (closed shapes, inline text, pen)?
     bool hasBackground() const;

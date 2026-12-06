@@ -2555,6 +2555,16 @@ PDFAnnotationProperties::Properties PDFAnnotationProperties::getSupportedPropert
             }
             return shape;
 
+        case AnnotationType::Highlight:
+        case AnnotationType::Underline:
+        case AnnotationType::StrikeOut:
+        case AnnotationType::Squiggly:
+            return StrokeColor | StrokeOpacity | FillOpacity;
+
+        case AnnotationType::Text:
+        case AnnotationType::FileAttachment:
+            return Comment | StrokeColor | StrokeOpacity | FillOpacity;
+
         default:
             return None;
     }
@@ -2576,7 +2586,8 @@ PDFAnnotationProperties PDFAnnotationManipulator::getProperties(const PDFObjectS
     const PDFAnnotationBorder& border = parsedAnnotation->getBorder();
     properties.borderWidth = qMax(border.getWidth(), 0.0);
     properties.lineStyle = border.getLineStyle();
-    if (!qFuzzyIsNull(properties.borderWidth))
+    properties.text = parsedAnnotation->getContents();
+    if (!properties.supported.testFlag(PDFAnnotationProperties::BorderWidth) || !qFuzzyIsNull(properties.borderWidth))
     {
         properties.strokeColor = PDFAnnotation::getDrawColorFromAnnotationColor(parsedAnnotation->getColor(), 1.0);
     }
@@ -2597,7 +2608,6 @@ PDFAnnotationProperties PDFAnnotationManipulator::getProperties(const PDFObjectS
         const PDFAnnotationDefaultAppearance appearance = PDFAnnotationDefaultAppearance::parse(freeText->getDefaultAppearance());
         const PDFFreeTextStyle defaultStyle;
 
-        properties.text = freeText->getContents();
         properties.fontFamily = PDFDocumentBuilder::decodeFreeTextFontName(appearance.getFontName());
         properties.fontSize = appearance.getFontSize() > 0.0 ? appearance.getFontSize() : defaultStyle.fontSize;
         properties.textColor = appearance.getFontColor().isValid() ? appearance.getFontColor() : defaultStyle.textColor;
@@ -2651,15 +2661,16 @@ bool PDFAnnotationManipulator::setProperties(PDFDocumentBuilder* builder, PDFObj
     PDFObjectFactory factory;
     factory.beginDictionary();
 
+    if (supported.testAnyFlags(PDFAnnotationProperties::Text | PDFAnnotationProperties::Comment) && properties.text != current.text)
+    {
+        factory.beginDictionaryItem("Contents");
+        factory << properties.text;
+        factory.endDictionaryItem();
+        hasEntries = true;
+    }
+
     if (supported.testFlag(PDFAnnotationProperties::Text))
     {
-        if (properties.text != current.text)
-        {
-            factory.beginDictionaryItem("Contents");
-            factory << properties.text;
-            factory.endDictionaryItem();
-            hasEntries = true;
-        }
 
         const QString fontFamily = !properties.fontFamily.isEmpty() ? properties.fontFamily : current.fontFamily;
         const PDFReal fontSize = properties.fontSize > 0.0 ? properties.fontSize : current.fontSize;

@@ -135,6 +135,21 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
             setWindowTitle(supported.testFlag(Property::BorderWidth) ? tr("Edit Pen Stroke") : tr("Edit Highlighter Stroke"));
             break;
 
+        case AnnotationType::Text:
+            setWindowTitle(tr("Edit Note"));
+            break;
+
+        case AnnotationType::Highlight:
+        case AnnotationType::Underline:
+        case AnnotationType::StrikeOut:
+        case AnnotationType::Squiggly:
+            setWindowTitle(tr("Edit Text Markup"));
+            break;
+
+        case AnnotationType::FileAttachment:
+            setWindowTitle(tr("Edit File Attachment"));
+            break;
+
         default:
             setWindowTitle(tr("Edit Annotation"));
             break;
@@ -184,6 +199,17 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
         layout->addWidget(textGroup, 1);
 
         connect(m_fontButton, &QPushButton::clicked, this, &PDFAnnotationPropertiesDialog::onFontButtonClicked);
+    }
+    else if (supported.testFlag(Property::Comment))
+    {
+        // The comment of a sticky note or of a file attachment (no font)
+        m_fontButton->hide();
+        QGroupBox* commentGroup = new QGroupBox(tr("Comment"), this);
+        QVBoxLayout* commentLayout = new QVBoxLayout(commentGroup);
+        m_textEdit->setPlainText(properties.text);
+        m_textEdit->setTabChangesFocus(true);
+        commentLayout->addWidget(m_textEdit, 1);
+        layout->addWidget(commentGroup, 1);
     }
     else
     {
@@ -253,7 +279,7 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
         if (supported.testFlag(Property::StrokeColor))
         {
             // The border of an inline text can be removed, the line of a shape cannot
-            const QString label = isText ? tr("Border") : (isInk() ? tr("Color") : tr("Line color"));
+            const QString label = isText ? tr("Border") : (isWholeOpacity() ? tr("Color") : tr("Line color"));
             addColorRow(label, m_strokeColorButton, isText ? m_noStrokeCheckBox : nullptr, properties.strokeColor, Qt::black);
             connect(m_noStrokeCheckBox, &QCheckBox::toggled, this, &PDFAnnotationPropertiesDialog::updateBorderRows);
         }
@@ -300,7 +326,7 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
 
     if (supported.testFlag(Property::BorderWidth))
     {
-        m_appearanceLayout->addRow(isText ? tr("Border width") : (isInk() ? tr("Width") : tr("Line width")), m_borderWidthSpinBox);
+        m_appearanceLayout->addRow(isText ? tr("Border width") : (isWholeOpacity() ? tr("Width") : tr("Line width")), m_borderWidthSpinBox);
     }
     else
     {
@@ -354,16 +380,16 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
     }
 
     // The opacity of an inline text and of a shape is the opacity of its background,
-    // the opacity of a pen stroke is the opacity of the whole stroke
-    if (supported.testFlag(Property::FillOpacity) && (hasBackground() || isInk()))
+    // the opacity of a pen stroke (of a note, of a text markup) is the opacity of the whole
+    if (supported.testFlag(Property::FillOpacity) && (hasBackground() || isWholeOpacity()))
     {
         m_opacitySlider->setRange(0, 100);
-        m_opacitySlider->setValue(qRound((isInk() ? properties.strokeOpacity : properties.fillOpacity) * 100.0));
+        m_opacitySlider->setValue(qRound((isWholeOpacity() ? properties.strokeOpacity : properties.fillOpacity) * 100.0));
         m_opacityLabel->setMinimumWidth(m_opacityLabel->fontMetrics().horizontalAdvance(QStringLiteral("100 %")));
         QHBoxLayout* opacityLayout = new QHBoxLayout();
         opacityLayout->addWidget(m_opacitySlider, 1);
         opacityLayout->addWidget(m_opacityLabel);
-        const QString label = isText ? tr("Background opacity") : (isInk() ? tr("Opacity") : tr("Fill opacity"));
+        const QString label = isText ? tr("Background opacity") : (isWholeOpacity() ? tr("Opacity") : tr("Fill opacity"));
         m_appearanceLayout->addRow(label, opacityLayout);
         connect(m_opacitySlider, &QSlider::valueChanged, this, &PDFAnnotationPropertiesDialog::updateOpacityLabel);
         updateOpacityLabel();
@@ -387,6 +413,11 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
         m_textEdit->setFocus();
         resize(480, 520);
     }
+    else if (supported.testFlag(Property::Comment))
+    {
+        m_textEdit->setFocus();
+        resize(420, 400);
+    }
 }
 
 PDFAnnotationPropertiesDialog::~PDFAnnotationPropertiesDialog()
@@ -400,6 +431,10 @@ PDFAnnotationProperties PDFAnnotationPropertiesDialog::getProperties() const
     const PDFAnnotationProperties::Properties supported = m_properties.supported;
 
     PDFAnnotationProperties properties = m_properties;
+    if (supported.testFlag(Property::Comment))
+    {
+        properties.text = m_textEdit->toPlainText();
+    }
     if (supported.testFlag(Property::Text))
     {
         properties.text = m_textEdit->toPlainText();
@@ -424,10 +459,10 @@ PDFAnnotationProperties PDFAnnotationPropertiesDialog::getProperties() const
     {
         properties.lineStyle = PDFAnnotationBorder::LineStyle(m_lineStyleComboBox->currentData().toInt());
     }
-    if (supported.testFlag(Property::FillOpacity) && (hasBackground() || isInk()))
+    if (supported.testFlag(Property::FillOpacity) && (hasBackground() || isWholeOpacity()))
     {
         properties.fillOpacity = m_opacitySlider->value() / 100.0;
-        if (isInk())
+        if (isWholeOpacity())
         {
             properties.strokeOpacity = properties.fillOpacity;
         }
@@ -495,15 +530,28 @@ void PDFAnnotationPropertiesDialog::updateBorderRows()
 void PDFAnnotationPropertiesDialog::updateOpacityRow()
 {
     // The opacity of the background of a shape cannot be set without background
-    if (!isInk() && hasBackground())
+    if (!isWholeOpacity() && hasBackground())
     {
         m_opacitySlider->setEnabled(!m_noFillCheckBox->isChecked());
     }
 }
 
-bool PDFAnnotationPropertiesDialog::isInk() const
+bool PDFAnnotationPropertiesDialog::isWholeOpacity() const
 {
-    return m_properties.type == AnnotationType::Ink;
+    switch (m_properties.type)
+    {
+        case AnnotationType::Ink:
+        case AnnotationType::Text:
+        case AnnotationType::Highlight:
+        case AnnotationType::Underline:
+        case AnnotationType::StrikeOut:
+        case AnnotationType::Squiggly:
+        case AnnotationType::FileAttachment:
+            return true;
+
+        default:
+            return false;
+    }
 }
 
 bool PDFAnnotationPropertiesDialog::hasBackground() const

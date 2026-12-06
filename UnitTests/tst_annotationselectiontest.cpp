@@ -26,6 +26,7 @@
 #include "pdfdrawspacecontroller.h"
 #include "pdfwidgetannotation.h"
 #include "pdfannotationgeometrydialog.h"
+#include "pdfannotationpropertiesdialog.h"
 #include "pdfwidgettool.h"
 #include "pdfwidgetutils.h"
 #include "pdfcms.h"
@@ -46,6 +47,8 @@
 #include <QPushButton>
 #include <QDoubleSpinBox>
 #include <QTextEdit>
+#include <QPlainTextEdit>
+#include <QSlider>
 #include <QTextFrame>
 #include <QLabel>
 #include <QScopeGuard>
@@ -175,7 +178,9 @@ private slots:
     void geometryDialog();
     void geometryDialogReferencePointAndSegments();
     void geometryDialogFromMenu();
-    void propertiesDialogRectangle();
+    void editWindowChangesShape();
+    void noteWindowEditsComment();
+    void annotationsWithoutPropertiesHaveNoEdit();
     void propertiesModelAttributes();
     void selectionIsDrawn();
 
@@ -2195,7 +2200,7 @@ void AnnotationSelectionTest::geometryDialogFromMenu()
     QCOMPARE(fixture.modificationCount, 2);
 }
 
-void AnnotationSelectionTest::propertiesDialogRectangle()
+void AnnotationSelectionTest::editWindowChangesShape()
 {
     PDFDocumentBuilder builder;
     const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
@@ -2204,74 +2209,158 @@ void AnnotationSelectionTest::propertiesDialogRectangle()
     fixture.annotations.setSelectedAnnotations({ polygon });
     const QRectF oldRectangle = fixture.rectangle(polygon);
 
-    // Jakub Melka: the real dialog of the properties is operated - the button of the rectangle
-    // opens the dialog with the coordinates, both dialogs are confirmed. The geometry of the
-    // annotation must follow the rectangle.
-    QDialog* propertiesDialog = nullptr;
-    bool isRectangleEdited = false;
-    auto onDialog = [&](QDialog* dialog)
+    // Edit... opens the simplified window: the line color and width are changed, OK
+    bool isEdited = false;
+    auto onDialog = [&isEdited](QDialog* dialog)
     {
-        if (!propertiesDialog)
+        PDFAnnotationPropertiesDialog* propertiesDialog = qobject_cast<PDFAnnotationPropertiesDialog*>(dialog);
+        PDFColorButton* strokeColorButton = dialog->findChild<PDFColorButton*>("strokeColorButton");
+        QDoubleSpinBox* widthSpinBox = dialog->findChild<QDoubleSpinBox*>("borderWidthSpinBox");
+        if (!propertiesDialog || !strokeColorButton || !widthSpinBox)
         {
-            propertiesDialog = dialog;
-
-            QPushButton* rectangleButton = nullptr;
-            for (QPushButton* button : dialog->findChildren<QPushButton*>())
-            {
-                if (button->text().startsWith(QChar('[')))
-                {
-                    rectangleButton = button;
-                }
-            }
-
-            if (!rectangleButton)
-            {
-                dialog->reject();
-                return;
-            }
-
-            // The click opens a modal dialog, so it cannot be done in the slot of the timer, which operates it
-            QTimer::singleShot(0, rectangleButton, &QPushButton::click);
+            dialog->reject();
             return;
         }
 
-        const QList<QDoubleSpinBox*> spinBoxes = dialog->findChildren<QDoubleSpinBox*>();
-        if (spinBoxes.size() == 4)
-        {
-            spinBoxes[0]->setValue(oldRectangle.left() + 100.0);
-            spinBoxes[1]->setValue(oldRectangle.top() + 120.0);
-            spinBoxes[2]->setValue(oldRectangle.width() * 2.0);
-            spinBoxes[3]->setValue(oldRectangle.height());
-            isRectangleEdited = true;
-            dialog->accept();
-        }
-        else
-        {
-            dialog->reject();
-        }
-
-        QTimer::singleShot(0, propertiesDialog, isRectangleEdited ? &QDialog::accept : &QDialog::reject);
+        strokeColorButton->setColor(Qt::red);
+        widthSpinBox->setValue(3.0);
+        isEdited = true;
+        dialog->accept();
     };
-
     auto showMenu = [&]() { fixture.press(fixture.device(QPointF(80, 70)), Qt::NoModifier, Qt::RightButton); };
     QVERIFY(SelectionFixture::triggerMenuAction(showMenu, "Edit...", onDialog));
-    QVERIFY(isRectangleEdited);
+    QVERIFY(isEdited);
     QCOMPARE(fixture.modificationCount, 1);
 
-    const QRectF expectedRectangle(oldRectangle.left() + 100.0, oldRectangle.top() + 120.0, oldRectangle.width() * 2.0, oldRectangle.height());
-    QVERIFY(SelectionFixture::fuzzyCompare(fixture.rectangle(polygon), expectedRectangle, 0.01));
+    const PDFAnnotationProperties properties = PDFAnnotationManipulator::getProperties(&fixture.document->getStorage(), polygon);
+    QCOMPARE(properties.strokeColor.rgb(), QColor(Qt::red).rgb());
+    QCOMPARE(properties.borderWidth, 3.0);
+    QCOMPARE(properties.fillColor.rgb(), QColor(Qt::yellow).rgb());
+    QCOMPARE(fixture.contents(polygon), QString("Contents"));
+    QCOMPARE(fixture.numbers(polygon, "Vertices").size(), size_t(8));
+    Q_UNUSED(oldRectangle);
 
-    // The vertices follow the rectangle (the margin of the rectangle - the width of the line - is not scaled)
-    const std::vector<PDFReal> vertices = fixture.numbers(polygon, "Vertices");
-    QCOMPARE(vertices.size(), size_t(8));
-    const PDFReal margin = 50.0 - oldRectangle.left();
-    QVERIFY(margin > 0.0);
-    QVERIFY(std::abs(vertices[0] - (expectedRectangle.left() + margin)) < 0.01 && std::abs(vertices[1] - (expectedRectangle.top() + margin)) < 0.01);
-    QVERIFY(std::abs(vertices[4] - (expectedRectangle.right() - margin)) < 0.01 && std::abs(vertices[5] - (expectedRectangle.bottom() - margin)) < 0.01);
-
-    // The dialog is cancelled
-    QVERIFY(SelectionFixture::triggerMenuAction([&]() { fixture.press(fixture.device(QPointF(vertices[0] + 20, vertices[1] + 20)), Qt::NoModifier, Qt::RightButton); }, "Edit...", nullptr));
+    // The window is cancelled: nothing changes
+    QVERIFY(SelectionFixture::triggerMenuAction(showMenu, "Edit...", nullptr));
     QCOMPARE(fixture.modificationCount, 1);
+
+    // OK without a change: the document is not modified
+    QVERIFY(SelectionFixture::triggerMenuAction(showMenu, "Edit...", [](QDialog* dialog) { dialog->accept(); }));
+    QCOMPARE(fixture.modificationCount, 1);
+}
+
+void AnnotationSelectionTest::noteWindowEditsComment()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    const PDFObjectReference note = builder.createAnnotationText(page, QRectF(150, 150, 24, 24), TextAnnotationIcon::Comment, "Title", QString(), "Old comment", false);
+    const PDFObjectReference highlight = builder.createAnnotationHighlight(page, QRectF(30, 30, 80, 12), Qt::yellow);
+    SelectionFixture fixture(builder.build());
+
+    // F2 opens the window of the selected sticky note: comment, color and opacity
+    auto runWithDialog = [](const std::function<void()>& action, const std::function<void(QDialog*)>& onDialog)
+    {
+        bool isShown = false;
+        QTimer timer;
+        QObject::connect(&timer, &QTimer::timeout, [&]()
+        {
+            if (QDialog* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget()))
+            {
+                if (!isShown)
+                {
+                    isShown = true;
+                    onDialog(dialog);
+                }
+            }
+        });
+        timer.start(20);
+        action();
+        timer.stop();
+        return isShown;
+    };
+
+    fixture.annotations.setSelectedAnnotations({ note });
+    QVERIFY(runWithDialog([&]() { fixture.key(Qt::Key_F2); }, [](QDialog* dialog)
+    {
+        QPlainTextEdit* textEdit = dialog->findChild<QPlainTextEdit*>("textEdit");
+        PDFColorButton* colorButton = dialog->findChild<PDFColorButton*>("strokeColorButton");
+        QSlider* opacitySlider = dialog->findChild<QSlider*>("opacitySlider");
+        if (!textEdit || textEdit->isHidden() || textEdit->toPlainText() != "Old comment" || !colorButton || !opacitySlider ||
+            dialog->windowTitle() != "Edit Note" || !dialog->findChild<QPushButton*>("fontButton")->isHidden())
+        {
+            dialog->reject();
+            return;
+        }
+        textEdit->setPlainText("New comment");
+        colorButton->setColor(Qt::blue);
+        opacitySlider->setValue(50);
+        dialog->accept();
+    }));
+    QCOMPARE(fixture.modificationCount, 1);
+    QCOMPARE(fixture.contents(note), QString("New comment"));
+    const PDFAnnotationProperties noteProperties = PDFAnnotationManipulator::getProperties(&fixture.document->getStorage(), note);
+    QCOMPARE(noteProperties.strokeColor.rgb(), QColor(Qt::blue).rgb());
+    QCOMPARE(noteProperties.strokeOpacity, 0.5);
+
+    // A text markup: color and opacity
+    fixture.annotations.setSelectedAnnotations({ highlight });
+    QVERIFY(runWithDialog([&]() { fixture.key(Qt::Key_F2); }, [](QDialog* dialog)
+    {
+        PDFColorButton* colorButton = dialog->findChild<PDFColorButton*>("strokeColorButton");
+        if (dialog->windowTitle() != "Edit Text Markup" || !colorButton || !dialog->findChild<QPlainTextEdit*>("textEdit")->isHidden())
+        {
+            dialog->reject();
+            return;
+        }
+        colorButton->setColor(Qt::green);
+        dialog->accept();
+    }));
+    QCOMPARE(fixture.modificationCount, 2);
+    QCOMPARE(PDFAnnotationManipulator::getProperties(&fixture.document->getStorage(), highlight).strokeColor.rgb(), QColor(Qt::green).rgb());
+}
+
+void AnnotationSelectionTest::annotationsWithoutPropertiesHaveNoEdit()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    const PDFObjectReference stamp = builder.createAnnotationStamp(page, QRectF(20, 20, 120, 40), Stamp::Approved, "Title", "Subject", "Contents");
+    const PDFObjectReference link = builder.createAnnotationLink(page, QRectF(20, 200, 100, 20), "https://example.com", LinkHighlightMode::Invert);
+    SelectionFixture fixture(builder.build());
+
+    // A stamp (an image) has no properties of the simplified window: no Edit..., F2 does nothing
+    fixture.annotations.setSelectedAnnotations({ stamp });
+    std::map<QString, bool> actions = SelectionFixture::menuActions([&]() { fixture.press(fixture.device(QPointF(80, 40)), Qt::NoModifier, Qt::RightButton); });
+    QVERIFY(!actions.empty());
+    QVERIFY(!actions.count("Edit..."));
+    QVERIFY(actions.count("Delete"));
+
+    QString dialogClass;
+    QTimer timer;
+    QObject::connect(&timer, &QTimer::timeout, [&]()
+    {
+        if (QDialog* dialog = qobject_cast<QDialog*>(QApplication::activeModalWidget()))
+        {
+            dialogClass = dialog->metaObject()->className();
+            dialog->reject();
+        }
+    });
+    timer.start(20);
+    fixture.annotations.setSelectedAnnotations({ stamp });
+    fixture.key(Qt::Key_F2);
+    timer.stop();
+    QCOMPARE(dialogClass, QString());
+    QCOMPARE(fixture.modificationCount, 0);
+
+    actions = SelectionFixture::menuActions([&]() { fixture.annotations.showAnnotationMenu(link, page, QPoint(100, 100)); });
+    QVERIFY(!actions.count("Edit..."));
+
+    auto hasProperties = [&fixture](PDFObjectReference annotation)
+    {
+        const PDFAnnotationPtr parsed = PDFAnnotation::parse(&fixture.document->getStorage(), annotation);
+        return PDFWidgetAnnotationManager::hasEditableProperties(parsed.data());
+    };
+    QVERIFY(!hasProperties(stamp));
+    QVERIFY(!hasProperties(link));
 }
 
 void AnnotationSelectionTest::propertiesModelAttributes()
@@ -2713,7 +2802,7 @@ void AnnotationSelectionTest::doubleClickEditsAnnotation()
     fixture.annotations.mouseDoubleClickEvent(&fixture.widget, &event);
     timer.stop();
 
-    QCOMPARE(dialogClass, QString("pdf::PDFEditObjectDialog"));
+    QCOMPARE(dialogClass, QString("pdf::PDFAnnotationPropertiesDialog"));
     QVERIFY(!hasReplyEdit);
     QVERIFY(fixture.annotations.isAnnotationSelected(square));
     QCOMPARE(fixture.modificationCount, 0);
@@ -5168,13 +5257,11 @@ void AnnotationSelectionTest::editDialogKeepsInlineTextSize()
     bool isTextEdited = false;
     auto onDialog = [&isTextEdited](QDialog* dialog)
     {
-        for (QTextEdit* textEdit : dialog->findChildren<QTextEdit*>())
+        QPlainTextEdit* textEdit = dialog->findChild<QPlainTextEdit*>("textEdit");
+        if (textEdit && textEdit->toPlainText() == "A longer text")
         {
-            if (textEdit->toPlainText() == "A longer text")
-            {
-                textEdit->setPlainText("Hi");
-                isTextEdited = true;
-            }
+            textEdit->setPlainText("Hi");
+            isTextEdited = true;
         }
         isTextEdited ? dialog->accept() : dialog->reject();
     };
