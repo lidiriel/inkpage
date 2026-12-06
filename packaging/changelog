@@ -1,3 +1,21 @@
+inkpage (0.5.0) unstable; urgency=medium
+
+  * Annotation window: Edit..., F2 and the double click open a simplified
+    window instead of the raw PDF entries: text, font, alignment, text,
+    background and border colors of an inline text; line color, fill,
+    opacity, line width and style of the shapes; start and end of the
+    lines and polylines (all the PDF line endings); color, width, style
+    and opacity of the pen and the highlighter; comment, color and
+    opacity of the sticky notes and attachments; color and opacity of the
+    text markups. All the changes are one undo step.
+  * New inline texts have no border (added in the annotation window).
+  * Inline texts and shapes: no Show Popup Window and no Reply in the menu.
+  * Polylines keep their line endings (upstream wrote them under an empty
+    key).
+  * French translation of the new strings.
+
+ -- Ludovic Mercier <ludovic@scilink.net>  Sun, 06 Dec 2026 11:29:31 +0100
+
 inkpage (0.4.2) unstable; urgency=medium
 
   * Inline text: the text cursor of a new text box is visible before the
