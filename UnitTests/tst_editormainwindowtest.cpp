@@ -36,6 +36,8 @@
 #include "pdffontdialog.h"
 #include "pdfadvancedtools.h"
 #include "pdfannotationstyle.h"
+#include "pdfannotationpropertiesdialog.h"
+#include "pdfannotationmanipulator.h"
 
 #include <QtTest>
 #include <QMenuBar>
@@ -59,6 +61,7 @@
 #include <QDialog>
 #include <QColorDialog>
 #include <QTextEdit>
+#include <QPlainTextEdit>
 #include <QDir>
 #include <QMessageBox>
 #include <QDialogButtonBox>
@@ -72,6 +75,7 @@
 #include <QPushButton>
 
 #include <memory>
+#include <functional>
 
 using namespace pdfviewer;
 
@@ -102,6 +106,7 @@ private slots:
     void textMarkupToolsAreGrouped();
     void lineStyleOfNewStrokes();
     void inlineTextFontAndAlignmentInOptions();
+    void annotationWindowIsOneUndoStep();
     void customizedToolBarsAreRestored();
     void toolBarsPageOfOptions();
     void ocrActionsInEditMenu();
@@ -1085,6 +1090,99 @@ void EditorMainWindowTest::layersPage()
 
     // Without layers, the page stays available (a layer can be created)
     QVERIFY(!sidebar->isEmpty(PDFSidebarWidget::OptionalContent));
+}
+
+void EditorMainWindowTest::annotationWindowIsOneUndoStep()
+{
+    // A document with an inline text (no background, no border)
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("text.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        const pdf::PDFObjectReference page = builder.appendPage(QRectF(0, 0, 595, 842));
+        pdf::PDFFreeTextStyle style;
+        style.fontSize = 12.0;
+        builder.createAnnotationFreeText(page, QRectF(100, 600, 200, 40), "Title", QString(), "Hello", style, false);
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.resize(1000, 800);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    const pdf::PDFObjectReference freeText = controller->getDocument()->getCatalog()->getPage(0)->getAnnotations().front();
+    auto properties = [&]() { return pdf::PDFAnnotationManipulator::getProperties(&controller->getDocument()->getStorage(), freeText); };
+    QCOMPARE(properties().text, QString("Hello"));
+
+    pdf::PDFWidgetAnnotationManager* annotationManager = controller->getPdfWidget()->getDrawWidgetProxy()->getAnnotationManager();
+    annotationManager->setSelectedAnnotations({ freeText });
+    QWidget* pageWidget = controller->getPdfWidget()->getDrawWidget()->getWidget();
+    pageWidget->setFocus();
+
+    // F2 opens the simplified window; the text, the font, the background and the border are changed
+    auto editWithWindow = [&](const std::function<void(pdf::PDFAnnotationPropertiesDialog*)>& onDialog)
+    {
+        bool isShown = false;
+        QTimer timer;
+        QObject::connect(&timer, &QTimer::timeout, [&]()
+        {
+            pdf::PDFAnnotationPropertiesDialog* dialog = qobject_cast<pdf::PDFAnnotationPropertiesDialog*>(QApplication::activeModalWidget());
+            if (dialog && !isShown)
+            {
+                isShown = true;
+                onDialog(dialog);
+            }
+        });
+        timer.start(20);
+        QTest::keyClick(pageWidget, Qt::Key_F2);
+        timer.stop();
+        return isShown;
+    };
+
+    QVERIFY(editWithWindow([](pdf::PDFAnnotationPropertiesDialog* dialog)
+    {
+        dialog->findChild<QPlainTextEdit*>("textEdit")->setPlainText("Hello world");
+        dialog->setTextFont("Helvetica", 16.0);
+        dialog->findChild<QCheckBox*>("noFillCheckBox")->setChecked(false);
+        dialog->findChild<pdf::PDFColorButton*>("fillColorButton")->setColor(Qt::yellow);
+        dialog->findChild<QCheckBox*>("noStrokeCheckBox")->setChecked(false);
+        dialog->findChild<pdf::PDFColorButton*>("strokeColorButton")->setColor(Qt::green);
+        dialog->accept();
+    }));
+
+    pdf::PDFAnnotationProperties edited = properties();
+    QCOMPARE(edited.text, QString("Hello world"));
+    QCOMPARE(edited.fontSize, 16.0);
+    QCOMPARE(edited.fillColor.rgb(), QColor(Qt::yellow).rgb());
+    QCOMPARE(edited.strokeColor.rgb(), QColor(Qt::green).rgb());
+    QCOMPARE(edited.borderWidth, 1.0);
+
+    // Cancel changes nothing
+    QVERIFY(editWithWindow([](pdf::PDFAnnotationPropertiesDialog* dialog)
+    {
+        dialog->findChild<QPlainTextEdit*>("textEdit")->setPlainText("Cancelled");
+        dialog->reject();
+    }));
+    QCOMPARE(properties().text, QString("Hello world"));
+
+    // One undo step restores all the properties, redo applies them again
+    window.findChild<QAction*>("actionUndo")->trigger();
+    const pdf::PDFAnnotationProperties restored = properties();
+    QCOMPARE(restored.text, QString("Hello"));
+    QCOMPARE(restored.fontSize, 12.0);
+    QVERIFY(!restored.fillColor.isValid());
+    QVERIFY(!restored.strokeColor.isValid());
+
+    window.findChild<QAction*>("actionRedo")->trigger();
+    QCOMPARE(properties().text, QString("Hello world"));
+    QCOMPARE(properties().strokeColor.rgb(), QColor(Qt::green).rgb());
 }
 
 void EditorMainWindowTest::findText()
