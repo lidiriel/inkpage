@@ -2729,7 +2729,9 @@ void PDFWidgetAnnotationManager::showUnselectableAnnotationMenu(const PageAnnota
 
     QMenu menu(tr("Annotation"), m_proxy->getWidget());
 
-    if (annotation.annotation->asMarkupAnnotation() && !annotation.annotation->isReplyTo())
+    // inkpage: an inline text shows its text itself, it has no popup window and no reply
+    const bool isInlineText = annotation.annotation->getType() == AnnotationType::FreeText;
+    if (annotation.annotation->asMarkupAnnotation() && !annotation.annotation->isReplyTo() && !isInlineText)
     {
         QAction* showPopupAction = menu.addAction(tr("Show Popup Window"));
         connect(showPopupAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onShowPopupAnnotation);
@@ -2798,7 +2800,9 @@ void PDFWidgetAnnotationManager::showSelectionMenu(QPoint globalPosition, std::o
         m_editableAnnotation = m_selection.front().annotation;
         m_editableAnnotationPage = getPageReference(m_selection.front().pageIndex, *singleAnnotation);
 
-        if (singleAnnotation->annotation->asMarkupAnnotation())
+        // inkpage: an inline text shows its text itself, it has no popup window and no reply
+        const bool isInlineText = singleAnnotation->annotation->getType() == AnnotationType::FreeText;
+        if (singleAnnotation->annotation->asMarkupAnnotation() && !isInlineText)
         {
             QAction* showPopupAction = menu.addAction(tr("Show Popup Window"));
             connect(showPopupAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onShowPopupAnnotation);

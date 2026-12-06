@@ -136,6 +136,7 @@ private slots:
     void newInlineTextToolShowsTextCursor();
     void inlineTextIsNotResizedBelowItsText();
     void editedInlineTextKeepsItsSize();
+    void inlineTextMenuHasNoPopupAndReply();
     void doubleClickEditsInlineTextInPlace();
     void newInlineTextIsTypedInPlace();
     void fontOfSelectedInlineTextIsChanged();
@@ -5099,6 +5100,28 @@ void AnnotationSelectionTest::editedInlineTextKeepsItsSize()
     QVERIFY(qAbs(grown.bottom() - 210.0) < 0.01);
     QVERIFY(grown.width() > 150.0 && qAbs(grown.width() - size.width()) < 0.01);
     QVERIFY(grown.height() > 60.0 && qAbs(grown.height() - size.height()) < 0.01);
+}
+
+void AnnotationSelectionTest::inlineTextMenuHasNoPopupAndReply()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    const PDFObjectReference freeText = builder.createAnnotationFreeText(page, QRectF(150, 200, 100, 50), "Title", "Subject", "Contents", Qt::AlignLeft);
+    const PDFObjectReference square = builder.createAnnotationSquare(page, QRectF(20, 20, 60, 40), 1.0, QColor(), Qt::red, "Title", QString(), QString());
+    SelectionFixture fixture(builder.build());
+
+    // An inline text shows its text itself: no popup window, no reply
+    fixture.annotations.setSelectedAnnotations({ freeText });
+    std::map<QString, bool> actions = SelectionFixture::menuActions([&]() { fixture.press(fixture.device(QPointF(200, 225)), Qt::NoModifier, Qt::RightButton); });
+    QVERIFY(actions.count("Edit..."));
+    QVERIFY(!actions.count("Show Popup Window"));
+    QVERIFY(!actions.count("Reply..."));
+
+    // The other annotations keep them
+    fixture.annotations.setSelectedAnnotations({ square });
+    actions = SelectionFixture::menuActions([&]() { fixture.press(fixture.device(QPointF(50, 40)), Qt::NoModifier, Qt::RightButton); });
+    QVERIFY(actions.count("Show Popup Window"));
+    QVERIFY(actions.count("Reply..."));
 }
 
 QTEST_MAIN(AnnotationSelectionTest)
