@@ -30,6 +30,7 @@
 #include <QBuffer>
 
 #include <set>
+#include <functional>
 
 using namespace pdf;
 
@@ -121,6 +122,8 @@ private slots:
     void removableParts();
     void freeTextRectangle();
     void freeTextCalloutLine();
+    void annotationProperties();
+    void annotationPropertiesOfShapes();
 
 private:
     /// Text stored under the key of the annotation dictionary
@@ -3419,6 +3422,275 @@ void AnnotationManipulatorTest::replacedFileAttachment()
     QVERIFY(embeddedFile && embeddedFile->isValid());
     QCOMPARE(embeddedFile->getSize(), PDFInteger(data.size()));
     QCOMPARE(reopened.getDecodedStream(embeddedFile->getStream()), data);
+}
+
+void AnnotationManipulatorTest::annotationProperties()
+{
+    using Property = PDFAnnotationProperties::Property;
+
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 400, 400));
+    PDFFreeTextStyle style;
+    style.fontFamily = "Helvetica";
+    style.fontSize = 12.0;
+    style.textColor = Qt::darkBlue;
+    style.textAlignment = TextAlignment(Qt::AlignHCenter | Qt::AlignTop);
+    const PDFObjectReference freeText = builder.createAnnotationFreeText(page, QRectF(100, 100, 100, 50), "Title", "Subject", "Hello", style, false);
+    const PDFObjectReference number = builder.addObject(PDFObject::createInteger(5));
+    const PDFDocument document = builder.build();
+
+    // An inline text has no border entry: it is drawn with the default border (1 point, black)
+    const PDFAnnotationProperties read = PDFAnnotationManipulator::getProperties(&document.getStorage(), freeText);
+    QCOMPARE(read.type, AnnotationType::FreeText);
+    QCOMPARE(read.supported, PDFAnnotationProperties::Properties(Property::Text | Property::StrokeColor | Property::FillColor |
+                                                                 Property::BorderWidth | Property::LineStyle | Property::FillOpacity));
+    QCOMPARE(read.text, QString("Hello"));
+    QCOMPARE(read.fontFamily, QString("Helvetica"));
+    QCOMPARE(read.fontSize, 12.0);
+    QCOMPARE(read.textColor.rgb(), QColor(Qt::darkBlue).rgb());
+    QCOMPARE(read.alignment, Qt::Alignment(Qt::AlignHCenter));
+    QVERIFY(!read.fillColor.isValid());
+    QCOMPARE(read.strokeColor.rgb(), QColor(Qt::black).rgb());
+    QCOMPARE(read.borderWidth, 1.0);
+    QCOMPARE(read.lineStyle, PDFAnnotationBorder::LineStyle::Solid);
+    QCOMPARE(read.fillOpacity, 1.0);
+
+    // Not an annotation, no builder
+    QCOMPARE(PDFAnnotationManipulator::getProperties(&document.getStorage(), number).type, AnnotationType::Invalid);
+    QCOMPARE(PDFAnnotationManipulator::getProperties(&document.getStorage(), number).supported, PDFAnnotationProperties::Properties(Property::None));
+    QCOMPARE(PDFAnnotationManipulator::getProperties(nullptr, freeText).type, AnnotationType::Invalid);
+
+    PDFDocumentBuilder unchangedBuilder(&document);
+    QVERIFY(!PDFAnnotationManipulator::setProperties(&unchangedBuilder, freeText, read));
+    QVERIFY(!PDFAnnotationManipulator::setProperties(&unchangedBuilder, number, read));
+    QVERIFY(!PDFAnnotationManipulator::setProperties(nullptr, freeText, read));
+
+    // All the properties are changed
+    PDFAnnotationProperties changed = read;
+    changed.text = "Hello\nWorld";
+    changed.fontFamily = "DejaVu Sans";
+    changed.fontSize = 14.0;
+    changed.textColor = Qt::red;
+    changed.alignment = Qt::AlignRight;
+    changed.fillColor = Qt::yellow;
+    changed.strokeColor = Qt::green;
+    changed.borderWidth = 2.0;
+    changed.lineStyle = PDFAnnotationBorder::LineStyle::Dashed;
+    changed.fillOpacity = 0.5;
+    changed.strokeOpacity = 0.25;                                   // not supported
+    changed.endLineEnding = AnnotationLineEnding::ClosedArrow;      // not supported
+
+    PDFDocumentBuilder modifyBuilder(&document);
+    QVERIFY(PDFAnnotationManipulator::setProperties(&modifyBuilder, freeText, changed));
+    const PDFDocument modified = modifyBuilder.build();
+    const PDFAnnotationProperties result = PDFAnnotationManipulator::getProperties(&modified.getStorage(), freeText);
+    QCOMPARE(result.text, changed.text);
+    QCOMPARE(result.fontFamily, changed.fontFamily);
+    QCOMPARE(result.fontSize, changed.fontSize);
+    QCOMPARE(result.textColor.rgb(), QColor(Qt::red).rgb());
+    QCOMPARE(result.alignment, Qt::Alignment(Qt::AlignRight));
+    QCOMPARE(result.fillColor.rgb(), QColor(Qt::yellow).rgb());
+    QCOMPARE(result.strokeColor.rgb(), QColor(Qt::green).rgb());
+    QCOMPARE(result.borderWidth, 2.0);
+    QCOMPARE(result.lineStyle, PDFAnnotationBorder::LineStyle::Dashed);
+    QCOMPARE(result.fillOpacity, 0.5);
+    QCOMPARE(result.strokeOpacity, 1.0);
+    QVERIFY(entry(modified, freeText, "LE").isNull());
+    QVERIFY(normalAppearance(modified, freeText).isValid());
+
+    // Applying the read properties again changes nothing
+    PDFDocumentBuilder sameBuilder(&modified);
+    QVERIFY(!PDFAnnotationManipulator::setProperties(&sameBuilder, freeText, result));
+
+    // No border and no background
+    PDFAnnotationProperties noBorder = result;
+    noBorder.strokeColor = QColor();
+    noBorder.fillColor = QColor();
+    PDFDocumentBuilder noBorderBuilder(&modified);
+    QVERIFY(PDFAnnotationManipulator::setProperties(&noBorderBuilder, freeText, noBorder));
+    const PDFDocument withoutBorder = noBorderBuilder.build();
+    const PDFAnnotationProperties withoutBorderResult = PDFAnnotationManipulator::getProperties(&withoutBorder.getStorage(), freeText);
+    QVERIFY(!withoutBorderResult.strokeColor.isValid());
+    QVERIFY(!withoutBorderResult.fillColor.isValid());
+    QCOMPARE(withoutBorderResult.borderWidth, 0.0);
+    QVERIFY(entry(withoutBorder, freeText, "IC").isNull());
+    QCOMPARE(withoutBorderResult.text, changed.text);
+
+    // The border is set again with a zero width: it gets 1 point
+    PDFAnnotationProperties newBorder = withoutBorderResult;
+    newBorder.strokeColor = Qt::blue;
+    PDFDocumentBuilder newBorderBuilder(&withoutBorder);
+    QVERIFY(PDFAnnotationManipulator::setProperties(&newBorderBuilder, freeText, newBorder));
+    const PDFDocument withBorder = newBorderBuilder.build();
+    const PDFAnnotationProperties withBorderResult = PDFAnnotationManipulator::getProperties(&withBorder.getStorage(), freeText);
+    QCOMPARE(withBorderResult.strokeColor.rgb(), QColor(Qt::blue).rgb());
+    QCOMPARE(withBorderResult.borderWidth, 1.0);
+}
+
+void AnnotationManipulatorTest::annotationPropertiesOfShapes()
+{
+    using Property = PDFAnnotationProperties::Property;
+    const PDFAnnotationProperties::Properties shape = Property::StrokeColor | Property::FillColor | Property::BorderWidth |
+                                                      Property::LineStyle | Property::StrokeOpacity | Property::FillOpacity;
+
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 400, 400));
+    const QPolygonF triangle = { QPointF(50, 50), QPointF(150, 50), QPointF(100, 150) };
+    const PDFObjectReference line = builder.createAnnotationLine(page, QRectF(0, 0, 200, 100), QPointF(10, 10), QPointF(110, 60), 2.0, Qt::red, Qt::blue,
+                                                                 "Title", "Subject", "Contents", AnnotationLineEnding::None, AnnotationLineEnding::OpenArrow);
+    const PDFObjectReference square = builder.createAnnotationSquare(page, QRectF(100, 100, 50, 30), 2.0, Qt::yellow, Qt::black, "Title", "Subject", "Contents");
+    const PDFObjectReference circle = builder.createAnnotationCircle(page, QRectF(200, 100, 50, 30), 2.0, Qt::yellow, Qt::black, "Title", "Subject", "Contents");
+    const PDFObjectReference polygon = builder.createAnnotationPolygon(page, triangle, 2.0, Qt::yellow, Qt::black, "Title", "Subject", "Contents");
+    const PDFObjectReference polyline = builder.createAnnotationPolyline(page, triangle, 2.0, Qt::yellow, Qt::black, "Title", "Subject", "Contents",
+                                                                         AnnotationLineEnding::None, AnnotationLineEnding::None);
+    const QPolygonF inkPoints = { QPointF(10, 10), QPointF(20, 30), QPointF(40, 15) };
+    const PDFObjectReference ink = builder.createAnnotationInk(page, inkPoints, 2.0, Qt::red, "Title", "Subject", "Contents");
+    const PDFObjectReference highlighter = builder.createAnnotationInk(page, inkPoints, 8.0, Qt::yellow, "Title", "Subject", "Contents");
+    builder.setAnnotationBlendMode(highlighter, BlendMode::Multiply);
+    const PDFDocument document = builder.build();
+    const PDFObjectStorage* storage = &document.getStorage();
+
+    // Read
+    const PDFAnnotationProperties lineProperties = PDFAnnotationManipulator::getProperties(storage, line);
+    QCOMPARE(lineProperties.type, AnnotationType::Line);
+    QCOMPARE(lineProperties.supported, shape | Property::LineEndings);
+    QCOMPARE(lineProperties.strokeColor.rgb(), QColor(Qt::blue).rgb());
+    QCOMPARE(lineProperties.fillColor.rgb(), QColor(Qt::red).rgb());
+    QCOMPARE(lineProperties.borderWidth, 2.0);
+    QCOMPARE(lineProperties.startLineEnding, AnnotationLineEnding::None);
+    QCOMPARE(lineProperties.endLineEnding, AnnotationLineEnding::OpenArrow);
+
+    const PDFAnnotationProperties squareProperties = PDFAnnotationManipulator::getProperties(storage, square);
+    QCOMPARE(squareProperties.supported, shape);
+    QCOMPARE(squareProperties.strokeColor.rgb(), QColor(Qt::black).rgb());
+    QCOMPARE(squareProperties.fillColor.rgb(), QColor(Qt::yellow).rgb());
+    QCOMPARE(squareProperties.borderWidth, 2.0);
+    QCOMPARE(squareProperties.lineStyle, PDFAnnotationBorder::LineStyle::Solid);
+    QCOMPARE(PDFAnnotationManipulator::getProperties(storage, circle).supported, shape);
+    QCOMPARE(PDFAnnotationManipulator::getProperties(storage, polygon).supported, shape);
+    QCOMPARE(PDFAnnotationManipulator::getProperties(storage, polyline).supported, shape | Property::LineEndings);
+
+    const PDFAnnotationProperties inkProperties = PDFAnnotationManipulator::getProperties(storage, ink);
+    QCOMPARE(inkProperties.supported, shape);
+    QCOMPARE(inkProperties.strokeColor.rgb(), QColor(Qt::red).rgb());
+    QVERIFY(!inkProperties.fillColor.isValid());
+    QCOMPARE(PDFAnnotationManipulator::getProperties(storage, highlighter).supported,
+             PDFAnnotationProperties::Properties(Property::StrokeColor | Property::StrokeOpacity | Property::FillOpacity));
+
+    // Applying the read properties changes nothing
+    PDFDocumentBuilder unchangedBuilder(&document);
+    for (const PDFObjectReference annotation : { line, square, circle, polygon, polyline, ink, highlighter })
+    {
+        QVERIFY(!PDFAnnotationManipulator::setProperties(&unchangedBuilder, annotation, PDFAnnotationManipulator::getProperties(storage, annotation)));
+    }
+
+    // All the annotations are changed in one modification
+    PDFDocumentBuilder modifyBuilder(&document);
+    auto change = [&](PDFObjectReference annotation, const std::function<void(PDFAnnotationProperties&)>& modify)
+    {
+        PDFAnnotationProperties properties = PDFAnnotationManipulator::getProperties(storage, annotation);
+        modify(properties);
+        return PDFAnnotationManipulator::setProperties(&modifyBuilder, annotation, properties);
+    };
+
+    QVERIFY(change(line, [](PDFAnnotationProperties& properties)
+    {
+        properties.strokeColor = Qt::green;
+        properties.fillColor = QColor();
+        properties.borderWidth = 3.0;
+        properties.lineStyle = PDFAnnotationBorder::LineStyle::Dotted;
+        properties.strokeOpacity = 0.4;
+        properties.fillOpacity = 0.6;
+        properties.startLineEnding = AnnotationLineEnding::ClosedArrow;
+        properties.endLineEnding = AnnotationLineEnding::Slash;
+        properties.text = "Ignored";
+    }));
+    QVERIFY(change(square, [](PDFAnnotationProperties& properties)
+    {
+        properties.fillColor = QColor();
+        properties.lineStyle = PDFAnnotationBorder::LineStyle::DashDotted;
+        properties.endLineEnding = AnnotationLineEnding::Circle;   // not supported
+    }));
+    QVERIFY(change(circle, [](PDFAnnotationProperties& properties) { properties.fillColor = Qt::blue; }));
+    QVERIFY(change(polygon, [](PDFAnnotationProperties& properties)
+    {
+        properties.borderWidth = 1.5;
+        properties.lineStyle = PDFAnnotationBorder::LineStyle::Dashed;
+    }));
+    QVERIFY(change(polyline, [](PDFAnnotationProperties& properties)
+    {
+        properties.startLineEnding = AnnotationLineEnding::Diamond;
+        properties.endLineEnding = AnnotationLineEnding::RClosedArrow;
+    }));
+    QVERIFY(change(ink, [](PDFAnnotationProperties& properties)
+    {
+        properties.strokeColor = Qt::magenta;
+        properties.fillColor = Qt::cyan;
+        properties.borderWidth = 5.0;
+        properties.lineStyle = PDFAnnotationBorder::LineStyle::Dashed;
+        properties.strokeOpacity = 0.3;
+        properties.fillOpacity = 0.3;
+    }));
+    QVERIFY(change(highlighter, [](PDFAnnotationProperties& properties)
+    {
+        properties.strokeColor = Qt::green;
+        properties.strokeOpacity = 0.5;
+        properties.borderWidth = 20.0;                                  // not supported
+        properties.lineStyle = PDFAnnotationBorder::LineStyle::Dotted;  // not supported
+    }));
+    const PDFDocument modified = modifyBuilder.build();
+    const PDFObjectStorage* modifiedStorage = &modified.getStorage();
+
+    const PDFAnnotationProperties lineResult = PDFAnnotationManipulator::getProperties(modifiedStorage, line);
+    QCOMPARE(lineResult.strokeColor.rgb(), QColor(Qt::green).rgb());
+    QVERIFY(!lineResult.fillColor.isValid());
+    QCOMPARE(lineResult.borderWidth, 3.0);
+    QCOMPARE(lineResult.lineStyle, PDFAnnotationBorder::LineStyle::Dotted);
+    QCOMPARE(lineResult.strokeOpacity, 0.4);
+    QCOMPARE(lineResult.fillOpacity, 0.6);
+    QCOMPARE(lineResult.startLineEnding, AnnotationLineEnding::ClosedArrow);
+    QCOMPARE(lineResult.endLineEnding, AnnotationLineEnding::Slash);
+    QCOMPARE(text(modified, line, "Contents"), QString("Contents"));
+
+    const PDFAnnotationProperties squareResult = PDFAnnotationManipulator::getProperties(modifiedStorage, square);
+    QVERIFY(!squareResult.fillColor.isValid());
+    QCOMPARE(squareResult.lineStyle, PDFAnnotationBorder::LineStyle::DashDotted);
+    QCOMPARE(squareResult.borderWidth, 2.0);
+    QVERIFY(entry(modified, square, "LE").isNull());
+
+    QCOMPARE(PDFAnnotationManipulator::getProperties(modifiedStorage, circle).fillColor.rgb(), QColor(Qt::blue).rgb());
+
+    const PDFAnnotationProperties polygonResult = PDFAnnotationManipulator::getProperties(modifiedStorage, polygon);
+    QCOMPARE(polygonResult.borderWidth, 1.5);
+    QCOMPARE(polygonResult.lineStyle, PDFAnnotationBorder::LineStyle::Dashed);
+
+    const PDFAnnotationProperties polylineResult = PDFAnnotationManipulator::getProperties(modifiedStorage, polyline);
+    QCOMPARE(polylineResult.startLineEnding, AnnotationLineEnding::Diamond);
+    QCOMPARE(polylineResult.endLineEnding, AnnotationLineEnding::RClosedArrow);
+
+    const PDFAnnotationProperties inkResult = PDFAnnotationManipulator::getProperties(modifiedStorage, ink);
+    QCOMPARE(inkResult.strokeColor.rgb(), QColor(Qt::magenta).rgb());
+    QCOMPARE(inkResult.fillColor.rgb(), QColor(Qt::cyan).rgb());
+    QCOMPARE(inkResult.borderWidth, 5.0);
+    QCOMPARE(inkResult.lineStyle, PDFAnnotationBorder::LineStyle::Dashed);
+    QCOMPARE(inkResult.strokeOpacity, 0.3);
+    QCOMPARE(inkResult.fillOpacity, 0.3);
+
+    const PDFAnnotationProperties highlighterResult = PDFAnnotationManipulator::getProperties(modifiedStorage, highlighter);
+    QCOMPARE(highlighterResult.strokeColor.rgb(), QColor(Qt::green).rgb());
+    QCOMPARE(highlighterResult.strokeOpacity, 0.5);
+    QCOMPARE(highlighterResult.borderWidth, 8.0);
+    QCOMPARE(highlighterResult.lineStyle, PDFAnnotationBorder::LineStyle::Solid);
+
+    // A new width keeps the line style (the dash pattern follows the width)
+    PDFDocumentBuilder widthBuilder(&modified);
+    PDFAnnotationProperties widerInk = inkResult;
+    widerInk.borderWidth = 8.0;
+    QVERIFY(PDFAnnotationManipulator::setProperties(&widthBuilder, ink, widerInk));
+    const PDFDocument wider = widthBuilder.build();
+    const PDFAnnotationProperties widerResult = PDFAnnotationManipulator::getProperties(&wider.getStorage(), ink);
+    QCOMPARE(widerResult.borderWidth, 8.0);
+    QCOMPARE(widerResult.lineStyle, PDFAnnotationBorder::LineStyle::Dashed);
 }
 
 QTEST_MAIN(AnnotationManipulatorTest)

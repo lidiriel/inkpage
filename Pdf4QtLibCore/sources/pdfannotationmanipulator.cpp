@@ -2527,6 +2527,286 @@ bool PDFAnnotationManipulator::fitFreeTextRectangleToContents(PDFDocumentBuilder
     return setFreeTextRectangle(builder, annotation, fittedRectangle);
 }
 
+PDFAnnotationProperties::Properties PDFAnnotationProperties::getSupportedProperties(AnnotationType type, BlendMode blendMode)
+{
+    const Properties shape = StrokeColor | FillColor | BorderWidth | LineStyle | StrokeOpacity | FillOpacity;
+
+    switch (type)
+    {
+        case AnnotationType::FreeText:
+            // The opacity of an inline text is the opacity of its background
+            return Text | StrokeColor | FillColor | BorderWidth | LineStyle | FillOpacity;
+
+        case AnnotationType::Line:
+        case AnnotationType::Polyline:
+            // The interior color fills the closed line endings
+            return shape | LineEndings;
+
+        case AnnotationType::Square:
+        case AnnotationType::Circle:
+        case AnnotationType::Polygon:
+            return shape;
+
+        case AnnotationType::Ink:
+            if (blendMode == BlendMode::Multiply)
+            {
+                // The highlighter
+                return StrokeColor | StrokeOpacity | FillOpacity;
+            }
+            return shape;
+
+        default:
+            return None;
+    }
+}
+
+PDFAnnotationProperties PDFAnnotationManipulator::getProperties(const PDFObjectStorage* storage, PDFObjectReference annotation)
+{
+    PDFAnnotationProperties properties;
+    const PDFAnnotationPtr parsedAnnotation = storage ? PDFAnnotation::parse(storage, annotation) : PDFAnnotationPtr();
+    if (!parsedAnnotation)
+    {
+        return properties;
+    }
+
+    properties.type = parsedAnnotation->getType();
+    properties.supported = PDFAnnotationProperties::getSupportedProperties(properties.type, parsedAnnotation->getBlendMode());
+
+    // A border without the definition has the default width of 1 point
+    const PDFAnnotationBorder& border = parsedAnnotation->getBorder();
+    properties.borderWidth = qMax(border.getWidth(), 0.0);
+    properties.lineStyle = border.getLineStyle();
+    if (!qFuzzyIsNull(properties.borderWidth))
+    {
+        properties.strokeColor = PDFAnnotation::getDrawColorFromAnnotationColor(parsedAnnotation->getColor(), 1.0);
+    }
+
+    PDFDocumentDataLoaderDecorator loader(storage);
+    const PDFDictionary* dictionary = storage->getDictionaryFromObject(storage->getObjectByReference(annotation));
+    const std::vector<PDFReal> interiorColor = dictionary ? loader.readNumberArrayFromDictionary(dictionary, "IC") : std::vector<PDFReal>();
+    if (!interiorColor.empty())
+    {
+        properties.fillColor = PDFAnnotation::getDrawColorFromAnnotationColor(interiorColor, 1.0);
+    }
+
+    properties.strokeOpacity = parsedAnnotation->getStrokeOpacity();
+    properties.fillOpacity = parsedAnnotation->getFillOpacity();
+
+    if (const PDFFreeTextAnnotation* freeText = dynamic_cast<const PDFFreeTextAnnotation*>(parsedAnnotation.data()))
+    {
+        const PDFAnnotationDefaultAppearance appearance = PDFAnnotationDefaultAppearance::parse(freeText->getDefaultAppearance());
+        const PDFFreeTextStyle defaultStyle;
+
+        properties.text = freeText->getContents();
+        properties.fontFamily = PDFDocumentBuilder::decodeFreeTextFontName(appearance.getFontName());
+        properties.fontSize = appearance.getFontSize() > 0.0 ? appearance.getFontSize() : defaultStyle.fontSize;
+        properties.textColor = appearance.getFontColor().isValid() ? appearance.getFontColor() : defaultStyle.textColor;
+
+        switch (freeText->getJustification())
+        {
+            case PDFFreeTextAnnotation::Justification::Centered:
+                properties.alignment = Qt::AlignHCenter;
+                break;
+
+            case PDFFreeTextAnnotation::Justification::Right:
+                properties.alignment = Qt::AlignRight;
+                break;
+
+            default:
+                properties.alignment = Qt::AlignLeft;
+                break;
+        }
+    }
+    else if (const PDFLineAnnotation* line = dynamic_cast<const PDFLineAnnotation*>(parsedAnnotation.data()))
+    {
+        properties.startLineEnding = line->getStartLineEnding();
+        properties.endLineEnding = line->getEndLineEnding();
+    }
+    else if (const PDFPolygonalGeometryAnnotation* polygonal = dynamic_cast<const PDFPolygonalGeometryAnnotation*>(parsedAnnotation.data()))
+    {
+        properties.startLineEnding = polygonal->getStartLineEnding();
+        properties.endLineEnding = polygonal->getEndLineEnding();
+    }
+
+    return properties;
+}
+
+bool PDFAnnotationManipulator::setProperties(PDFDocumentBuilder* builder, PDFObjectReference annotation, const PDFAnnotationProperties& properties)
+{
+    const PDFAnnotationProperties current = builder ? getProperties(builder->getStorage(), annotation) : PDFAnnotationProperties();
+    const PDFAnnotationProperties::Properties supported = current.supported;
+    if (supported == PDFAnnotationProperties::None)
+    {
+        return false;
+    }
+
+    // The colors are compared without their opacity (the opacity is a separate property)
+    auto isSameColor = [](const QColor& left, const QColor& right)
+    {
+        return left.isValid() == right.isValid() && (!left.isValid() || left.rgb() == right.rgb());
+    };
+
+    bool hasEntries = false;
+    bool removeInteriorColor = false;
+    PDFObjectFactory factory;
+    factory.beginDictionary();
+
+    if (supported.testFlag(PDFAnnotationProperties::Text))
+    {
+        if (properties.text != current.text)
+        {
+            factory.beginDictionaryItem("Contents");
+            factory << properties.text;
+            factory.endDictionaryItem();
+            hasEntries = true;
+        }
+
+        const QString fontFamily = !properties.fontFamily.isEmpty() ? properties.fontFamily : current.fontFamily;
+        const PDFReal fontSize = properties.fontSize > 0.0 ? properties.fontSize : current.fontSize;
+        const QColor textColor = properties.textColor.isValid() ? properties.textColor : current.textColor;
+        if (fontFamily != current.fontFamily || !qFuzzyCompare(fontSize, current.fontSize) || !isSameColor(textColor, current.textColor))
+        {
+            PDFFreeTextStyle style;
+            style.fontFamily = fontFamily;
+            style.fontSize = fontSize;
+            style.textColor = textColor;
+
+            factory.beginDictionaryItem("DA");
+            factory << WrapString(PDFDocumentBuilder::createFreeTextDefaultAppearance(style));
+            factory.endDictionaryItem();
+            hasEntries = true;
+        }
+
+        const Qt::Alignment alignment = properties.alignment & Qt::AlignHorizontal_Mask;
+        if (alignment != (current.alignment & Qt::AlignHorizontal_Mask))
+        {
+            factory.beginDictionaryItem("Q");
+            factory << WrapFreeTextAlignment(alignment);
+            factory.endDictionaryItem();
+            hasEntries = true;
+        }
+    }
+
+    if (supported.testFlag(PDFAnnotationProperties::FillColor) && !isSameColor(properties.fillColor, current.fillColor))
+    {
+        if (properties.fillColor.isValid())
+        {
+            factory.beginDictionaryItem("IC");
+            factory << WrapAnnotationColor(properties.fillColor);
+            factory.endDictionaryItem();
+            hasEntries = true;
+        }
+        else
+        {
+            removeInteriorColor = true;
+        }
+    }
+
+    if (supported.testFlag(PDFAnnotationProperties::StrokeOpacity) && !qFuzzyCompare(properties.strokeOpacity, current.strokeOpacity))
+    {
+        factory.beginDictionaryItem("CA");
+        factory << qBound(0.0, properties.strokeOpacity, 1.0);
+        factory.endDictionaryItem();
+        hasEntries = true;
+    }
+
+    if (supported.testFlag(PDFAnnotationProperties::FillOpacity) && !qFuzzyCompare(properties.fillOpacity, current.fillOpacity))
+    {
+        factory.beginDictionaryItem("ca");
+        factory << qBound(0.0, properties.fillOpacity, 1.0);
+        factory.endDictionaryItem();
+        hasEntries = true;
+    }
+
+    if (supported.testFlag(PDFAnnotationProperties::LineEndings) &&
+        (properties.startLineEnding != current.startLineEnding || properties.endLineEnding != current.endLineEnding))
+    {
+        factory.beginDictionaryItem("LE");
+        factory.beginArray();
+        factory << properties.startLineEnding;
+        factory << properties.endLineEnding;
+        factory.endArray();
+        factory.endDictionaryItem();
+        hasEntries = true;
+    }
+
+    // The stroke color is written only, if there is a stroke (an invalid color removes the border)
+    if (supported.testFlag(PDFAnnotationProperties::StrokeColor) && properties.strokeColor.isValid() &&
+        !isSameColor(properties.strokeColor, current.strokeColor))
+    {
+        factory.beginDictionaryItem("C");
+        factory << WrapAnnotationColor(properties.strokeColor);
+        factory.endDictionaryItem();
+        hasEntries = true;
+    }
+
+    PDFReal width = current.borderWidth;
+    bool isWidthChanged = false;
+    if (supported.testFlag(PDFAnnotationProperties::BorderWidth))
+    {
+        width = qMax(properties.borderWidth, 0.0);
+        if (supported.testFlag(PDFAnnotationProperties::StrokeColor))
+        {
+            if (!properties.strokeColor.isValid())
+            {
+                width = 0.0;
+            }
+            else if (qFuzzyIsNull(width))
+            {
+                width = 1.0;
+            }
+        }
+
+        if (!qFuzzyCompare(1.0 + width, 1.0 + current.borderWidth))
+        {
+            factory.beginDictionaryItem("BS");
+            factory.beginDictionary();
+            factory.beginDictionaryItem("W");
+            factory << width;
+            factory.endDictionaryItem();
+            factory.endDictionary();
+            factory.endDictionaryItem();
+            hasEntries = true;
+            isWidthChanged = true;
+        }
+    }
+
+    factory.endDictionary();
+    bool modified = hasEntries;
+    if (hasEntries)
+    {
+        builder->mergeTo(annotation, factory.takeObject());
+    }
+
+    if (removeInteriorColor)
+    {
+        const PDFObjectStorage* storage = builder->getStorage();
+        if (const PDFDictionary* dictionary = storage->getDictionaryFromObject(storage->getObjectByReference(annotation)))
+        {
+            PDFDictionaryBuilder modifiedDictionary(*dictionary);
+            modifiedDictionary.removeEntry("IC");
+            builder->setObject(annotation, PDFObject::createDictionary(std::move(modifiedDictionary)));
+            modified = true;
+        }
+    }
+
+    // The dash pattern depends on the width, so it is created again, when the width changes
+    const PDFAnnotationBorder::LineStyle lineStyle = supported.testFlag(PDFAnnotationProperties::LineStyle) ? properties.lineStyle : current.lineStyle;
+    if (!qFuzzyIsNull(width) &&
+        (lineStyle != current.lineStyle || (isWidthChanged && lineStyle != PDFAnnotationBorder::LineStyle::Solid)))
+    {
+        builder->setAnnotationLineStyle(annotation, lineStyle);
+        modified = true;
+    }
+
+    if (modified)
+    {
+        builder->updateAnnotationAppearanceStreams(annotation);
+    }
+
+    return modified;
+}
+
 bool PDFAnnotationManipulator::setFreeTextCalloutLine(PDFDocumentBuilder* builder, PDFObjectReference annotation, const std::vector<QPointF>& calloutLine)
 {
     const QRectF textRectangle = builder ? getFreeTextRectangle(builder->getStorage(), annotation) : QRectF();

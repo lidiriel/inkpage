@@ -29,6 +29,8 @@
 #include "pdfdocument.h"
 
 #include <QFlags>
+#include <QColor>
+#include <QString>
 #include <QRectF>
 #include <QSizeF>
 #include <QPolygonF>
@@ -42,6 +44,56 @@ namespace pdf
 {
 class PDFMeasure;
 class PDFDocumentBuilder;
+
+/// inkpage: the properties of an annotation, which the user edits in the annotation
+/// window (text and font of an inline text, colors, line width and style, opacity,
+/// line endings). Read them with PDFAnnotationManipulator::getProperties, change them
+/// and write them back with PDFAnnotationManipulator::setProperties.
+struct PDF4QTLIBCORESHARED_EXPORT PDFAnnotationProperties
+{
+    /// Properties, which the annotation has (the others are ignored)
+    enum Property
+    {
+        None            = 0x0000,
+        Text            = 0x0001,   ///< Text, font family and size, alignment, text color (inline text)
+        StrokeColor     = 0x0002,   ///< Color of the line or of the border
+        FillColor       = 0x0004,   ///< Color of the interior (background of an inline text)
+        BorderWidth     = 0x0008,   ///< Width of the line or of the border
+        LineStyle       = 0x0010,   ///< Solid, dashed, dash-dotted, dotted line
+        StrokeOpacity   = 0x0020,   ///< Opacity of the line (CA)
+        FillOpacity     = 0x0040,   ///< Opacity of the interior (ca)
+        LineEndings     = 0x0080,   ///< Start and end of a line (arrows)
+    };
+    Q_DECLARE_FLAGS(Properties, Property)
+
+    /// Properties, which an annotation of the type has. Ink drawn with the multiply blend
+    /// mode (the highlighter) has only a color and an opacity.
+    static Properties getSupportedProperties(AnnotationType type, BlendMode blendMode = BlendMode::Normal);
+
+    AnnotationType type = AnnotationType::Invalid;
+    Properties supported = None;
+
+    QString text;
+    QString fontFamily;
+    PDFReal fontSize = 0.0;
+    Qt::Alignment alignment = Qt::AlignLeft;
+    QColor textColor;
+
+    /// Color of the line or of the border, invalid color means no border (zero width)
+    QColor strokeColor;
+
+    /// Color of the interior, invalid color means no interior (transparent)
+    QColor fillColor;
+
+    /// Width of the line or of the border. When the border is set again (a valid stroke
+    /// color) with a zero width, it gets the width of 1 point.
+    PDFReal borderWidth = 1.0;
+    PDFAnnotationBorder::LineStyle lineStyle = PDFAnnotationBorder::LineStyle::Solid;
+    PDFReal strokeOpacity = 1.0;
+    PDFReal fillOpacity = 1.0;
+    AnnotationLineEnding startLineEnding = AnnotationLineEnding::None;
+    AnnotationLineEnding endLineEnding = AnnotationLineEnding::None;
+};
 
 /// Geometric editing of annotations (moving, scaling, rotating and mirroring)
 /// and transfer of annotations between pages and documents (clipboard, drag and
@@ -391,6 +443,22 @@ public:
     /// \returns true, if the annotation has been modified
     static bool setFreeTextCalloutLine(PDFDocumentBuilder* builder, PDFObjectReference annotation, const std::vector<QPointF>& calloutLine);
 
+    /// inkpage: Returns the editable properties of the annotation (see PDFAnnotationProperties).
+    /// Returns properties with the invalid type, if the object is not an annotation.
+    /// \param storage Object storage
+    /// \param annotation Annotation
+    static PDFAnnotationProperties getProperties(const PDFObjectStorage* storage, PDFObjectReference annotation);
+
+    /// inkpage: Writes the properties of the annotation, which are supported by the annotation
+    /// and which differ from its current properties, and updates its appearance. The caller
+    /// makes it one modification of the document (one undo step); the text box of an inline
+    /// text is not resized here (see fitFreeTextRectangleToContents).
+    /// \param builder Document builder
+    /// \param annotation Annotation
+    /// \param properties New properties
+    /// \returns true, if the annotation has been modified
+    static bool setProperties(PDFDocumentBuilder* builder, PDFObjectReference annotation, const PDFAnnotationProperties& properties);
+
     /// Returns the page, on which the annotation is. The entry P of the annotation
     /// is optional (and it can be wrong), so it is used only as a hint - if the page
     /// does not list the annotation, then the page tree is searched. Returns invalid
@@ -714,6 +782,7 @@ private:
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS(PDFAnnotationManipulator::Capabilities)
+Q_DECLARE_OPERATORS_FOR_FLAGS(PDFAnnotationProperties::Properties)
 
 }   // namespace pdf
 
