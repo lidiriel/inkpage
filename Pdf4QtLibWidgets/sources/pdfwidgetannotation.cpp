@@ -5672,11 +5672,12 @@ void PDFWidgetAnnotationManager::onEditAnnotation()
             }
             else
             {
-                // inkpage: the frame of an inline text fits its text (new text, font or size)
+                // inkpage: the frame of an inline text keeps its size, it grows only if the
+                // text (new text, font or size) does not fit
                 const PDFObject subtype = editedDictionary ? m_document->getObject(editedDictionary->get("Subtype")) : PDFObject();
                 if (subtype.isName() && subtype.getString() == "FreeText")
                 {
-                    fitInlineText(modifier.getBuilder(), m_editableAnnotation, findAnnotationPage(m_editableAnnotation));
+                    fitInlineText(modifier.getBuilder(), m_editableAnnotation, findAnnotationPage(m_editableAnnotation), true);
                 }
             }
 

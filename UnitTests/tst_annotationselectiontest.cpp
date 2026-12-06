@@ -137,6 +137,7 @@ private slots:
     void inlineTextIsNotResizedBelowItsText();
     void editedInlineTextKeepsItsSize();
     void inlineTextMenuHasNoPopupAndReply();
+    void editDialogKeepsInlineTextSize();
     void doubleClickEditsInlineTextInPlace();
     void newInlineTextIsTypedInPlace();
     void fontOfSelectedInlineTextIsChanged();
@@ -5151,6 +5152,41 @@ void AnnotationSelectionTest::inlineTextMenuHasNoPopupAndReply()
     }
     QVERIFY(hasEntries(note));
     QVERIFY(hasEntries(ink));
+}
+
+void AnnotationSelectionTest::editDialogKeepsInlineTextSize()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    PDFFreeTextStyle style;
+    style.fontSize = 12.0;
+    const PDFObjectReference freeText = builder.createAnnotationFreeText(page, QRectF(50, 150, 150, 60), "Title", QString(), "A longer text", style, false);
+    SelectionFixture fixture(builder.build());
+    fixture.annotations.setSelectedAnnotations({ freeText });
+
+    // Edit... - a shorter text, OK
+    bool isTextEdited = false;
+    auto onDialog = [&isTextEdited](QDialog* dialog)
+    {
+        for (QTextEdit* textEdit : dialog->findChildren<QTextEdit*>())
+        {
+            if (textEdit->toPlainText() == "A longer text")
+            {
+                textEdit->setPlainText("Hi");
+                isTextEdited = true;
+            }
+        }
+        isTextEdited ? dialog->accept() : dialog->reject();
+    };
+    auto showMenu = [&]() { fixture.press(fixture.device(QPointF(120, 180)), Qt::NoModifier, Qt::RightButton); };
+    QVERIFY(SelectionFixture::triggerMenuAction(showMenu, "Edit...", onDialog));
+    QVERIFY(isTextEdited);
+    QCOMPARE(fixture.modificationCount, 1);
+    QCOMPARE(fixture.contents(freeText), QString("Hi"));
+
+    // The text box keeps its size (it does not shrink to the text)
+    const QRectF textBox = PDFAnnotationManipulator::getFreeTextRectangle(&fixture.document->getStorage(), freeText).normalized();
+    QVERIFY(SelectionFixture::fuzzyCompare(textBox, QRectF(50, 150, 150, 60), 0.01));
 }
 
 QTEST_MAIN(AnnotationSelectionTest)
