@@ -2626,9 +2626,10 @@ void AnnotationSelectionTest::replyIsWrittenInPopup()
 {
     PDFDocumentBuilder builder;
     const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
-    const PDFObjectReference square = builder.createAnnotationSquare(page, QRectF(50, 50, 60, 40), 1.0, Qt::yellow, Qt::black, "Title", "Subject", "Contents");
+    // inkpage: a stroke of the pen (the shapes have no popup window and no reply)
+    const PDFObjectReference stroke = builder.createAnnotationInk(page, QPolygonF({ QPointF(50, 70), QPointF(80, 70), QPointF(110, 70) }), 4.0, Qt::black, "Title", "Subject", "Contents");
     SelectionFixture fixture(builder.build());
-    fixture.annotations.setSelectedAnnotations({ square });
+    fixture.annotations.setSelectedAnnotations({ stroke });
 
     auto showMenu = [&]() { fixture.press(fixture.device(QPointF(80, 70)), Qt::NoModifier, Qt::RightButton); };
 
@@ -2659,10 +2660,10 @@ void AnnotationSelectionTest::replyIsWrittenInPopup()
     QVERIFY(isReplyWritten);
     QCOMPARE(fixture.modificationCount, 1);
 
-    const std::vector<PDFObjectReference> replies = PDFAnnotationManipulator::getReplies(&fixture.document->getStorage(), page, square);
+    const std::vector<PDFObjectReference> replies = PDFAnnotationManipulator::getReplies(&fixture.document->getStorage(), page, stroke);
     QCOMPARE(replies.size(), size_t(1));
     QCOMPARE(fixture.contents(replies.front()), QString("I do not agree."));
-    QVERIFY(fixture.annotations.isAnnotationSelected(square));
+    QVERIFY(fixture.annotations.isAnnotationSelected(stroke));
 
     // The popup window displays the reply
     bool isReplyDisplayed = false;
@@ -2677,10 +2678,10 @@ void AnnotationSelectionTest::replyIsWrittenInPopup()
     QVERIFY(isReplyDisplayed);
     QCOMPARE(fixture.modificationCount, 1);
 
-    QVERIFY(!fixture.annotations.addAnnotationReply(square, QString()));
+    QVERIFY(!fixture.annotations.addAnnotationReply(stroke, QString()));
     QVERIFY(!fixture.annotations.addAnnotationReply(PDFObjectReference(), "Text"));
     QVERIFY(fixture.annotations.addAnnotationReply(replies.front(), "Why?"));
-    QCOMPARE(PDFAnnotationManipulator::getReplies(&fixture.document->getStorage(), page, square).size(), size_t(2));
+    QCOMPARE(PDFAnnotationManipulator::getReplies(&fixture.document->getStorage(), page, stroke).size(), size_t(2));
 }
 
 void AnnotationSelectionTest::doubleClickEditsAnnotation()
@@ -2977,9 +2978,10 @@ void AnnotationSelectionTest::replyMenuEntryOpensPopup()
 {
     PDFDocumentBuilder builder;
     const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
-    const PDFObjectReference square = builder.createAnnotationSquare(page, QRectF(50, 50, 60, 40), 1.0, Qt::yellow, Qt::black, "Title", "Subject", "Contents");
+    // inkpage: a stroke of the pen (the shapes have no popup window and no reply)
+    const PDFObjectReference stroke = builder.createAnnotationInk(page, QPolygonF({ QPointF(50, 70), QPointF(80, 70), QPointF(110, 70) }), 4.0, Qt::black, "Title", "Subject", "Contents");
     SelectionFixture fixture(builder.build());
-    fixture.annotations.setSelectedAnnotations({ square });
+    fixture.annotations.setSelectedAnnotations({ stroke });
 
     auto showMenu = [&]() { fixture.press(fixture.device(QPointF(80, 70)), Qt::NoModifier, Qt::RightButton); };
     QVERIFY(SelectionFixture::menuActions(showMenu).count("Reply..."));
@@ -3000,7 +3002,7 @@ void AnnotationSelectionTest::replyMenuEntryOpensPopup()
     }));
     QCOMPARE(fixture.modificationCount, 1);
 
-    const std::vector<PDFObjectReference> replies = PDFAnnotationManipulator::getReplies(&fixture.document->getStorage(), page, square);
+    const std::vector<PDFObjectReference> replies = PDFAnnotationManipulator::getReplies(&fixture.document->getStorage(), page, stroke);
     QCOMPARE(replies.size(), size_t(1));
     QCOMPARE(fixture.contents(replies.front()), QString("Agreed."));
 }
@@ -5108,20 +5110,47 @@ void AnnotationSelectionTest::inlineTextMenuHasNoPopupAndReply()
     const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
     const PDFObjectReference freeText = builder.createAnnotationFreeText(page, QRectF(150, 200, 100, 50), "Title", "Subject", "Contents", Qt::AlignLeft);
     const PDFObjectReference square = builder.createAnnotationSquare(page, QRectF(20, 20, 60, 40), 1.0, QColor(), Qt::red, "Title", QString(), QString());
+    const PDFObjectReference note = builder.createAnnotationText(page, QRectF(200, 20, 24, 24), TextAnnotationIcon::Comment, "Title", QString(), "Note", false);
+    const PDFObjectReference circle = builder.createAnnotationCircle(page, QRectF(20, 100, 40, 40), 1.0, QColor(), Qt::red, "Title", QString(), QString());
+    const PDFObjectReference line = builder.createAnnotationLine(page, QRectF(), QPointF(100, 100), QPointF(140, 140), 1.0, QColor(), Qt::red, "Title", QString(), QString(),
+                                                                 AnnotationLineEnding::OpenArrow, AnnotationLineEnding::OpenArrow);
+    const PDFObjectReference polygon = builder.createAnnotationPolygon(page, QPolygonF({ QPointF(20, 160), QPointF(60, 160), QPointF(40, 190) }), 1.0, QColor(), Qt::red, "Title", QString(), QString());
+    const PDFObjectReference polyline = builder.createAnnotationPolyline(page, QPolygonF({ QPointF(100, 160), QPointF(140, 160), QPointF(120, 190) }), 1.0, QColor(), Qt::red, "Title", QString(), QString(),
+                                                                         AnnotationLineEnding::None, AnnotationLineEnding::None);
+    const PDFObjectReference ink = builder.createAnnotationInk(page, QPolygonF({ QPointF(200, 100), QPointF(240, 120), QPointF(260, 100) }), 2.0, Qt::blue, "Title", QString(), QString());
     SelectionFixture fixture(builder.build());
 
-    // An inline text shows its text itself: no popup window, no reply
+    // An inline text and the shapes are drawn objects: no popup window, no reply
     fixture.annotations.setSelectedAnnotations({ freeText });
     std::map<QString, bool> actions = SelectionFixture::menuActions([&]() { fixture.press(fixture.device(QPointF(200, 225)), Qt::NoModifier, Qt::RightButton); });
     QVERIFY(actions.count("Edit..."));
     QVERIFY(!actions.count("Show Popup Window"));
     QVERIFY(!actions.count("Reply..."));
 
-    // The other annotations keep them
     fixture.annotations.setSelectedAnnotations({ square });
     actions = SelectionFixture::menuActions([&]() { fixture.press(fixture.device(QPointF(50, 40)), Qt::NoModifier, Qt::RightButton); });
+    QVERIFY(actions.count("Edit..."));
+    QVERIFY(!actions.count("Show Popup Window"));
+    QVERIFY(!actions.count("Reply..."));
+
+    // A sticky note keeps them
+    fixture.annotations.setSelectedAnnotations({ note });
+    actions = SelectionFixture::menuActions([&]() { fixture.press(fixture.device(QPointF(212, 32)), Qt::NoModifier, Qt::RightButton); });
     QVERIFY(actions.count("Show Popup Window"));
     QVERIFY(actions.count("Reply..."));
+
+    // All the shapes (lines, arrows, rectangles, ellipses, polygons, polylines), not the pen
+    auto hasEntries = [&fixture](PDFObjectReference annotation)
+    {
+        const PDFAnnotationPtr parsed = PDFAnnotation::parse(&fixture.document->getStorage(), annotation);
+        return PDFWidgetAnnotationManager::hasPopupMenuEntries(parsed.data());
+    };
+    for (PDFObjectReference shape : { freeText, square, circle, line, polygon, polyline })
+    {
+        QVERIFY(!hasEntries(shape));
+    }
+    QVERIFY(hasEntries(note));
+    QVERIFY(hasEntries(ink));
 }
 
 QTEST_MAIN(AnnotationSelectionTest)

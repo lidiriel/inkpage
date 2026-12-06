@@ -450,6 +450,11 @@ public:
 
     /// inkpage: returns true, if the line of the annotation can be dashed (line, shapes
     /// and freehand curve; not the stroke of the highlighter)
+    /// Returns true, if the context menu of the annotation has Show Popup Window and
+    /// Reply... (markup annotations, but not the inline texts and the shapes: lines,
+    /// arrows, rectangles, ellipses, polygons and polylines)
+    static bool hasPopupMenuEntries(const PDFAnnotation* annotation);
+
     static bool isLineStyleSupported(const PDFAnnotation* annotation);
 
     /// inkpage: returns the line style of the first selected annotation, whose line can be dashed

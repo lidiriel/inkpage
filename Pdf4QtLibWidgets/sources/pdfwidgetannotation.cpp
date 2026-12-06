@@ -2729,9 +2729,7 @@ void PDFWidgetAnnotationManager::showUnselectableAnnotationMenu(const PageAnnota
 
     QMenu menu(tr("Annotation"), m_proxy->getWidget());
 
-    // inkpage: an inline text shows its text itself, it has no popup window and no reply
-    const bool isInlineText = annotation.annotation->getType() == AnnotationType::FreeText;
-    if (annotation.annotation->asMarkupAnnotation() && !annotation.annotation->isReplyTo() && !isInlineText)
+    if (hasPopupMenuEntries(annotation.annotation.data()) && !annotation.annotation->isReplyTo())
     {
         QAction* showPopupAction = menu.addAction(tr("Show Popup Window"));
         connect(showPopupAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onShowPopupAnnotation);
@@ -2750,6 +2748,30 @@ void PDFWidgetAnnotationManager::showUnselectableAnnotationMenu(const PageAnnota
     connect(deleteAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onDeleteAnnotation);
 
     menu.exec(globalPosition);
+}
+
+bool PDFWidgetAnnotationManager::hasPopupMenuEntries(const PDFAnnotation* annotation)
+{
+    if (!annotation || !annotation->asMarkupAnnotation())
+    {
+        return false;
+    }
+
+    // inkpage: the inline texts and the shapes are drawn objects, they have no popup
+    // window and no reply in the menu (the sticky notes, the text markups... keep them)
+    switch (annotation->getType())
+    {
+        case AnnotationType::FreeText:
+        case AnnotationType::Line:
+        case AnnotationType::Square:
+        case AnnotationType::Circle:
+        case AnnotationType::Polygon:
+        case AnnotationType::Polyline:
+            return false;
+
+        default:
+            return true;
+    }
 }
 
 void PDFWidgetAnnotationManager::showSelectionMenu(QPoint globalPosition, std::optional<QPoint> widgetPosition, const PointMenuContext& pointContext)
@@ -2800,9 +2822,7 @@ void PDFWidgetAnnotationManager::showSelectionMenu(QPoint globalPosition, std::o
         m_editableAnnotation = m_selection.front().annotation;
         m_editableAnnotationPage = getPageReference(m_selection.front().pageIndex, *singleAnnotation);
 
-        // inkpage: an inline text shows its text itself, it has no popup window and no reply
-        const bool isInlineText = singleAnnotation->annotation->getType() == AnnotationType::FreeText;
-        if (singleAnnotation->annotation->asMarkupAnnotation() && !isInlineText)
+        if (hasPopupMenuEntries(singleAnnotation->annotation.data()))
         {
             QAction* showPopupAction = menu.addAction(tr("Show Popup Window"));
             connect(showPopupAction, &QAction::triggered, this, &PDFWidgetAnnotationManager::onShowPopupAnnotation);
