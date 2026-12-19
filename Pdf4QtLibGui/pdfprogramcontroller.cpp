@@ -231,7 +231,7 @@ void PDFActionManager::addAdditionalAction(QAction* action)
     m_additionalActions.push_back(action);
 }
 
-void PDFActionManager::initActions(QSize iconSize, bool initializeStampActions)
+void PDFActionManager::initActions(QSize iconSize)
 {
     setShortcut(Open, QKeySequence::Open);
 #ifdef Q_OS_WIN
@@ -374,38 +374,6 @@ void PDFActionManager::initActions(QSize iconSize, bool initializeStampActions)
     setUserData(RenderOptionCustomColors, pdf::PDFRenderer::ColorAdjust_CustomColors);
     setUserData(RenderOptionShowTextBlocks, pdf::PDFRenderer::DebugTextBlocks);
     setUserData(RenderOptionShowTextLines, pdf::PDFRenderer::DebugTextLines);
-
-    if (initializeStampActions)
-    {
-        m_actionGroups[CreateStampGroup] = new QActionGroup(this);
-        m_actionGroups[CreateStampGroup]->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
-
-        auto createCreateStampAction = [this](Action actionType, pdf::Stamp stamp)
-        {
-            QString text = pdf::PDFStampAnnotation::getText(stamp, true);
-            QAction* action = new QAction(text, this);
-            action->setObjectName(QString("actionCreateStamp_%1").arg(int(stamp)));
-            action->setData(int(stamp));
-            action->setCheckable(true);
-            m_actions[actionType] = action;
-            m_actionGroups[CreateStampGroup]->addAction(action);
-        };
-
-        createCreateStampAction(CreateStampApproved, pdf::Stamp::Approved);
-        createCreateStampAction(CreateStampAsIs, pdf::Stamp::AsIs);
-        createCreateStampAction(CreateStampConfidential, pdf::Stamp::Confidential);
-        createCreateStampAction(CreateStampDepartmental, pdf::Stamp::Departmental);
-        createCreateStampAction(CreateStampDraft, pdf::Stamp::Draft);
-        createCreateStampAction(CreateStampExperimental, pdf::Stamp::Experimental);
-        createCreateStampAction(CreateStampExpired, pdf::Stamp::Expired);
-        createCreateStampAction(CreateStampFinal, pdf::Stamp::Final);
-        createCreateStampAction(CreateStampForComment, pdf::Stamp::ForComment);
-        createCreateStampAction(CreateStampForPublicRelease, pdf::Stamp::ForPublicRelease);
-        createCreateStampAction(CreateStampNotApproved, pdf::Stamp::NotApproved);
-        createCreateStampAction(CreateStampNotForPublicRelease, pdf::Stamp::NotForPublicRelease);
-        createCreateStampAction(CreateStampSold, pdf::Stamp::Sold);
-        createCreateStampAction(CreateStampTopSecret, pdf::Stamp::TopSecret);
-    }
 
     m_iconSize = iconSize;
 }
@@ -1323,11 +1291,6 @@ void PDFProgramController::initializeToolManager()
     {
         pdf::PDFInsertVerticalSpaceTool* verticalSpaceTool = new pdf::PDFInsertVerticalSpaceTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, action, this);
         m_toolManager->addTool(verticalSpaceTool);
-    }
-    if (QActionGroup* stampGroup = m_actionManager->getActionGroup(PDFActionManager::CreateStampGroup))
-    {
-        pdf::PDFCreateStampTool* createStampTool = new pdf::PDFCreateStampTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, stampGroup, this);
-        m_toolManager->addTool(createStampTool);
     }
     if (QActionGroup* highlightGroup = m_actionManager->getActionGroup(PDFActionManager::CreateTextHighlightGroup))
     {

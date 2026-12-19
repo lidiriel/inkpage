@@ -160,9 +160,6 @@ private:
     static constexpr const char* SIDEBAR_COLLAPSED_KEY = "sidebarCollapsed";
     static constexpr const char* SIDEBAR_EXPANDED_WIDTH_KEY = "sidebarExpandedWidth";
 
-    /// Hides the entries, which are not offered by inkpage. The actions and their
-    /// code are kept, they are only removed from the menus, toolbars and quick search.
-    void initializeHiddenActions();
     PDFActionComboBox* initializeFindActionDialog();
 
     /// Checks the toolbar position action corresponding to the area of the standard toolbar

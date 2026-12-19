@@ -192,11 +192,6 @@
      <addaction name="actionStickyNoteHelp"/>
      <addaction name="actionStickyNoteNote"/>
     </widget>
-    <widget class="QMenu" name="menuStamp">
-     <property name="title">
-      <string>&amp;Stamp</string>
-     </property>
-    </widget>
     <widget class="QMenu" name="menuTextHighlight">
      <property name="title">
       <string>Text Hi&amp;ghlight</string>
@@ -237,7 +232,6 @@
     <addaction name="actionEraser"/>
     <addaction name="actionStrokeEraser"/>
     <addaction name="actionInsertVerticalSpace"/>
-    <addaction name="menuStamp"/>
     <addaction name="menuTextHighlight"/>
     <addaction name="separator"/>
     <addaction name="actionDeleteAnnotation"/>

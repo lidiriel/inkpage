@@ -254,7 +254,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_actionManager->setAction(PDFActionManager::BookmarkExport, ui->actionBookmarkExport);
     m_actionManager->setAction(PDFActionManager::BookmarkImport, ui->actionBookmarkImport);
     m_actionManager->setAction(PDFActionManager::BookmarkGenerateAutomatically, ui->actionBookmarkAutoGenerate);
-    m_actionManager->initActions(pdf::PDFWidgetUtils::scaleDPI(this, QSize(24, 24)), true);
+    m_actionManager->initActions(pdf::PDFWidgetUtils::scaleDPI(this, QSize(24, 24)));
 
     for (QAction* action : m_programController->getRecentFileManager()->getActions())
     {
@@ -272,11 +272,6 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_pageNumberSpinBox->setFixedWidth(pdf::PDFWidgetUtils::scaleDPI_x(m_pageNumberSpinBox, 80));
     m_pageNumberSpinBox->setAlignment(Qt::AlignCenter);
     connect(m_pageNumberSpinBox, &QSpinBox::editingFinished, this, [this]() { onPageNumberSpinboxEditingFinished(m_pageNumberSpinBox); });
-
-    for (QAction* action : m_actionManager->getActionGroup(PDFActionManager::CreateStampGroup)->actions())
-    {
-        ui->menuStamp->addAction(action);
-    }
 
     // Page control (inkpage: a toolbar of its own, after the main toolbar)
     QToolBar* navigationToolBar = new QToolBar(tr("Navigation"), this);
@@ -401,7 +396,6 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
 
     initializeStatusBarAction();
     initializeToolBarPositionActions();
-    initializeHiddenActions();
 
     connect(m_progress, &pdf::PDFProgress::progressStarted, this, &PDFEditorMainWindow::onProgressStarted);
     connect(m_progress, &pdf::PDFProgress::progressStep, this, &PDFEditorMainWindow::onProgressStep);
@@ -888,24 +882,6 @@ PDFActionComboBox* PDFEditorMainWindow::initializeFindActionDialog()
     });
 
     return actionComboBox;
-}
-
-void PDFEditorMainWindow::initializeHiddenActions()
-{
-    QList<QAction*> hiddenActions = {
-        ui->menuStamp->menuAction(),
-    };
-
-    // The stamp actions are hidden too, so they are not offered by the quick search
-    if (QActionGroup* stampGroup = m_actionManager->getActionGroup(PDFActionManager::CreateStampGroup))
-    {
-        hiddenActions.append(stampGroup->actions());
-    }
-
-    for (QAction* action : hiddenActions)
-    {
-        action->setVisible(false);
-    }
 }
 
 void PDFEditorMainWindow::initializeStatusBarZoom()

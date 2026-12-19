@@ -178,20 +178,6 @@ public:
         StrokeEraser,
         InsertVerticalSpace,
         DeleteAnnotation,
-        CreateStampApproved,
-        CreateStampAsIs,
-        CreateStampConfidential,
-        CreateStampDepartmental,
-        CreateStampDraft,
-        CreateStampExperimental,
-        CreateStampExpired,
-        CreateStampFinal,
-        CreateStampForComment,
-        CreateStampForPublicRelease,
-        CreateStampNotApproved,
-        CreateStampNotForPublicRelease,
-        CreateStampSold,
-        CreateStampTopSecret,
         RenderOptionAntialiasing,
         RenderOptionTextAntialiasing,
         RenderOptionSmoothPictures,
@@ -241,7 +227,6 @@ public:
         CreateStickyNoteGroup,
         CreateTextHighlightGroup,
         CreateInDocumentHyperlinkGroup,
-        CreateStampGroup,
         PageBackgroundGroup,            ///< Backgrounds of the current page (data: PDFPageOrganizer::Background)
         PageBackgroundAllPagesGroup,    ///< Backgrounds of all pages (data: PDFPageOrganizer::Background)
         CreateShapeGroup,               ///< inkpage: shapes (straight line, polyline, rectangle, polygon, ellipse)
@@ -294,7 +279,7 @@ public:
     /// Adds additional action to action manager
     void addAdditionalAction(QAction* action);
 
-    void initActions(QSize iconSize, bool initializeStampActions);
+    void initActions(QSize iconSize);
 
 private:
     bool hasActions(const std::initializer_list<Action>& actionTypes) const;
