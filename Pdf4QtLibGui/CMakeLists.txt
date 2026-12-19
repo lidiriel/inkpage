@@ -96,10 +96,6 @@ add_library(Pdf4QtLibGui SHARED
     pdfscanpreparationdialog.cpp
     pdfscanpreparationdialog.h
     pdf4qtlibgui.qrc
-    pdfbookmarkmanager.h
-    pdfbookmarkmanager.cpp
-    pdfbookmarkui.h
-    pdfbookmarkui.cpp
     pdfactioncombobox.h
     pdfactioncombobox.cpp
     pdfsearchfield.h

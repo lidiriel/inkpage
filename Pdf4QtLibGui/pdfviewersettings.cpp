@@ -124,10 +124,6 @@ void PDFViewerSettings::readSettings(QSettings& settings, const pdf::PDFCMSSetti
     m_settings.m_signatureUseSystemStore = settings.value("signatureUseSystemStore", defaultSettings.m_signatureUseSystemStore).toBool();
     settings.endGroup();
 
-    settings.beginGroup("Bookmarks");
-    m_settings.m_autoGenerateBookmarks = settings.value("autoGenerateBookmarks", defaultSettings.m_autoGenerateBookmarks).toBool();
-    settings.endGroup();
-
     settings.beginGroup("Author");
     m_settings.m_authorNameMode = static_cast<pdf::PDFAuthorSettings::AuthorNameMode>(settings.value("authorNameMode", int(defaultSettings.m_authorNameMode)).toInt());
     m_settings.m_customAuthorName = settings.value("customAuthorName", defaultSettings.m_customAuthorName).toString();
@@ -244,10 +240,6 @@ void PDFViewerSettings::writeSettings(QSettings& settings)
     settings.setValue("signatureUseSystemStore", m_settings.m_signatureUseSystemStore);
     settings.endGroup();
 
-    settings.beginGroup("Bookmarks");
-    settings.setValue("autoGenerateBookmarks", m_settings.m_autoGenerateBookmarks);
-    settings.endGroup();
-
     settings.beginGroup("Author");
     settings.setValue("authorNameMode", int(m_settings.m_authorNameMode));
     settings.setValue("customAuthorName", m_settings.m_customAuthorName);
@@ -354,7 +346,6 @@ PDFViewerSettings::Settings::Settings() :
     m_signatureTreatWarningsAsErrors(false),
     m_signatureIgnoreCertificateValidityTime(false),
     m_signatureUseSystemStore(true),
-    m_autoGenerateBookmarks(true),
     m_authorNameMode(pdf::PDFAuthorSettings::AuthorNameMode::SystemUserName),
     m_sidebarButtonIconSize(SidebarButtonIconSizeLarge),
     m_showSidebarOnDocumentOpen(true),

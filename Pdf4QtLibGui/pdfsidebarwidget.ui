@@ -248,38 +248,6 @@
           </widget>
          </item>
          <item>
-          <widget class="QToolButton" name="bookmarksButton">
-           <property name="minimumSize">
-            <size>
-             <width>96</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="text">
-            <string>Bookmarks</string>
-           </property>
-           <property name="toolTip">
-            <string>Bookmarks - your bookmarked pages (Ctrl+M to bookmark the current page)</string>
-           </property>
-           <property name="icon">
-            <iconset resource="pdf4qtlibgui.qrc">
-             <normaloff>:/resources/sidebar-favourites.svg</normaloff>:/resources/sidebar-favourites.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>64</width>
-             <height>64</height>
-            </size>
-           </property>
-           <property name="checkable">
-            <bool>true</bool>
-           </property>
-           <property name="toolButtonStyle">
-            <enum>Qt::ToolButtonStyle::ToolButtonTextUnderIcon</enum>
-           </property>
-          </widget>
-         </item>
-         <item>
           <widget class="QToolButton" name="notesButton">
            <property name="minimumSize">
             <size>
@@ -496,32 +464,6 @@
        </property>
        <item>
         <widget class="QTreeView" name="attachmentsTreeView"/>
-       </item>
-      </layout>
-     </widget>
-     <widget class="QWidget" name="bookmarksPage">
-      <layout class="QVBoxLayout" name="verticalLayout_3">
-       <property name="leftMargin">
-        <number>0</number>
-       </property>
-       <property name="topMargin">
-        <number>0</number>
-       </property>
-       <property name="rightMargin">
-        <number>0</number>
-       </property>
-       <property name="bottomMargin">
-        <number>0</number>
-       </property>
-       <item>
-        <widget class="QListView" name="bookmarksView">
-         <property name="editTriggers">
-          <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
-         </property>
-         <property name="wordWrap">
-          <bool>true</bool>
-         </property>
-        </widget>
        </item>
       </layout>
      </widget>

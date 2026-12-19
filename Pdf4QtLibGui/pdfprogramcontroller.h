@@ -29,7 +29,6 @@
 #include "pdfdocumentreader.h"
 #include "pdfdocumentpropertiesdialog.h"
 #include "pdfplugin.h"
-#include "pdfbookmarkmanager.h"
 #include "pdfpageorganizer.h"
 
 #include <QObject>
@@ -203,12 +202,6 @@ public:
         ToolMagnifier,
         ToolExtractImage,
         ToolHand,               ///< inkpage
-        BookmarkPage,
-        BookmarkGoToNext,
-        BookmarkGoToPrevious,
-        BookmarkExport,
-        BookmarkImport,
-        BookmarkGenerateAutomatically,
         PageAddBlank,
         PageInsertBlank,
         PageDuplicate,
@@ -312,7 +305,6 @@ public:
     PDFViewerSettings* getSettings() const { return m_settings; }
     pdf::PDFDocument* getDocument() const { return m_pdfDocument.data(); }
     pdf::PDFCertificateStore* getCertificateStore() const { return const_cast<pdf::PDFCertificateStore*>(&m_certificateStore); }
-    PDFBookmarkManager* getBookmarkManager() const { return m_bookmarkManager; }
     const std::vector<pdf::PDFSignatureVerificationResult>* getSignatures() const { return &m_signatures; }
 
     void initialize(QMainWindow* mainWindow,
@@ -371,7 +363,6 @@ private:
     void initializeToolManager();
     void initializeAnnotationManager();
     void initializeFormManager();
-    void initializeBookmarkManager();
 
     void onActionGoToDocumentStartTriggered();
     void onActionGoToDocumentEndTriggered();
@@ -429,12 +420,6 @@ private:
     void onActionCloseTriggered();
     void onActionGetSource();
     void onActionAutomaticDocumentRefresh();
-    void onActionBookmarkPage();
-    void onActionBookmarkGoToNext();
-    void onActionBookmarkGoToPrevious();
-    void onActionBookmarkExport();
-    void onActionBookmarkImport();
-    void onActionBookmarkGenerateAutomatically(bool checked);
 
     void onDrawSpaceChanged();
     void onPageLayoutChanged();
@@ -453,7 +438,6 @@ private:
     static constexpr const char* AUTOMATIC_REFRESH_KEY = "automaticDocumentRefresh";
     static constexpr int CHANGED_FILE_DELAY_MS = 400;
     static constexpr int CHANGED_FILE_MAXIMUM_ATTEMPTS = 25;
-    void onBookmarkActivated(int index, PDFBookmarkManager::Bookmark bookmark);
 
     void updateMagnifierToolSettings();
     void updateUndoRedoSettings();
@@ -461,7 +445,6 @@ private:
     void updateTitle();
     void updatePageLayoutActions();
     void updateRenderingOptionActions();
-    void updateBookmarkSettings();
     void enterFullscreenMode();
     void leaveFullscreenMode();
 
@@ -522,7 +505,6 @@ private:
     pdf::PDFToolManager* m_toolManager;
     pdf::PDFWidgetAnnotationManager* m_annotationManager;
     pdf::PDFWidgetFormManager* m_formManager;
-    PDFBookmarkManager* m_bookmarkManager;
     PDFActionComboBox* m_actionComboBox;
 
     PDFFileInfo m_fileInfo;

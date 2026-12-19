@@ -129,8 +129,6 @@ public:
         bool m_signatureIgnoreCertificateValidityTime;
         bool m_signatureUseSystemStore;
 
-        // Bookmarks settings
-        bool m_autoGenerateBookmarks;
 
         // Author settings (used for newly created annotations)
         pdf::PDFAuthorSettings::AuthorNameMode m_authorNameMode;

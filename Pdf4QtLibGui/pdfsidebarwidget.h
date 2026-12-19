@@ -25,7 +25,6 @@
 
 #include "pdfglobal.h"
 #include "pdfviewerglobal.h"
-#include "pdfbookmarkmanager.h"
 
 #include <QWidget>
 #include <QAbstractItemDelegate>
@@ -54,6 +53,7 @@ class PDFDrawWidgetProxy;
 class PDFCertificateStore;
 class PDFModifiedDocument;
 class PDFDocumentBuilder;
+class PDFFileSpecification;
 class PDFThumbnailsItemModel;
 class PDFOutlineTreeItemModel;
 class PDFOptionalContentActivity;
@@ -65,7 +65,6 @@ class PDFOptionalContentTreeItemModel;
 namespace pdfviewer
 {
 class PDFViewerSettings;
-class PDFBookmarkItemModel;
 
 class PDF4QTLIBGUILIBSHARED_EXPORT PDFSidebarWidget : public QWidget
 {
@@ -74,7 +73,6 @@ class PDF4QTLIBGUILIBSHARED_EXPORT PDFSidebarWidget : public QWidget
 public:
     explicit PDFSidebarWidget(pdf::PDFDrawWidgetProxy* proxy,
                               pdf::PDFCertificateStore* certificateStore,
-                              PDFBookmarkManager* bookmarkManager,
                               PDFViewerSettings* settings,
                               bool editableOutline,
                               QWidget* parent);
@@ -89,7 +87,6 @@ public:
         OptionalContent,
         Attachments,
         Signatures,
-        Bookmarks,
         Notes,
         _END
     };
@@ -212,11 +209,6 @@ private:
     void onOutlineTreeViewContextMenuRequested(const QPoint& pos);
     void onNotesTreeViewContextMenuRequested(const QPoint& pos);
     void onOutlineItemsChanged();
-    void onBookmarkActivated(int index, PDFBookmarkManager::Bookmark bookmark);
-    void onBookmarsCurrentIndexChanged(const QModelIndex& current, const QModelIndex& previous);
-    void onBookmarkClicked(const QModelIndex& index);
-    void onBookmarksContextMenuRequested(const QPoint& pos);
-    void onBookmarkActionDelete();
     void onNotesItemClicked(const QModelIndex& index);
     void onNotesSelectionChanged();
     void onAnnotationSelectionChanged();
@@ -302,7 +294,6 @@ private:
     Ui::PDFSidebarWidget* ui;
     pdf::PDFDrawWidgetProxy* m_proxy;
     pdf::PDFCertificateStore* m_certificateStore;
-    PDFBookmarkManager* m_bookmarkManager;
     PDFViewerSettings* m_settings;
     pdf::PDFOutlineTreeItemModel* m_outlineTreeModel;
     QSortFilterProxyModel* m_outlineSortProxyTreeModel;
@@ -313,7 +304,6 @@ private:
     QAction* m_layerDeleteAction = nullptr;
     QAction* m_layerMoveUpAction = nullptr;
     QAction* m_layerMoveDownAction = nullptr;
-    PDFBookmarkItemModel* m_bookmarkItemModel;
     QStandardItemModel* m_notesTreeModel;
     QSortFilterProxyModel* m_notesSortProxyTreeModel;
     const pdf::PDFDocument* m_document;
@@ -325,8 +315,6 @@ private:
     std::vector<std::pair<pdf::PDFObjectReference, pdf::PDFInteger>> m_markupAnnotations;
     Page m_currentPage = Invalid;
     bool m_isCollapsed = false;
-    bool m_bookmarkChangeInProgress = false;
-    QAction* m_bookmarkActionDelete = nullptr;
     bool m_notesSelectionChangeInProgress = false;
 
     // Outline item actions (valid only when outline editing is enabled)

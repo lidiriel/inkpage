@@ -153,10 +153,6 @@ Pdf4QtLibGui/resources/bubble.svg
 Pdf4QtLibGui/resources/user.svg
     from: Papirus icon theme (Debian), 16x16/actions/user.svg -> system-users.svg
     license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
-Pdf4QtLibGui/resources/bookmark-item.svg
-    from: Papirus icon theme (Debian), 16x16/actions/starred.svg -> rating.svg
-          (rounded by inkpage)
-    license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
 Pdf4QtLibGui/resources/outline-item.svg
     from: Papirus icon theme (Debian), 16x16/actions/bookmark.svg -> bookmarks.svg
     license: GPL-3.0-only (Papirus, Alexey Varfolomeev)
@@ -284,11 +280,7 @@ Pdf4QtLibGui/resources/sidebar-thumbnails.svg
 Pdf4QtLibGui/resources/sidebar-layers.svg
 Pdf4QtLibGui/resources/sidebar-attachment.svg
 Pdf4QtLibGui/resources/sidebar-signature.svg
-Pdf4QtLibGui/resources/sidebar-favourites.svg
 Pdf4QtLibGui/resources/sidebar-annotations.svg
-Pdf4QtLibGui/resources/bookmark.svg
-Pdf4QtLibGui/resources/bookmark-previous.svg
-Pdf4QtLibGui/resources/bookmark-next.svg
     from: inkpage (2026, replace the icons of Xournal++, Papirus, Numix and PDF4QT)
     license: GPL-3.0-or-later (inkpage, Ludovic Mercier)
 

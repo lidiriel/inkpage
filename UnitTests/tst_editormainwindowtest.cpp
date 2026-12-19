@@ -121,6 +121,7 @@ private slots:
     void findText();
     void wheelChangesPageSmoothly();
     void handToolMovesPages();
+    void reopensOnLastPageRead();
     void automaticDocumentRefresh();
     void inlineTextColor();
     void searchField();
@@ -269,7 +270,7 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
             QVERIFY2(!button->toolTip().isEmpty(), qPrintable(button->objectName()));
         }
     }
-    for (const char* name : { "outlineButton", "thumbnailsButton", "optionalContentButton", "attachmentsButton", "signaturesButton", "bookmarksButton", "notesButton" })
+    for (const char* name : { "outlineButton", "thumbnailsButton", "optionalContentButton", "attachmentsButton", "signaturesButton", "notesButton" })
     {
         QToolButton* button = sidebar->findChild<QToolButton*>(name);
         QVERIFY2(button, name);
@@ -1454,6 +1455,43 @@ void EditorMainWindowTest::handToolMovesPages()
     QVERIFY(!handTool->isChecked());
     rectangle->trigger();
     QTest::mouseMove(drawWidget, QPoint(5, 5));
+}
+
+void EditorMainWindowTest::reopensOnLastPageRead()
+{
+    // The page read when a document is closed is shown when it is opened again (like Evince)
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("pages.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        for (int i = 0; i < 5; ++i)
+        {
+            builder.appendPage(QRectF(0, 0, 595, 842));
+        }
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.resize(1000, 800);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    pdf::PDFWidget* pdfWidget = controller->getPdfWidget();
+    QCOMPARE(pdfWidget->getDrawWidget()->getCurrentPages().front(), pdf::PDFInteger(0));
+    pdfWidget->getDrawWidgetProxy()->goToPage(3);
+    QTRY_COMPARE(pdfWidget->getDrawWidget()->getCurrentPages().front(), pdf::PDFInteger(3));
+    controller->closeDocument();
+    QVERIFY(!controller->getDocument());
+
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+    QTRY_COMPARE(pdfWidget->getDrawWidget()->getCurrentPages().front(), pdf::PDFInteger(3));
 }
 
 void EditorMainWindowTest::findText()

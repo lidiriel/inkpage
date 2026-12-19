@@ -36,7 +36,6 @@
 #include "pdfdrawspacecontroller.h"
 #include "pdfdocumentbuilder.h"
 #include "pdfwidgetutils.h"
-#include "pdfbookmarkui.h"
 #include "pdfwidgetannotation.h"
 
 #include <QMenu>
@@ -73,7 +72,6 @@ namespace pdfviewer
 
 PDFSidebarWidget::PDFSidebarWidget(pdf::PDFDrawWidgetProxy* proxy,
                                    pdf::PDFCertificateStore* certificateStore,
-                                   PDFBookmarkManager* bookmarkManager,
                                    PDFViewerSettings* settings,
                                    bool editableOutline,
                                    QWidget* parent) :
@@ -81,13 +79,11 @@ PDFSidebarWidget::PDFSidebarWidget(pdf::PDFDrawWidgetProxy* proxy,
     ui(new Ui::PDFSidebarWidget),
     m_proxy(proxy),
     m_certificateStore(certificateStore),
-    m_bookmarkManager(bookmarkManager),
     m_settings(settings),
     m_outlineTreeModel(nullptr),
     m_outlineSortProxyTreeModel(nullptr),
     m_thumbnailsModel(nullptr),
     m_optionalContentTreeModel(nullptr),
-    m_bookmarkItemModel(nullptr),
     m_notesTreeModel(nullptr),
     m_notesSortProxyTreeModel(nullptr),
     m_document(nullptr),
@@ -181,24 +177,6 @@ PDFSidebarWidget::PDFSidebarWidget(pdf::PDFDrawWidgetProxy* proxy,
     connect(ui->attachmentsTreeView, &QTreeView::doubleClicked, this, &PDFSidebarWidget::onAttachmentDoubleClicked);
     connect(ui->attachmentsTreeView, &QTreeView::customContextMenuRequested, this, &PDFSidebarWidget::onAttachmentCustomContextMenuRequested);
 
-    // Bookmarks
-    m_bookmarkItemModel = new PDFBookmarkItemModel(bookmarkManager, this);
-    ui->bookmarksView->setModel(m_bookmarkItemModel);
-    ui->bookmarksView->setItemDelegate(new PDFBookmarkItemDelegate(bookmarkManager, this));
-    connect(m_bookmarkManager, &PDFBookmarkManager::bookmarkActivated, this, &PDFSidebarWidget::onBookmarkActivated);
-    connect(ui->bookmarksView->selectionModel(), &QItemSelectionModel::currentChanged, this, &PDFSidebarWidget::onBookmarsCurrentIndexChanged);
-    connect(ui->bookmarksView, &QListView::clicked, this, &PDFSidebarWidget::onBookmarkClicked);
-
-    // inkpage: a bookmark is deleted from the context menu or by the Delete key
-    m_bookmarkActionDelete = new QAction(QIcon(":/resources/page-remove.svg"), tr("Delete Bookmark"), this);
-    m_bookmarkActionDelete->setObjectName("actionBookmarkDelete");
-    m_bookmarkActionDelete->setShortcut(QKeySequence::Delete);
-    m_bookmarkActionDelete->setShortcutContext(Qt::WidgetWithChildrenShortcut);
-    ui->bookmarksView->addAction(m_bookmarkActionDelete);
-    connect(m_bookmarkActionDelete, &QAction::triggered, this, &PDFSidebarWidget::onBookmarkActionDelete);
-    ui->bookmarksView->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(ui->bookmarksView, &QListView::customContextMenuRequested, this, &PDFSidebarWidget::onBookmarksContextMenuRequested);
-
     // Notes
     m_notesTreeModel = new QStandardItemModel(this);
     m_notesSortProxyTreeModel = new QSortFilterProxyModel(this);
@@ -225,7 +203,6 @@ PDFSidebarWidget::PDFSidebarWidget(pdf::PDFDrawWidgetProxy* proxy,
     m_pageInfo[Thumbnails] = { ui->thumbnailsButton, ui->thumbnailsPage };
     m_pageInfo[Attachments] = { ui->attachmentsButton, ui->attachmentsPage };
     m_pageInfo[Signatures] = { ui->signaturesButton, ui->signaturesPage };
-    m_pageInfo[Bookmarks] = { ui->bookmarksButton, ui->bookmarksPage };
     m_pageInfo[Notes] = { ui->notesButton, ui->notesPage };
 
     for (const auto& pageInfo : m_pageInfo)
@@ -380,9 +357,6 @@ bool PDFSidebarWidget::isEmpty(Page page) const
 
         case Attachments:
             return m_attachmentsTreeModel->isEmpty();
-
-        case Bookmarks:
-            return !m_document || !m_bookmarkManager;
 
         case Signatures:
             return m_signatures.empty();
@@ -1958,88 +1932,6 @@ void PDFSidebarWidget::onOutlineItemsChanged()
         pdf::PDFDocumentPointer pointer(new pdf::PDFDocument(builder.build()));
         pdf::PDFModifiedDocument document(qMove(pointer), m_optionalContentActivity, pdf::PDFModifiedDocument::None);
         Q_EMIT documentModified(qMove(document));
-    }
-}
-
-void PDFSidebarWidget::onBookmarkActivated(int index, PDFBookmarkManager::Bookmark bookmark)
-{
-    Q_UNUSED(bookmark);
-
-    if (m_bookmarkChangeInProgress)
-    {
-        return;
-    }
-
-    pdf::PDFTemporaryValueChange<bool> guard(&m_bookmarkChangeInProgress, true);
-    QModelIndex currentIndex = m_bookmarkItemModel->index(index, 0, QModelIndex());
-    ui->bookmarksView->selectionModel()->select(currentIndex, QItemSelectionModel::SelectCurrent);
-    ui->bookmarksView->setCurrentIndex(currentIndex);
-}
-
-void PDFSidebarWidget::onBookmarsCurrentIndexChanged(const QModelIndex& current, const QModelIndex& previous)
-{
-    Q_UNUSED(previous);
-
-    if (m_bookmarkChangeInProgress)
-    {
-        return;
-    }
-
-    pdf::PDFTemporaryValueChange<bool> guard(&m_bookmarkChangeInProgress, true);
-    m_bookmarkManager->goToBookmark(current.row(), false);
-}
-
-void PDFSidebarWidget::onBookmarksContextMenuRequested(const QPoint& pos)
-{
-    const QModelIndex index = ui->bookmarksView->indexAt(pos);
-    if (!index.isValid())
-    {
-        return;
-    }
-
-    // The menu operates on the clicked bookmark, the view does not go to its page
-    {
-        pdf::PDFTemporaryValueChange<bool> guard(&m_bookmarkChangeInProgress, true);
-        ui->bookmarksView->setCurrentIndex(index);
-    }
-
-    QMenu contextMenu;
-    contextMenu.addAction(m_bookmarkActionDelete);
-    contextMenu.exec(ui->bookmarksView->viewport()->mapToGlobal(pos));
-}
-
-void PDFSidebarWidget::onBookmarkActionDelete()
-{
-    const QModelIndex index = ui->bookmarksView->currentIndex();
-    if (!index.isValid() || !m_bookmarkManager)
-    {
-        return;
-    }
-
-    const int row = index.row();
-    m_bookmarkManager->removeBookmark(row);
-
-    // The next bookmark becomes the current one, so several bookmarks can be deleted
-    // by pressing the Delete key repeatedly (the view does not go to its page)
-    const int count = m_bookmarkItemModel->rowCount(QModelIndex());
-    if (count > 0)
-    {
-        pdf::PDFTemporaryValueChange<bool> guard(&m_bookmarkChangeInProgress, true);
-        ui->bookmarksView->setCurrentIndex(m_bookmarkItemModel->index(qMin(row, count - 1), 0, QModelIndex()));
-    }
-}
-
-void PDFSidebarWidget::onBookmarkClicked(const QModelIndex& index)
-{
-    if (m_bookmarkChangeInProgress)
-    {
-        return;
-    }
-
-    if (index == ui->bookmarksView->currentIndex())
-    {
-        pdf::PDFTemporaryValueChange<bool> guard(&m_bookmarkChangeInProgress, true);
-        m_bookmarkManager->goToCurrentBookmark();
     }
 }
 
