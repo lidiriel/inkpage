@@ -1378,6 +1378,18 @@ void EditorMainWindowTest::inlineTextColor()
     QTRY_VERIFY(editor->hasFocus());
     QVERIFY(!annotationManager->hasSelection());
 
+    // inkpage: the colors stay enabled while the new text is typed (the tool is no longer
+    // active and the text is not yet an annotation), they change the color of the text
+    QVERIFY(!inlineText->isChecked());
+    QVERIFY(redAction->isEnabled());
+    QVERIFY(otherColorAction->isEnabled());
+    QVERIFY(otherColorAction->isChecked());
+    redAction->trigger();
+    QCOMPARE(editor->palette().color(QPalette::Text).rgb(), redAction->data().value<QColor>().rgb());
+    QVERIFY(redAction->isChecked());
+    styleToolBar->applyColor(textColor);
+    QCOMPARE(editor->palette().color(QPalette::Text).rgb(), textColor.rgb());
+
     // The empty text box is visible: a frame (blue) is painted around the editor, not under it
     auto isFramePixel = [&]()
     {

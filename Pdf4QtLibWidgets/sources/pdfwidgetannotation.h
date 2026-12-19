@@ -309,6 +309,14 @@ public:
     /// Returns true, if an inline text is edited in place
     bool isInlineTextEditing() const;
 
+    /// inkpage: returns true, if a new inline text (not yet created) is edited in place
+    bool isNewInlineTextEditing() const;
+
+    /// inkpage: changes the style (font, colors, alignment) of the new inline text edited
+    /// in place (the style toolbar changes it while the text is typed). Does nothing, if
+    /// no new inline text is edited.
+    void setNewInlineTextStyle(const PDFFreeTextStyle& style);
+
     /// Returns the editor of the inline text edited in place (or nullptr)
     QTextEdit* getInlineTextEditor() const;
 
@@ -541,6 +549,9 @@ signals:
 
     /// inkpage: the selection is kept, but the document was modified (undo, change of the color...)
     void selectedAnnotationsModified();
+
+    /// inkpage: the editing of an inline text in place has finished (the editor is closed)
+    void inlineTextEditingFinished();
 
 private:
     /// Selected annotation

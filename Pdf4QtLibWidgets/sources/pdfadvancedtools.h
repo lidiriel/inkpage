@@ -161,6 +161,16 @@ public:
 private:
     void onRectanglePicked(pdf::PDFInteger pageIndex, QRectF pageRectangle);
 
+    /// inkpage: the style of the toolbar is applied to the new inline text being typed
+    void onStyleChanged();
+
+    /// inkpage: the style of the toolbar is no longer the style of the tool, when the
+    /// new inline text is validated (and the tool is not active)
+    void onInlineTextEditingFinished();
+
+    /// Returns the style of the new inline text (style of the style toolbar)
+    PDFFreeTextStyle createFreeTextStyle() const;
+
     PDFToolManager* m_toolManager;
     PDFPickTool* m_pickTool;
     PDFAnnotationStyleManager* m_styleManager;

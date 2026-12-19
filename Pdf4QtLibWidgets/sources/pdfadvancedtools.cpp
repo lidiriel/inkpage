@@ -418,6 +418,7 @@ PDFCreateFreeTextTool::PDFCreateFreeTextTool(PDFDrawWidgetProxy* proxy, PDFToolM
     m_styleManager = new PDFAnnotationStyleManager(this, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::Font,
                                                    createDefaultStyle(), PDFAnnotationStyleSettings::STYLE_INLINE_TEXT);
     m_styleManager->setDefaultFillColor(Qt::white);
+    connect(m_styleManager, &PDFAnnotationStyleManager::styleChanged, this, &PDFCreateFreeTextTool::onStyleChanged);
 
     // inkpage: only the text cursor, the text box is where the user clicks
     m_pickTool = new PDFPickTool(proxy, PDFPickTool::Mode::Rectangles, this);
@@ -464,22 +465,50 @@ PDFAnnotationStyle PDFCreateFreeTextTool::createDefaultStyle()
     return style;
 }
 
+PDFFreeTextStyle PDFCreateFreeTextTool::createFreeTextStyle() const
+{
+    const PDFAnnotationStyle& toolStyle = m_styleManager->getStyle();
+    PDFFreeTextStyle style = m_style;
+    style.fontFamily = toolStyle.fontFamily;
+    style.fontSize = toolStyle.fontSize;
+    style.textColor = toolStyle.strokeColor.isValid() ? toolStyle.strokeColor : QColor(Qt::black);
+    style.backgroundColor = toolStyle.fillColor;
+    style.textAlignment = TextAlignment(Qt::AlignTop | (Qt::Alignment(toolStyle.textAlignment) & Qt::AlignHorizontal_Mask));
+    return style;
+}
+
 void PDFCreateFreeTextTool::onRectanglePicked(PDFInteger pageIndex, QRectF pageRectangle)
 {
     // inkpage: no dialog, the user types the text in the rectangle (style of the style toolbar)
-    const PDFAnnotationStyle& toolStyle = m_styleManager->getStyle();
-    m_style.fontFamily = toolStyle.fontFamily;
-    m_style.fontSize = toolStyle.fontSize;
-    m_style.textColor = toolStyle.strokeColor.isValid() ? toolStyle.strokeColor : QColor(Qt::black);
-    m_style.backgroundColor = toolStyle.fillColor;
-    m_style.textAlignment = TextAlignment(Qt::AlignTop | (Qt::Alignment(toolStyle.textAlignment) & Qt::AlignHorizontal_Mask));
+    m_style = createFreeTextStyle();
 
     PDFWidgetAnnotationManager* annotationManager = getProxy()->getAnnotationManager();
     setActive(false);
 
-    if (annotationManager)
+    if (annotationManager && annotationManager->startNewInlineTextEditing(pageIndex, pageRectangle, m_style))
     {
-        annotationManager->startNewInlineTextEditing(pageIndex, pageRectangle, m_style);
+        // inkpage: the new text is not yet an annotation (it can't be selected), the style
+        // toolbar shows the style of the tool while the text is typed, and changes it
+        connect(annotationManager, &PDFWidgetAnnotationManager::inlineTextEditingFinished, this, &PDFCreateFreeTextTool::onInlineTextEditingFinished, Qt::UniqueConnection);
+        m_styleManager->activateStyle();
+    }
+}
+
+void PDFCreateFreeTextTool::onStyleChanged()
+{
+    PDFWidgetAnnotationManager* annotationManager = getProxy()->getAnnotationManager();
+    if (annotationManager && annotationManager->isNewInlineTextEditing())
+    {
+        m_style = createFreeTextStyle();
+        annotationManager->setNewInlineTextStyle(m_style);
+    }
+}
+
+void PDFCreateFreeTextTool::onInlineTextEditingFinished()
+{
+    if (!isActive())
+    {
+        m_styleManager->deactivateStyle();
     }
 }
 

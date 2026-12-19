@@ -5766,6 +5766,36 @@ bool PDFWidgetAnnotationManager::startInlineTextEditing(PDFObjectReference annot
     return true;
 }
 
+bool PDFWidgetAnnotationManager::isNewInlineTextEditing() const
+{
+    return isInlineTextEditing() && m_inlineTextEditing.isNew;
+}
+
+void PDFWidgetAnnotationManager::setNewInlineTextStyle(const PDFFreeTextStyle& style)
+{
+    if (!isNewInlineTextEditing())
+    {
+        return;
+    }
+
+    QTextEdit* editor = m_inlineTextEditing.editor;
+    m_inlineTextEditing.newStyle = style;
+    m_inlineTextEditing.fontFamily = style.fontFamily;
+    m_inlineTextEditing.fontSize = style.fontSize > 0.0 ? style.fontSize : PDFFreeTextStyle().fontSize;
+
+    QPalette palette = editor->palette();
+    palette.setColor(QPalette::Base, style.backgroundColor.isValid() ? QColor(style.backgroundColor.rgb()) : QColor(Qt::white));
+    palette.setColor(QPalette::Text, style.textColor.isValid() ? style.textColor : QColor(Qt::black));
+    editor->setPalette(palette);
+
+    const Qt::Alignment alignment = Qt::Alignment(style.textAlignment) & Qt::AlignHorizontal_Mask;
+    QTextOption textOption = editor->document()->defaultTextOption();
+    textOption.setAlignment(alignment ? alignment : Qt::AlignLeft);
+    editor->document()->setDefaultTextOption(textOption);
+
+    updateInlineTextEditorGeometry();
+}
+
 bool PDFWidgetAnnotationManager::startNewInlineTextEditing(PDFInteger pageIndex, const QRectF& textRectangle, const PDFFreeTextStyle& style)
 {
     finishInlineTextEditing();
@@ -5928,6 +5958,7 @@ void PDFWidgetAnnotationManager::finishInlineTextEditing(bool apply)
     disconnect(editor, nullptr, this, nullptr);
     editor->hide();
     editor->deleteLater();
+    Q_EMIT inlineTextEditingFinished();
 
     // The frame of the editor disappears, the selection is drawn again
     m_proxy->getWidget()->getDrawWidget()->getWidget()->update();
