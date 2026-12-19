@@ -83,6 +83,7 @@ private slots:
     void backgroundOfInlineText();
     void lineStyleOfSelectedStrokes();
     void dashedStrokeIsDrawnByRenderers();
+    void filledPolylineIsFilled();
 
 private:
     QTemporaryDir m_settingsDirectory;
@@ -795,6 +796,39 @@ void AnnotationIntegrationTest::dashedStrokeIsDrawnByRenderers()
     fixture.widget.updateRenderer(RendererEngine::Blend2D_SingleThread);
     QTRY_VERIFY(countDashes() >= 8);
     QVERIFY(countDashes() <= 14);
+}
+
+void AnnotationIntegrationTest::filledPolylineIsFilled()
+{
+    // A polyline (open triangle) filled in green, a polyline without fill
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    builder.createAnnotationPolyline(page, QPolygonF({ QPointF(20, 20), QPointF(120, 20), QPointF(70, 120) }), 2.0, Qt::green, Qt::black,
+                                     "Title", QString(), QString(), AnnotationLineEnding::None, AnnotationLineEnding::None);
+    builder.createAnnotationPolyline(page, QPolygonF({ QPointF(150, 20), QPointF(250, 20), QPointF(200, 120) }), 2.0, QColor(), Qt::black,
+                                     "Title", QString(), QString(), AnnotationLineEnding::None, AnnotationLineEnding::None);
+    IntegrationFixture fixture(builder.build());
+    fixture.document.reset(new PDFDocument(*fixture.document));
+    PDFOptionalContentActivity activity(fixture.document.data(), OCUsage::View, nullptr);
+    fixture.apply(PDFModifiedDocument(fixture.document, &activity));
+    fixture.widget.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&fixture.widget));
+
+    auto pixel = [&fixture](QPointF pagePoint)
+    {
+        const QTransform matrix = fixture.widget.getDrawWidgetProxy()->getSnapshot().items.front().pageToDeviceMatrix;
+        const QImage image = fixture.widget.getDrawWidget()->getWidget()->grab().toImage();
+        return image.pixelColor(matrix.map(pagePoint).toPoint());
+    };
+    auto isGreen = [](const QColor& color) { return color.green() > 150 && color.red() < 100 && color.blue() < 100; };
+
+    // The interior is filled (the polygon is closed by an invisible edge), the polyline
+    // without fill is not; the invisible edge is not drawn
+    QTRY_VERIFY(isGreen(pixel(QPointF(70, 50))));
+    QVERIFY(!isGreen(pixel(QPointF(200, 50))));
+    QVERIFY(pixel(QPointF(200, 50)).lightness() > 200);
+    QVERIFY(pixel(QPointF(250, 20)).lightness() < 128);
+    QVERIFY(pixel(QPointF(175, 70)).lightness() > 200);
 }
 
 QTEST_MAIN(AnnotationIntegrationTest)

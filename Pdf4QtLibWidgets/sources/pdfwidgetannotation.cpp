@@ -729,6 +729,7 @@ bool PDFWidgetAnnotationManager::isFillSupported(const PDFAnnotation* annotation
         case AnnotationType::Square:
         case AnnotationType::Circle:
         case AnnotationType::Polygon:
+        case AnnotationType::Polyline:  // inkpage: closed by an invisible edge
         case AnnotationType::FreeText:  // the background of the text box
             return true;
 
@@ -1883,9 +1884,11 @@ bool PDFWidgetAnnotationManager::isAnnotationShapeAtPosition(const PageAnnotatio
             }
         }
 
-        if (isPolygon && !polygonalAnnotation->getInteriorColor().empty())
+        if (!polygonalAnnotation->getInteriorColor().empty())
         {
+            // inkpage: a filled polyline is hit on its area too (closed by the invisible edge)
             area = outline;
+            area.closeSubpath();
         }
     }
     else if (const PDFInkAnnotation* inkAnnotation = dynamic_cast<const PDFInkAnnotation*>(annotation))

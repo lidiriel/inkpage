@@ -179,6 +179,7 @@ private slots:
     void geometryDialogReferencePointAndSegments();
     void geometryDialogFromMenu();
     void editWindowChangesShape();
+    void polylineCanBeFilled();
     void noteWindowEditsComment();
     void annotationsWithoutPropertiesHaveNoEdit();
     void propertiesModelAttributes();
@@ -2247,6 +2248,27 @@ void AnnotationSelectionTest::editWindowChangesShape()
     // OK without a change: the document is not modified
     QVERIFY(SelectionFixture::triggerMenuAction(showMenu, "Edit...", [](QDialog* dialog) { dialog->accept(); }));
     QCOMPARE(fixture.modificationCount, 1);
+}
+
+void AnnotationSelectionTest::polylineCanBeFilled()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    const PDFObjectReference polyline = builder.createAnnotationPolyline(page, QPolygonF({ QPointF(50, 50), QPointF(150, 50), QPointF(100, 150) }), 1.0, QColor(), Qt::red,
+                                                                         "Title", QString(), QString(), AnnotationLineEnding::None, AnnotationLineEnding::None);
+    SelectionFixture fixture(builder.build());
+
+    // The Fill of the style toolbar fills the selected polyline like the other shapes
+    fixture.annotations.setSelectedAnnotations({ polyline });
+    QVERIFY(fixture.annotations.canFillSelectedAnnotations());
+    fixture.annotations.setSelectedAnnotationsFillColor([](const PDFAnnotation*) { return QColor(Qt::yellow); });
+    QCOMPARE(fixture.modificationCount, 1);
+    QCOMPARE(fixture.annotations.getSelectedAnnotationsFillColor().rgb(), QColor(Qt::yellow).rgb());
+
+    // Filled, it is hit on its area (closed by the invisible edge)
+    fixture.annotations.setSelectedAnnotations({});
+    fixture.click(fixture.device(QPointF(100, 80)));
+    QVERIFY(fixture.annotations.isAnnotationSelected(polyline));
 }
 
 void AnnotationSelectionTest::noteWindowEditsComment()

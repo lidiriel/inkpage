@@ -2397,10 +2397,22 @@ void PDFPolygonalGeometryAnnotation::draw(AnnotationDrawParameters& parameters) 
             const PDFReal lineEndingSize = painter.pen().widthF() * 5.0;
             QPainterPath boundingPath;
 
+            // inkpage: the interior color fills the polyline as a polygon closed by an
+            // invisible edge between the last and the first point (the fill of the shapes)
+            const bool isFilled = painter.brush().style() != Qt::NoBrush;
+
             if (m_path.isEmpty())
             {
                 const size_t pointCount = m_vertices.size();
                 const size_t lastPoint = pointCount - 1;
+                if (isFilled && pointCount >= 3)
+                {
+                    painter.save();
+                    painter.setPen(Qt::NoPen);
+                    painter.drawPolygon(QPolygonF(QList<QPointF>(m_vertices.cbegin(), m_vertices.cend())), Qt::OddEvenFill);
+                    painter.restore();
+                }
+
                 for (size_t i = 1; i < pointCount; ++i)
                 {
                     if (i == 1)
@@ -2429,7 +2441,19 @@ void PDFPolygonalGeometryAnnotation::draw(AnnotationDrawParameters& parameters) 
                 const PDFReal arrowAxisLength = lineEndingHalfSize / qTan(qDegreesToRadians(angle));
 
                 boundingPath = m_path;
+                if (isFilled)
+                {
+                    QPainterPath filledPath = m_path;
+                    filledPath.closeSubpath();
+                    painter.save();
+                    painter.setPen(Qt::NoPen);
+                    painter.drawPath(filledPath);
+                    painter.restore();
+                }
+                painter.save();
+                painter.setBrush(Qt::NoBrush);
                 painter.drawPath(m_path);
+                painter.restore();
 
                 QTransform LCStoGCS_start = LineGeometryInfo::create(QLineF(m_path.pointAtPercent(0.00), m_path.pointAtPercent(0.01))).LCStoGCS;
                 QTransform LCStoGCS_end = LineGeometryInfo::create(QLineF(m_path.pointAtPercent(0.99), m_path.pointAtPercent(1.00))).LCStoGCS;
