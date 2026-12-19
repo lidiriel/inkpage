@@ -26,8 +26,6 @@
 #include <QPainterPath>
 #include <QFontMetrics>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

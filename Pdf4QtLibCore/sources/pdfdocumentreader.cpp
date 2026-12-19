@@ -31,8 +31,6 @@
 #include <QFile>
 #include <QCryptographicHash>
 
-#include "pdfdbgheap.h"
-
 #include <regex>
 #include <cctype>
 #include <algorithm>

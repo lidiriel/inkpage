@@ -25,7 +25,6 @@
 #include "pdfdocumentbuilder.h"
 #include "pdfoptimizer.h"
 #include "pdfpathboolean.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

@@ -30,8 +30,6 @@
 #include <array>
 #include <cmath>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

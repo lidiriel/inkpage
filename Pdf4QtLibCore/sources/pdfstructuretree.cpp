@@ -28,7 +28,6 @@
 #include "pdfcms.h"
 #include "pdfexecutionpolicy.h"
 #include "pdfconstants.h"
-#include "pdfdbgheap.h"
 
 #include <array>
 

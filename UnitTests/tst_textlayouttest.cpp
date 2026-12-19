@@ -37,17 +37,6 @@
 #include <QCryptographicHash>
 #include <QElapsedTimer>
 
-#ifdef Q_OS_WIN
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
-#include <psapi.h>
-#ifdef _MSC_VER
-#pragma comment(lib, "psapi.lib")
-#endif
-#endif
-
 #include <atomic>
 #include <numeric>
 #include <thread>
@@ -113,14 +102,6 @@ private:
 
 qint64 TextLayoutTest::getPrivateMemoryUsage()
 {
-#ifdef Q_OS_WIN
-    PROCESS_MEMORY_COUNTERS_EX counters = { };
-    counters.cb = sizeof(counters);
-    if (GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&counters), sizeof(counters)))
-    {
-        return qint64(counters.PrivateUsage);
-    }
-#endif
     return 0;
 }
 

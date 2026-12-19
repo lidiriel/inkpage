@@ -31,8 +31,6 @@
 #include <QElapsedTimer>
 #include <QtConcurrent/QtConcurrent>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

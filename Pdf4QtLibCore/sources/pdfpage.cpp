@@ -24,7 +24,6 @@
 #include "pdfdocument.h"
 #include "pdfexception.h"
 #include "pdfencoding.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

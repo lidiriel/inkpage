@@ -23,7 +23,6 @@
 #include "pdfccittfaxencoder.h"
 #include "pdfccittfaxcodes.h"
 #include "pdfexception.h"
-#include "pdfdbgheap.h"
 
 #include <algorithm>
 #include <cstdint>

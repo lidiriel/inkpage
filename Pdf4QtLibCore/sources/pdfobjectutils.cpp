@@ -25,7 +25,6 @@
 #include "pdfvisitor.h"
 #include "pdfexecutionpolicy.h"
 #include "pdfdocumentwriter.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

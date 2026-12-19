@@ -31,7 +31,6 @@
 
 #include "pdfutils.h"
 #include "pdfwidgetutils.h"
-#include "pdfdbgheap.h"
 
 #include <QDir>
 #include <QFile>

@@ -35,8 +35,6 @@
 #include <QDoubleSpinBox>
 #include <QDialogButtonBox>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

@@ -36,17 +36,9 @@ message(STATUS "Build type - CMAKE_BUILD_TYPE: ${CMAKE_BUILD_TYPE}")
 
 project(inkpage VERSION ${INKPAGE_VERSION} LANGUAGES CXX)
 
-option(PDF4QT_INSTALL_INCLUDE "Install include headers of the PDF libraries" OFF)
-option(PDF4QT_FLATPAK_BUILD "Special flag for Flatpak" OFF)
-
 add_compile_definitions(PDF4QT_PROJECT_VERSION="${PDF4QT_VERSION}")
 add_compile_definitions(QT_NO_EMIT)
 
-if(PDF4QT_FLATPAK_BUILD)
-    add_compile_definitions(PDF4QT_FLATPAK_BUILD)
-endif()
-
-option(PDF4QT_BUILD_ONLY_CORE_LIBRARY "Build only core library" OFF)
 option(INKPAGE_BUILD_DEV_TOOLS "Build the developer tools (CodeGenerator)" OFF)
 option(INKPAGE_BUILD_DISABLED_PLUGINS "Build the deactivated plugins (AudioBook, Redact, Scanner, SoftProofing)" OFF)
 option(PDF4QT_BUILD_TESTS "Build UnitTests" ON)
@@ -55,7 +47,6 @@ option(PDF4QT_ENABLE_OCR "Build the OCR support with the Tesseract engine (requi
 option(INKPAGE_INSTALL_OCR_MODELS "Install the built-in OCR language models of ocr/tesseract (the Debian package uses the models of the tesseract-ocr-* packages instead)" ON)
 option(PDF4QT_OCR_REQUIRED "Release gate of the OCR support: fail the configuration instead of disabling OCR silently when the Tesseract engine is not found, when a built-in language model declared by a manifest (ocr/tesseract/<profile>/manifest.json) has no archive or is not extracted, or when a runtime library of the engine is missing in the installer. Turn it on for the distributed builds, which must ship the OCR engine and the declared built-in model set (OPS-01, LANG-01, LANG-02)" OFF)
 
-
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -63,11 +54,7 @@ include(GNUInstallDirs)
 
 find_package(Qt6 REQUIRED COMPONENTS Core LinguistTools)
 
-if(PDF4QT_BUILD_ONLY_CORE_LIBRARY)
-    find_package(Qt6 REQUIRED COMPONENTS Core Gui Svg Xml Network)
-else()
-    find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Xml PrintSupport Concurrent Network)
-endif()
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Xml PrintSupport Concurrent Network)
 
 if(PDF4QT_BUILD_TESTS)
     find_package(Qt6 REQUIRED COMPONENTS Test)
@@ -129,104 +116,54 @@ set(CMAKE_AUTORCC ON)
 
 set(CMAKE_AUTORCC_OPTIONS "--threshold;0;--compress;9")
 
-if (MSVC)
-    add_compile_options(/bigobj /W4 /wd5054 /wd4127 /wd4702)
-endif()
-
 if(PDF4QT_ENABLE_COVERAGE)
     if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-        message(FATAL_ERROR "The code coverage requires the clang compiler (clang or clang-cl).")
+        message(FATAL_ERROR "The code coverage requires the clang compiler (clang).")
     endif()
 
     # Source based code coverage of clang - the profile is written by the instrumented
     # binaries when they exit, see the file named by the environment variable
-    # LLVM_PROFILE_FILE. The profile runtime is linked automatically by the driver, but
-    # the MSVC linker does not know its directory, so it is added explicitly.
+    # LLVM_PROFILE_FILE.
     # The MC/DC coverage needs the conditions of the decisions instrumented as well
     add_compile_options(-fprofile-instr-generate -fcoverage-mapping -fcoverage-mcdc)
 
-    if(MSVC)
-        execute_process(COMMAND ${CMAKE_CXX_COMPILER} /clang:-print-resource-dir
-                        OUTPUT_VARIABLE PDF4QT_CLANG_RESOURCE_DIR
-                        OUTPUT_STRIP_TRAILING_WHITESPACE)
-        link_directories("${PDF4QT_CLANG_RESOURCE_DIR}/lib/windows")
-    else()
-        add_link_options(-fprofile-instr-generate)
-    endif()
+    add_link_options(-fprofile-instr-generate)
 endif()
 
-if (MINGW)
-    add_compile_options("-Wa,-mbig-obj")
-endif()
-
-if (UNIX AND NOT APPLE AND CMAKE_COMPILER_IS_GNUCXX)
+if (CMAKE_COMPILER_IS_GNUCXX)
     set(LINUX_GCC ON)
-endif()
-
-if (UNIX AND NOT APPLE)
-    set(PDF4QT_LINUX ON)
 endif()
 
 if (LINUX_GCC)
     find_package(TBB REQUIRED)
 endif()
 
-option(PDF4QT_INSTALL_TO_USR "Install to usr directory" OFF)
+# inkpage: the libraries are private libraries of the application (no headers,
+# no stable interface), they are installed in a directory of their own
+set(PDF4QT_INSTALL_LIB_DIR_IMPL ${CMAKE_INSTALL_LIBDIR}/inkpage)
+set(PDF4QT_INSTALL_BIN_DIR_IMPL ${CMAKE_INSTALL_BINDIR})
 
-if(PDF4QT_LINUX)
-    # inkpage: the libraries are private libraries of the application (no headers,
-    # no stable interface), they are installed in a directory of their own
-    set(PDF4QT_INSTALL_LIB_DIR_IMPL ${CMAKE_INSTALL_LIBDIR}/inkpage)
-    set(PDF4QT_INSTALL_BIN_DIR_IMPL ${CMAKE_INSTALL_BINDIR})
-else()
-    set(PDF4QT_INSTALL_LIB_DIR_IMPL ${CMAKE_INSTALL_BINDIR})
-    set(PDF4QT_INSTALL_BIN_DIR_IMPL ${CMAKE_INSTALL_BINDIR})
-endif()
+set(PDF4QT_INSTALL_LIB_DIR ${PDF4QT_INSTALL_LIB_DIR_IMPL})
+set(PDF4QT_INSTALL_BIN_DIR ${PDF4QT_INSTALL_BIN_DIR_IMPL})
+set(PDF4QT_INSTALL_SHARE_DIR ${CMAKE_INSTALL_DATAROOTDIR})
 
-if(PDF4QT_INSTALL_TO_USR)
-    set(PDF4QT_INSTALL_LIB_DIR usr/${PDF4QT_INSTALL_LIB_DIR_IMPL})
-    set(PDF4QT_INSTALL_BIN_DIR usr/${PDF4QT_INSTALL_BIN_DIR_IMPL})
-    set(PDF4QT_INSTALL_SHARE_DIR usr/${CMAKE_INSTALL_DATAROOTDIR})
-    set(PDF4QT_INSTALL_INCLUDE_DIR usr/${CMAKE_INSTALL_INCLUDEDIR})
-else()
-    set(PDF4QT_INSTALL_LIB_DIR ${PDF4QT_INSTALL_LIB_DIR_IMPL})
-    set(PDF4QT_INSTALL_BIN_DIR ${PDF4QT_INSTALL_BIN_DIR_IMPL})
-    set(PDF4QT_INSTALL_SHARE_DIR ${CMAKE_INSTALL_DATAROOTDIR})
-    set(PDF4QT_INSTALL_INCLUDE_DIR ${CMAKE_INSTALL_INCLUDEDIR})
-endif()
-
-if(PDF4QT_LINUX)
-    # The plugins are separated from the private libraries: every *.so file of the
-    # plugin directory is loaded as a plugin
-    set(PDF4QT_PLUGINS_DIR ${PDF4QT_INSTALL_LIB_DIR}/plugins)
-    set(PDF4QT_INSTALL_TRANS_DIR ${PDF4QT_INSTALL_SHARE_DIR}/inkpage/translations)
-else()
-    set(PDF4QT_PLUGINS_DIR ${PDF4QT_INSTALL_LIB_DIR}/pdfplugins)
-    set(PDF4QT_INSTALL_TRANS_DIR ${PDF4QT_INSTALL_BIN_DIR}/translations)
-endif()
+# The plugins are separated from the private libraries: every *.so file of the
+# plugin directory is loaded as a plugin
+set(PDF4QT_PLUGINS_DIR ${PDF4QT_INSTALL_LIB_DIR}/plugins)
+set(PDF4QT_INSTALL_TRANS_DIR ${PDF4QT_INSTALL_SHARE_DIR}/inkpage/translations)
 
 # Built-in OCR data (language models of the Tesseract engine)
-if(PDF4QT_LINUX)
-    set(PDF4QT_INSTALL_OCR_DIR ${PDF4QT_INSTALL_SHARE_DIR}/inkpage/ocr)
-else()
-    set(PDF4QT_INSTALL_OCR_DIR ${PDF4QT_INSTALL_BIN_DIR}/ocr)
-endif()
+set(PDF4QT_INSTALL_OCR_DIR ${PDF4QT_INSTALL_SHARE_DIR}/inkpage/ocr)
 
 # License texts of inkpage and of the third-party libraries, shown by the About dialog
-if(PDF4QT_LINUX)
-    set(INKPAGE_INSTALL_LICENSES_DIR ${PDF4QT_INSTALL_SHARE_DIR}/inkpage/licenses)
-else()
-    set(INKPAGE_INSTALL_LICENSES_DIR ${PDF4QT_INSTALL_BIN_DIR}/licenses)
-endif()
+set(INKPAGE_INSTALL_LICENSES_DIR ${PDF4QT_INSTALL_SHARE_DIR}/inkpage/licenses)
 
 # The installed binaries find the private libraries relative to their own location:
 # the application (bin), the libraries (lib/inkpage) and the plugins (lib/inkpage/plugins)
-if(PDF4QT_LINUX)
-    cmake_path(RELATIVE_PATH PDF4QT_INSTALL_LIB_DIR
-               BASE_DIRECTORY "${PDF4QT_INSTALL_BIN_DIR}"
-               OUTPUT_VARIABLE INKPAGE_LIB_RELATIVE_PATH)
-    set(CMAKE_INSTALL_RPATH "$ORIGIN/${INKPAGE_LIB_RELATIVE_PATH};$ORIGIN;$ORIGIN/..")
-endif()
+cmake_path(RELATIVE_PATH PDF4QT_INSTALL_LIB_DIR
+           BASE_DIRECTORY "${PDF4QT_INSTALL_BIN_DIR}"
+           OUTPUT_VARIABLE INKPAGE_LIB_RELATIVE_PATH)
+set(CMAKE_INSTALL_RPATH "$ORIGIN/${INKPAGE_LIB_RELATIVE_PATH};$ORIGIN;$ORIGIN/..")
 
 # Relative paths are used by the config
 cmake_path(RELATIVE_PATH PDF4QT_PLUGINS_DIR
@@ -397,43 +334,18 @@ if(PDF4QT_ENABLE_OCR)
     install(DIRECTORY ${PDF4QT_OCR_BUILD_DATA_DIR}/licenses DESTINATION ${PDF4QT_INSTALL_OCR_DIR})
 endif()
 
-if(PDF4QT_INSTALL_INCLUDE)
-    # Install public headers from Pdf4QtLibCore/include
-    install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/Pdf4QtLibCore/sources/
-            DESTINATION ${PDF4QT_INSTALL_INCLUDE_DIR}/Pdf4QtLibCore
-            FILES_MATCHING PATTERN "*.h")
-
-    # Install generated export header
-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/pdf4qtlibcore_export.h
-            DESTINATION ${PDF4QT_INSTALL_INCLUDE_DIR}/Pdf4QtLibCore)
-
-    # Install public headers from Pdf4QtLibWidgets/include
-    install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/Pdf4QtLibWidgets/sources/
-            DESTINATION ${PDF4QT_INSTALL_INCLUDE_DIR}/Pdf4QtLibWidgets
-            FILES_MATCHING PATTERN "*.h")
-
-    # Install generated export header
-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/pdf4qtlibwidgets_export.h
-            DESTINATION ${PDF4QT_INSTALL_INCLUDE_DIR}/Pdf4QtLibWidgets)
+add_subdirectory(Pdf4QtLibWidgets)
+if(INKPAGE_BUILD_DEV_TOOLS)
+    add_subdirectory(CodeGenerator)
 endif()
-
-if(NOT PDF4QT_BUILD_ONLY_CORE_LIBRARY)
-    add_subdirectory(Pdf4QtLibWidgets)
-    if(INKPAGE_BUILD_DEV_TOOLS)
-        add_subdirectory(CodeGenerator)
-    endif()
-    add_subdirectory(Pdf4QtLibGui)
-    add_subdirectory(Pdf4QtEditorPlugins)
-    add_subdirectory(InkPage)
-endif()
+add_subdirectory(Pdf4QtLibGui)
+add_subdirectory(Pdf4QtEditorPlugins)
+add_subdirectory(InkPage)
 
 if(PDF4QT_BUILD_TESTS)
     enable_testing()
     add_subdirectory(UnitTests)
 endif()
-
-# The translations belong to the applications, which are not built with the core library alone
-if(NOT PDF4QT_BUILD_ONLY_CORE_LIBRARY)
 
 qt_collect_translation_source_targets(i18n_targets)
 message("CMAKE_TRANSLATION_TARGETS = " ${i18n_targets})
@@ -476,29 +388,23 @@ if(TARGET ${PDF4QT_LUPDATE_TARGET})
                        COMMENT "Normalizing TS files to CRLF")
 endif()
 
-endif()
-
 message("CMAKE_PREFIX_PATH = " ${CMAKE_PREFIX_PATH})
 message("CMAKE_TOOLCHAIN_FILE = " ${CMAKE_TOOLCHAIN_FILE})
 
-if(NOT PDF4QT_BUILD_ONLY_CORE_LIBRARY)
-    install(FILES ${PDF4QT_QM_FILES}
-            DESTINATION ${PDF4QT_INSTALL_TRANS_DIR})
+install(FILES ${PDF4QT_QM_FILES}
+        DESTINATION ${PDF4QT_INSTALL_TRANS_DIR})
 
-    install(FILES Desktop/io.github.inkpage.desktop
-            DESTINATION ${PDF4QT_INSTALL_SHARE_DIR}/applications)
-    install(FILES Desktop/io.github.inkpage.svg
-            DESTINATION ${PDF4QT_INSTALL_SHARE_DIR}/icons/hicolor/scalable/apps)
-    install(FILES Desktop/128x128/io.github.inkpage.png
-            DESTINATION ${PDF4QT_INSTALL_SHARE_DIR}/icons/hicolor/128x128/apps)
-    install(FILES Desktop/io.github.inkpage.metainfo.xml
-            DESTINATION ${PDF4QT_INSTALL_SHARE_DIR}/metainfo)
-endif()
+install(FILES Desktop/io.github.inkpage.desktop
+        DESTINATION ${PDF4QT_INSTALL_SHARE_DIR}/applications)
+install(FILES Desktop/io.github.inkpage.svg
+        DESTINATION ${PDF4QT_INSTALL_SHARE_DIR}/icons/hicolor/scalable/apps)
+install(FILES Desktop/128x128/io.github.inkpage.png
+        DESTINATION ${PDF4QT_INSTALL_SHARE_DIR}/icons/hicolor/128x128/apps)
+install(FILES Desktop/io.github.inkpage.metainfo.xml
+        DESTINATION ${PDF4QT_INSTALL_SHARE_DIR}/metainfo)
 
 # Debian package (cpack -G DEB), see scripts/build-deb.sh
-if(PDF4QT_LINUX AND NOT PDF4QT_BUILD_ONLY_CORE_LIBRARY)
-    include(cmake/InkpagePackaging.cmake)
-endif()
+include(cmake/InkpagePackaging.cmake)
 
 #macro(dump_variables)
 #    message(STATUS "dump_variables------------------------------------------{")

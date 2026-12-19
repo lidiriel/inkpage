@@ -32,8 +32,6 @@
 
 #include <QMessageBox>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

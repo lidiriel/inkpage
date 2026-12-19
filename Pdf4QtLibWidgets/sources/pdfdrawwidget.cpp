@@ -40,8 +40,6 @@
 #include <QDragMoveEvent>
 #include <QDropEvent>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

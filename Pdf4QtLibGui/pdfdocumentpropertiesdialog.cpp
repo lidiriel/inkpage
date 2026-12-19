@@ -38,8 +38,6 @@
 #include <QXmlStreamWriter>
 #include <QtConcurrent/QtConcurrent>
 
-#include "pdfdbgheap.h"
-
 #include <stack>
 #include <execution>
 

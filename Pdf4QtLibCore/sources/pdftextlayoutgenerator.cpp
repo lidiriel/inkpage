@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdftextlayoutgenerator.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

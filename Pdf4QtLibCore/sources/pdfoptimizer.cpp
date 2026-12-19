@@ -29,7 +29,6 @@
 #include "pdfdocumentbuilder.h"
 #include "pdfstreamfilters.h"
 #include "pdfdocumentwriter.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

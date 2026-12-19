@@ -737,11 +737,7 @@ bool PDFOCRModelManager::isInsideDirectory(const QString& path, const QString& d
     // Separator is part of the prefix, so a sibling directory with the same prefix does not pass
     const QString prefix = cleanDirectory.endsWith(QChar('/')) ? cleanDirectory : cleanDirectory + QChar('/');
     const Qt::CaseSensitivity caseSensitivity =
-#ifdef Q_OS_WIN
-            Qt::CaseInsensitive;
-#else
             Qt::CaseSensitive;
-#endif
     return QDir::cleanPath(path).startsWith(prefix, caseSensitivity);
 }
 

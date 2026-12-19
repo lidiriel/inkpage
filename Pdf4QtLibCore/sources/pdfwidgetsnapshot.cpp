@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfwidgetsnapshot.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

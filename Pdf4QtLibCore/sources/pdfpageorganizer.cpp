@@ -26,8 +26,6 @@
 #include <cmath>
 #include <functional>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

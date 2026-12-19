@@ -42,8 +42,6 @@
 #include <set>
 #include <utility>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

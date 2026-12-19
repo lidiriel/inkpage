@@ -39,7 +39,6 @@
 #include "pdfundoredomanager.h"
 #include "pdfplugin.h"
 #include "pdfprogramcontroller.h"
-#include "pdfwintaskbarprogress.h"
 
 #include <QFuture>
 #include <QTreeView>
@@ -85,7 +84,6 @@ public:
     virtual ~PDFEditorMainWindow() override;
 
     virtual void closeEvent(QCloseEvent* event) override;
-    virtual void showEvent(QShowEvent* event) override;
 
     PDFProgramController* getProgramController() const { return m_programController; }
     virtual PDFToolBarManager* getToolBarManager() const override final { return m_toolBarManager; }
@@ -190,7 +188,6 @@ private:
     QAction* m_toolBarsRightAction;
     bool m_isLoadingUI;
     pdf::PDFProgress* m_progress;
-    PDFWinTaskBarProgress* m_progressTaskbarIndicator;
 
     QProgressBar* m_progressBarOnStatusBar;
     QLabel* m_progressBarLeftLabelOnStatusBar;

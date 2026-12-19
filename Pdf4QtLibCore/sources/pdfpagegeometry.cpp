@@ -30,8 +30,6 @@
 #include <vector>
 #include <QTransform>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

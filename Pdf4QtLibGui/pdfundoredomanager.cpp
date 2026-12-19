@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfundoredomanager.h"
-#include "pdfdbgheap.h"
 
 namespace pdfviewer
 {

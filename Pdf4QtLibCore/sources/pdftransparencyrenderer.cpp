@@ -26,7 +26,6 @@
 #include "pdfexecutionpolicy.h"
 #include "pdfimage.h"
 #include "pdfpattern.h"
-#include "pdfdbgheap.h"
 
 #include <QPainter>
 #include <QtMath>

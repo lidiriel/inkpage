@@ -36,8 +36,6 @@
 
 #include <algorithm>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

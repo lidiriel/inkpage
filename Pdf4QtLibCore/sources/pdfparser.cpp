@@ -28,8 +28,6 @@
 #include <QThread>
 #include <QMetaEnum>
 
-#include "pdfdbgheap.h"
-
 #include <cctype>
 #include <memory>
 

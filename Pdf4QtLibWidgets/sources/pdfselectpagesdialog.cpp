@@ -25,7 +25,6 @@
 
 #include "pdfpagerangewidget.h"
 #include "pdfwidgetutils.h"
-#include "pdfdbgheap.h"
 
 #include <QMessageBox>
 

@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfjsonhelper.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

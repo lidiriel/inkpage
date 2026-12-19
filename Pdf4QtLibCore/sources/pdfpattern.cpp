@@ -32,8 +32,6 @@
 #include <QMutex>
 #include <QPainter>
 
-#include "pdfdbgheap.h"
-
 #include <execution>
 
 namespace pdf

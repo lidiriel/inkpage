@@ -27,8 +27,6 @@
 #include <QFont>
 #include <QTextStream>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

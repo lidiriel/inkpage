@@ -23,7 +23,6 @@
 #include "pdfoptionalcontent.h"
 #include "pdfdocument.h"
 #include "pdfexception.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

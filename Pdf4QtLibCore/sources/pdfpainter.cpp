@@ -30,8 +30,6 @@
 #include <QCryptographicHash>
 #include <QtMath>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

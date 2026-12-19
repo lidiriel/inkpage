@@ -62,16 +62,6 @@
 #include <QBuffer>
 #include <QPainter>
 
-#ifdef Q_OS_WIN
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
-#include <psapi.h>
-#ifdef _MSC_VER
-#pragma comment(lib, "psapi.lib")
-#endif
-#endif
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTemporaryDir>
@@ -3674,13 +3664,6 @@ QStringList OCRTestHelper::toCharacters(const QString& text)
 
 qint64 OCRTestHelper::getPeakMemory()
 {
-#ifdef Q_OS_WIN
-    PROCESS_MEMORY_COUNTERS counters = { };
-    if (GetProcessMemoryInfo(GetCurrentProcess(), &counters, sizeof(counters)))
-    {
-        return qint64(counters.PeakWorkingSetSize);
-    }
-#endif
     return -1;
 }
 

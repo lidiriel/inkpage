@@ -27,8 +27,6 @@
 
 #include <QPainter>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

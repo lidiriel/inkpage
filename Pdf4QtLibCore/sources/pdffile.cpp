@@ -23,7 +23,6 @@
 #include "pdffile.h"
 #include "pdfdocument.h"
 #include "pdfencoding.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {
@@ -41,28 +40,8 @@ QString PDFFileSpecification::getPlatformFileName() const
         return QString::fromLatin1(m_F);
     }
 
-#ifdef Q_OS_WIN
-    for (const QByteArray& platformName : { m_DOS, m_Mac, m_Unix })
-    {
-        if (!platformName.isEmpty())
-        {
-            return QString::fromLatin1(platformName);
-        }
-    }
-#endif
-
 #ifdef Q_OS_UNIX
     for (const QByteArray& platformName : { m_Unix, m_Mac, m_DOS })
-    {
-        if (!platformName.isEmpty())
-        {
-            return QString::fromLatin1(platformName);
-        }
-    }
-#endif
-
-#ifdef Q_OS_MAC
-    for (const QByteArray& platformName : { m_Mac, m_Unix, m_DOS })
     {
         if (!platformName.isEmpty())
         {
@@ -86,24 +65,10 @@ const PDFEmbeddedFile* PDFFileSpecification::getPlatformFile() const
         return &m_embeddedFiles.at("F");
     }
 
-#ifdef Q_OS_WIN
-    if (m_embeddedFiles.count("DOS"))
-    {
-        return &m_embeddedFiles.at("DOS");
-    }
-#endif
-
 #ifdef Q_OS_UNIX
     if (m_embeddedFiles.count("Unix"))
     {
         return &m_embeddedFiles.at("Unix");
-    }
-#endif
-
-#ifdef Q_OS_MAC
-    if (m_embeddedFiles.count("Mac"))
-    {
-        return &m_embeddedFiles.at("Mac");
     }
 #endif
 

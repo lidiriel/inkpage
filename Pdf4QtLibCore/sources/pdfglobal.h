@@ -44,28 +44,13 @@
 #endif
 
 // Compiler detection
-#if defined(_MSC_VER)
-#define PDF4QT_COMPILER_MSVC 1
-#endif
 
 #if defined(__clang__)
 #define PDF4QT_COMPILER_CLANG 1
 #endif
 
-#if defined(__MINGW32__) || defined(__MINGW64__)
-#define PDF4QT_COMPILER_MINGW 1
-#endif
-
 #if defined(__GNUC__)
 #define PDF4QT_COMPILER_GCC 1
-#endif
-
-#if defined(Q_OS_WIN) && (defined(PDF4QT_COMPILER_MSVC) || defined(PDF4QT_COMPILER_CLANG))
-#define PDF4QT_USE_PRAGMA_LIB 1
-#endif
-
-#if defined(Q_OS_WIN) && defined(PDF4QT_COMPILER_MSVC) && !defined(NDEBUG)
-#define PDF4QT_USE_DBG_HEAP
 #endif
 
 namespace pdf

@@ -25,8 +25,6 @@
 #include <QTimeZone>
 #include <QStringDecoder>
 
-#include "pdfdbgheap.h"
-
 #include <cctype>
 #include <cstring>
 

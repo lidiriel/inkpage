@@ -25,8 +25,6 @@
 #include <QToolButton>
 #include <QWidgetAction>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

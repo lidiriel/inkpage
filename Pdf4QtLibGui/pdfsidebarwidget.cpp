@@ -65,8 +65,6 @@
 #include <functional>
 #include <limits>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfimagescaling.h"
-#include "pdfdbgheap.h"
 
 #include <QtMath>
 #include <QPaintDevice>

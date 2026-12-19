@@ -22,7 +22,6 @@
 
 #include "pdfpagetransition.h"
 #include "pdfdocument.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

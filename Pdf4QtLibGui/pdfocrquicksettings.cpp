@@ -22,8 +22,6 @@
 #include <algorithm>
 #include <cmath>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

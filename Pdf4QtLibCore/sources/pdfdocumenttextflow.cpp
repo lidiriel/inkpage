@@ -28,7 +28,6 @@
 #include "pdfcms.h"
 #include "pdftextlayoutgenerator.h"
 #include "pdfpagecontentprocessor.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

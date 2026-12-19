@@ -85,17 +85,7 @@
 #include <QMenuBar>
 #include <QComboBox>
 
-#include "pdfdbgheap.h"
-
-#ifdef Q_OS_WIN
-#include <windows.h>
-#endif
-
 #include "config.h"
-
-#if defined(PDF4QT_USE_PRAGMA_LIB)
-#pragma comment(lib, "Shell32")
-#endif
 
 namespace pdfviewer
 {
@@ -234,13 +224,8 @@ void PDFActionManager::addAdditionalAction(QAction* action)
 void PDFActionManager::initActions(QSize iconSize)
 {
     setShortcut(Open, QKeySequence::Open);
-#ifdef Q_OS_WIN
-    setShortcut(Close, QKeyCombination(Qt::CTRL, Qt::Key_W));
-    setShortcut(Quit, QKeyCombination(Qt::CTRL, Qt::Key_F4));
-#else
     setShortcut(Close, QKeySequence::Close);
     setShortcut(Quit, QKeySequence::Quit);
-#endif
     setShortcut(ZoomIn, QKeySequence::ZoomIn);
     setShortcut(ZoomOut, QKeySequence::ZoomOut);
     setShortcut(Find, QKeySequence::Find);
@@ -952,53 +937,6 @@ void PDFProgramController::onActionTriggered(const pdf::PDFAction* action)
                 }
 
                 const pdf::PDFActionLaunch* typedAction = dynamic_cast<const pdf::PDFActionLaunch*>(currentAction);
-#ifdef Q_OS_WIN
-                const pdf::PDFActionLaunch::Win& winSpecification = typedAction->getWinSpecification();
-                if (!winSpecification.file.isEmpty())
-                {
-                    QString message = tr("Would you like to launch application '%1' in working directory '%2' with parameters '%3'?").arg(QString::fromLatin1(winSpecification.file), QString::fromLatin1(winSpecification.directory), QString::fromLatin1(winSpecification.parameters));
-                    if (QMessageBox::question(m_mainWindow, tr("Launch application"), message) == QMessageBox::Yes)
-                    {
-                        auto getStringOrNULL = [](const QByteArray& array) -> LPCSTR
-                        {
-                            if (!array.isEmpty())
-                            {
-                                return array.data();
-                            }
-                            return NULL;
-                        };
-
-                        const HINSTANCE result = ::ShellExecuteA(NULL, getStringOrNULL(winSpecification.operation), getStringOrNULL(winSpecification.file), getStringOrNULL(winSpecification.parameters), getStringOrNULL(winSpecification.directory), SW_SHOWNORMAL);
-                        if (result <= HINSTANCE(32))
-                        {
-                            // Error occured
-                            QMessageBox::warning(m_mainWindow, tr("Launch application"), tr("Executing application failed. Error code is %1.").arg(reinterpret_cast<intptr_t>(result)));
-                        }
-                    }
-
-                    // Continue next action
-                    continue;
-                }
-
-                const pdf::PDFFileSpecification& fileSpecification = typedAction->getFileSpecification();
-                QString plaftormFileName = fileSpecification.getPlatformFileName();
-                if (!plaftormFileName.isEmpty())
-                {
-                    QString message = tr("Would you like to launch application '%1'?").arg(plaftormFileName);
-                    if (QMessageBox::question(m_mainWindow, tr("Launch application"), message) == QMessageBox::Yes)
-                    {
-                        const HINSTANCE result = ::ShellExecuteW(NULL, NULL, plaftormFileName.toStdWString().c_str(), NULL, NULL, SW_SHOWNORMAL);
-                        if (result <= HINSTANCE(32))
-                        {
-                            // Error occured
-                            QMessageBox::warning(m_mainWindow, tr("Launch application"), tr("Executing application failed. Error code is %1.").arg(reinterpret_cast<intptr_t>(result)));
-                        }
-                    }
-
-                    // Continue next action
-                    continue;
-                }
-#endif
                 break;
             }
 
@@ -3001,13 +2939,7 @@ void PDFProgramController::loadPlugins()
 {
     QStringList availablePlugins;
     QDir directory(QApplication::applicationDirPath() + "/" PDF4QT_PLUGINS_RELATIVE_PATH);
-#if defined(Q_OS_WIN)
-    availablePlugins = directory.entryList(QStringList("*.dll"));
-#elif defined(Q_OS_UNIX)
     availablePlugins = directory.entryList(QStringList("*.so"));
-#else
-    static_assert(false, "Implement this for another OS!");
-#endif
 
     for (const QString& availablePlugin : availablePlugins)
     {

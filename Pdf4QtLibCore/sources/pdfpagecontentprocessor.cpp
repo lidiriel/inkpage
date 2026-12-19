@@ -32,8 +32,6 @@
 #include <QPainterPathStroker>
 #include <QtMath>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

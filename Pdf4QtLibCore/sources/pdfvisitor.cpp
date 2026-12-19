@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfvisitor.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

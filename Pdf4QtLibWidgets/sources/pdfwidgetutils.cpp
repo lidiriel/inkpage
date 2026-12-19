@@ -38,15 +38,8 @@
 #include <QApplication>
 #include <QStyleHints>
 
-#include "pdfdbgheap.h"
-
-#ifdef Q_OS_MAC
-int qt_default_dpi_x() { return 72; }
-int qt_default_dpi_y() { return 72; }
-#else
 int qt_default_dpi_x() { return 96; }
 int qt_default_dpi_y() { return 96; }
-#endif
 
 namespace pdf
 {

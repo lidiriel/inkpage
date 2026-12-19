@@ -27,8 +27,6 @@
 #include <QPainter>
 #include <QFontMetrics>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

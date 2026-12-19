@@ -37,8 +37,6 @@
 #include <QAbstractTextDocumentLayout>
 #include <QtMath>
 
-#include "pdfdbgheap.h"
-
 #include <stack>
 #include <optional>
 

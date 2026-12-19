@@ -36,8 +36,6 @@
 #include <set>
 #include <unordered_set>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 namespace imageoptimizer

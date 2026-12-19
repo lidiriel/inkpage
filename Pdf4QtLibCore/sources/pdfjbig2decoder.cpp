@@ -23,7 +23,6 @@
 #include "pdfjbig2decoder.h"
 #include "pdfexception.h"
 #include "pdfccittfaxdecoder.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

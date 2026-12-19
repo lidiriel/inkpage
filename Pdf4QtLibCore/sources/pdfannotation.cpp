@@ -33,8 +33,6 @@
 #include <QtMath>
 #include <QIcon>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

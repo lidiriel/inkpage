@@ -26,8 +26,6 @@
 #include <QFontDatabase>
 #include <QGroupBox>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

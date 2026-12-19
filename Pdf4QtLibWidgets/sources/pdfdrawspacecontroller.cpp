@@ -40,8 +40,6 @@
 
 #include <array>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

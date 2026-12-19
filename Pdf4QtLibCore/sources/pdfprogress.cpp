@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfprogress.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

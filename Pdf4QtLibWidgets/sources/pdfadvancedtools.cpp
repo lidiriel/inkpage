@@ -60,8 +60,6 @@
 #include <cmath>
 #include <QtMath>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

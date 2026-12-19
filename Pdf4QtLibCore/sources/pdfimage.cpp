@@ -43,8 +43,6 @@
 #include <QString>
 #include <cstdint>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

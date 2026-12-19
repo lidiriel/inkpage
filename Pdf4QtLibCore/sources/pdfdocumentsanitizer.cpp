@@ -28,7 +28,6 @@
 #include "pdfparser.h"
 #include "pdfstreamfilters.h"
 #include "pdffont.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

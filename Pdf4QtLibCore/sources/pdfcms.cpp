@@ -32,39 +32,19 @@
 #include <QCoreApplication>
 #include <QReadWriteLock>
 
-#include "pdfdbgheap.h"
-
 #ifdef PDF4QT_COMPILER_CLANG
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wregister"
 #endif
 
-#ifdef PDF4QT_COMPILER_MSVC
-#pragma warning(push)
-#pragma warning(disable:5033)
-#endif
 #ifndef CMS_NO_REGISTER_KEYWORD
 #define CMS_NO_REGISTER_KEYWORD
 #endif
 #include <lcms2.h>
 #include <lcms2_plugin.h>
-#ifdef PDF4QT_COMPILER_MSVC
-#pragma warning(pop)
-#endif
 
 #ifdef PDF4QT_COMPILER_CLANG
 #pragma clang diagnostic pop
-#endif
-
-#ifdef Q_OS_WIN
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <Windows.h>
-#include <Icm.h>
-#if defined(PDF4QT_USE_PRAGMA_LIB)
-#pragma comment(lib, "Mscms")
-#endif
 #endif
 
 #include <unordered_map>
@@ -75,150 +55,6 @@ namespace pdf
 {
 
 QString getInfoFromProfile(cmsHPROFILE profile, cmsInfoType infoType);
-
-#if defined(Q_OS_WIN)
-static QStringList parseMultiString(const wchar_t* string)
-{
-    QStringList result;
-    const wchar_t* current = string;
-    while (current && *current)
-    {
-        const QString value = QString::fromWCharArray(current);
-        if (!value.isEmpty())
-        {
-            result << value;
-        }
-        current += value.size() + 1;
-    }
-
-    return result;
-}
-
-static QByteArray getWindowsColorProfileData(const QString& profileName)
-{
-    std::wstring profileNameW = profileName.toStdWString();
-
-    PROFILE profile = { };
-    profile.dwType = PROFILE_FILENAME;
-    profile.pProfileData = profileNameW.data();
-    profile.cbDataSize = DWORD((profileNameW.size() + 1) * sizeof(wchar_t));
-
-    HPROFILE profileHandle = OpenColorProfileW(&profile, PROFILE_READ, FILE_SHARE_READ, OPEN_EXISTING);
-    if (!profileHandle)
-    {
-        return { };
-    }
-
-    DWORD profileSize = 0;
-    QByteArray result;
-    if (!GetColorProfileFromHandle(profileHandle, nullptr, &profileSize) && GetLastError() != ERROR_INSUFFICIENT_BUFFER)
-    {
-        CloseColorProfile(profileHandle);
-        return { };
-    }
-
-    if (profileSize > 0)
-    {
-        result.resize(int(profileSize));
-        if (!GetColorProfileFromHandle(profileHandle, reinterpret_cast<PBYTE>(result.data()), &profileSize))
-        {
-            result.clear();
-        }
-        else
-        {
-            result.resize(int(profileSize));
-        }
-    }
-
-    CloseColorProfile(profileHandle);
-    return result;
-}
-
-static HPROFILE openWindowsColorProfile(const QString& profileName)
-{
-    std::wstring profileNameW = profileName.toStdWString();
-
-    PROFILE profile = { };
-    profile.dwType = PROFILE_FILENAME;
-    profile.pProfileData = profileNameW.data();
-    profile.cbDataSize = DWORD((profileNameW.size() + 1) * sizeof(wchar_t));
-
-    return OpenColorProfileW(&profile, PROFILE_READ, FILE_SHARE_READ, OPEN_EXISTING);
-}
-
-static PDFColorProfileIdentifier::Type getWindowsColorProfileType(HPROFILE profileHandle)
-{
-    PROFILEHEADER header = { };
-    if (!GetColorProfileHeader(profileHandle, &header))
-    {
-        return PDFColorProfileIdentifier::Type::Invalid;
-    }
-
-    switch (header.phDataColorSpace)
-    {
-        case SPACE_GRAY:
-            return PDFColorProfileIdentifier::Type::WindowsSystemGray;
-
-        case SPACE_RGB:
-            return PDFColorProfileIdentifier::Type::WindowsSystemRGB;
-
-        case SPACE_CMYK:
-            return PDFColorProfileIdentifier::Type::WindowsSystemCMYK;
-
-        default:
-            break;
-    }
-
-    return PDFColorProfileIdentifier::Type::Invalid;
-}
-
-static PDFColorProfileIdentifiers getInstalledWindowsColorProfiles()
-{
-    PDFColorProfileIdentifiers result;
-
-    ENUMTYPEW enumRecord = { };
-    enumRecord.dwSize = sizeof(ENUMTYPEW);
-    enumRecord.dwVersion = ENUM_TYPE_VERSION;
-
-    DWORD bufferSize = 0;
-    DWORD profileCount = 0;
-    if (!EnumColorProfilesW(nullptr, &enumRecord, nullptr, &bufferSize, &profileCount) && GetLastError() != ERROR_INSUFFICIENT_BUFFER)
-    {
-        return result;
-    }
-
-    if (bufferSize == 0)
-    {
-        return result;
-    }
-
-    QByteArray buffer(int(bufferSize), Qt::Uninitialized);
-    if (!EnumColorProfilesW(nullptr, &enumRecord, reinterpret_cast<PBYTE>(buffer.data()), &bufferSize, &profileCount))
-    {
-        return result;
-    }
-
-    for (const QString& profileName : parseMultiString(reinterpret_cast<const wchar_t*>(buffer.constData())))
-    {
-        HPROFILE profileHandle = openWindowsColorProfile(profileName);
-        if (!profileHandle)
-        {
-            continue;
-        }
-
-        const PDFColorProfileIdentifier::Type csiType = getWindowsColorProfileType(profileHandle);
-        CloseColorProfile(profileHandle);
-
-        if (csiType != PDFColorProfileIdentifier::Type::Invalid)
-        {
-            QString description = QFileInfo(profileName).completeBaseName();
-            result.emplace_back(PDFColorProfileIdentifier::createWindowsSystem(csiType, qMove(description), profileName));
-        }
-    }
-
-    return result;
-}
-#endif
 
 class PDFLittleCMS : public PDFCMS
 {
@@ -1096,14 +932,6 @@ cmsHPROFILE PDFLittleCMS::createProfile(const QString& id, const PDFColorProfile
             case PDFColorProfileIdentifier::Type::WindowsSystemRGB:
             case PDFColorProfileIdentifier::Type::WindowsSystemCMYK:
             {
-#if defined(Q_OS_WIN)
-                QByteArray fileContent = getWindowsColorProfileData(identifier.id);
-                if (!fileContent.isEmpty())
-                {
-                    return cmsOpenProfileFromMem(fileContent.data(), fileContent.size());
-                }
-#endif
-
                 break;
             }
 
@@ -1968,10 +1796,6 @@ PDFColorProfileIdentifiers PDFCMSManager::getExternalProfilesImpl() const
 
     QStringList directories(m_settings.profileDirectory);
 
-#if defined(Q_OS_WIN)
-    PDFColorProfileIdentifiers windowsProfiles = getInstalledWindowsColorProfiles();
-    result.insert(result.end(), std::make_move_iterator(windowsProfiles.begin()), std::make_move_iterator(windowsProfiles.end()));
-#elif defined(Q_OS_UNIX)
     QDir directory(QStringLiteral("/usr/share/color/icc"));
     if (directory.exists())
     {
@@ -1982,9 +1806,6 @@ PDFColorProfileIdentifiers PDFCMSManager::getExternalProfilesImpl() const
             directories << QDir::fromNativeSeparators(colorDirectoryName);
         }
     }
-#else
-    static_assert(false, "Implement this for another OS!");
-#endif
     for (const QString& directory : directories)
     {
         PDFColorProfileIdentifiers externalProfiles = getExternalColorProfiles(directory);

@@ -49,8 +49,6 @@
 #include <map>
 #include <numeric>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

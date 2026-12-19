@@ -40,8 +40,6 @@
 
 #include <cmath>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

@@ -29,8 +29,6 @@
 #include <QToolButton>
 #include <QLocale>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

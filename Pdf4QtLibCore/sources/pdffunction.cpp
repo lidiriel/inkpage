@@ -30,8 +30,6 @@
 #include <QIODevice>
 #include <QtMath>
 
-#include "pdfdbgheap.h"
-
 #include <stack>
 #include <iterator>
 #include <type_traits>

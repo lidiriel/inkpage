@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfplugin.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

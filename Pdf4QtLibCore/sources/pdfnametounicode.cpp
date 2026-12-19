@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfnametounicode.h"
-#include "pdfdbgheap.h"
 
 #include <algorithm>
 #include <array>

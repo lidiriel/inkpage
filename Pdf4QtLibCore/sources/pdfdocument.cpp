@@ -25,7 +25,6 @@
 #include "pdfexception.h"
 #include "pdfstreamfilters.h"
 #include "pdfconstants.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

@@ -27,8 +27,6 @@
 #include <QPixmapCache>
 #include <QStandardPaths>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

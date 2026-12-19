@@ -26,8 +26,6 @@
 #include <QColor>
 #include <QBrush>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

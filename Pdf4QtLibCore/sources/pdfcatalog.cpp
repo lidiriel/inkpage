@@ -26,7 +26,6 @@
 #include "pdfnumbertreeloader.h"
 #include "pdfnametreeloader.h"
 #include "pdfencoding.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

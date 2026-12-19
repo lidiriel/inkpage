@@ -28,18 +28,12 @@ set(SCANNER_PLUGIN_SOURCES
     icons.qrc
 )
 
-if(WIN32)
-    list(APPEND SCANNER_PLUGIN_SOURCES wiascannerbackend.cpp)
-endif()
+find_library(SANE_LIBRARY sane)
+find_path(SANE_INCLUDE_DIR sane/sane.h)
 
-if(PDF4QT_LINUX)
-    find_library(SANE_LIBRARY sane)
-    find_path(SANE_INCLUDE_DIR sane/sane.h)
-
-    if(SANE_LIBRARY AND SANE_INCLUDE_DIR)
-        list(APPEND SCANNER_PLUGIN_SOURCES sanescannerbackend.cpp)
-        set(PDF4QT_HAS_SANE ON)
-    endif()
+if(SANE_LIBRARY AND SANE_INCLUDE_DIR)
+    list(APPEND SCANNER_PLUGIN_SOURCES sanescannerbackend.cpp)
+    set(PDF4QT_HAS_SANE ON)
 endif()
 
 add_library(ScannerPlugin SHARED ${SCANNER_PLUGIN_SOURCES})

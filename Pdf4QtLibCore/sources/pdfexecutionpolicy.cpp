@@ -25,8 +25,6 @@
 #include <QThread>
 #include <QCoreApplication>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

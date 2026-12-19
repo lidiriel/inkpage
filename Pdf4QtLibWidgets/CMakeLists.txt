@@ -99,10 +99,6 @@ if(LINUX_GCC)
     target_link_libraries(Pdf4QtLibWidgets PUBLIC TBB::tbb)
 endif()
 
-if(MINGW)
-    target_link_libraries(Pdf4QtLibWidgets PRIVATE Secur32 Mscms Gdi32 User32 crypt32)
-endif()
-
 target_link_libraries(Pdf4QtLibWidgets PRIVATE blend2d::blend2d)
 
 target_include_directories(Pdf4QtLibWidgets INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/sources)

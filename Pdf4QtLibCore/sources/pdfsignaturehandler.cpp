@@ -27,14 +27,9 @@
 #include "pdfutils.h"
 #include "pdfsignaturehandler_impl.h"
 
-#if defined(PDF4QT_COMPILER_MINGW) || defined(PDF4QT_COMPILER_GCC)
+#if defined(PDF4QT_COMPILER_GCC)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-#endif
-
-#if defined(PDF4QT_COMPILER_MSVC)
-#pragma warning(push)
-#pragma warning(disable: 4996)
 #endif
 
 #include <openssl/err.h>
@@ -51,8 +46,6 @@
 #include <QDataStream>
 #include <QMutexLocker>
 #include <QStandardPaths>
-
-#include "pdfdbgheap.h"
 
 #include <array>
 #ifdef Q_OS_UNIX
@@ -1653,13 +1646,7 @@ QDateTime PDFPublicKeySignatureHandler::getDateTimeFromASN(const ASN1_TIME* time
         tm internalTime = { };
         if (ASN1_TIME_to_tm(time, &internalTime) > 0)
         {
-#if defined(Q_OS_WIN)
-            time_t localTime = _mkgmtime(&internalTime);
-#elif defined(Q_OS_UNIX)
             time_t localTime = timegm(&internalTime);
-#else
-            static_assert(false, "Implement this for another OS!");
-#endif
             result = QDateTime::fromSecsSinceEpoch(localTime, Qt::UTC);
         }
     }
@@ -1833,14 +1820,6 @@ void PDFPublicKeySignatureHandler::verifySignatureTimestampAttribute(STACK_OF(PK
 
 }   // namespace pdf
 
-#ifdef Q_OS_WIN
-#include <Windows.h>
-#include <wincrypt.h>
-#if defined(PDF4QT_USE_PRAGMA_LIB)
-#pragma comment(lib, "crypt32.lib")
-#endif
-#endif
-
 void pdf::PDFPublicKeySignatureHandler::addTrustedCertificates(X509_STORE* store) const
 {
     if (m_parameters.store)
@@ -1859,29 +1838,6 @@ void pdf::PDFPublicKeySignatureHandler::addTrustedCertificates(X509_STORE* store
         }
     }
 
-#ifdef Q_OS_WIN
-    if (m_parameters.useSystemCertificateStore)
-    {
-        HCERTSTORE certStore = CertOpenSystemStore(0, L"ROOT");
-        PCCERT_CONTEXT context = nullptr;
-        if (certStore)
-        {
-            while (context = CertEnumCertificatesInStore(certStore, context))
-            {
-                const unsigned char* pointer = context->pbCertEncoded;
-                X509* certificate = d2i_X509(nullptr, &pointer, context->cbCertEncoded);
-                if (certificate)
-                {
-                    X509_STORE_add_cert(store, certificate);
-                    X509_free(certificate);
-                }
-            }
-
-            CertCloseStore(certStore, CERT_CLOSE_STORE_FORCE_FLAG);
-        }
-    }
-#endif
-
     if (m_parameters.useSystemCertificateStore)
     {
         PDFCertificateEntries aatlCertificates = PDFCertificateStore::getAATLCertificates();
@@ -1899,10 +1855,6 @@ void pdf::PDFPublicKeySignatureHandler::addTrustedCertificates(X509_STORE* store
     }
 }
 
-#if defined(PDF4QT_COMPILER_MINGW) || defined(PDF4QT_COMPILER_GCC)
+#if defined(PDF4QT_COMPILER_GCC)
 #pragma GCC diagnostic pop
-#endif
-
-#if defined(PDF4QT_COMPILER_MSVC)
-#pragma warning(pop)
 #endif

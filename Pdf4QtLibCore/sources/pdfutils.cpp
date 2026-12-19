@@ -35,7 +35,6 @@
 #include <pwd.h>
 #include <unistd.h>
 #endif
-#include "pdfdbgheap.h"
 
 #include <jpeglib.h>
 #include <ft2build.h>
@@ -49,34 +48,15 @@
 #include <oneapi/tbb/version.h>
 #endif
 
-#ifdef Q_OS_WIN
-#define WIN32_LEAN_AND_MEAN
-#define SECURITY_WIN32
-#include <Windows.h>
-#include <security.h>
-#if defined(PDF4QT_USE_PRAGMA_LIB)
-#pragma comment(lib, "Secur32.lib")
-#pragma comment(lib, "Ncrypt.lib")
-#endif
-#endif
-
 #ifdef PDF4QT_COMPILER_CLANG
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wregister"
 #endif
 
-#ifdef Q_OS_WIN
-#pragma warning(push)
-#pragma warning(disable:5033)
-#endif
 #ifndef CMS_NO_REGISTER_KEYWORD
 #define CMS_NO_REGISTER_KEYWORD
 #endif
 #include <lcms2.h>
-
-#ifdef Q_OS_WIN
-#pragma warning(pop)
-#endif
 
 #ifdef PDF4QT_COMPILER_CLANG
 #pragma clang diagnostic pop
@@ -625,22 +605,6 @@ bool PDFClosedIntervalSet::overlapsOrAdjacent(ClosedInterval a, ClosedInterval b
 
 QString PDFSysUtils::getUserName()
 {
-#ifdef Q_OS_WIN
-    const EXTENDED_NAME_FORMAT nameFormat = NameDisplay;
-    std::vector<WCHAR> buffer;
-    ULONG size = 0;
-    GetUserNameExW(nameFormat, NULL, &size);
-    if (GetLastError() == ERROR_MORE_DATA)
-    {
-        ++size;
-        buffer.resize(size);
-        if (GetUserNameExW(nameFormat, buffer.data(), &size))
-        {
-            return QString::fromWCharArray(buffer.data());
-        }
-    }
-#endif
-
 #ifdef Q_OS_UNIX
     // inkpage: the real name of the account (first field of GECOS in /etc/passwd), as the
     // display name on Windows; the login name, when the real name is empty

@@ -33,8 +33,6 @@
 #include <QHashFunctions>
 #include <QRegularExpression>
 
-#include "pdfdbgheap.h"
-
 #include <limits>
 #include <cstring>
 #include <execution>
@@ -1930,15 +1928,7 @@ PDFTextFlows PDFTextFlow::createTextFlows(const PDFTextLayout& layout, FlowFlags
     QString lineBreak(" ");
     if (flags.testFlag(AddLineBreaks))
     {
-#if defined(Q_OS_WIN)
-        lineBreak = QString("\r\n");
-#elif defined(Q_OS_UNIX)
         lineBreak = QString("\n");
-#elif defined(Q_OS_MAC)
-        lineBreak = QString("\r");
-#else
-        static_assert(false, "Fix this code!");
-#endif
     }
 
     size_t textBlockIndex = 0;

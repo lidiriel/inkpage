@@ -25,7 +25,6 @@
 #include "ui_pdfrenderingerrorswidget.h"
 
 #include "pdfwidgetutils.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

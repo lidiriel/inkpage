@@ -32,16 +32,9 @@
 #include <QtMath>
 #include <QtEndian>
 
-#include "pdfdbgheap.h"
-
-#if defined(PDF4QT_COMPILER_MINGW) || defined(PDF4QT_COMPILER_GCC)
+#if defined(PDF4QT_COMPILER_GCC)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-#endif
-
-#if defined(PDF4QT_COMPILER_MSVC)
-#pragma warning(push)
-#pragma warning(disable: 4996)
 #endif
 
 #include <openssl/rc4.h>
@@ -2645,10 +2638,6 @@ PDFObject PDFPublicKeySecurityHandler::createEncryptionDictionaryObject() const
 
 }   // namespace pdf
 
-#if defined(PDF4QT_COMPILER_MINGW) || defined(PDF4QT_COMPILER_GCC)
+#if defined(PDF4QT_COMPILER_GCC)
 #pragma GCC diagnostic pop
-#endif
-
-#if defined(PDF4QT_COMPILER_MSVC)
-#pragma warning(pop)
 #endif

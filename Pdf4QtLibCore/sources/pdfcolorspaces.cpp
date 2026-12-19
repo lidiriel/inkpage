@@ -33,8 +33,6 @@
 #include <QMutex>
 #include <QMutexLocker>
 
-#include "pdfdbgheap.h"
-
 #include <execution>
 
 namespace pdf

@@ -29,8 +29,6 @@
 #include <QIODevice>
 #include <QDataStream>
 
-#include "pdfdbgheap.h"
-
 #include <stack>
 
 namespace pdf

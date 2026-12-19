@@ -82,12 +82,6 @@
 
 #include <algorithm>
 
-#include "pdfdbgheap.h"
-
-#ifdef Q_OS_WIN
-#include "Windows.h"
-#endif
-
 namespace pdfviewer
 {
 
@@ -115,7 +109,6 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_toolBarsRightAction(nullptr),
     m_isLoadingUI(false),
     m_progress(new pdf::PDFProgress(this)),
-    m_progressTaskbarIndicator(new PDFWinTaskBarProgress(this)),
     m_progressBarOnStatusBar(nullptr),
     m_progressBarLeftLabelOnStatusBar(nullptr),
     m_isChangingProgressStep(false)
@@ -485,9 +478,6 @@ void PDFEditorMainWindow::onProgressStarted(pdf::ProgressStartupInfo info)
     m_progressBarOnStatusBar->reset();
     m_progressBarOnStatusBar->show();
 
-    m_progressTaskbarIndicator->setRange(0, 100);
-    m_progressTaskbarIndicator->reset();
-    m_progressTaskbarIndicator->show();
 
     m_programController->setIsBusy(true);
     m_programController->updateActionsAvailability();
@@ -502,14 +492,12 @@ void PDFEditorMainWindow::onProgressStep(int percentage)
 
     pdf::PDFTemporaryValueChange guard(&m_isChangingProgressStep, true);
     m_progressBarOnStatusBar->setValue(percentage);
-    m_progressTaskbarIndicator->setValue(percentage);
 }
 
 void PDFEditorMainWindow::onProgressFinished()
 {
     m_progressBarLeftLabelOnStatusBar->hide();
     m_progressBarOnStatusBar->hide();
-    m_progressTaskbarIndicator->hide();
 
     m_programController->setIsBusy(false);
     m_programController->updateActionsAvailability();
@@ -1186,12 +1174,6 @@ void PDFEditorMainWindow::closeEvent(QCloseEvent* event)
         m_programController->closeDocument();
         event->accept();
     }
-}
-
-void PDFEditorMainWindow::showEvent(QShowEvent* event)
-{
-    QMainWindow::showEvent(event);
-    m_progressTaskbarIndicator->setWindow(windowHandle());
 }
 
 void PDFEditorMainWindow::dragEnterEvent(QDragEnterEvent* event)

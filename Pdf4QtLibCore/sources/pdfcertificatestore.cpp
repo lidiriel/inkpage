@@ -23,14 +23,9 @@
 #include "pdfcertificatestore.h"
 #include "pdfutils.h"
 
-#if defined(PDF4QT_COMPILER_MINGW) || defined(PDF4QT_COMPILER_GCC)
+#if defined(PDF4QT_COMPILER_GCC)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-#endif
-
-#if defined(PDF4QT_COMPILER_MSVC)
-#pragma warning(push)
-#pragma warning(disable: 4996)
 #endif
 
 #include <openssl/err.h>
@@ -47,8 +42,6 @@
 #include <QDataStream>
 #include <QStandardPaths>
 #include <QDomDocument>
-
-#include "pdfdbgheap.h"
 
 #include <array>
 #ifdef Q_OS_UNIX
@@ -230,13 +223,7 @@ PDFCertificateInfo PDFCertificateInfo::getCertificateInfo(x509_st* certificate)
             tm internalTime = { };
             if (ASN1_TIME_to_tm(time, &internalTime) > 0)
             {
-#if defined(Q_OS_WIN)
-                time_t localTime = _mkgmtime(&internalTime);
-#elif defined(Q_OS_UNIX)
                 time_t localTime = timegm(&internalTime);
-#else
-                static_assert(false, "Implement this for another OS!");
-#endif
                 result = QDateTime::fromSecsSinceEpoch(localTime, Qt::UTC);
             }
         }
@@ -546,40 +533,9 @@ PDFCertificateEntries PDFCertificateStore::getAATLCertificates()
 
 }   // namespace pdf
 
-#ifdef Q_OS_WIN
-#include <Windows.h>
-#include <wincrypt.h>
-#if defined(PDF4QT_USE_PRAGMA_LIB)
-#pragma comment(lib, "crypt32.lib")
-#endif
-#endif
-
 pdf::PDFCertificateEntries pdf::PDFCertificateStore::getSystemCertificates()
 {
     PDFCertificateEntries result;
-
-#ifdef Q_OS_WIN
-    HCERTSTORE certStore = CertOpenSystemStore(0, L"ROOT");
-    PCCERT_CONTEXT context = nullptr;
-    if (certStore)
-    {
-        while (context = CertEnumCertificatesInStore(certStore, context))
-        {
-            const unsigned char* pointer = context->pbCertEncoded;
-            QByteArray data(reinterpret_cast<const char*>(pointer), context->cbCertEncoded);
-            std::optional<PDFCertificateInfo> info = PDFCertificateInfo::getCertificateInfo(data);
-            if (info)
-            {
-                PDFCertificateEntry entry;
-                entry.type = PDFCertificateEntry::EntryType::System;
-                entry.info = qMove(*info);
-                result.emplace_back(qMove(entry));
-            }
-        }
-
-        CertCloseStore(certStore, CERT_CLOSE_STORE_FORCE_FLAG);
-    }
-#endif
 
     return result;
 }
@@ -588,65 +544,11 @@ pdf::PDFCertificateEntries pdf::PDFCertificateStore::getPersonalCertificates(PDF
 {
     PDFCertificateEntries result;
 
-#ifdef Q_OS_WIN
-    // Jakub Melka: the personal certificate storage contains also certificates,
-    // which are automatically created by the operating system and by various
-    // applications. Reading the friendly name, under which they are displayed
-    // in the system, makes them recognizable for the user.
-    auto getFriendlyName = [](PCCERT_CONTEXT certificateContext) -> QString
-    {
-        DWORD size = 0;
-        if (!CertGetCertificateContextProperty(certificateContext, CERT_FRIENDLY_NAME_PROP_ID, nullptr, &size) || size == 0)
-        {
-            return QString();
-        }
-
-        QByteArray buffer(int(size), char(0));
-        if (!CertGetCertificateContextProperty(certificateContext, CERT_FRIENDLY_NAME_PROP_ID, buffer.data(), &size))
-        {
-            return QString();
-        }
-
-        return QString::fromWCharArray(reinterpret_cast<const wchar_t*>(buffer.constData()));
-    };
-
-    HCERTSTORE certStore = CertOpenStore(CERT_STORE_PROV_SYSTEM, 0, NULL, CERT_SYSTEM_STORE_CURRENT_USER, L"MY");
-    PCCERT_CONTEXT context = nullptr;
-    if (certStore)
-    {
-        while (context = CertEnumCertificatesInStore(certStore, context))
-        {
-            const unsigned char* pointer = context->pbCertEncoded;
-            QByteArray data(reinterpret_cast<const char*>(pointer), context->cbCertEncoded);
-            std::optional<PDFCertificateInfo> info = PDFCertificateInfo::getCertificateInfo(data);
-            if (info)
-            {
-                if (filter == PDFCertificateUsageFilter::DigitalSignature && !info->isUsableForDigitalSignature())
-                {
-                    continue;
-                }
-
-                PDFCertificateEntry entry;
-                entry.type = PDFCertificateEntry::EntryType::System;
-                entry.info = qMove(*info);
-                entry.friendlyName = getFriendlyName(context);
-                result.emplace_back(qMove(entry));
-            }
-        }
-
-        CertCloseStore(certStore, CERT_CLOSE_STORE_FORCE_FLAG);
-    }
-#else
     Q_UNUSED(filter);
-#endif
 
     return result;
 }
 
-#if defined(PDF4QT_COMPILER_MINGW) || defined(PDF4QT_COMPILER_GCC)
+#if defined(PDF4QT_COMPILER_GCC)
 #pragma GCC diagnostic pop
-#endif
-
-#if defined(PDF4QT_COMPILER_MSVC)
-#pragma warning(pop)
 #endif

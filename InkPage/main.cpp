@@ -33,14 +33,8 @@
 #include <QApplication>
 #include <QCommandLineParser>
 
-#include "pdfdbgheap.h"
-
 int main(int argc, char *argv[])
 {
-#if defined(PDF4QT_USE_DBG_HEAP)
-    _CrtSetDbgFlag( _CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF );
-#endif
-
     QApplication::setAttribute(Qt::AA_CompressHighFrequencyEvents, true);
     QApplication application(argc, argv);
 

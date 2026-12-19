@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfrecentfilemanager.h"
-#include "pdfdbgheap.h"
 
 #include <QFontMetrics>
 #include <QAction>

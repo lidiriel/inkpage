@@ -23,8 +23,6 @@
 #include "pdfpagerangewidget.h"
 #include "ui_pdfpagerangewidget.h"
 
-#include "pdfdbgheap.h"
-
 #include <numeric>
 
 namespace pdf

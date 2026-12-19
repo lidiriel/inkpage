@@ -37,8 +37,6 @@
 #include <cmath>
 #include <limits>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

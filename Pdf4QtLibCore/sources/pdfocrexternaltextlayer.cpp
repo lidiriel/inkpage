@@ -27,8 +27,6 @@
 #include <map>
 #include <set>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

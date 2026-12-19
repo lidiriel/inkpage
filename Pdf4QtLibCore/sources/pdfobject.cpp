@@ -23,7 +23,6 @@
 #include "pdfobject.h"
 #include "pdfvisitor.h"
 #include "pdfexception.h"
-#include "pdfdbgheap.h"
 
 #include <set>
 #include <algorithm>

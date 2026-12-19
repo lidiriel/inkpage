@@ -30,8 +30,6 @@
 #include <QCache>
 #include <QtConcurrent/QtConcurrent>
 
-#include "pdfdbgheap.h"
-
 #include <execution>
 #include <limits>
 

@@ -31,8 +31,6 @@
 
 #include <QtEndian>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

@@ -57,8 +57,6 @@ add_library(Pdf4QtLibGui SHARED
     pdfviewersettings.h
     pdfviewersettingsdialog.cpp
     pdfviewersettingsdialog.h
-    pdfwintaskbarprogress.cpp
-    pdfwintaskbarprogress.h
     pdfaboutdialog.ui
     pdfadvancedfindwidget.ui
     pdfdocumentpropertiesdialog.ui

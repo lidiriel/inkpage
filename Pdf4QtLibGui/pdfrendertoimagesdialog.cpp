@@ -34,8 +34,6 @@
 #include <QtConcurrent/QtConcurrent>
 #include <QImageWriter>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

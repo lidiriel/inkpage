@@ -22,7 +22,6 @@
 
 #include "pdfjbig2encoder.h"
 #include "pdfexception.h"
-#include "pdfdbgheap.h"
 
 #include <algorithm>
 #include <cstring>

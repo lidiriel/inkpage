@@ -228,16 +228,7 @@ std::optional<QByteArray> PDFTesseractOCREngineHelper::encodeFileNameForEngine(c
 {
     const QString nativeFileName = QDir::toNativeSeparators(fileName);
 
-#ifdef Q_OS_WIN
-    const QByteArray encoded = nativeFileName.toLocal8Bit();
-    if (QString::fromLocal8Bit(encoded) != nativeFileName)
-    {
-        return std::nullopt;
-    }
-    return encoded;
-#else
     return nativeFileName.toUtf8();
-#endif
 }
 
 QString PDFTesseractOCREngineHelper::takeText(char* text)

@@ -33,16 +33,9 @@
 #include <QTimer>
 #include <QUrl>
 
-#include "pdfdbgheap.h"
-
-#if defined(PDF4QT_COMPILER_MINGW) || defined(PDF4QT_COMPILER_GCC)
+#if defined(PDF4QT_COMPILER_GCC)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
-#endif
-
-#if defined(PDF4QT_COMPILER_MSVC)
-#pragma warning(push)
-#pragma warning(disable: 4996)
 #endif
 
 #include <openssl/bio.h>
@@ -316,12 +309,6 @@ bool PDFSignatureFactory::sign(const PDFCertificateEntry& certificateEntry,
             }
         }
     }
-#ifdef Q_OS_WIN
-    else
-    {
-        return signImpl_Win(certificateEntry, password, data, result);
-    }
-#endif
 
     return false;
 }
@@ -710,116 +697,18 @@ bool PDFSignatureFactory::verifyTimestampToken(const QByteArray& data, const QBy
 
 }   // namespace pdf
 
-#ifdef Q_OS_WIN
-#include <Windows.h>
-#include <wincrypt.h>
-#include <ncrypt.h>
-#if defined(PDF4QT_USE_PRAGMA_LIB)
-#pragma comment(lib, "crypt32.lib")
-#endif
-#endif
-
 bool pdf::PDFSignatureFactory::signImpl_Win(const pdf::PDFCertificateEntry& certificateEntry, QString password, QByteArray data, QByteArray& result)
 {
     bool success = false;
 
-#ifdef Q_OS_WIN
-    Q_UNUSED(password);
-
-    HCERTSTORE certStore = CertOpenStore(CERT_STORE_PROV_SYSTEM, 0, NULL, CERT_SYSTEM_STORE_CURRENT_USER, L"MY");
-    if (certStore)
-    {
-        PCCERT_CONTEXT pCertContext = nullptr;
-
-        while (pCertContext = CertEnumCertificatesInStore(certStore, pCertContext))
-        {
-            const unsigned char* pointer = pCertContext->pbCertEncoded;
-            QByteArray testData(reinterpret_cast<const char*>(pointer), pCertContext->cbCertEncoded);
-
-            if (testData == certificateEntry.info.getCertificateData())
-            {
-                break;
-            }
-        }
-
-        if (pCertContext)
-        {
-            CRYPT_SIGN_MESSAGE_PARA SignParams{};
-            BYTE* pbSignedBlob = nullptr;
-            DWORD cbSignedBlob = 0;
-            PCCERT_CONTEXT pCertContextArray[1] = { pCertContext };
-
-            const BYTE* pbDataToBeSigned = (const BYTE*)data.constData();
-            DWORD cbDataToBeSigned = (DWORD)data.size();
-
-            // Nastavení parametrů pro podpis
-            SignParams.cbSize = sizeof(CRYPT_SIGN_MESSAGE_PARA);
-            SignParams.dwMsgEncodingType = PKCS_7_ASN_ENCODING | X509_ASN_ENCODING;
-            SignParams.pSigningCert = pCertContext;
-            // Jakub Melka: this member is the hash algorithm, not the signature
-            // algorithm. The identifier of the hash alone is used, so the signature
-            // is created by the algorithm of the key of the certificate. The
-            // certificates stored on smart cards often use an elliptic curve key,
-            // which cannot be signed by a RSA algorithm identifier.
-            SignParams.HashAlgorithm.pszObjId = (LPSTR)szOID_NIST_sha256;
-            SignParams.HashAlgorithm.Parameters.cbData = 0;
-            SignParams.HashAlgorithm.Parameters.pbData = NULL;
-            SignParams.cMsgCert = 1;
-            SignParams.rgpMsgCert = pCertContextArray;
-            pCertContextArray[0] = pCertContext;
-
-            const BYTE* rgpbToBeSigned[1] = {pbDataToBeSigned};
-            DWORD rgcbToBeSigned[1] = {cbDataToBeSigned};
-
-            // Retrieve signed message size
-            CryptSignMessage(
-                &SignParams,
-                TRUE,
-                1,
-                rgpbToBeSigned,
-                rgcbToBeSigned,
-                NULL,
-                &cbSignedBlob
-                );
-
-            pbSignedBlob = new BYTE[cbSignedBlob];
-
-            // Create digital signature
-            if (CryptSignMessage(
-                    &SignParams,
-                    TRUE,
-                    1,
-                    rgpbToBeSigned,
-                    rgcbToBeSigned,
-                    pbSignedBlob,
-                    &cbSignedBlob
-                    ))
-            {
-                result = QByteArray((const char*)pbSignedBlob, cbSignedBlob);
-                success = true;
-            }
-
-            delete[] pbSignedBlob;
-
-            CertFreeCertificateContext(pCertContext);
-        }
-
-        CertCloseStore(certStore, CERT_CLOSE_STORE_FORCE_FLAG);
-    }
-#else
     Q_UNUSED(certificateEntry);
     Q_UNUSED(password);
     Q_UNUSED(data);
     Q_UNUSED(result);
-#endif
 
     return success;
 }
 
-#if defined(PDF4QT_COMPILER_MINGW) || defined(PDF4QT_COMPILER_GCC)
+#if defined(PDF4QT_COMPILER_GCC)
 #pragma GCC diagnostic pop
-#endif
-
-#if defined(PDF4QT_COMPILER_MSVC)
-#pragma warning(pop)
 #endif

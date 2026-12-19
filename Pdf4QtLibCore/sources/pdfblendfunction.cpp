@@ -21,7 +21,6 @@
 // SOFTWARE.
 
 #include "pdfblendfunction.h"
-#include "pdfdbgheap.h"
 
 #include <algorithm>
 

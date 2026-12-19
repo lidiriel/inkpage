@@ -32,8 +32,6 @@
 
 #include <map>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

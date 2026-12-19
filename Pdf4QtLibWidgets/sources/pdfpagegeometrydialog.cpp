@@ -37,8 +37,6 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
-#include "pdfdbgheap.h"
-
 namespace pdf
 {
 

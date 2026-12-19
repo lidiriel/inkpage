@@ -24,7 +24,6 @@
 #include "pdfdocument.h"
 #include "pdfdocumentbuilder.h"
 #include "pdfpainterutils.h"
-#include "pdfdbgheap.h"
 
 namespace pdf
 {

@@ -23,7 +23,6 @@
 #include "pdfccittfaxdecoder.h"
 #include "pdfccittfaxcodes.h"
 #include "pdfexception.h"
-#include "pdfdbgheap.h"
 
 #include <limits>
 

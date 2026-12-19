@@ -52,8 +52,6 @@
 #include <QPushButton>
 #include <QComboBox>
 
-#include "pdfdbgheap.h"
-
 namespace pdfviewer
 {
 

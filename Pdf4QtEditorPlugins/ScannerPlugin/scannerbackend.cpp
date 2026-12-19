@@ -19,10 +19,6 @@
 
 #include "scannerbackend.h"
 
-#ifdef Q_OS_WIN
-#include "wiascannerbackend.h"
-#endif
-
 #ifdef PDF4QT_HAS_SANE
 #include "sanescannerbackend.h"
 #endif
@@ -34,9 +30,7 @@ ScannerBackend::~ScannerBackend() = default;
 
 std::unique_ptr<ScannerBackend> createPlatformScannerBackend()
 {
-#ifdef Q_OS_WIN
-    return std::make_unique<WiaScannerBackend>();
-#elif defined(PDF4QT_HAS_SANE)
+#if defined(PDF4QT_HAS_SANE)
     return std::make_unique<SaneScannerBackend>();
 #else
     return nullptr;
