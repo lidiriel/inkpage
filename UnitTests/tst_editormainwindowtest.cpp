@@ -72,6 +72,7 @@
 #include <QClipboard>
 #include <QPageSize>
 #include <QListWidget>
+#include <QTreeView>
 #include <QPushButton>
 
 #include <memory>
@@ -107,6 +108,7 @@ private slots:
     void lineStyleOfNewStrokes();
     void inlineTextFontAndAlignmentInOptions();
     void annotationWindowIsOneUndoStep();
+    void thumbnailMenuAddsOutlineItem();
     void customizedToolBarsAreRestored();
     void toolBarsPageOfOptions();
     void ocrActionsInEditMenu();
@@ -1183,6 +1185,82 @@ void EditorMainWindowTest::annotationWindowIsOneUndoStep()
     window.findChild<QAction*>("actionRedo")->trigger();
     QCOMPARE(properties().text, QString("Hello world"));
     QCOMPARE(properties().strokeColor.rgb(), QColor(Qt::green).rgb());
+}
+
+void EditorMainWindowTest::thumbnailMenuAddsOutlineItem()
+{
+    // A document with three pages, without outline
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("pages.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        for (int i = 0; i < 3; ++i)
+        {
+            builder.appendPage(QRectF(0, 0, 595, 842));
+        }
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.resize(1000, 800);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    QAction* outlineAction = window.findChild<QAction*>("actionPageAddToOutline");
+    QVERIFY(outlineAction);
+    QMenu* pagesMenu = window.findChild<QMenu*>("menuPages");
+    QVERIFY(pagesMenu && pagesMenu->actions().contains(outlineAction));
+
+    // The entry of the menu of a thumbnail: the item points to the page of the thumbnail,
+    // its title is edited at once in the outline
+    auto addOutlineItem = [&](pdf::PDFInteger pageIndex, const QString& title)
+    {
+        controller->setPageOperationTarget(pageIndex);
+        outlineAction->trigger();
+        controller->setPageOperationTarget(std::nullopt);
+
+        QTreeView* outlineTreeView = window.findChild<QTreeView*>("outlineTreeView");
+        QLineEdit* editor = outlineTreeView ? outlineTreeView->findChild<QLineEdit*>() : nullptr;
+        if (editor && editor->isVisible())
+        {
+            editor->setText(title);
+            QTest::keyClick(editor, Qt::Key_Return);
+        }
+    };
+
+    auto outline = [&]()
+    {
+        std::vector<std::pair<QString, pdf::PDFInteger>> items;
+        const QSharedPointer<pdf::PDFOutlineItem> root = controller->getDocument()->getCatalog()->getOutlineRootPtr();
+        for (size_t i = 0; root && i < root->getChildCount(); ++i)
+        {
+            const pdf::PDFOutlineItem* item = root->getChild(i);
+            const pdf::PDFActionGoTo* goTo = dynamic_cast<const pdf::PDFActionGoTo*>(item->getAction());
+            const pdf::PDFInteger pageIndex = goTo ? pdf::PDFInteger(controller->getDocument()->getCatalog()->getPageIndexFromPageReference(goTo->getDestination().getPageReference())) : -1;
+            items.emplace_back(item->getTitle(), pageIndex);
+        }
+        return items;
+    };
+
+    addOutlineItem(2, "Chapter 3");
+    QTRY_COMPARE(outline().size(), size_t(1));
+    QCOMPARE(outline().front(), std::make_pair(QString("Chapter 3"), pdf::PDFInteger(2)));
+
+    // The items are in the order of the pages
+    addOutlineItem(0, "Chapter 1");
+    QTRY_COMPARE(outline().size(), size_t(2));
+    QCOMPARE(outline()[0], std::make_pair(QString("Chapter 1"), pdf::PDFInteger(0)));
+    QCOMPARE(outline()[1], std::make_pair(QString("Chapter 3"), pdf::PDFInteger(2)));
+
+    // Each item is one undo step
+    window.findChild<QAction*>("actionUndo")->trigger();
+    QCOMPARE(outline().size(), size_t(1));
 }
 
 void EditorMainWindowTest::findText()

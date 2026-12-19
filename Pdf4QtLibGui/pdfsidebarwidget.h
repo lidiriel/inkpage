@@ -31,6 +31,7 @@
 #include <QAbstractItemDelegate>
 
 #include <functional>
+#include <optional>
 
 class QAction;
 class QPushButton;
@@ -133,6 +134,15 @@ public:
     /// intended to be also placed into the main window's menu, so that new
     /// outline items can be created without leaving the page being read.
     QAction* getOutlineNewItemAction() const { return m_outlineActionInsert; }
+
+    /// inkpage: Creates a new outline item (bookmark of the PDF) pointing to the page,
+    /// titled "Page N", placed in the order of the pages among the items of the first
+    /// level, and starts editing of its title (menu of the thumbnails)
+    /// \param pageIndex Index of the page
+    void insertOutlineItemForPage(pdf::PDFInteger pageIndex);
+
+    /// inkpage: Can a new outline item be created (a document is open, the outline can be edited)?
+    bool canInsertOutlineItem() const;
 
     // inkpage: operations of the Layers page (the layers are optional content groups of
     // the document). Each operation changing the document is one modification (undo step).
@@ -248,8 +258,10 @@ private:
 
     /// Creates a new outline item pointing to the currently viewed page, places
     /// it after the currently selected item (or at the end of the outline, when
-    /// nothing is selected) and starts editing of its title.
-    void insertOutlineItem();
+    /// nothing is selected) and starts editing of its title. With \p targetPage
+    /// (inkpage), the item points to that page and it is placed in the order of
+    /// the pages among the items of the first level.
+    void insertOutlineItem(std::optional<pdf::PDFInteger> targetPage = std::nullopt);
 
     /// Moves the currently selected outline item, so it becomes a child
     /// of \p destinationSourceParent at the given row.

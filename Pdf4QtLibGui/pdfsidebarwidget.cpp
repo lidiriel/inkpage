@@ -1367,9 +1367,22 @@ QString PDFSidebarWidget::getSelectedTextAsOutlineItemTitle(const std::vector<pd
     return text;
 }
 
-void PDFSidebarWidget::insertOutlineItem()
+bool PDFSidebarWidget::canInsertOutlineItem() const
 {
-    if (!m_document || !m_outlineTreeModel->isEditable())
+    return m_document && m_outlineTreeModel && m_outlineTreeModel->isEditable();
+}
+
+void PDFSidebarWidget::insertOutlineItemForPage(pdf::PDFInteger pageIndex)
+{
+    if (canInsertOutlineItem() && pageIndex >= 0 && pageIndex < pdf::PDFInteger(m_document->getCatalog()->getPageCount()))
+    {
+        insertOutlineItem(pageIndex);
+    }
+}
+
+void PDFSidebarWidget::insertOutlineItem(std::optional<pdf::PDFInteger> targetPage)
+{
+    if (!canInsertOutlineItem())
     {
         return;
     }
@@ -1404,8 +1417,32 @@ void PDFSidebarWidget::insertOutlineItem()
         // New item is inserted after the current one, at the same level. Sibling
         // in the source model is used, because the proxy model can be filtered.
         const QModelIndex currentSourceIndex = getCurrentOutlineSourceIndex();
-        const QModelIndex sourceParent = currentSourceIndex.isValid() ? currentSourceIndex.parent() : QModelIndex();
-        const int row = currentSourceIndex.isValid() ? currentSourceIndex.row() + 1 : m_outlineTreeModel->rowCount(QModelIndex());
+        QModelIndex sourceParent = currentSourceIndex.isValid() ? currentSourceIndex.parent() : QModelIndex();
+        int row = currentSourceIndex.isValid() ? currentSourceIndex.row() + 1 : m_outlineTreeModel->rowCount(QModelIndex());
+
+        if (targetPage)
+        {
+            // inkpage: before the first item of the first level, which points to a later page
+            sourceParent = QModelIndex();
+            row = m_outlineTreeModel->rowCount(QModelIndex());
+            for (int i = 0; i < m_outlineTreeModel->rowCount(QModelIndex()); ++i)
+            {
+                const pdf::PDFActionGoTo* goTo = dynamic_cast<const pdf::PDFActionGoTo*>(m_outlineTreeModel->getAction(m_outlineTreeModel->index(i, 0, QModelIndex())));
+                if (!goTo)
+                {
+                    continue;
+                }
+
+                const pdf::PDFDestination& itemDestination = goTo->getDestination();
+                const size_t itemPage = itemDestination.getPageReference().isValid() ? m_document->getCatalog()->getPageIndexFromPageReference(itemDestination.getPageReference())
+                                                                                     : size_t(itemDestination.getPageIndex());
+                if (itemPage != pdf::PDFCatalog::INVALID_PAGE_INDEX && pdf::PDFInteger(itemPage) > *targetPage)
+                {
+                    row = i;
+                    break;
+                }
+            }
+        }
 
         if (!m_outlineTreeModel->insertRow(row, sourceParent))
         {
@@ -1415,7 +1452,7 @@ void PDFSidebarWidget::insertOutlineItem()
         const QModelIndex sourceInsertIndex = m_outlineTreeModel->index(row, 0, sourceParent);
         if (sourceInsertIndex.isValid())
         {
-            std::vector<pdf::PDFInteger> pages = m_proxy->getWidget()->getDrawWidget()->getCurrentPages();
+            std::vector<pdf::PDFInteger> pages = targetPage ? std::vector<pdf::PDFInteger>{ *targetPage } : m_proxy->getWidget()->getDrawWidget()->getCurrentPages();
             if (!pages.empty())
             {
                 pdf::PDFDestination destination;
@@ -1426,8 +1463,9 @@ void PDFSidebarWidget::insertOutlineItem()
                 m_outlineTreeModel->setDestination(sourceInsertIndex, destination);
             }
 
-            // Text selected on the bookmarked page is usually the heading itself
-            const QString title = getSelectedTextAsOutlineItemTitle(pages);
+            // Text selected on the bookmarked page is usually the heading itself (a page
+            // chosen in the thumbnails gets its number, the user renames it at once)
+            const QString title = targetPage ? tr("Page %1").arg(*targetPage + 1) : getSelectedTextAsOutlineItemTitle(pages);
             if (!title.isEmpty())
             {
                 m_outlineTreeModel->setData(sourceInsertIndex, title, Qt::EditRole);

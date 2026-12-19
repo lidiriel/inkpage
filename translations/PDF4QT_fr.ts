@@ -16432,153 +16432,163 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
         <translation>&amp;Pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="743"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="742"/>
+        <source>Add to the &amp;Outline</source>
+        <translation>Ajouter au &amp;plan</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="744"/>
+        <source>Create a bookmark of the PDF (outline item) pointing to the page</source>
+        <translation>Créer un signet du PDF (élément du plan) vers la page</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="765"/>
         <source>Pages</source>
         <translation>Pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="774"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="796"/>
         <source>Insert</source>
         <translation>Insérer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="783"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="805"/>
         <source>Sticky Notes</source>
         <translation>Pense-bêtes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="792"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="814"/>
         <source>Shapes</source>
         <translation>Formes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="803"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="825"/>
         <source>Erasers</source>
         <translation>Gommes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="814"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="836"/>
         <source>&amp;Plain</source>
         <translation>&amp;Uni</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="816"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="838"/>
         <source>&amp;Ruled</source>
         <translation>&amp;Réglé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="818"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="840"/>
         <source>&amp;Lines</source>
         <translation>&amp;Lignes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="820"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="842"/>
         <source>Lines with &amp;Margin</source>
         <translation>Lignes avec &amp;marge</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="822"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="844"/>
         <source>Lines with Margin on the Righ&amp;t</source>
         <translation>Lignes avec marge à droi&amp;te</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="824"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="846"/>
         <source>&amp;Graph</source>
         <translation>&amp;Quadrillage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="826"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="848"/>
         <source>Graph with &amp;Border</source>
         <translation>Quadrillage avec &amp;bordure</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="828"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="850"/>
         <source>Graph with Border, Every 5th Line B&amp;old</source>
         <translation>Quadrillage avec bordure, une ligne sur 5 en gr&amp;as</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="830"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="852"/>
         <source>&amp;Dotted</source>
         <translation>&amp;Pointillé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="832"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="854"/>
         <source>&amp;Isometric Dotted</source>
         <translation>Pointillé &amp;isométrique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="834"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="856"/>
         <source>Isometric Grap&amp;h</source>
         <translation>Quadrillage isométri&amp;que</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="836"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="858"/>
         <source>&amp;Staves</source>
         <translation>P&amp;ortées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="848"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="870"/>
         <source>Find Action</source>
         <translation>Rechercher une action</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="953"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="975"/>
         <source>Page number</source>
         <translation>Numéro de page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="964"/>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="968"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="986"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="990"/>
         <source>Detach the sidebar</source>
         <translation>Détacher la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="968"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="990"/>
         <source>Attach the sidebar</source>
         <translation>Attacher la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="970"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="992"/>
         <source>Close the sidebar</source>
         <translation>Fermer la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1001"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1023"/>
         <source>Expand the sidebar</source>
         <translation>Déplier la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1001"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1023"/>
         <source>Collapse the sidebar</source>
         <translation>Replier la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1058"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1080"/>
         <source> of %1 </source>
         <translation> sur %1 </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1069"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1091"/>
         <source>Status &amp;Bar</source>
         <translation>&amp;Barre d&apos;état</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1073"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1095"/>
         <source>Show or hide the status bar</source>
         <translation>Afficher ou masquer la barre d&apos;état</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1087"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1109"/>
         <source>&amp;Toolbar Position</source>
         <translation>&amp;Position des barres d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1089"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1111"/>
         <source>&amp;Top</source>
         <translation>En &amp;haut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1093"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1115"/>
         <source>&amp;Right</source>
         <translation>À &amp;droite</translation>
     </message>
@@ -21530,6 +21540,7 @@ Page %2&#xa0;: %3</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="875"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1468"/>
         <source>Page %1</source>
         <translation>Page %1</translation>
     </message>
@@ -21559,94 +21570,94 @@ Page %2&#xa0;: %3</translation>
         <translation>échec de l&apos;enregistrement de la pièce jointe dans le fichier. %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2103"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2141"/>
         <source>New Layer...</source>
         <translation>Nouveau calque...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2105"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2143"/>
         <source>Create a new layer at the top, the new drawings and texts go in it</source>
         <translation>Créer un nouveau calque en haut, les nouveaux dessins et textes y vont</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2106"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2144"/>
         <source>Rename Layer</source>
         <translation>Renommer le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2108"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2146"/>
         <source>Delete Layer...</source>
         <translation>Supprimer le calque...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2110"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2148"/>
         <source>Delete the layer, with its objects or moving them to another layer</source>
         <translation>Supprimer le calque, avec ses objets ou en les déplaçant dans un autre calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2111"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2149"/>
         <source>Move Layer Up</source>
         <translation>Monter le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2113"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2151"/>
         <source>Move the layer up: its objects are drawn above the objects of the layer below</source>
         <translation>Monter le calque : ses objets sont dessinés au-dessus des objets du calque en dessous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2114"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2152"/>
         <source>Move Layer Down</source>
         <translation>Descendre le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2116"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2154"/>
         <source>Move the layer down: its objects are drawn below the objects of the layer above</source>
         <translation>Descendre le calque : ses objets sont dessinés en dessous des objets du calque au-dessus</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2336"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2374"/>
         <source>Active Layer</source>
         <translation>Calque actif</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2340"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2378"/>
         <source>Show</source>
         <translation>Afficher</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2344"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2382"/>
         <source>Print</source>
         <translation>Imprimer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2372"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2410"/>
         <source>New Layer</source>
         <translation>Nouveau calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2372"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2410"/>
         <source>Name of the layer:</source>
         <translation>Nom du calque :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2372"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2410"/>
         <source>Layer %1</source>
         <translation>Calque %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2394"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2414"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2428"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2432"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2452"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2466"/>
         <source>Delete Layer</source>
         <translation>Supprimer le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2394"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2432"/>
         <source>Delete the layer &apos;%1&apos;?</source>
         <translation>Supprimer le calque « %1 » ?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2415"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2453"/>
         <source>The layer &apos;%1&apos; contains %n object(s). Delete them with the layer, or move them to another layer?</source>
         <translation>
             <numerusform>Le calque « %1 » contient %n objet. Le supprimer avec le calque, ou le déplacer dans un autre calque ?</numerusform>
@@ -21654,17 +21665,17 @@ Page %2&#xa0;: %3</translation>
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2417"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2455"/>
         <source>Delete Objects</source>
         <translation>Supprimer les objets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2418"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2456"/>
         <source>Move to Layer...</source>
         <translation>Déplacer dans le calque...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2428"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2466"/>
         <source>Move the objects to the layer:</source>
         <translation>Déplacer les objets dans le calque :</translation>
     </message>
@@ -21725,22 +21736,22 @@ Page %2&#xa0;: %3</translation>
         <translation>Police italique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1858"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1896"/>
         <source>Set Target</source>
         <translation>Définir la cible</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1667"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1705"/>
         <source>Select Named Destination</source>
         <translation>Sélectionnez la destination nommée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1678"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1716"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1679"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1717"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
@@ -21866,12 +21877,12 @@ Page %2&#xa0;: %3</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1245"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1792"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1830"/>
         <source>Inherit Zoom for All Chapters</source>
         <translation>hériter du zoom pour tous les chapitres</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1793"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1831"/>
         <source>%1 link(s) will be fixed to inherit zoom.
 
 Do you want to perform this action?</source>

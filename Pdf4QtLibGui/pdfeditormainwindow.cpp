@@ -736,6 +736,28 @@ void PDFEditorMainWindow::initializePageActions()
     pagesMenu->addAction(moveDownAction);
     pagesMenu->addSeparator();
     pagesMenu->addMenu(backgroundMenu);
+
+    // inkpage: bookmark of the PDF (outline item) for the page (the page of the thumbnail,
+    // when the menu is opened from the thumbnails); its title is edited in the Outline
+    QAction* outlineAction = new QAction(QIcon(":/resources/outline.svg"), tr("Add to the &Outline"), this);
+    outlineAction->setObjectName("actionPageAddToOutline");
+    outlineAction->setToolTip(tr("Create a bookmark of the PDF (outline item) pointing to the page"));
+    outlineAction->setStatusTip(outlineAction->toolTip());
+    m_actionManager->addAdditionalAction(outlineAction);
+    connect(outlineAction, &QAction::triggered, this, [this]()
+    {
+        if (m_sidebarWidget)
+        {
+            m_sidebarWidget->insertOutlineItemForPage(m_programController->getPageOperationIndex());
+        }
+    });
+    connect(pagesMenu, &QMenu::aboutToShow, this, [this, outlineAction]()
+    {
+        outlineAction->setEnabled(m_sidebarWidget && m_sidebarWidget->canInsertOutlineItem());
+    });
+    pagesMenu->addSeparator();
+    pagesMenu->addAction(outlineAction);
+
     menuBar()->insertMenu(ui->menuTools->menuAction(), pagesMenu);
     m_pagesMenu = pagesMenu;
 
