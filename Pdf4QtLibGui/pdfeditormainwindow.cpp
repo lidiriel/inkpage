@@ -324,7 +324,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
 
     initializePageActions();
 
-    m_programController->initialize(PDFProgramController::AllFeatures, this, this, m_actionManager, m_progress);
+    m_programController->initialize(this, this, m_actionManager, m_progress);
     setCentralWidget(m_programController->getPdfWidget());
     setFocusProxy(m_programController->getPdfWidget());
 

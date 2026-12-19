@@ -302,17 +302,6 @@ public:
     explicit PDFProgramController(QObject* parent);
     virtual ~PDFProgramController() override;
 
-    enum Feature
-    {
-        None            = 0x0000,   ///< No feature
-        Tools           = 0x0001,   ///< Tools
-        Forms           = 0x0002,   ///< Forms
-        UndoRedo        = 0x0004,   ///< Undo/redo
-        Plugins         = 0x0008,   ///< Plugins
-        AllFeatures     = 0xFFFF,   ///< All features enabled
-    };
-    Q_DECLARE_FLAGS(Features, Feature)
-
     void openDocument(const QString& fileName);
     void setDocument(pdf::PDFModifiedDocument document, std::vector<pdf::PDFSignatureVerificationResult> signatureVerificationResult, bool isCurrentSaved);
     void closeDocument();
@@ -326,8 +315,7 @@ public:
     PDFBookmarkManager* getBookmarkManager() const { return m_bookmarkManager; }
     const std::vector<pdf::PDFSignatureVerificationResult>* getSignatures() const { return &m_signatures; }
 
-    void initialize(Features features,
-                    QMainWindow* mainWindow,
+    void initialize(QMainWindow* mainWindow,
                     IMainWindow* mainWindowInterface,
                     PDFActionManager* actionManager,
                     pdf::PDFProgress* progress);

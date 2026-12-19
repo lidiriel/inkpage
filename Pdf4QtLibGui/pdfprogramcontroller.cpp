@@ -477,8 +477,7 @@ void PDFProgramController::initializeBookmarkManager()
     updateBookmarkSettings();
 }
 
-void PDFProgramController::initialize(Features features,
-                                      QMainWindow* mainWindow,
+void PDFProgramController::initialize(QMainWindow* mainWindow,
                                       IMainWindow* mainWindowInterface,
                                       PDFActionManager* actionManager,
                                       pdf::PDFProgress* progress)
@@ -797,36 +796,23 @@ void PDFProgramController::initialize(Features features,
     initializeAnnotationManager();
     initializeBookmarkManager();
 
-    if (features.testFlag(Forms))
-    {
-        initializeFormManager();
-    }
+    initializeFormManager();
+    initializeToolManager();
 
-    if (features.testFlag(Tools))
-    {
-        initializeToolManager();
-    }
-
-    if (features.testFlag(UndoRedo))
-    {
-        // Connect undo/redo manager
-    #ifdef PDF4QT_OCR_TESSERACT
+#ifdef PDF4QT_OCR_TESSERACT
     // OCR engines are registered by a stable identifier (the registration is idempotent)
     pdf::PDFTesseractOCREngineFactory::registerEngine();
 #endif
 
+    // Connect undo/redo manager
     m_undoRedoManager = new PDFUndoRedoManager(this);
-        connect(m_undoRedoManager, &PDFUndoRedoManager::undoRedoStateChanged, this, &PDFProgramController::updateUndoRedoActions);
-        connect(m_undoRedoManager, &PDFUndoRedoManager::documentChangeRequest, this, &PDFProgramController::onDocumentUndoRedo);
-        connect(m_actionManager->getAction(PDFActionManager::Undo), &QAction::triggered, m_undoRedoManager, &PDFUndoRedoManager::doUndo);
-        connect(m_actionManager->getAction(PDFActionManager::Redo), &QAction::triggered, m_undoRedoManager, &PDFUndoRedoManager::doRedo);
-        updateUndoRedoSettings();
-    }
+    connect(m_undoRedoManager, &PDFUndoRedoManager::undoRedoStateChanged, this, &PDFProgramController::updateUndoRedoActions);
+    connect(m_undoRedoManager, &PDFUndoRedoManager::documentChangeRequest, this, &PDFProgramController::onDocumentUndoRedo);
+    connect(m_actionManager->getAction(PDFActionManager::Undo), &QAction::triggered, m_undoRedoManager, &PDFUndoRedoManager::doUndo);
+    connect(m_actionManager->getAction(PDFActionManager::Redo), &QAction::triggered, m_undoRedoManager, &PDFUndoRedoManager::doRedo);
+    updateUndoRedoSettings();
 
-    if (features.testFlag(Plugins))
-    {
-        loadPlugins();
-    }
+    loadPlugins();
 }
 
 void PDFProgramController::initActionComboBox(PDFActionComboBox* comboBox)
