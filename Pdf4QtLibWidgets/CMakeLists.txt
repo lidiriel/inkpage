@@ -41,9 +41,6 @@ add_library(Pdf4QtLibWidgets SHARED
     sources/pdfcreatecertificatedialog.ui
     sources/pdfdrawwidget.cpp
     sources/pdfdrawwidget.h
-    sources/pdfobjecteditorwidget.h
-    sources/pdfobjecteditorwidget_impl.h
-    sources/pdfobjecteditorwidget.cpp
     sources/pdfpagecontenteditorstylesettings.h
     sources/pdfpagecontenteditorstylesettings.cpp
     sources/pdfpagecontenteditorstylesettings.ui

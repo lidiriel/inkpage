@@ -24,8 +24,6 @@ add_library(Pdf4QtLibCore SHARED
     sources/pdfglobal.h
     sources/pdfaction.cpp
     sources/pdfaction.h
-    sources/pdfalgorithmlcs.cpp
-    sources/pdfalgorithmlcs.h
     sources/pdfannotation.cpp
     sources/pdfannotation.h
     sources/pdfannotationmanipulator.cpp
@@ -41,12 +39,8 @@ add_library(Pdf4QtLibCore SHARED
     sources/pdfcertificatemanager.h
     sources/pdfcms.cpp
     sources/pdfcms.h
-    sources/pdfdiff.cpp
-    sources/pdfdiff.h
     sources/pdfdocumentbuilder.cpp
     sources/pdfdocumentbuilder.h
-    sources/pdfdocumentmanipulator.cpp
-    sources/pdfdocumentmanipulator.h
     sources/pdfdocumentsigner.cpp
     sources/pdfdocumentsigner.h
     sources/pdfpagegeometry.cpp
@@ -67,10 +61,6 @@ add_library(Pdf4QtLibCore SHARED
     sources/pdfform.h
     sources/pdfformfieldformat.cpp
     sources/pdfformfieldformat.h
-    sources/pdficontheme.cpp
-    sources/pdficontheme.h
-    sources/pdfjavascriptscanner.cpp
-    sources/pdfjavascriptscanner.h
     sources/pdfjbig2decoder.cpp
     sources/pdfjbig2decoder.h
     sources/pdfjbig2encoder.cpp
@@ -83,8 +73,6 @@ add_library(Pdf4QtLibCore SHARED
     sources/pdfmultimedia.h
     sources/pdfobject.cpp
     sources/pdfobject.h
-    sources/pdfobjecteditormodel.cpp
-    sources/pdfobjecteditormodel.h
     sources/pdfobjectutils.cpp
     sources/pdfobjectutils.h
     sources/pdfoptimizer.cpp
@@ -93,8 +81,6 @@ add_library(Pdf4QtLibCore SHARED
     sources/pdfoptionalcontent.h
     sources/pdfoutline.cpp
     sources/pdfoutline.h
-    sources/pdfpagenavigation.cpp
-    sources/pdfpagenavigation.h
     sources/pdfpagetransition.cpp
     sources/pdfpagetransition.h
     sources/pdfpainterutils.cpp

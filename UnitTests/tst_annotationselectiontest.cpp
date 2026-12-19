@@ -31,7 +31,6 @@
 #include "pdfwidgetutils.h"
 #include "pdfcms.h"
 #include "pdfprogress.h"
-#include "pdfobjecteditormodel.h"
 #include "pdffile.h"
 #include "pdfadvancedtools.h"
 #include "pdfitemmodels.h"
@@ -182,7 +181,6 @@ private slots:
     void polylineCanBeFilled();
     void noteWindowEditsComment();
     void annotationsWithoutPropertiesHaveNoEdit();
-    void propertiesModelAttributes();
     void selectionIsDrawn();
 
 private:
@@ -2383,103 +2381,6 @@ void AnnotationSelectionTest::annotationsWithoutPropertiesHaveNoEdit()
     };
     QVERIFY(!hasProperties(stamp));
     QVERIFY(!hasProperties(link));
-}
-
-void AnnotationSelectionTest::propertiesModelAttributes()
-{
-    PDFDocumentBuilder builder;
-    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
-    const PDFObjectReference line = builder.createAnnotationLine(page, QRectF(0, 0, 300, 300), QPointF(50, 150), QPointF(150, 150), 1.0, Qt::red, Qt::blue,
-                                                                 "Title", "Subject", "Contents", AnnotationLineEnding::None, AnnotationLineEnding::None);
-    const PDFObjectReference freeText = builder.createAnnotationFreeText(page, QRectF(150, 200, 100, 50), "Title", "Subject", "Contents", Qt::AlignLeft);
-    const PDFObjectReference note = builder.createAnnotationText(page, QRectF(50, 50, 20, 20), TextAnnotationIcon::Note, "Title", "Subject", "Contents", false);
-    const PDFDocument document = builder.build();
-
-    // The functions of the model are public in its base class
-    PDFObjectEditorAnnotationsModel model(nullptr);
-    PDFObjectEditorAbstractModel& baseModel = model;
-
-    auto findAttribute = [&model](const QString& subcategory, const QString& name)
-    {
-        for (size_t i = 0; i < model.getAttributeCount(); ++i)
-        {
-            if (model.getAttributeSubcategory(i) == subcategory && model.getAttributeName(i) == name)
-            {
-                return i;
-            }
-        }
-        return model.getAttributeCount();
-    };
-
-    const size_t borderWidth = findAttribute("Border Style", "Width");
-    const size_t leaderLength = findAttribute("Style", "Leader line length (negative for the other side)");
-    const size_t captionAlong = findAttribute("Text", "Caption offset along the line");
-    const size_t captionPerpendicular = findAttribute("Text", "Caption offset perpendicular to the line");
-    QVERIFY(borderWidth < model.getAttributeCount());
-    QVERIFY(leaderLength < model.getAttributeCount());
-    QVERIFY(captionAlong < model.getAttributeCount());
-    QVERIFY(captionPerpendicular < model.getAttributeCount());
-
-    // The attribute belongs to the annotation, if the type of the annotation
-    // has it (inkpage: the annotation model has no selector, the loop is kept for other models)
-    auto setEditedObject = [&model](const PDFObject& object)
-    {
-        model.setEditedObject(object);
-        for (const size_t selector : model.getSelectorAttributes())
-        {
-            model.setSelectorValue(selector, true);
-        }
-    };
-
-    // Free text annotation has the border style, a sticky note has none
-    setEditedObject(document.getObjectByReference(freeText));
-    QVERIFY(model.queryAttribute(borderWidth, PDFObjectEditorAbstractModel::Question::HasAttribute));
-    QVERIFY(!model.queryAttribute(leaderLength, PDFObjectEditorAbstractModel::Question::HasAttribute));
-    setEditedObject(document.getObjectByReference(note));
-    QVERIFY(!model.queryAttribute(borderWidth, PDFObjectEditorAbstractModel::Question::HasAttribute));
-
-    // inkpage: the background of a free text is optional (none: transparent), it is the interior color
-    const size_t background = findAttribute("Colors", "Background color");
-    QVERIFY(background < model.getAttributeCount());
-    setEditedObject(document.getObjectByReference(freeText));
-    QVERIFY(model.queryAttribute(background, PDFObjectEditorAbstractModel::Question::HasAttribute));
-    QVERIFY(model.queryAttribute(background, PDFObjectEditorAbstractModel::Question::CanBeNone));
-    QVERIFY(baseModel.getValue(background, true).isNull());
-    {
-        PDFDocumentDataLoaderDecorator freeTextLoader(&document);
-        PDFObject withBackground = baseModel.writeAttributeValueToObject(background, model.getEditedObject(), PDFDocumentBuilder::createPDFColor(Qt::yellow));
-        QCOMPARE(freeTextLoader.readNumberArrayFromDictionary(document.getDictionaryFromObject(withBackground), "IC").size(), size_t(3));
-        withBackground = baseModel.writeAttributeValueToObject(background, withBackground, PDFObject());
-        QVERIFY(!document.getDictionaryFromObject(withBackground)->hasKey("IC"));
-    }
-
-    // The length of the leader lines is oriented
-    setEditedObject(document.getObjectByReference(line));
-    QVERIFY(model.queryAttribute(leaderLength, PDFObjectEditorAbstractModel::Question::HasAttribute));
-    QVERIFY(model.getMinimumValue(leaderLength).toDouble() < 0.0);
-
-    PDFDocumentDataLoaderDecorator loader(&document);
-    PDFObject object = baseModel.writeAttributeValueToObject(leaderLength, model.getEditedObject(), PDFObject::createReal(-12.0));
-    QCOMPARE(loader.readNumberFromDictionary(document.getDictionaryFromObject(object), "LL", 0.0), -12.0);
-
-    // The offset of the caption is an array of two numbers. If the second number is written
-    // into a missing array, then the first one is the default value (it is not a null object).
-    object = baseModel.writeAttributeValueToObject(captionPerpendicular, object, PDFObject::createReal(5.0));
-    const PDFObject captionOffset = document.getDictionaryFromObject(object)->get("CO");
-    QVERIFY(captionOffset.isArray());
-    QCOMPARE(captionOffset.getArray()->getCount(), size_t(2));
-    QVERIFY(captionOffset.getArray()->getItem(0).isReal() || captionOffset.getArray()->getItem(0).isInt());
-    QVERIFY(loader.readNumberArray(captionOffset) == (std::vector<PDFReal>{ 0.0, 5.0 }));
-
-    // The other items of the array are taken from the edited object
-    model.setEditedObject(object);
-    object = baseModel.writeAttributeValueToObject(captionAlong, object, PDFObject::createReal(-3.0));
-    QVERIFY(loader.readNumberArray(document.getDictionaryFromObject(object)->get("CO")) == (std::vector<PDFReal>{ -3.0, 5.0 }));
-
-    // The values are read back
-    model.setEditedObject(object);
-    QCOMPARE(loader.readNumber(baseModel.getValue(captionAlong, true), 0.0), -3.0);
-    QCOMPARE(loader.readNumber(baseModel.getValue(captionPerpendicular, true), 0.0), 5.0);
 }
 
 void AnnotationSelectionTest::partsAreDrawnByMouse()
