@@ -586,6 +586,35 @@ private:
     PageRotation m_rotation;
 };
 
+/// inkpage: hand tool, a drag with the left mouse button moves the pages (even over an
+/// annotation, a link or a text): the document is navigated, nothing is selected or
+/// changed. The other mouse buttons and the wheel work as without the tool.
+class PDF4QTLIBWIDGETSSHARED_EXPORT PDFHandTool : public PDFWidgetTool
+{
+    Q_OBJECT
+
+private:
+    using BaseClass = PDFWidgetTool;
+
+public:
+    /// Constructs new hand tool
+    /// \param proxy Draw widget proxy
+    /// \param action Tool activation action
+    /// \param parent Parent object
+    explicit PDFHandTool(PDFDrawWidgetProxy* proxy, QAction* action, QObject* parent);
+
+    virtual void mousePressEvent(QWidget* widget, QMouseEvent* event) override;
+    virtual void mouseDoubleClickEvent(QWidget* widget, QMouseEvent* event) override;
+    virtual void mouseReleaseEvent(QWidget* widget, QMouseEvent* event) override;
+    virtual void mouseMoveEvent(QWidget* widget, QMouseEvent* event) override;
+
+protected:
+    virtual void setActiveImpl(bool active) override;
+
+private:
+    std::optional<QPoint> m_lastMousePosition;  ///< Position of the mouse, when the pages are dragged
+};
+
 /// Tool that extracts image from page and copies it to the clipboard,
 /// using image original size (not zoomed size from widget area)
 class PDF4QTLIBWIDGETSSHARED_EXPORT PDFExtractImageTool : public PDFWidgetTool

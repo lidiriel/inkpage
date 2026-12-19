@@ -95,6 +95,7 @@
     </widget>
     <addaction name="menuPage_Layout"/>
     <addaction name="actionFullscreenMode"/>
+    <addaction name="actionHandTool"/>
     <addaction name="separator"/>
     <addaction name="menuRendering_Options"/>
     <addaction name="separator"/>
@@ -508,6 +509,24 @@
    </property>
    <property name="text">
     <string>&amp;Fit Height</string>
+   </property>
+   <property name="shortcut">
+    <string>Shift+H</string>
+   </property>
+  </action>
+  <action name="actionHandTool">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="pdf4qtlibgui.qrc">
+     <normaloff>:/resources/hand-tool.svg</normaloff>:/resources/hand-tool.svg</iconset>
+   </property>
+   <property name="text">
+    <string>&amp;Hand Tool</string>
+   </property>
+   <property name="toolTip">
+    <string>Hand Tool: drag the pages to move them, nothing is selected or changed</string>
    </property>
    <property name="shortcut">
     <string>H</string>

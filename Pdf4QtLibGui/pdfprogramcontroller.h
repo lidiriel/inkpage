@@ -216,6 +216,7 @@ public:
         ToolSelectTextRectangle,
         ToolMagnifier,
         ToolExtractImage,
+        ToolHand,               ///< inkpage
         BookmarkPage,
         BookmarkGoToNext,
         BookmarkGoToPrevious,

@@ -247,6 +247,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_actionManager->setAction(PDFActionManager::ToolSelectTextRectangle, ui->actionSelectTextRectangle);
     m_actionManager->setAction(PDFActionManager::ToolMagnifier, ui->actionMagnifier);
     m_actionManager->setAction(PDFActionManager::ToolExtractImage, ui->actionExtractImage);
+    m_actionManager->setAction(PDFActionManager::ToolHand, ui->actionHandTool);
     m_actionManager->setAction(PDFActionManager::BookmarkPage, ui->actionBookmarkPage);
     m_actionManager->setAction(PDFActionManager::BookmarkGoToNext, ui->actionGotoNextBookmark);
     m_actionManager->setAction(PDFActionManager::BookmarkGoToPrevious, ui->actionGotoPreviousBookmark);
@@ -287,6 +288,8 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     navigationToolBar->addAction(m_toolBarManager->createWidgetItem("widgetPageCount", tr("Page Count"), QIcon(), m_pageNumberLabel));
     navigationToolBar->addAction(ui->actionGoToNextPage);
     navigationToolBar->addAction(ui->actionGoToDocumentEnd);
+    navigationToolBar->addSeparator();
+    navigationToolBar->addAction(ui->actionHandTool);
     addToolBar(Qt::TopToolBarArea, navigationToolBar);
 
     ui->mainToolBar->addSeparator();

@@ -120,6 +120,7 @@ private slots:
     void openFromMenu();
     void findText();
     void wheelChangesPageSmoothly();
+    void handToolMovesPages();
     void automaticDocumentRefresh();
     void inlineTextColor();
     void searchField();
@@ -225,7 +226,7 @@ void EditorMainWindowTest::navigationToolBar()
             names << action->objectName();
         }
     }
-    QCOMPARE(names, (QStringList{ "actionGoToDocumentStart", "actionGoToPreviousPage", "pageNumberSpinBox", "pageNumberLabel", "actionGoToNextPage", "actionGoToDocumentEnd" }));
+    QCOMPARE(names, (QStringList{ "actionGoToDocumentStart", "actionGoToPreviousPage", "pageNumberSpinBox", "pageNumberLabel", "actionGoToNextPage", "actionGoToDocumentEnd", QString(), "actionHandTool" }));
 
     // On the first row, after the main toolbar (the Pages toolbar starts the second row)
     QToolBar* mainToolBar = window.findChild<QToolBar*>("mainToolBar");
@@ -1347,6 +1348,112 @@ void EditorMainWindowTest::wheelChangesPageSmoothly()
     controller->openDocument(fileName);
     QTRY_VERIFY(controller->getDocument());
     QCOMPARE(proxy->getPageLayout(), pdf::PageLayout::OneColumn);
+}
+
+void EditorMainWindowTest::handToolMovesPages()
+{
+    // The hand tool (H) moves the pages by a drag, even over an annotation: nothing is
+    // selected or changed. Esc or another tool turns it off.
+
+    // H stored for Fit Height before the hand tool existed is not loaded (H is the key of the hand tool)
+    {
+        QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
+        settings.setValue("Actions/actionFitHeight", "H");
+        settings.remove("Actions/actionHandTool");
+        settings.sync();
+    }
+
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("pages.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        for (int i = 0; i < 3; ++i)
+        {
+            const pdf::PDFObjectReference page = builder.appendPage(QRectF(0, 0, 595, 842));
+            builder.createAnnotationSquare(page, QRectF(20, 20, 555, 802), 1.0, Qt::yellow, Qt::red, "Square", QString(), QString());
+        }
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.resize(1000, 800);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    pdf::PDFWidget* pdfWidget = controller->getPdfWidget();
+    pdf::PDFWidgetAnnotationManager* annotationManager = pdfWidget->getDrawWidgetProxy()->getAnnotationManager();
+    QWidget* drawWidget = pdfWidget->getDrawWidget()->getWidget();
+    QScrollBar* verticalScrollbar = pdfWidget->getVerticalScrollbar();
+    QAction* handTool = window.findChild<QAction*>("actionHandTool");
+    QAction* fitHeight = window.findChild<QAction*>("actionFitHeight");
+    QAction* rectangle = window.findChild<QAction*>("actionCreateRectangle");
+    QVERIFY(handTool && fitHeight && rectangle);
+    QCOMPARE(handTool->shortcut(), QKeySequence("H"));
+    QCOMPARE(fitHeight->shortcut(), QKeySequence("Shift+H"));
+
+    // The button is in the Navigation toolbar
+    bool hasButton = false;
+    for (QToolBar* toolBar : window.findChildren<QToolBar*>())
+    {
+        hasButton = hasButton || toolBar->widgetForAction(handTool);
+    }
+    QVERIFY(hasButton);
+
+    // Without the tool, a click selects the annotation under the mouse (not at the center:
+    // a test moving the mouse to the center would not get its move event)
+    const QPoint start = drawWidget->rect().center() + QPoint(40, 60);
+    QTest::mouseClick(drawWidget, Qt::LeftButton, Qt::NoModifier, start);
+    QTRY_VERIFY(annotationManager->hasSelection());
+    annotationManager->clearSelection();
+    QVERIFY(!annotationManager->hasSelection());
+
+    // H turns the tool on, a drag over the annotation moves the pages
+    drawWidget->setFocus();
+    QTest::keyClick(drawWidget, Qt::Key_H);
+    QVERIFY(handTool->isChecked());
+    const pdf::PDFDocument* document = controller->getDocument();
+    const int value = verticalScrollbar->value();
+    const QPoint end = start - QPoint(0, 120);
+    QTest::mousePress(drawWidget, Qt::LeftButton, Qt::NoModifier, start);
+    QCOMPARE(drawWidget->cursor().shape(), Qt::ClosedHandCursor);
+    for (int i = 1; i <= 4; ++i)
+    {
+        QMouseEvent moveEvent(QEvent::MouseMove, start + (end - start) * i / 4, drawWidget->mapToGlobal(start + (end - start) * i / 4), Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(drawWidget, &moveEvent);
+    }
+    QTest::mouseRelease(drawWidget, Qt::LeftButton, Qt::NoModifier, end);
+    QCOMPARE(verticalScrollbar->value(), value + 120);
+    QCOMPARE(drawWidget->cursor().shape(), Qt::OpenHandCursor);
+    QVERIFY(!annotationManager->hasSelection());
+    QCOMPARE(controller->getDocument(), document);
+
+    // A click or a double click selects or edits nothing
+    // (the double click event is sent directly: QTest::mouseDClick leaves a state, which
+    // breaks the first click of the next test)
+    QTest::mouseClick(drawWidget, Qt::LeftButton, Qt::NoModifier, start);
+    QMouseEvent doubleClickEvent(QEvent::MouseButtonDblClick, start, drawWidget->mapToGlobal(start), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(drawWidget, &doubleClickEvent);
+    QTest::qWait(50);
+    QVERIFY(!annotationManager->hasSelection());
+    QVERIFY(!QApplication::activeModalWidget());
+    QCOMPARE(controller->getDocument(), document);
+
+    // Esc turns the tool off, another tool too
+    QTest::keyClick(drawWidget, Qt::Key_Escape);
+    QVERIFY(!handTool->isChecked());
+    handTool->trigger();
+    QVERIFY(handTool->isChecked());
+    rectangle->trigger();
+    QVERIFY(rectangle->isChecked());
+    QVERIFY(!handTool->isChecked());
+    rectangle->trigger();
+    QTest::mouseMove(drawWidget, QPoint(5, 5));
 }
 
 void EditorMainWindowTest::findText()

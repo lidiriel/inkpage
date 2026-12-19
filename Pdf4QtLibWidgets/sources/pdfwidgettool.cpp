@@ -1906,6 +1906,72 @@ void PDFPickTool::setDrawSelectionRectangle(bool drawSelectionRectangle)
     m_drawSelectionRectangle = drawSelectionRectangle;
 }
 
+PDFHandTool::PDFHandTool(PDFDrawWidgetProxy* proxy, QAction* action, QObject* parent) :
+    BaseClass(proxy, action, parent)
+{
+    setCursor(QCursor(Qt::OpenHandCursor));
+    updateActions();
+}
+
+void PDFHandTool::mousePressEvent(QWidget* widget, QMouseEvent* event)
+{
+    Q_UNUSED(widget);
+
+    if (event->button() == Qt::LeftButton)
+    {
+        event->accept();
+        m_lastMousePosition = event->pos();
+        setCursor(QCursor(Qt::ClosedHandCursor));
+    }
+}
+
+void PDFHandTool::mouseDoubleClickEvent(QWidget* widget, QMouseEvent* event)
+{
+    Q_UNUSED(widget);
+
+    // A double click does not edit an annotation (a text) or open a link
+    if (event->button() == Qt::LeftButton)
+    {
+        event->accept();
+    }
+}
+
+void PDFHandTool::mouseReleaseEvent(QWidget* widget, QMouseEvent* event)
+{
+    Q_UNUSED(widget);
+
+    if (event->button() == Qt::LeftButton)
+    {
+        event->accept();
+        m_lastMousePosition = std::nullopt;
+        setCursor(QCursor(Qt::OpenHandCursor));
+    }
+}
+
+void PDFHandTool::mouseMoveEvent(QWidget* widget, QMouseEvent* event)
+{
+    Q_UNUSED(widget);
+
+    // The move is always accepted: the annotations and the links under the mouse
+    // are not highlighted, the hand cursor is kept
+    event->accept();
+
+    if (m_lastMousePosition.has_value())
+    {
+        const QPoint position = event->pos();
+        getProxy()->scrollByPixels(position - *m_lastMousePosition);
+        m_lastMousePosition = position;
+    }
+}
+
+void PDFHandTool::setActiveImpl(bool active)
+{
+    BaseClass::setActiveImpl(active);
+
+    m_lastMousePosition = std::nullopt;
+    setCursor(QCursor(Qt::OpenHandCursor));
+}
+
 PDFExtractImageTool::PDFExtractImageTool(PDFDrawWidgetProxy* proxy, QAction* action, QObject* parent) :
     BaseClass(proxy, action, parent),
     m_pickTool(nullptr)

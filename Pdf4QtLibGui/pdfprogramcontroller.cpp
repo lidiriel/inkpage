@@ -1249,6 +1249,11 @@ void PDFProgramController::initializeToolManager()
         pdf::PDFCreateInsertPageNumbersTool* createInsertPageNumbersTool = new pdf::PDFCreateInsertPageNumbersTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, action, this);
         m_toolManager->addTool(createInsertPageNumbersTool);
     }
+    if (QAction* action = m_actionManager->getAction(PDFActionManager::ToolHand))
+    {
+        pdf::PDFHandTool* handTool = new pdf::PDFHandTool(m_pdfWidget->getDrawWidgetProxy(), action, this);
+        m_toolManager->addTool(handTool);
+    }
     if (QAction* action = m_actionManager->getAction(PDFActionManager::CreateInlineText))
     {
         pdf::PDFCreateFreeTextTool* createFreeTextTool = new pdf::PDFCreateFreeTextTool(m_pdfWidget->getDrawWidgetProxy(), m_toolManager, action, this);
@@ -2337,6 +2342,13 @@ void PDFProgramController::readSettings(Settings settingsFlags)
         for (QAction* action : m_actionManager->getActions())
         {
             QString name = action->objectName();
+            // inkpage: H is the key of the hand tool, Fit Height (H before) has Shift+H: the
+            // H stored before the hand tool existed is not loaded
+            if (name == "actionFitHeight" && !settings.contains("actionHandTool") && settings.value(name).toString() == "H")
+            {
+                continue;
+            }
+
             if (!name.isEmpty() && settings.contains(name))
             {
                 QKeySequence sequence = QKeySequence::fromString(settings.value(name, action->shortcut().toString(QKeySequence::PortableText)).toString(), QKeySequence::PortableText);
