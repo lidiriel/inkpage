@@ -339,7 +339,23 @@ void AnnotationPropertiesDialogTest::lineWindowHasArrows()
     PDFAnnotationPropertiesDialog polylineDialog(PDFAnnotationManipulator::getProperties(&annotations.document.getStorage(), annotations.polyline), nullptr);
     QCOMPARE(polylineDialog.windowTitle(), QString("Edit Line"));
     QCOMPARE(AnnotationLineEnding(child<QComboBox>(polylineDialog, "startLineEndingComboBox")->currentData().toInt()), AnnotationLineEnding::Circle);
-    QVERIFY(child<PDFColorButton>(polylineDialog, "fillColorButton")->isHidden());
+
+    // A polyline has a background (filled like a polygon) and its opacity
+    QVERIFY(!child<PDFColorButton>(polylineDialog, "fillColorButton")->isHidden());
+    QCOMPARE(child<PDFColorButton>(polylineDialog, "fillColorButton")->getColor().rgb(), QColor(Qt::yellow).rgb());
+    QVERIFY(!child<QCheckBox>(polylineDialog, "noFillCheckBox")->isChecked());
+    QSlider* opacitySlider = child<QSlider>(polylineDialog, "opacitySlider");
+    QVERIFY(!opacitySlider->isHidden() && opacitySlider->isEnabled());
+    child<PDFColorButton>(polylineDialog, "fillColorButton")->setColor(Qt::cyan);
+    opacitySlider->setValue(40);
+    const PDFAnnotationProperties polylineResult = apply(annotations.document, annotations.polyline, polylineDialog);
+    QCOMPARE(polylineResult.fillColor.rgb(), QColor(Qt::cyan).rgb());
+    QCOMPARE(polylineResult.fillOpacity, 0.4);
+    QCOMPARE(polylineResult.strokeOpacity, 1.0);
+
+    child<QCheckBox>(polylineDialog, "noFillCheckBox")->setChecked(true);
+    QVERIFY(!opacitySlider->isEnabled());
+    QVERIFY(!apply(annotations.document, annotations.polyline, polylineDialog).fillColor.isValid());
 }
 
 void AnnotationPropertiesDialogTest::closedShapesHaveNoArrows()

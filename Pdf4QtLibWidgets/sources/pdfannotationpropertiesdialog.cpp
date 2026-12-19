@@ -559,7 +559,7 @@ bool PDFAnnotationPropertiesDialog::hasBackground() const
     switch (m_properties.type)
     {
         case AnnotationType::Line:
-        case AnnotationType::Polyline:
+            // The interior color of a line fills only its closed line endings
             return false;
 
         default:

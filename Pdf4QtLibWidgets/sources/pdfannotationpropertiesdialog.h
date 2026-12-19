@@ -67,7 +67,7 @@ private:
 /// width and the style of the line, the opacity, the start and the end of a line
 /// (arrows). Only the properties supported by the annotation are shown (see
 /// PDFAnnotationProperties): the border width and the line style of an inline text
-/// are shown, when it has a border; the lines have no background; the opacity of
+/// are shown, when it has a border; the lines have no background (a polyline has one); the opacity of
 /// a shape is the opacity of its background, the opacity of a pen stroke is the
 /// opacity of the whole stroke (as of a sticky note or a text markup). A sticky note
 /// and a file attachment have a comment.
