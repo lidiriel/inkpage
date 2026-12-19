@@ -1,3 +1,21 @@
+inkpage (0.6.0) unstable; urgency=medium
+
+  * Hand Tool (H, View menu and Navigation toolbar): a drag moves the
+    pages, even over an annotation or a text, nothing is selected or
+    changed. Fit Height moves to Shift+H.
+  * Documents without page layout open in the Continuous layout: the
+    wheel scrolls smoothly from a page to the next one. A layout is
+    remembered for a document only when the user chooses it.
+  * Pages and thumbnails menu: "Add to the Outline" creates an outline
+    item (PDF bookmark) pointing to the page.
+  * Polylines can be filled like the other shapes; the annotation window
+    has their background color and opacity.
+  * The colors of the style toolbar are no longer greyed while a new
+    inline text is typed, they change its color.
+  * French translation of the new strings.
+
+ -- Ludovic Mercier <ludovic@scilink.net>  Sat, 19 Dec 2026 14:45:20 +0100
+
 inkpage (0.5.0) unstable; urgency=medium
 
   * Annotation window: Edit..., F2 and the double click open a simplified
