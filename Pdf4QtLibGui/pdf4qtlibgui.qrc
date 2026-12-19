@@ -34,9 +34,6 @@
         <file>resources/rotate-left.svg</file>
         <file>resources/rotate-right.svg</file>
         <file>resources/print.svg</file>
-        <file>resources/pause.svg</file>
-        <file>resources/play.svg</file>
-        <file>resources/stop.svg</file>
         <file>resources/magnifier.svg</file>
         <file>resources/extract-image.svg</file>
         <file>resources/form-settings.svg</file>
@@ -85,7 +82,6 @@
         <file>resources/annot-inline-text.svg</file>
         <file>resources/annot-polygon.svg</file>
         <file>resources/annot-polyline.svg</file>
-        <file>resources/annot-sticky-note.svg</file>
         <file>resources/annot-straight-line.svg</file>
         <file>resources/annot-arrow.svg</file>
         <file>resources/annot-double-arrow.svg</file>

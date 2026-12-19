@@ -481,8 +481,6 @@ endif()
 message("CMAKE_PREFIX_PATH = " ${CMAKE_PREFIX_PATH})
 message("CMAKE_TOOLCHAIN_FILE = " ${CMAKE_TOOLCHAIN_FILE})
 
-configure_file(version.txt.in version.txt)
-
 if(NOT PDF4QT_BUILD_ONLY_CORE_LIBRARY)
     install(FILES ${PDF4QT_QM_FILES}
             DESTINATION ${PDF4QT_INSTALL_TRANS_DIR})
