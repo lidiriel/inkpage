@@ -1509,10 +1509,28 @@ void PDFProgramController::savePageLayoutPerDocument()
     {
         QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
         const pdf::PageLayout pageLayout = m_pdfWidget->getDrawWidgetProxy()->getPageLayout();
-        settings.beginGroup("PageLayoutPerDocumentSettings");
-        settings.setValue(m_fileInfo.absoluteFilePath, pdf::PDFPageLayoutUtils::convertPageLayoutToString(pageLayout));
+
+        // inkpage: the layouts stored by upstream for every closed document were mostly the
+        // Single page layout of the documents without /PageLayout, they are forgotten. Only
+        // a layout different from the layout of the document is stored.
+        settings.remove("PageLayoutPerDocumentSettings");
+        settings.beginGroup(PAGE_LAYOUT_SETTINGS_GROUP);
+        if (pageLayout != getDefaultPageLayout())
+        {
+            settings.setValue(m_fileInfo.absoluteFilePath, pdf::PDFPageLayoutUtils::convertPageLayoutToString(pageLayout));
+        }
+        else
+        {
+            settings.remove(m_fileInfo.absoluteFilePath);
+        }
         settings.endGroup();
     }
+}
+
+pdf::PageLayout PDFProgramController::getDefaultPageLayout() const
+{
+    const pdf::PageLayout pageLayout = m_pdfDocument ? m_pdfDocument->getCatalog()->getPageLayout() : pdf::PageLayout::OneColumn;
+    return pageLayout == pdf::PageLayout::SinglePage ? pdf::PageLayout::OneColumn : pageLayout;
 }
 
 bool PDFProgramController::isFactorySettingsBeingRestored() const
@@ -2865,11 +2883,12 @@ void PDFProgramController::setDocument(pdf::PDFModifiedDocument document, std::v
         const pdf::PDFCatalog* catalog = m_pdfDocument->getCatalog();
 
         QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
-        settings.beginGroup("PageLayoutPerDocumentSettings");
-        QString pageLayoutStored = settings.value(m_fileInfo.absoluteFilePath, pdf::PDFPageLayoutUtils::convertPageLayoutToString(catalog->getPageLayout())).toString();
+        const pdf::PageLayout defaultPageLayout = getDefaultPageLayout();
+        settings.beginGroup(PAGE_LAYOUT_SETTINGS_GROUP);
+        QString pageLayoutStored = settings.value(m_fileInfo.absoluteFilePath, pdf::PDFPageLayoutUtils::convertPageLayoutToString(defaultPageLayout)).toString();
         settings.endGroup();
 
-        const pdf::PageLayout pageLayout = pdf::PDFPageLayoutUtils::convertStringToPageLayout(pageLayoutStored, catalog->getPageLayout());
+        const pdf::PageLayout pageLayout = pdf::PDFPageLayoutUtils::convertStringToPageLayout(pageLayoutStored, defaultPageLayout);
         setPageLayout(pageLayout);
         updatePageLayoutActions();
 

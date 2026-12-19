@@ -513,6 +513,15 @@ private:
     void saveDocument(const QString& fileName);
     void savePageLayoutPerDocument();
 
+    /// inkpage: returns the page layout of the document, when the user has not chosen
+    /// another one: the layout of the catalog, but Continuous instead of Single page (the
+    /// layout of a document without /PageLayout, which changes the page at once when the
+    /// wheel is scrolled)
+    pdf::PageLayout getDefaultPageLayout() const;
+
+    /// inkpage: settings group of the page layouts chosen by the user for the documents
+    static constexpr const char* PAGE_LAYOUT_SETTINGS_GROUP = "PageLayoutChosenPerDocument";
+
     /// Asks the user, if the changes, which are held by the plugins and are not
     /// written into the document yet (for example the edited page content), should
     /// be written into the document before it is saved. Confirmed changes are

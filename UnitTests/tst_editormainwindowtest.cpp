@@ -43,6 +43,9 @@
 #include <QMenuBar>
 #include <QAction>
 #include <QSettings>
+#include <QScrollBar>
+#include <QWheelEvent>
+#include <QFileInfo>
 #include <QStatusBar>
 #include <QTemporaryDir>
 #include <QToolBar>
@@ -116,6 +119,7 @@ private slots:
     void layersPage();
     void openFromMenu();
     void findText();
+    void wheelChangesPageSmoothly();
     void automaticDocumentRefresh();
     void inlineTextColor();
     void searchField();
@@ -1261,6 +1265,88 @@ void EditorMainWindowTest::thumbnailMenuAddsOutlineItem()
     // Each item is one undo step
     window.findChild<QAction*>("actionUndo")->trigger();
     QCOMPARE(outline().size(), size_t(1));
+}
+
+void EditorMainWindowTest::wheelChangesPageSmoothly()
+{
+    // A document without /PageLayout opens in the Continuous layout (not Single page, which
+    // changes the page at once): the wheel scrolls smoothly from a page to the next one
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("pages.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        for (int i = 0; i < 3; ++i)
+        {
+            builder.appendPage(QRectF(0, 0, 595, 842));
+        }
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.resize(1000, 800);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    pdf::PDFWidget* pdfWidget = controller->getPdfWidget();
+    pdf::PDFDrawWidgetProxy* proxy = pdfWidget->getDrawWidgetProxy();
+    QAction* continuous = window.findChild<QAction*>("actionPageLayoutContinuous");
+    QAction* singlePage = window.findChild<QAction*>("actionPageLayoutSinglePage");
+    QVERIFY(continuous && singlePage);
+    QCOMPARE(proxy->getPageLayout(), pdf::PageLayout::OneColumn);
+    QVERIFY(continuous->isChecked());
+
+    // The wheel moves the pages by small steps, the next page comes progressively
+    QWidget* drawWidget = pdfWidget->getDrawWidget()->getWidget();
+    QScrollBar* verticalScrollbar = pdfWidget->getVerticalScrollbar();
+    const int pageHeight = verticalScrollbar->pageStep();
+    QVERIFY(pageHeight > 100);
+    int lastValue = verticalScrollbar->value();
+    int largestStep = 0;
+    for (int i = 0; i < 100 && pdfWidget->getDrawWidget()->getCurrentPages().front() == 0; ++i)
+    {
+        const QPointF position = drawWidget->rect().center();
+        QWheelEvent wheelEvent(position, drawWidget->mapToGlobal(position), QPoint(), QPoint(0, -QWheelEvent::DefaultDeltasPerStep),
+                               Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QApplication::sendEvent(drawWidget, &wheelEvent);
+        for (int j = 0; j < 5; ++j)
+        {
+            QTest::qWait(10);
+            largestStep = qMax(largestStep, verticalScrollbar->value() - lastValue);
+            lastValue = verticalScrollbar->value();
+        }
+    }
+    QVERIFY(pdfWidget->getDrawWidget()->getCurrentPages().front() > 0);
+    QVERIFY(largestStep > 0);
+    QVERIFY2(largestStep <= pageHeight / 5, qPrintable(QString("%1 %2").arg(largestStep).arg(pageHeight)));
+
+    // The layout chosen by the user is remembered for the document, the layout of the
+    // document is not stored
+    QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
+    settings.setValue(QString("PageLayoutPerDocumentSettings/%1").arg(QFileInfo(fileName).absoluteFilePath()), "SinglePage");
+    settings.sync();
+    singlePage->trigger();
+    controller->closeDocument();
+    settings.sync();
+    QVERIFY(!settings.childGroups().contains("PageLayoutPerDocumentSettings"));
+    QCOMPARE(settings.value(QString("PageLayoutChosenPerDocument/%1").arg(QFileInfo(fileName).absoluteFilePath())).toString(), QString("SinglePage"));
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+    QCOMPARE(proxy->getPageLayout(), pdf::PageLayout::SinglePage);
+    continuous->trigger();
+    controller->closeDocument();
+    settings.sync();
+    settings.beginGroup("PageLayoutChosenPerDocument");
+    QVERIFY(settings.childKeys().isEmpty());
+    settings.endGroup();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+    QCOMPARE(proxy->getPageLayout(), pdf::PageLayout::OneColumn);
 }
 
 void EditorMainWindowTest::findText()
