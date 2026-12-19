@@ -334,7 +334,6 @@ public:
     virtual QString getOriginalFileName() const override;
     virtual pdf::PDFTextSelection getSelectedText() const override;
     virtual QMainWindow* getMainWindow() const override;
-    virtual VoiceSettings getVoiceSettings() const override;
 
     bool isFactorySettingsBeingRestored() const;
 

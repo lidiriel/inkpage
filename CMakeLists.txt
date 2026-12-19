@@ -40,11 +40,11 @@ add_compile_definitions(PDF4QT_PROJECT_VERSION="${PDF4QT_VERSION}")
 add_compile_definitions(QT_NO_EMIT)
 
 option(INKPAGE_BUILD_DEV_TOOLS "Build the developer tools (CodeGenerator)" OFF)
-option(INKPAGE_BUILD_DISABLED_PLUGINS "Build the deactivated plugins (AudioBook, Redact, Scanner, SoftProofing)" OFF)
 option(PDF4QT_BUILD_TESTS "Build UnitTests" ON)
 option(PDF4QT_ENABLE_COVERAGE "Instrument the code for the source based code coverage of clang (llvm-cov)" OFF)
 option(PDF4QT_ENABLE_OCR "Build the OCR support with the Tesseract engine (requires Tesseract and Leptonica)" ON)
 option(INKPAGE_INSTALL_OCR_MODELS "Install the built-in OCR language models of ocr/tesseract (the Debian package uses the models of the tesseract-ocr-* packages instead)" ON)
+option(INKPAGE_SCANNER_REQUIRED "Fail the configuration instead of skipping the Scanner plugin when SANE (libsane-dev) is not found. ON for the Debian package" OFF)
 option(PDF4QT_OCR_REQUIRED "Release gate of the OCR support: fail the configuration instead of disabling OCR silently when the Tesseract engine is not found, when a built-in language model declared by a manifest (ocr/tesseract/<profile>/manifest.json) has no archive or is not extracted, or when a runtime library of the engine is missing in the installer. Turn it on for the distributed builds, which must ship the OCR engine and the declared built-in model set (OPS-01, LANG-01, LANG-02)" OFF)
 
 set(CMAKE_CXX_STANDARD 20)

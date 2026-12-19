@@ -75,19 +75,14 @@ struct PDFCMSSettings
     System system = System::Generic;
     Accuracy accuracy = Accuracy::Medium;
     RenderingIntent intent = RenderingIntent::Auto;
-    RenderingIntent proofingIntent = RenderingIntent::RelativeColorimetric;
     ColorAdaptationXYZ colorAdaptationXYZ = ColorAdaptationXYZ::Bradford;
     bool isBlackPointCompensationActive = true;
     bool isWhitePaperColorTransformed = false;
-    bool isGamutChecking = false;
-    bool isSoftProofing = false;
     bool isConsiderOutputIntent = true;
-    QColor outOfGamutColor = Qt::red; ///< Color, which marks out-of-gamut when soft-proofing is proceeded
     QString outputCS;               ///< Output (rendering) color space
     QString deviceGray;             ///< Identifiers for color space (device gray)
     QString deviceRGB;              ///< Identifiers for color space (device RGB)
     QString deviceCMYK;             ///< Identifiers for color space (device CMYK)
-    QString softProofingProfile;    ///< Identifiers for soft proofing profile
     QString profileDirectory;       ///< Directory containing color profiles
 
     // Postprocessing

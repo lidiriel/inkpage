@@ -19,9 +19,7 @@
 
 #include "scannerbackend.h"
 
-#ifdef PDF4QT_HAS_SANE
 #include "sanescannerbackend.h"
-#endif
 
 namespace pdfplugin
 {
@@ -30,11 +28,7 @@ ScannerBackend::~ScannerBackend() = default;
 
 std::unique_ptr<ScannerBackend> createPlatformScannerBackend()
 {
-#if defined(PDF4QT_HAS_SANE)
     return std::make_unique<SaneScannerBackend>();
-#else
-    return nullptr;
-#endif
 }
 
 QString colorModeToScannerName(ScanSettings::ColorMode mode)

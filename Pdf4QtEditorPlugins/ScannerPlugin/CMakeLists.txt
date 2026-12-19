@@ -20,7 +20,20 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-set(SCANNER_PLUGIN_SOURCES
+# The scanners are driven by SANE (Debian package libsane-dev to build, libsane1 to run)
+find_library(SANE_LIBRARY sane)
+find_path(SANE_INCLUDE_DIR sane/sane.h)
+
+if(NOT SANE_LIBRARY OR NOT SANE_INCLUDE_DIR)
+    if(INKPAGE_SCANNER_REQUIRED)
+        message(FATAL_ERROR "SANE was not found, but INKPAGE_SCANNER_REQUIRED is ON: the Scanner plugin must be built. Install libsane-dev or set INKPAGE_SCANNER_REQUIRED=OFF.")
+    endif()
+    message(STATUS "SANE (libsane-dev) not found: the Scanner plugin is not built")
+    return()
+endif()
+
+add_library(ScannerPlugin SHARED
+    sanescannerbackend.cpp
     scandialog.cpp
     scannerbackend.cpp
     scannedpdfbuilder.cpp
@@ -28,23 +41,8 @@ set(SCANNER_PLUGIN_SOURCES
     icons.qrc
 )
 
-find_library(SANE_LIBRARY sane)
-find_path(SANE_INCLUDE_DIR sane/sane.h)
-
-if(SANE_LIBRARY AND SANE_INCLUDE_DIR)
-    list(APPEND SCANNER_PLUGIN_SOURCES sanescannerbackend.cpp)
-    set(PDF4QT_HAS_SANE ON)
-endif()
-
-add_library(ScannerPlugin SHARED ${SCANNER_PLUGIN_SOURCES})
-
-target_link_libraries(ScannerPlugin PRIVATE Pdf4QtLibCore Pdf4QtLibWidgets Qt6::Core Qt6::Gui Qt6::Widgets)
-
-if(PDF4QT_HAS_SANE)
-    target_compile_definitions(ScannerPlugin PRIVATE PDF4QT_HAS_SANE)
-    target_include_directories(ScannerPlugin PRIVATE ${SANE_INCLUDE_DIR})
-    target_link_libraries(ScannerPlugin PRIVATE ${SANE_LIBRARY})
-endif()
+target_include_directories(ScannerPlugin PRIVATE ${SANE_INCLUDE_DIR})
+target_link_libraries(ScannerPlugin PRIVATE Pdf4QtLibCore Pdf4QtLibWidgets Qt6::Core Qt6::Gui Qt6::Widgets ${SANE_LIBRARY})
 
 set_target_properties(ScannerPlugin PROPERTIES
                       VERSION ${PDF4QT_VERSION}

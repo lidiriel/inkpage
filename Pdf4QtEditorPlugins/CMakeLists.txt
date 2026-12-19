@@ -23,11 +23,5 @@
 add_subdirectory(ObjectInspectorPlugin)
 add_subdirectory(SignaturePlugin)
 add_subdirectory(EditorPlugin)
-
-# Plugins kept in the sources but not built by default
-if(INKPAGE_BUILD_DISABLED_PLUGINS)
-    add_subdirectory(AudioBookPlugin)
-    add_subdirectory(RedactPlugin)
-    add_subdirectory(ScannerPlugin)
-    add_subdirectory(SoftProofingPlugin)
-endif()
+add_subdirectory(RedactPlugin)
+add_subdirectory(ScannerPlugin)

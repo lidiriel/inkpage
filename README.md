@@ -22,9 +22,8 @@ goal of a lighter editor for Linux only:
   LaunchPad, PdfTool, the JBIG2 viewer, the example generator and the
   Windows packaging (Wix installer) were removed.
 - The text-to-speech player (Qt TextToSpeech) was removed.
-- The Dimensions and Output Preview plugins were removed; the Audio Book,
-  Redact, Scanner and Soft Proofing plugins are kept in the sources but not
-  built.
+- The Dimensions, Output Preview, Audio Book and Soft Proofing plugins were
+  removed; the Scanner plugin is built when SANE is found (`libsane-dev`).
 - The build uses the distribution packages instead of vcpkg.
 - New features: a page management toolbar (blank pages, duplicate, delete,
   move, page backgrounds) and toolbars that can be moved from the top to the
@@ -161,7 +160,7 @@ Install the development packages (Debian names):
         qt6-base-dev qt6-svg-dev qt6-tools-dev qt6-l10n-tools \
         liblcms2-dev libopenjp2-7-dev libtbb-dev libssl-dev \
         libfreetype-dev libjpeg-dev libpng-dev zlib1g-dev \
-        libtesseract-dev libleptonica-dev pkg-config
+        libtesseract-dev libleptonica-dev libsane-dev pkg-config
 
 Tesseract and Leptonica (OCR) are found with pkg-config, Debian does not
 install their CMake configuration files. Without them, the OCR feature is
@@ -233,7 +232,8 @@ installs inkpage in `/usr`; its private libraries, and Blend2D and Clipper2
 dependencies are Debian packages, computed by `dpkg-shlibdeps` (package
 `dpkg-dev`). The OCR is built in (the configuration fails without Tesseract);
 the package ships no language model, it recommends `tesseract-ocr-eng`,
-`tesseract-ocr-osd` and `tesseract-ocr-fra`. Install it with `sudo apt install ./build-deb/inkpage_*.deb`.
+`tesseract-ocr-osd` and `tesseract-ocr-fra`. The Scanner plugin is built in
+too (the configuration fails without `libsane-dev`). Install it with `sudo apt install ./build-deb/inkpage_*.deb`.
 
 ### Version and releases
 
@@ -271,7 +271,7 @@ changelog or in the metainfo.
 | `PDF4QT_BUILD_TESTS`         | Build the unit tests, ON by default                      |
 | `PDF4QT_ENABLE_OCR`          | Build the OCR feature (Tesseract), ON by default         |
 | `INKPAGE_BUILD_DEV_TOOLS`    | Build the developer tools (CodeGenerator), OFF by default|
-| `INKPAGE_BUILD_DISABLED_PLUGINS` | Build the deactivated plugins (AudioBook, Redact, Scanner, SoftProofing), OFF by default |
+| `INKPAGE_SCANNER_REQUIRED`   | Fail when SANE is not found instead of skipping the Scanner plugin, OFF by default (ON for the Debian package) |
 | `INKPAGE_BUNDLE_DEPS`        | Install Blend2D and Clipper2 with the private libraries (Debian package), OFF by default |
 | `INKPAGE_INSTALL_OCR_MODELS` | Install the built-in OCR language models of `ocr/tesseract`, ON by default (OFF for the Debian package) |
 

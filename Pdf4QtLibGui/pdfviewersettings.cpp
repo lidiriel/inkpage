@@ -92,23 +92,11 @@ void PDFViewerSettings::readSettings(QSettings& settings, const pdf::PDFCMSSetti
     m_colorManagementSystemSettings.deviceGray = settings.value("deviceGray", defaultCMSSettings.deviceGray).toString();
     m_colorManagementSystemSettings.deviceRGB = settings.value("deviceRGB", defaultCMSSettings.deviceRGB).toString();
     m_colorManagementSystemSettings.deviceCMYK = settings.value("deviceCMYK", defaultCMSSettings.deviceCMYK).toString();
-    m_colorManagementSystemSettings.softProofingProfile = settings.value("softProofingProfile", defaultCMSSettings.softProofingProfile).toString();
-    m_colorManagementSystemSettings.proofingIntent = static_cast<pdf::RenderingIntent>(settings.value("proofingIntent", int(defaultCMSSettings.proofingIntent)).toInt());
-    m_colorManagementSystemSettings.outOfGamutColor = settings.value("outOfGamutColor", defaultCMSSettings.outOfGamutColor).value<QColor>();
     m_colorManagementSystemSettings.profileDirectory = settings.value("profileDirectory", defaultCMSSettings.profileDirectory).toString();
     m_colorManagementSystemSettings.foregroundColor = settings.value("foregroundColor", defaultCMSSettings.foregroundColor).value<QColor>();
     m_colorManagementSystemSettings.backgroundColor = settings.value("backgroundColor", defaultCMSSettings.backgroundColor).value<QColor>();
     m_colorManagementSystemSettings.sigmoidSlopeFactor = settings.value("sigmoidSlopeFactor", defaultCMSSettings.sigmoidSlopeFactor).toDouble();
     m_colorManagementSystemSettings.bitonalThreshold = settings.value("bitonalThreshold",defaultCMSSettings.bitonalThreshold).toInt();
-    settings.endGroup();
-
-    settings.beginGroup("SpeechSettings");
-    m_settings.m_speechEngine = settings.value("speechEngine", defaultSettings.m_speechEngine).toString();
-    m_settings.m_speechLocale = settings.value("speechLocale", defaultSettings.m_speechLocale).toString();
-    m_settings.m_speechVoice = settings.value("speechVoice", defaultSettings.m_speechVoice).toString();
-    m_settings.m_speechRate = settings.value("speechRate", defaultSettings.m_speechRate).toDouble();
-    m_settings.m_speechPitch = settings.value("speechPitch", defaultSettings.m_speechPitch).toDouble();
-    m_settings.m_speechVolume = settings.value("speechVolume", defaultSettings.m_speechVolume).toDouble();
     settings.endGroup();
 
     settings.beginGroup("Forms");
@@ -208,9 +196,9 @@ void PDFViewerSettings::writeSettings(QSettings& settings)
     settings.setValue("deviceGray", m_colorManagementSystemSettings.deviceGray);
     settings.setValue("deviceRGB", m_colorManagementSystemSettings.deviceRGB);
     settings.setValue("deviceCMYK", m_colorManagementSystemSettings.deviceCMYK);
-    settings.setValue("softProofingProfile", m_colorManagementSystemSettings.softProofingProfile);
-    settings.setValue("proofingIntent", int(m_colorManagementSystemSettings.proofingIntent));
-    settings.setValue("outOfGamutColor", m_colorManagementSystemSettings.outOfGamutColor);
+    settings.remove("softProofingProfile");
+    settings.remove("proofingIntent");
+    settings.remove("outOfGamutColor");
     settings.setValue("profileDirectory", m_colorManagementSystemSettings.profileDirectory);
     settings.setValue("foregroundColor", m_colorManagementSystemSettings.foregroundColor);
     settings.setValue("backgroundColor", m_colorManagementSystemSettings.backgroundColor);
@@ -218,14 +206,8 @@ void PDFViewerSettings::writeSettings(QSettings& settings)
     settings.setValue("bitonalThreshold", m_colorManagementSystemSettings.bitonalThreshold);
     settings.endGroup();
 
-    settings.beginGroup("SpeechSettings");
-    settings.setValue("speechEngine", m_settings.m_speechEngine);
-    settings.setValue("speechLocale", m_settings.m_speechLocale);
-    settings.setValue("speechVoice", m_settings.m_speechVoice);
-    settings.setValue("speechRate", m_settings.m_speechRate);
-    settings.setValue("speechPitch", m_settings.m_speechPitch);
-    settings.setValue("speechVolume", m_settings.m_speechVolume);
-    settings.endGroup();
+    // The speech settings belonged to the removed AudioBook plugin
+    settings.remove("SpeechSettings");
 
     settings.beginGroup("Forms");
     settings.setValue("formAppearance", int(m_settings.m_formAppearanceFlags));
@@ -332,9 +314,6 @@ PDFViewerSettings::Settings::Settings() :
     m_thumbnailsCacheLimit(64 * 1024),
     m_fontCacheLimit(pdf::DEFAULT_FONT_CACHE_LIMIT),
     m_instancedFontCacheLimit(pdf::DEFAULT_REALIZED_FONT_CACHE_LIMIT),
-    m_speechRate(0.0),
-    m_speechPitch(0.0),
-    m_speechVolume(1.0),
     m_magnifierSize(100),
     m_magnifierZoom(2.0),
     m_maximumUndoSteps(5),

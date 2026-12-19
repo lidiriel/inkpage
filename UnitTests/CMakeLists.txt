@@ -140,8 +140,12 @@ set_target_properties(UnitTestsAuthorSettings PROPERTIES
 )
 add_test(UnitTestsAuthorSettings  "${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}/UnitTestsAuthorSettings")
 
+# The transparency renderer (from the removed SoftProofing plugin) composes the
+# transparency groups like a PDF viewer, the tests compare pages rendered with it
 add_executable(UnitTestsContentEditor
 	tst_contenteditortest.cpp
+	pdftransparencyrenderer.cpp
+	pdftransparencyrenderer.h
 )
 
 target_link_libraries(UnitTestsContentEditor PRIVATE Pdf4QtLibCore Qt6::Core Qt6::Gui Qt6::Test)
@@ -151,6 +155,32 @@ set_target_properties(UnitTestsContentEditor PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}
 )
 add_test(UnitTestsContentEditor  "${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}/UnitTestsContentEditor")
+
+add_executable(UnitTestsRedact
+	tst_redacttest.cpp
+)
+
+target_link_libraries(UnitTestsRedact PRIVATE Pdf4QtLibCore Qt6::Core Qt6::Gui Qt6::Test)
+
+set_target_properties(UnitTestsRedact PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}
+)
+add_test(UnitTestsRedact "${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}/UnitTestsRedact")
+
+# The builder of the Scanner plugin is compiled into the test: it does not need SANE
+add_executable(UnitTestsScannedPdfBuilder
+	tst_scannedpdfbuildertest.cpp
+	${CMAKE_SOURCE_DIR}/Pdf4QtEditorPlugins/ScannerPlugin/scannedpdfbuilder.cpp
+)
+
+target_include_directories(UnitTestsScannedPdfBuilder PRIVATE ${CMAKE_SOURCE_DIR}/Pdf4QtEditorPlugins/ScannerPlugin)
+target_link_libraries(UnitTestsScannedPdfBuilder PRIVATE Pdf4QtLibCore Qt6::Core Qt6::Gui Qt6::Test)
+
+set_target_properties(UnitTestsScannedPdfBuilder PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}
+)
+add_test(UnitTestsScannedPdfBuilder "${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}/UnitTestsScannedPdfBuilder")
+set_tests_properties(UnitTestsScannedPdfBuilder PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(UnitTestsMeasure
 	tst_measuretest.cpp

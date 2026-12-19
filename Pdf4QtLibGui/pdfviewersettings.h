@@ -104,14 +104,6 @@ public:
         int m_fontCacheLimit;
         int m_instancedFontCacheLimit;
 
-        // Speech settings
-        QString m_speechEngine;
-        QString m_speechLocale;
-        QString m_speechVoice;
-        double m_speechRate;
-        double m_speechPitch;
-        double m_speechVolume;
-
         // Magnifier tool settings
         int m_magnifierSize;
         double m_magnifierZoom;

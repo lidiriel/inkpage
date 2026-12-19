@@ -4,7 +4,7 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../InkPage/main.cpp" line="50"/>
+        <location filename="../InkPage/main.cpp" line="44"/>
         <source>inkpage</source>
         <translation>inkpage</translation>
     </message>
@@ -20,6 +20,59 @@
         <location filename="../Pdf4QtLibCore/sources/pdfsettings.cpp" line="39"/>
         <source>path</source>
         <translation>chemin</translation>
+    </message>
+</context>
+<context>
+    <name>CreateRedactedDocumentDialog</name>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="14"/>
+        <source>Create Redacted Document</source>
+        <translation>Créer un document caviardé</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="20"/>
+        <source>Redacted document</source>
+        <translation>Document caviardé</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="26"/>
+        <source>Output file name</source>
+        <translation>Nom du fichier de sortie</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="36"/>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="46"/>
+        <source>Appearance</source>
+        <translation>Apparence</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="52"/>
+        <source>Fill redacted area with color:</source>
+        <translation>Remplir les zones caviardées avec la couleur :</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="68"/>
+        <source>Options</source>
+        <translation>Options</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="74"/>
+        <source>Copy document title into redacted document</source>
+        <translation>Copier le titre du document dans le document caviardé</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="84"/>
+        <source>Copy document metadata into redacted document</source>
+        <translation>Copier les métadonnées du document dans le document caviardé</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.ui" line="94"/>
+        <source>Copy outline into redacted document</source>
+        <translation>Copier le sommaire dans le document caviardé</translation>
     </message>
 </context>
 <context>
@@ -253,7 +306,7 @@
 <context>
     <name>PDFAsynchronousTextLayoutCompiler</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfcompiler.cpp" line="658"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfcompiler.cpp" line="656"/>
         <source>Indexing document contents...</source>
         <translation>Indexation du contenu du document...</translation>
     </message>
@@ -368,174 +421,6 @@
     </message>
 </context>
 <context>
-    <name>PDFDiff</name>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="173"/>
-        <source>No document to be compared.</source>
-        <translation>Aucun document à comparer.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="179"/>
-        <source>No page to be compared.</source>
-        <translation>Aucune page à comparer.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="194"/>
-        <source>Invalid page range.</source>
-        <translation>Plage de pages non valide.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="202"/>
-        <source>Comparing documents.</source>
-        <translation>Comparaison des documents.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1257"/>
-        <source>Page no. %1 was moved to a page no. %2.</source>
-        <translation>La page n° %1 a été déplacée à la page n° %2.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1260"/>
-        <source>Page no. %1 was added.</source>
-        <translation>La page n° %1 a été ajoutée.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1263"/>
-        <source>Page no. %1 was removed.</source>
-        <translation>La page n° %1 a été supprimée.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1266"/>
-        <source>Removed text character from page %1.</source>
-        <translation>Caractère de texte supprimé de la page %1.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1269"/>
-        <source>Removed vector graphics from page %1.</source>
-        <translation>Graphiques vectoriels supprimés de la page %1.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1272"/>
-        <source>Removed image from page %1.</source>
-        <translation>Image supprimée de la page %1.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1275"/>
-        <source>Removed shading from page %1.</source>
-        <translation>Ombrage supprimé de la page %1.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1278"/>
-        <source>Added text character to page %1.</source>
-        <translation>Caractère de texte ajouté à la page %1.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1281"/>
-        <source>Added vector graphics to page %1.</source>
-        <translation>Graphiques vectoriels ajoutés à la page %1.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1284"/>
-        <source>Added image to page %1.</source>
-        <translation>Image ajoutée à la page %1.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1287"/>
-        <source>Added shading to page %1.</source>
-        <translation>Ombrage ajouté à la page %1.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1290"/>
-        <source>Text &apos;%1&apos; has been added to page %2.</source>
-        <translation>Le texte « %1 » a été ajouté à la page %2.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1293"/>
-        <source>Text &apos;%1&apos; has been removed from page %2.</source>
-        <translation>Le texte « %1 » a été supprimé de la page %2.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1296"/>
-        <source>Text &apos;%1&apos; on page %2 has been replaced by text &apos;%3&apos; on page %4.</source>
-        <translation>Le texte « %1 » de la page %2 a été remplacé par le texte « %3 » de la page %4.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1341"/>
-        <source>Invalid</source>
-        <translation>Non valide</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1343"/>
-        <source>Page moved</source>
-        <translation>Page déplacée</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1345"/>
-        <source>Page added</source>
-        <translation>Page ajoutée</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1347"/>
-        <source>Page removed</source>
-        <translation>Page supprimée</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1349"/>
-        <source>Removed text character</source>
-        <translation>Caractère de texte supprimé</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1351"/>
-        <source>Removed vector graphics</source>
-        <translation>Graphiques vectoriels supprimés</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1353"/>
-        <source>Removed image</source>
-        <translation>Image supprimée</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1355"/>
-        <source>Removed shading</source>
-        <translation>Ombrage supprimé</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1357"/>
-        <source>Added text character</source>
-        <translation>Caractère de texte ajouté</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1359"/>
-        <source>Added vector graphics</source>
-        <translation>Graphiques vectoriels ajoutés</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1361"/>
-        <source>Added image</source>
-        <translation>Image ajoutée</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1363"/>
-        <source>Added shading</source>
-        <translation>Ombrage ajouté</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1365"/>
-        <source>Text added</source>
-        <translation>Texte ajouté</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1367"/>
-        <source>Text removed</source>
-        <translation>Texte supprimé</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdiff.cpp" line="1369"/>
-        <source>Text replaced</source>
-        <translation>Texte remplacé</translation>
-    </message>
-</context>
-<context>
     <name>PDFDocumentPropertiesDialog</name>
     <message>
         <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.ui" line="14"/>
@@ -609,953 +494,853 @@
         <translation>&amp;Accédez à</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="52"/>
-        <source>Book&amp;mark Settings</source>
-        <translation>&amp;Paramètres des favoris</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="72"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="59"/>
         <source>&amp;View</source>
         <translation>&amp;Afficher</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="76"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="63"/>
         <source>Page La&amp;yout</source>
         <translation>Mise &amp;en page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="87"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="74"/>
         <source>Re&amp;ndering Options</source>
         <translation>&amp;Options de rendu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="120"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="107"/>
         <source>&amp;Tools</source>
         <translation>&amp;Outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="134"/>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="853"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="121"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="834"/>
         <source>&amp;Help</source>
         <translation>&amp;Aide</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="143"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="130"/>
         <source>&amp;Developer</source>
         <translation>&amp;Développeur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="150"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="137"/>
         <source>&amp;Edit</source>
         <translation>&amp;Modifier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="185"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="172"/>
         <source>&amp;Insert</source>
         <translation>&amp;Insérer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="189"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="176"/>
         <source>Sticky &amp;Note</source>
         <translation>Pense-&amp;bête</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="197"/>
-        <source>&amp;Stamp</source>
-        <translation>&amp;Tampon</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="202"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="184"/>
         <source>Text Hi&amp;ghlight</source>
         <translation>Texte &amp;en surbrillance</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="211"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="193"/>
         <source>Hyperlink to this PDF</source>
         <translation>Lien hypertexte vers ce PDF</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="274"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="255"/>
         <source>&amp;Open...</source>
         <translation>&amp;Ouvrir...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="283"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="264"/>
         <source>&amp;Close</source>
         <translation>&amp;Fermer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="292"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="273"/>
         <source>&amp;Quit</source>
         <translation>&amp;Quitter</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="300"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="281"/>
         <source>&amp;Single Page</source>
         <translation>&amp;Page unique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="303"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="284"/>
         <source>Single Page</source>
         <translation>Page unique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="306"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="287"/>
         <source>Ctrl+1</source>
         <translation>Ctrl+1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="314"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="295"/>
         <source>&amp;Continuous</source>
         <translation>&amp;Continu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="317"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="298"/>
         <source>Continuous</source>
         <translation>Continuous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="320"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="301"/>
         <source>Ctrl+2</source>
         <translation>Ctrl+2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="328"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="309"/>
         <source>Two &amp;Pages</source>
         <translation>Deux&#xa0;&amp;pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="331"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="312"/>
         <source>Two Pages</source>
         <translation>Deux&#xa0;pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="334"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="315"/>
         <source>Ctrl+3</source>
         <translation>Ctrl+3</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="342"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="323"/>
         <source>&amp;Two columns</source>
         <translation>&amp;Deux&#xa0;colonnes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="345"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="326"/>
         <source>Two columns</source>
         <translation>Deux&#xa0;colonnes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="348"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="329"/>
         <source>Ctrl+4</source>
         <translation>Ctrl+4</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="356"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="337"/>
         <source>&amp;First page on right side</source>
         <translation>&amp;Première page sur le côté droit</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="359"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="340"/>
         <source>First page on right side</source>
         <translation>première page sur le côté droit</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="362"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="343"/>
         <source>Ctrl+5</source>
         <translation>Ctrl+5</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="370"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="351"/>
         <source>&amp;Fullscreen Mode</source>
         <translation>Mode &amp;plein écran</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="373"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="354"/>
         <source>Fullscreen Mode</source>
         <translation>Mode plein écran</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="382"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="363"/>
         <source>&amp;Rendering Errors...</source>
         <translation>&amp;Erreurs de rendu...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="385"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="366"/>
         <source>Ctrl+E</source>
         <translation>Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="393"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="374"/>
         <source>&amp;Antialiasing</source>
         <translation>&amp;Anticrénelage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="396"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="377"/>
         <source>Antialiasing</source>
         <translation>Antialiasing</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="404"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="385"/>
         <source>&amp;Text Antialiasing</source>
         <translation>&amp;Anticrénelage de texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="407"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="388"/>
         <source>Text Antialiasing</source>
         <translation>Anticrénelage de texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="415"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="396"/>
         <source>&amp;Smooth Pictures</source>
         <translation>&amp;Images fluides</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="418"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="399"/>
         <source>Smooth Pictures</source>
         <translation>Images fluides</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="426"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="407"/>
         <source>&amp;Ignore Optional Content Settings</source>
         <translation>&amp;Ignorer les paramètres de contenu facultatifs</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="429"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="410"/>
         <source>Ignore Optional Content Settings</source>
         <translation>Ignorer les paramètres de contenu facultatifs</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="438"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="419"/>
         <source>&amp;Options...</source>
         <translation>&amp;Options...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="441"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="422"/>
         <source>Ctrl+K</source>
         <translation>Ctrl+K</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="446"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="427"/>
         <source>Reset to &amp;Factory Settings</source>
         <translation>Réinitialisation aux &amp;paramètres d&apos;usine</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="455"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="436"/>
         <source>&amp;Zoom In</source>
         <translation>&amp;Zoom avant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="464"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="445"/>
         <source>Zoom &amp;Out</source>
         <translation>Zoom &amp;arrière</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="469"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="450"/>
         <source>&amp;Find Action...</source>
         <translation>&amp;Rechercher une action...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="472"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="453"/>
         <source>Find an action by its name and run it</source>
         <translation>Rechercher une action par son nom et l’exécuter</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="481"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="462"/>
         <source>&amp;About...</source>
         <translation>&amp;à propos de...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="490"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="471"/>
         <source>Fit &amp;Page</source>
         <translation>Ajuster &amp;la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="499"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="480"/>
         <source>Fit &amp;Width</source>
         <translation>Ajuster &amp;la largeur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="502"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="483"/>
         <source>W</source>
         <translation>W</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="511"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="492"/>
         <source>&amp;Fit Height</source>
         <translation>&amp;Ajuster la hauteur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="514"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="495"/>
         <source>Shift+H</source>
         <translation>Shift+H</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="526"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="507"/>
         <source>&amp;Hand Tool</source>
         <translation>Outil &amp;main</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="529"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="510"/>
         <source>Hand Tool: drag the pages to move them, nothing is selected or changed</source>
         <translation>Outil main : faites glisser les pages pour les déplacer, rien n&apos;est sélectionné ni modifié</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="532"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="513"/>
         <source>H</source>
         <translation>H</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="541"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="522"/>
         <source>Prope&amp;rties...</source>
         <translation>&amp;Propriétés...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="549"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="530"/>
         <source>Show Text &amp;Blocks</source>
         <translation>Afficher les &amp;blocs de texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="557"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="538"/>
         <source>Show Text &amp;Lines</source>
         <translation>Afficher les &amp;lignes de texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="566"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="547"/>
         <source>&amp;Find</source>
         <translation>&amp;Rechercher</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="575"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="556"/>
         <source>Fin&amp;d Previous</source>
         <translation>&amp;Rechercher le précédent</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="584"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="565"/>
         <source>Fi&amp;nd Next</source>
         <translation>&amp;Rechercher suivant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="596"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="577"/>
         <source>Select te&amp;xt</source>
         <translation>Sélectionnez &amp;le texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="608"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="589"/>
         <source>Select text in rectan&amp;gle</source>
         <translation>Sélectionnez le te&amp;xte dans un rectangle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="620"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="601"/>
         <source>Select &amp;table</source>
         <translation>Sélectionnez &amp;le tableau</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="629"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="610"/>
         <source>Select &amp;All</source>
         <translation>Tout &amp;sélectionner</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="638"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="619"/>
         <source>Dese&amp;lect</source>
         <translation>&amp;Désélectionner</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="647"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="628"/>
         <source>&amp;Copy text</source>
         <translation>&amp;Copier le texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="659"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="640"/>
         <source>Color | &amp;Inverted</source>
         <translation>Couleur | &amp;Inversé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="671"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="652"/>
         <source>Color | &amp;Grayscale</source>
         <translation>Couleur | &amp;Niveaux de gris</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="683"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="664"/>
         <source>Color | &amp;High Contrast</source>
         <translation>Couleur | &amp;Contraste élevé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="695"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="676"/>
         <source>Color | &amp;Monochromatic</source>
         <translation>Couleur | &amp;Monochromatique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="707"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="688"/>
         <source>Color | &amp;Custom</source>
         <translation>Couleur | &amp;Coutume</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="716"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="697"/>
         <source>Rotate &amp;Right</source>
         <translation>Rotation &amp;à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="725"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="706"/>
         <source>Rotate &amp;Left</source>
         <translation>Rotation &amp;à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="734"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="715"/>
         <source>&amp;Print...</source>
         <translation>&amp;Imprimer...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="739"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="720"/>
         <source>Render to &amp;Images...</source>
         <translation>Rendu en &amp;images...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="751"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="732"/>
         <source>&amp;Magnifier</source>
         <translation>&amp;Loupe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="754"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="735"/>
         <source>Magnifier Tool</source>
         <translation>Outil Loupe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="766"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="747"/>
         <source>&amp;Extract Image</source>
         <translation>&amp;Extraire l&apos;image</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="774"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="755"/>
         <source>&amp;Display Annotations</source>
         <translation>&amp;Afficher les annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="777"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="758"/>
         <source>Display Annotations</source>
         <translation>Afficher les annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="786"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="767"/>
         <source>&amp;Undo</source>
         <translation>&amp;Annuler</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="795"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="776"/>
         <source>&amp;Redo</source>
         <translation>&amp;Rétablir</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="804"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="785"/>
         <source>&amp;Optimize...</source>
         <translation>&amp;Optimiser...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="807"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="788"/>
         <source>Optimizes document to reduce file size.</source>
         <translation>optimise le document pour réduire la taille du fichier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="816"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="797"/>
         <source>Optimize &amp;Images...</source>
         <translation>Optimiser les &amp;images...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="819"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="800"/>
         <source>Optimizes embedded images to reduce file size.</source>
         <translation>Optimise les images intégrées pour réduire la taille du fichier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="828"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="809"/>
         <source>Save &amp;As...</source>
         <translation>Enregistrer &amp;sous...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="837"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="818"/>
         <source>&amp;Save</source>
         <translation>&amp;Enregistrer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="845"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="826"/>
         <source>&amp;Comment</source>
         <translation>&amp;Commentaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="861"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="842"/>
         <source>No&amp;te</source>
         <translation>&amp;Remarque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="873"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="854"/>
         <source>&amp;Hyperlink</source>
         <translation>&amp;Lien hypertexte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="881"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="862"/>
         <source>Fit Page</source>
         <translation>Ajuster la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="889"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="870"/>
         <source>Fit Page Horizontally</source>
         <translation>Ajuster la page horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="897"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="878"/>
         <source>Fit Page Vertically</source>
         <translation>Ajuster la page verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="905"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="886"/>
         <source>Fit Rectangle</source>
         <translation>Ajuster au rectangle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="913"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="894"/>
         <source>Fit Bounding Box</source>
         <translation>Ajuster au cadre englobant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="921"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="902"/>
         <source>Fit Bounding Box Horizontally</source>
         <translation>Ajuster au cadre englobant horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="929"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="910"/>
         <source>Fit Bounding Box Vertically</source>
         <translation>Ajuster au cadre englobant verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="937"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="918"/>
         <source>XYZ</source>
         <translation>XYZ</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="945"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="926"/>
         <source>XYZ (Inherit Zoom)</source>
         <translation>XYZ (conserver le zoom)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="957"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="938"/>
         <source>&amp;Inline text</source>
         <translation>&amp;Texte en ligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="969"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="950"/>
         <source>I&amp;mage...</source>
         <translation>I&amp;mage...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="972"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="953"/>
         <source>Insert an image: drag a rectangle on the page, then select the image file</source>
         <translation>Insérer une image : tracez un rectangle sur la page, puis choisissez le fichier de l&apos;image</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="984"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="965"/>
         <source>Insert Page &amp;Numbers...</source>
         <translation>Insérer les &amp;numéros de page...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="996"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="977"/>
         <source>Str&amp;aight Line</source>
         <translation>&amp;Ligne droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1008"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="989"/>
         <source>Arro&amp;w</source>
         <translation>&amp;Flèche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1020"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1001"/>
         <source>Dou&amp;ble Arrow</source>
         <translation>&amp;Double flèche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1032"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1013"/>
         <source>Pol&amp;yline</source>
         <translation>&amp;Polyligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1044"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1025"/>
         <source>&amp;Rectangle</source>
         <translation>&amp;Rectangle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1056"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1037"/>
         <source>&amp;Polygon</source>
         <translation>&amp;Polygone</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1068"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1049"/>
         <source>&amp;Ellipse</source>
         <translation>&amp;Ellipse</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1080"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1061"/>
         <source>&amp;Freehand Curve</source>
         <translation>&amp;Courbe à main levée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1092"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1073"/>
         <source>Hi&amp;ghlighter</source>
         <translation>S&amp;urligneur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1095"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1076"/>
         <source>Highlighter - draw a wide translucent line by hand, the text below it stays readable</source>
         <translation>Surligneur - tracer à la main un large trait translucide, le texte en dessous reste lisible</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1107"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1088"/>
         <source>&amp;Eraser</source>
         <translation>&amp;Gomme</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1110"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1091"/>
         <source>Eraser - erase a part of the strokes of the note layer (the strokes are cut under the eraser)</source>
         <translation>Gomme - efface une partie des traits du calque de notes (les traits sont coupés sous la gomme)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1122"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1103"/>
         <source>S&amp;troke and Object Eraser</source>
         <translation>Gomme à traits et &amp;objets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1125"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1106"/>
         <source>Stroke and Object Eraser - erase the whole strokes, shapes, texts, notes and images of the active layer touched by the eraser</source>
         <translation>Gomme à traits et objets - efface entièrement les traits, formes, textes, notes et images du calque actif touchés par la gomme</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1137"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1118"/>
         <source>Insert &amp;Vertical Space</source>
         <translation>Insérer un espace &amp;vertical</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1140"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1121"/>
         <source>Insert Vertical Space - drag to move the elements of the note layer below the mouse down or up (Ctrl: the elements above)</source>
         <translation>Insérer un espace vertical - faites glisser pour déplacer vers le bas ou vers le haut les éléments du calque de notes situés sous la souris (Ctrl : les éléments au-dessus)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1152"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1133"/>
         <source>&amp;Delete Annotations</source>
         <translation>&amp;Supprimer des annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1155"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1136"/>
         <source>Delete annotations - click on an annotation, or drag a rectangle over several annotations</source>
         <translation>Supprimer des annotations - cliquez sur une annotation, ou tracez un rectangle sur plusieurs annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1167"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1148"/>
         <source>&amp;Highlight</source>
         <translation>&amp;Surligner</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1179"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1160"/>
         <source>&amp;Underline</source>
         <translation>&amp;Souligné</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1191"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1172"/>
         <source>Stri&amp;keout</source>
         <translation>&amp;Barré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1203"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1184"/>
         <source>&amp;Squiggly</source>
         <translation>&amp;Squiggly</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1212"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1193"/>
         <source>Go to document &amp;start</source>
         <translation>accéder au début &amp;du document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1221"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1202"/>
         <source>Go to document &amp;end</source>
         <translation>accéder à la &amp;fin du document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1230"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1211"/>
         <source>Go to &amp;next page</source>
         <translation>accéder à &amp;la page suivante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1239"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1220"/>
         <source>Go to &amp;previous page</source>
         <translation>accédez à &amp;la page précédente</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1248"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1229"/>
         <source>Go &amp;to next line</source>
         <translation>passer &amp;à la ligne suivante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1257"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1238"/>
         <source>Go t&amp;o previous line</source>
         <translation>aller &amp;à la ligne précédente</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1266"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1247"/>
         <source>&amp;Get Source</source>
         <translation>&amp;Obtenir la source</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1275"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1256"/>
         <source>&amp;Encryption...</source>
         <translation>&amp;Cryptage...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1284"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1265"/>
         <source>&amp;Certificates...</source>
         <translation>&amp;Certificats...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1293"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1274"/>
         <source>&amp;Sanitize...</source>
         <translation>&amp;Désinfecter...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1296"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1277"/>
         <source>Sanitize document to remove sensitive information.</source>
         <translation>désinfectez le document pour supprimer les informations sensibles.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1301"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1282"/>
         <source>Remove External &amp;Links</source>
         <translation>Supprimer les &amp;liens externes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1304"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1285"/>
         <source>Remove all external link annotations from the document.</source>
         <translation>supprimez toutes les annotations de liens externes du document.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1313"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1294"/>
         <source>Page &amp;Geometry...</source>
         <translation>&amp;Géométrie de la page...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1316"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1297"/>
         <source>Change page size, margins and content placement.</source>
         <translation>Modifier la taille de la page, les marges et la position du contenu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1324"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1305"/>
         <source>Automatic &amp;Document Refresh</source>
         <translation>Actualisation &amp;automatique des documents</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1327"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1308"/>
         <source>Automatically reloads the document if a change made by an external program is detected.</source>
         <translation>recharge automatiquement le document si une modification apportée par un programme externe est détectée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1336"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1317"/>
         <source>Create &amp;Bitonal Document...</source>
         <translation>Créer &amp;un document bitonal...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1339"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1320"/>
         <source>Create Bitonal Document</source>
         <translation>Créer un document bitonal</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1342"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1323"/>
         <source>Convert the colored images to monochromatic to create a bitonal document.</source>
         <translation>convertissez les images colorées en images monochromes pour créer un document bitonal.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1351"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1332"/>
         <source>&amp;Recognize Text</source>
         <translation>Reconnaître le &amp;texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1354"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1335"/>
         <source>Recognize Text (OCR) with the default options</source>
         <translation>Reconnaître le texte (OCR) avec les options par défaut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1357"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1338"/>
         <source>Recognize the text of the scanned pages with the options of Tools &gt; Options &gt; OCR and make it searchable.</source>
         <translation>Reconnaître le texte des pages numérisées avec les options de Outils &gt; Options &gt; OCR et le rendre consultable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1366"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1347"/>
         <source>Recognize Text (&amp;Advanced)...</source>
         <translation>Reconnaître le texte (&amp;avancé)...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1369"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1350"/>
         <source>Recognize Text (Advanced)</source>
         <translation>Reconnaître le texte (avancé)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1372"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1353"/>
         <source>Recognize the text of scanned pages, review it and insert an invisible searchable text layer.</source>
         <translation>Reconnaître le texte des pages numérisées, le vérifier et insérer une couche de texte invisible et recherchable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1377"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1358"/>
         <source>&amp;Prepare Scanned Pages...</source>
         <translation>&amp;Préparer les pages numérisées...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1380"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1361"/>
         <source>Prepare Scanned Pages</source>
         <translation>Préparer les pages numérisées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1383"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1364"/>
         <source>Crop the scanned pages, split the spreads of a book and straighten the skewed pages before the recognition. The images are not re-encoded.</source>
         <translation>Recadrer les pages numérisées, séparer les doubles pages d&apos;un livre et redresser les pages inclinées avant la reconnaissance. Les images ne sont pas réencodées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1388"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1369"/>
         <source>&amp;Batch Recognize Text...</source>
         <translation>&amp;Reconnaître le texte par lots...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1391"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1372"/>
         <source>Batch Recognize Text</source>
         <translation>Reconnaître le texte par lots</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1394"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1375"/>
         <source>Recognize the text of several PDF files and write the copies with a searchable text layer and the exports.</source>
         <translation>Reconnaître le texte de plusieurs fichiers PDF et écrire les copies avec une couche de texte recherchable et les exports.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1399"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1380"/>
         <source>Put OCR &amp;Text in a Layer</source>
         <translation>Mettre le texte OCR dans un &amp;calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1402"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1383"/>
         <source>Put OCR Text in a Layer</source>
         <translation>Mettre le texte OCR dans un calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1405"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1386"/>
         <source>Put the text recognized by another application (OCRmyPDF, scanner software) in the layer &quot;text (OCR)&quot; of the Layers page.</source>
         <translation>Mettre le texte reconnu par une autre application (OCRmyPDF, logiciel du scanner) dans le calque « text (OCR) » de la page Calques.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1410"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1391"/>
         <source>Manage OCR &amp;Languages...</source>
         <translation>Gérer les &amp;langues de l&apos;OCR...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1413"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1394"/>
         <source>Manage OCR Languages</source>
         <translation>Gérer les langues de l&apos;OCR</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1416"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1397"/>
         <source>Download, import or remove the language models of the text recognition.</source>
         <translation>Télécharger, importer ou supprimer les modèles de langue de la reconnaissance du texte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1425"/>
-        <source>&amp;Bookmark Page</source>
-        <translation>&amp;Page de favoris</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1428"/>
-        <source>Bookmark Page</source>
-        <translation>Page de favoris</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1431"/>
-        <source>Bookmark page for fast navigation.</source>
-        <translation>page de favoris pour une navigation rapide.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1440"/>
-        <source>&amp;Go to Next Bookmark</source>
-        <translation>&amp;Aller au signet suivant</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1443"/>
-        <source>Go to Next Bookmark</source>
-        <translation>Aller au signet suivant</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1446"/>
-        <source>Navigates to the next bookmarked page.</source>
-        <translation>permet d&apos;accéder à la page marquée de signet suivante.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1455"/>
-        <source>Go to Previous Boo&amp;kmark</source>
-        <translation>accéder au signet &amp;précédent</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1458"/>
-        <source>Go to Previous Bookmark</source>
-        <translation>Accéder au signet précédent</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1461"/>
-        <source>Navigates to the previous bookmarked page.</source>
-        <translation>permet d&apos;accéder à la page précédente mise en signet.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1470"/>
-        <source>&amp;Export Bookmarks</source>
-        <translation>&amp;Exporter les signets</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1473"/>
-        <source>Export Bookmarks</source>
-        <translation>Exporter les signets</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1476"/>
-        <source>Export bookmarks to the file.</source>
-        <translation>exportez les signets vers le fichier.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1485"/>
-        <source>&amp;Import Bookmarks</source>
-        <translation>&amp;Importer des signets</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1488"/>
-        <source>Import Bookmarks</source>
-        <translation>Importer des signets</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1491"/>
-        <source>Import bookmarks from the file.</source>
-        <translation>importez les signets à partir du fichier.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1503"/>
-        <source>&amp;Generate Bookmarks Automatically</source>
-        <translation>&amp;Générer automatiquement des signets</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1506"/>
-        <source>Generate Bookmarks Automatically</source>
-        <translation>Générer automatiquement des signets</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1509"/>
-        <source>If checked, bookmarks for main document chapters are generated automatically.</source>
-        <translation>si cette case est cochée, les signets pour les chapitres principaux du document sont générés automatiquement.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1517"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1405"/>
         <source>Display &amp;Render Times</source>
         <translation>Afficher &amp;les temps de rendu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1520"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1408"/>
         <source>Display Render Times</source>
         <translation>Afficher les temps de rendu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1528"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.ui" line="1416"/>
         <source>Clear Recent File &amp;History</source>
         <translation>effacer l&apos;historique &amp;des fichiers récents</translation>
     </message>
@@ -4081,17 +3866,17 @@
 <context>
     <name>PDFSecurityHandlerFactory</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="2358"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="2351"/>
         <source>User password contains invalid characters: %1.</source>
         <translation>Le mot de passe utilisateur contient des caractères non valides : %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="2368"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="2361"/>
         <source>Owner password contains invalid characters: %1.</source>
         <translation>Le mot de passe propriétaire contient des caractères non valides : %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="2384"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="2377"/>
         <source>Invalid certificate or password.</source>
         <translation>Certificat ou mot de passe non valide.</translation>
     </message>
@@ -4150,37 +3935,27 @@
     </message>
     <message>
         <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="259"/>
-        <source>Bookmarks</source>
-        <translation>Bookmarks</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="262"/>
-        <source>Bookmarks - your bookmarked pages (Ctrl+M to bookmark the current page)</source>
-        <translation>Signets - vos pages marquées (Ctrl+M pour marquer la page courante)</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="291"/>
         <source>Notes</source>
         <translation>Notes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="294"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="262"/>
         <source>Notes - annotations of the document by page and author: click one to go to it</source>
         <translation>Notes - annotations du document par page et par auteur : cliquer sur une note pour y aller</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="307"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="275"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="373"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="563"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="341"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="505"/>
         <source>Search text or wildcard...</source>
         <translation>Recherche de texte ou de caractère générique...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="410"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.ui" line="378"/>
         <source>Synchronize thumbnails with current page</source>
         <translation>synchroniser les vignettes avec la page actuelle</translation>
     </message>
@@ -4188,50 +3963,50 @@
 <context>
     <name>PDFTranslationContext</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1108"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1165"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1101"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1158"/>
         <source>Crypt filter &apos;%1&apos; not found.</source>
         <translation>Filtre de chiffrement « %1 » introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1417"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1410"/>
         <source>Permissions entry in the Encryption dictionary is invalid.</source>
         <translation>L&apos;entrée des permissions du dictionnaire de chiffrement n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1424"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1430"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1434"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1417"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1423"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1427"/>
         <source>Security permissions are manipulated. Can&apos;t open the document.</source>
         <translation>Les permissions de sécurité ont été manipulées. Impossible d&apos;ouvrir le document.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1543"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1667"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1536"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1660"/>
         <source>Encryption key length (%1) exceeded maximal value of %2.</source>
         <translation>La longueur de la clé de chiffrement (%1) dépasse la valeur maximale de %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1572"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1645"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1718"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1565"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1638"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="1711"/>
         <source>Revision %1 of standard security handler is not supported.</source>
         <translation>La révision %1 du gestionnaire de sécurité standard n&apos;est pas prise en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="530"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="536"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="555"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="510"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="516"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="535"/>
         <source>Can&apos;t convert &apos;%1&apos; to a number.</source>
         <translation>Impossible de convertir « %1 » en nombre.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="542"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="522"/>
         <source>Closed interval [%1, %2] is invalid.</source>
         <translation>L&apos;intervalle fermé [%1, %2] n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfcompiler.cpp" line="417"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfcompiler.cpp" line="415"/>
         <source>Precompiled page size is too high (%1 kB). Cache size is %2 kB. Increase the cache size!</source>
         <translation>La taille de la page précompilée est trop grande (%1 Ko). La taille du cache est de %2 Ko. Augmentez la taille du cache !</translation>
     </message>
@@ -4945,77 +4720,77 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="54"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="52"/>
         <source> mm</source>
         <translation> mm</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="80"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="78"/>
         <source>0 B</source>
         <translation>0 o</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="85"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="83"/>
         <source>%1 KB</source>
         <translation>%1 Ko</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="88"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="86"/>
         <source>%1 MB</source>
         <translation>%1 Mo</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="191"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="189"/>
         <source>Auto</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="192"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="190"/>
         <source>Flate</source>
         <translation>Flate</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="195"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="193"/>
         <source>JPEG</source>
         <translation>JPEG</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="196"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="194"/>
         <source>JPEG2000</source>
         <translation>JPEG2000</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="198"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="196"/>
         <source>RunLength</source>
         <translation>RunLength</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="201"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="199"/>
         <source>CCITT Group 4</source>
         <translation>CCITT groupe 4</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="202"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="200"/>
         <source>JBIG2</source>
         <translation>JBIG2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="212"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="210"/>
         <source>Nearest</source>
         <translation>Plus proche voisin</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="213"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="211"/>
         <source>Bilinear</source>
         <translation>Bilinéaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="214"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="212"/>
         <source>Bicubic</source>
         <translation>Bicubique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="215"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="213"/>
         <source>Lanczos</source>
         <translation>Lanczos</translation>
     </message>
@@ -5084,67 +4859,67 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::InsertPageNumbersDialog</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="48"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="47"/>
         <source>Arabic numerals (1, 2, 3, ...)</source>
         <translation>Chiffres arabes (1, 2, 3, ...)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="49"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="48"/>
         <source>Uppercase roman numerals (I, II, III, ...)</source>
         <translation>Chiffres romains majuscules (I, II, III, ...)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="50"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="49"/>
         <source>Lowercase roman numerals (i, ii, iii, ...)</source>
         <translation>Chiffres romains minuscules (i, ii, iii, ...)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="51"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="50"/>
         <source>Uppercase letters (A, B, C, ...)</source>
         <translation>Lettres majuscules (A, B, C, ...)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="52"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="51"/>
         <source>Lowercase letters (a, b, c, ...)</source>
         <translation>Lettres minuscules (a, b, c, ...)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="56"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="55"/>
         <source>Page %1</source>
         <translation>Page %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="57"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="56"/>
         <source>Page %1 of %2</source>
         <translation>Page %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="60"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="59"/>
         <source>Left</source>
         <translation>Gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="61"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="60"/>
         <source>Center</source>
         <translation>Centre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="62"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="61"/>
         <source>Right</source>
         <translation>Droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="65"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="64"/>
         <source>Pages to Number</source>
         <translation>Pages à numéroter</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="128"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="127"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="146"/>
+        <location filename="../Pdf4QtLibWidgets/sources/insertpagenumbersdialog.cpp" line="145"/>
         <source>Select Text Color</source>
         <translation>Choisir la couleur du texte</translation>
     </message>
@@ -5152,188 +4927,188 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFAnnotationGeometryDialog</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="59"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="57"/>
         <source>Geometry of Annotation</source>
         <translation>Géométrie de l&apos;annotation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="66"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="64"/>
         <source>Points (pt)</source>
         <translation>Points (pt)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="67"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="65"/>
         <source>Millimeters (mm)</source>
         <translation>Millimètres (mm)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="68"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="66"/>
         <source>Inches (in)</source>
         <translation>Pouces (in)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="69"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="67"/>
         <source>Unit</source>
         <translation>Unité</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="85"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="83"/>
         <source>Position and Size</source>
         <translation>Position et taille</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="88"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="86"/>
         <source>Top left</source>
         <translation>En haut à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="89"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="87"/>
         <source>Top</source>
         <translation>Haut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="90"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="88"/>
         <source>Top right</source>
         <translation>En haut à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="91"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="89"/>
         <source>Left</source>
         <translation>Gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="92"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="90"/>
         <source>Center</source>
         <translation>Centre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="93"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="91"/>
         <source>Right</source>
         <translation>Droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="94"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="92"/>
         <source>Bottom left</source>
         <translation>En bas à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="95"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="93"/>
         <source>Bottom</source>
         <translation>Bas</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="96"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="94"/>
         <source>Bottom right</source>
         <translation>En bas à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="98"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="96"/>
         <source>The reference point stays at its place, when the size is changed, and the annotation is rotated around it.</source>
         <translation>Le point de référence reste à sa place quand la taille change, et l&apos;annotation tourne autour de lui.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="103"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="101"/>
         <source>Keep aspect ratio</source>
         <translation>Conserver les proportions</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="104"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="102"/>
         <source>Reference point</source>
         <translation>Point de référence</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="105"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="103"/>
         <source>X of the reference point</source>
         <translation>X du point de référence</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="106"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="104"/>
         <source>Y of the reference point</source>
         <translation>Y du point de référence</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="107"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="105"/>
         <source>Width</source>
         <translation>Largeur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="108"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="106"/>
         <source>Height</source>
         <translation>Hauteur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="119"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="117"/>
         <source>This annotation can only be moved, its size is fixed.</source>
         <translation>Cette annotation peut seulement être déplacée, sa taille est fixe.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="125"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="123"/>
         <source>Rotation</source>
         <translation>Rotation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="132"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="130"/>
         <source>Rotate clockwise around the reference point by</source>
         <translation>Tourner dans le sens horaire autour du point de référence de</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="136"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="134"/>
         <source>This annotation cannot be rotated.</source>
         <translation>Cette annotation ne peut pas être tournée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="140"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="138"/>
         <source>This annotation can be rotated only in steps of 90°.</source>
         <translation>Cette annotation ne peut être tournée que par pas de 90°.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="145"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="143"/>
         <source>Points</source>
         <translation>Points</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="148"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="146"/>
         <source>X</source>
         <translation>X</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="148"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="146"/>
         <source>Y</source>
         <translation>Y</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="164"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="162"/>
         <source>Angle of the segment, counterclockwise from the direction of the x axis.</source>
         <translation>Angle du segment, dans le sens antihoraire à partir de la direction de l&apos;axe x.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="165"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="163"/>
         <source>Segment</source>
         <translation>Segment</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="166"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="164"/>
         <source>Length</source>
         <translation>Longueur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="167"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="165"/>
         <source>Angle</source>
         <translation>Angle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="359"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="357"/>
         <source>Points cannot be edited, because the rectangle was changed.</source>
         <translation>Les points ne peuvent pas être modifiés, car le rectangle a été modifié.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="391"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="412"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="389"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="410"/>
         <source>The rectangle cannot be edited, because the points were changed.</source>
         <translation>Le rectangle ne peut pas être modifié, car les points ont été modifiés.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="457"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationgeometrydialog.cpp" line="455"/>
         <source>Segment %1: length %2, angle %3°</source>
         <translation>Segment %1 : longueur %2, angle %3°</translation>
     </message>
@@ -5341,244 +5116,244 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFAnnotationPropertiesDialog</name>
     <message>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="100"/>
         <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="102"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="104"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="349"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="347"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="120"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="118"/>
         <source>Edit Inline Text</source>
         <translation>Modifier le texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="125"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="123"/>
         <source>Edit Line</source>
         <translation>Modifier la ligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="131"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="129"/>
         <source>Edit Shape</source>
         <translation>Modifier la forme</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="135"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="133"/>
         <source>Edit Pen Stroke</source>
         <translation>Modifier le trait de stylo</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="135"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="133"/>
         <source>Edit Highlighter Stroke</source>
         <translation>Modifier le trait de surligneur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="139"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="137"/>
         <source>Edit Note</source>
         <translation>Modifier la note</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="146"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="144"/>
         <source>Edit Text Markup</source>
         <translation>Modifier le marquage du texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="150"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="148"/>
         <source>Edit File Attachment</source>
         <translation>Modifier la pièce jointe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="154"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="152"/>
         <source>Edit Annotation</source>
         <translation>Modifier l&apos;annotation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="163"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="161"/>
         <source>Choose the font and its size</source>
         <translation>Choisir la police et sa taille</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="166"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="164"/>
         <source>Text</source>
         <translation>Texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="177"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="175"/>
         <source>Align Left</source>
         <translation>Aligner à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="178"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="176"/>
         <source>Align Center</source>
         <translation>Centrer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="179"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="177"/>
         <source>Align Right</source>
         <translation>Aligner à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="207"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="205"/>
         <source>Comment</source>
         <translation>Commentaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="221"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="219"/>
         <source>Appearance</source>
         <translation>Apparence</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="255"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="253"/>
         <source>Text color</source>
         <translation>Couleur du texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="267"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="265"/>
         <source>Background</source>
         <translation>Fond</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="267"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="265"/>
         <source>Fill</source>
         <translation>Remplissage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="282"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="280"/>
         <source>Border</source>
         <translation>Bordure</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="282"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="280"/>
         <source>Color</source>
         <translation>Couleur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="282"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="280"/>
         <source>Line color</source>
         <translation>Couleur du trait</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="311"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="309"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="315"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="313"/>
         <source>Solid</source>
         <translation>Continu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="316"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="314"/>
         <source>Dashed</source>
         <translation>Tirets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="317"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="315"/>
         <source>Dash-Dotted</source>
         <translation>Tiret-point</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="318"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="316"/>
         <source>Dotted</source>
         <translation>Pointillé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="329"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="327"/>
         <source>Border width</source>
         <translation>Épaisseur de la bordure</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="329"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="327"/>
         <source>Width</source>
         <translation>Épaisseur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="329"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="327"/>
         <source>Line width</source>
         <translation>Épaisseur du trait</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="338"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="336"/>
         <source>Line style</source>
         <translation>Style de trait</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="350"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="348"/>
         <source>Open arrow</source>
         <translation>Flèche ouverte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="351"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="349"/>
         <source>Closed arrow</source>
         <translation>Flèche pleine</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="352"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="350"/>
         <source>Reversed open arrow</source>
         <translation>Flèche ouverte inversée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="353"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="351"/>
         <source>Reversed closed arrow</source>
         <translation>Flèche pleine inversée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="354"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="352"/>
         <source>Square</source>
         <translation>Carré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="355"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="353"/>
         <source>Circle</source>
         <translation>Cercle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="356"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="354"/>
         <source>Diamond</source>
         <translation>Losange</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="357"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="355"/>
         <source>Butt</source>
         <translation>Barre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="358"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="356"/>
         <source>Slash</source>
         <translation>Barre oblique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="373"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="371"/>
         <source>Start</source>
         <translation>Début</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="374"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="372"/>
         <source>End</source>
         <translation>Fin</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="392"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="390"/>
         <source>Background opacity</source>
         <translation>Opacité du fond</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="392"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="390"/>
         <source>Opacity</source>
         <translation>Opacité</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="392"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="390"/>
         <source>Fill opacity</source>
         <translation>Opacité du remplissage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="513"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="511"/>
         <source>%1, %2 pt</source>
         <translation>%1, %2 pt</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="572"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="570"/>
         <source>%1 %</source>
         <translation>%1 %</translation>
     </message>
@@ -5586,7 +5361,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFAttachmentsTreeItemModel</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="1180"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="1178"/>
         <source>Files</source>
         <translation>Fichiers</translation>
     </message>
@@ -5594,77 +5369,77 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFCMSManager</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1797"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1568"/>
         <source>Generic</source>
         <translation>Generic</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1803"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1574"/>
         <source>Little CMS %1.%2</source>
         <translation>Little CMS %1.%2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1857"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1628"/>
         <source>Gray D65, γ = 2.2</source>
         <translation>Gris D65, γ = 2,2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1858"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1629"/>
         <source>Gray D50, γ = 2.2</source>
         <translation>Gris D50, γ = 2,2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1859"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1630"/>
         <source>Gray D93, γ = 2.2</source>
         <translation>Gris D93, γ = 2,2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1860"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1631"/>
         <source>Gray D65, γ = 1.0 (linear)</source>
         <translation>gris D65, γ = 1,0 (linéaire)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1861"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1632"/>
         <source>Gray D50, γ = 1.0 (linear)</source>
         <translation>Gris D50, γ = 1,0 (linéaire)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1862"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1633"/>
         <source>Gray D93, γ = 1.0 (linear)</source>
         <translation>Gris D93, γ = 1,0 (linéaire)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1879"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1650"/>
         <source>HDTV (ITU-R BT.709)</source>
         <translation>HDTV (ITU-R BT.709)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1880"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1651"/>
         <source>Adobe RGB 1998</source>
         <translation>Adobe RVB 1998</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1881"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1652"/>
         <source>PAL / SECAM</source>
         <translation>PAL / SECAM</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1882"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1653"/>
         <source>NTSC</source>
         <translation>NTSC</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1883"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1654"/>
         <source>Adobe Wide Gamut RGB</source>
         <translation>Adobe Wide Gamut RVB</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1884"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1655"/>
         <source>ProPhoto RGB</source>
         <translation>ProPhoto RVB</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="2051"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="1815"/>
         <source>sRGB</source>
         <translation>sRGB</translation>
     </message>
@@ -5751,12 +5526,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFColorButton</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="47"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="45"/>
         <source>Choose the color</source>
         <translation>Choisir la couleur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="82"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="80"/>
         <source>Select Color</source>
         <translation>Choisir une couleur</translation>
     </message>
@@ -5826,12 +5601,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFCreateHyperlinkTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="206"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="204"/>
         <source>Hyperlink</source>
         <translation>Hyperlink</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="206"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="204"/>
         <source>Enter url address of the hyperlink</source>
         <translation>saisissez l&apos;adresse URL du lien hypertexte</translation>
     </message>
@@ -5839,22 +5614,22 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFCreateImageTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="549"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="547"/>
         <source>Images (%1)</source>
         <translation>Images (%1)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="554"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="552"/>
         <source>Insert Image</source>
         <translation>Insérer une image</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="565"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="563"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="565"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="563"/>
         <source>Cannot read the image &apos;%1&apos;: %2</source>
         <translation>Impossible de lire l&apos;image « %1 » : %2</translation>
     </message>
@@ -5862,17 +5637,17 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFCreateInDocumentHyperlinkTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="273"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="271"/>
         <source>Select hyperlink rectangle.</source>
         <translation>Choisissez le rectangle du lien hypertexte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="309"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="307"/>
         <source>Select target rectangle.</source>
         <translation>Choisissez le rectangle cible.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="315"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="313"/>
         <source>Select target page.</source>
         <translation>Choisissez la page cible.</translation>
     </message>
@@ -5880,17 +5655,17 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFCreateLineTypeTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="902"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="900"/>
         <source>Orthogonal mode is enabled.</source>
         <translation>Le mode orthogonal est activé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="906"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="904"/>
         <source>Orthogonal mode is disabled.</source>
         <translation>Le mode orthogonal est désactivé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="629"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="627"/>
         <source>Use key &apos;C&apos; to show/hide large cross. Use key &apos;O&apos; to switch on/off orthogonal mode.</source>
         <translation>utilisez la touche «&#xa0;C&#xa0;» pour afficher/masquer une grande croix. Utilisez la touche «&#xa0;O&#xa0;» pour activer/désactiver le mode orthogonal.</translation>
     </message>
@@ -5916,12 +5691,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFCreateStickyNoteTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="156"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="154"/>
         <source>Sticky note</source>
         <translation>Pense-bête</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="156"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="154"/>
         <source>Enter text to be displayed in the sticky note</source>
         <translation>saisissez le texte à afficher dans le pense-bête</translation>
     </message>
@@ -5929,7 +5704,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFDeleteAnnotationTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="2999"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="2889"/>
         <source>Click on an annotation to delete it. Drag a rectangle to delete all annotations inside it.</source>
         <translation>Cliquez sur une annotation pour la supprimer. Tracez un rectangle pour supprimer toutes les annotations qu&apos;il contient.</translation>
     </message>
@@ -5937,278 +5712,227 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFDependentLibraryInfo</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="304"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="284"/>
         <source>Qt</source>
         <translation>Qt</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="305"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="285"/>
         <source>LGPLv3</source>
         <translation>LGPLv3</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="307"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="287"/>
         <source>https://www.qt.io/</source>
         <translation>https://www.qt.io/</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="313"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="293"/>
         <source>libjpeg-turbo</source>
         <translation>libjpeg-turbo</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="314"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="294"/>
         <source>permissive + ack.</source>
         <translation>permissif + accusé de réception.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="315"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="295"/>
         <source>https://libjpeg-turbo.org/</source>
         <translation>https://libjpeg-turbo.org/</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="329"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="309"/>
         <source>FreeType</source>
         <translation>FreeType</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="331"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="311"/>
         <source>%1.%2.%3</source>
         <translation>%1.%2.%3</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="332"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="312"/>
         <source>https://www.freetype.org/index.html</source>
         <translation>https://www.freetype.org/index.html</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="338"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="318"/>
         <source>OpenJPEG</source>
         <translation>OpenJPEG</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="330"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="310"/>
         <source>GPLv2+ (FTL/GPL dual license)</source>
         <translation>GPLv2+ (double licence FTL/GPL)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="339"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="319"/>
         <source>2-clause BSD license</source>
         <translation>Licence BSD à 2 clauses</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="341"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="321"/>
         <source>https://www.openjpeg.org/</source>
         <translation>https://www.openjpeg.org/</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="347"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="327"/>
         <source>OpenSSL</source>
         <translation>OpenSSL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="348"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="408"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="328"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="388"/>
         <source>Apache 2.0</source>
         <translation>Apache&#xa0;2.0</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="350"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="330"/>
         <source>https://www.openssl.org/</source>
         <translation>https://www.openssl.org/</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="358"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="338"/>
         <source>LittleCMS</source>
         <translation>LittleCMS</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="359"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="339"/>
         <source>MIT license</source>
         <translation>Licence MIT</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="360"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="340"/>
         <source>%1.%2</source>
         <translation>%1.%2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="361"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="341"/>
         <source>http://www.littlecms.com/</source>
         <translation>http://www.littlecms.com/</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="367"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="347"/>
         <source>zlib</source>
         <translation>zlib</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="368"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="381"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="390"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="348"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="361"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="370"/>
         <source>zlib specific</source>
         <translation>spécifique à zlib</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="370"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="350"/>
         <source>https://zlib.net/</source>
         <translation>https://zlib.net/</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="380"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="360"/>
         <source>Blend2D</source>
         <translation>Blend2D</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="383"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="363"/>
         <source>https://blend2d.com/</source>
         <translation>https://blend2d.com/</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="389"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="369"/>
         <source>AsmJit (used by Blend2D)</source>
         <translation>AsmJit (utilisé par Blend2D)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="391"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="371"/>
         <source>https://asmjit.com/</source>
         <translation>https://asmjit.com/</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="397"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="377"/>
         <source>Clipper2</source>
         <translation>Clipper2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="398"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="378"/>
         <source>Boost Software License 1.0</source>
         <translation>Boost Software License 1.0</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="400"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="380"/>
         <source>https://github.com/AngusJohnson/Clipper2</source>
         <translation>https://github.com/AngusJohnson/Clipper2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="407"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="387"/>
         <source>oneTBB</source>
         <translation>oneTBB</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="410"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="390"/>
         <source>https://github.com/uxlfoundation/oneTBB</source>
         <translation>https://github.com/uxlfoundation/oneTBB</translation>
     </message>
 </context>
 <context>
-    <name>pdf::PDFDocumentManipulator</name>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="55"/>
-        <source>Empty page list.</source>
-        <translation>Liste de pages vide.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="82"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="346"/>
-        <source>Invalid document.</source>
-        <translation>Le document est invalide.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="192"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="368"/>
-        <source>Missing page (%1) in a document.</source>
-        <translation>page manquante (%1) dans un document.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="233"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="240"/>
-        <source>Missing image.</source>
-        <translation>Image manquante.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="281"/>
-        <source>Error occured during page creation.</source>
-        <translation>une erreur s&apos;est produite lors de la création de la page.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="640"/>
-        <source>Document %1</source>
-        <translation>Document %1</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="645"/>
-        <source>%1, p. %2</source>
-        <translation>%1, p. %2</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="654"/>
-        <source>%1 Images</source>
-        <translation>%1 Images</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentmanipulator.cpp" line="658"/>
-        <source>%1 Pages</source>
-        <translation>%1 Pages</translation>
-    </message>
-</context>
-<context>
     <name>pdf::PDFDocumentReader</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="71"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="69"/>
         <source>File &apos;%1&apos; cannot be opened for reading. %1</source>
         <translation>le fichier « %1 » ne peut pas être ouvert en lecture. %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="77"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="75"/>
         <source>File &apos;%1&apos; doesn&apos;t exist.</source>
         <translation>le fichier « %1 » n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="97"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="95"/>
         <source>Device is not opened for reading.</source>
         <translation>l&apos;appareil n&apos;est pas ouvert en lecture.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="109"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="107"/>
         <source>Can&apos;t open device for reading.</source>
         <translation>impossible d&apos;ouvrir l&apos;appareil en lecture.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="119"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="117"/>
         <source>End of file marking was not found.</source>
         <translation>le marquage de fin de fichier n&apos;a pas été trouvé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="162"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="160"/>
         <source>Header of PDF file was not found.</source>
         <translation>l&apos;en-tête du fichier PDF est introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="168"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="166"/>
         <source>Version of the PDF file is not valid.</source>
         <translation>la version du fichier PDF n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="177"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="185"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="175"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="183"/>
         <source>Start of object reference table not found.</source>
         <translation>début de la table de référence des objets introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="204"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="209"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="216"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="222"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="202"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="207"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="214"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="220"/>
         <source>Can&apos;t read object at position %1.</source>
         <translation>impossible de lire l&apos;objet à la position %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="353"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="351"/>
         <source>Invalid trailer dictionary.</source>
         <translation>Dictionnaire de bande-annonce non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="596"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="594"/>
         <source>Empty xref table.</source>
         <translation>Table de xréfs vide.</translation>
     </message>
@@ -6216,52 +5940,52 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFDocumentSanitizer</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="676"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="675"/>
         <source>Document info was removed.</source>
         <translation>Les informations sur le document ont été supprimées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="694"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="693"/>
         <source>Metadata streams removed: %1</source>
         <translation>Flux de métadonnées supprimés&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="709"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="708"/>
         <source>Outline was removed.</source>
         <translation>Le contour a été supprimé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="719"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="718"/>
         <source>File attachments removed: %1.</source>
         <translation>Pièces jointes supprimées&#xa0;: %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="747"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="746"/>
         <source>Embedded files were removed.</source>
         <translation>Les fichiers intégrés ont été supprimés.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="779"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="778"/>
         <source>Search index was removed.</source>
         <translation>L&apos;index de recherche a été supprimé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="790"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="789"/>
         <source>Markup annotations removed: %1.</source>
         <translation>Annotations de balisage supprimées&#xa0;: %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="818"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="817"/>
         <source>Page thumbnails removed: %1.</source>
         <translation>Miniatures de page supprimées&#xa0;: %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="841"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="840"/>
         <source>Page labels were removed.</source>
         <translation>Les étiquettes de page ont été supprimées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="900"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsanitizer.cpp" line="899"/>
         <source>Invisible text content streams sanitized: %1.</source>
         <translation>Flux de contenu de texte invisible nettoyés : %1.</translation>
     </message>
@@ -6269,37 +5993,37 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFDocumentSigner</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="371"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="369"/>
         <source>No document to be signed.</source>
         <translation>Aucun document à signer.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="374"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="372"/>
         <source>Failed to create digital signature.</source>
         <translation>La création de la signature numérique a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="377"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="375"/>
         <source>Failed to write the signed document.</source>
         <translation>L&apos;écriture du document signé a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="380"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="378"/>
         <source>Failed to find the space reserved for the digital signature in the written document.</source>
         <translation>L&apos;espace réservé à la signature numérique n&apos;a pas été trouvé dans le document écrit.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="383"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="381"/>
         <source>Digital signature does not fit into the space reserved for it.</source>
         <translation>La signature numérique ne tient pas dans l&apos;espace qui lui est réservé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="386"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="384"/>
         <source>Digital signature of the created document could not be verified, the document was not saved.</source>
         <translation>La signature numérique du document créé n&apos;a pas pu être vérifiée, le document n&apos;a pas été enregistré.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="389"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentsigner.cpp" line="387"/>
         <source>The document already contains digital signatures, which cannot be preserved, so the document was not signed.</source>
         <translation>Le document contient déjà des signatures numériques qui ne peuvent pas être conservées, le document n&apos;a donc pas été signé.</translation>
     </message>
@@ -6307,53 +6031,53 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFDocumentTextFlowEditorModel</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="58"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="56"/>
         <source>Page No.</source>
         <translation>Numéro de page.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="61"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="59"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="64"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="62"/>
         <source>State</source>
         <translation>State</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="67"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="148"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="65"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="146"/>
         <source>Text</source>
         <translation>Text</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="137"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="135"/>
         <source>Title</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="141"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="139"/>
         <source>Language</source>
         <translation>Language</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="145"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="143"/>
         <source>Special</source>
         <translation>Special</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="158"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="156"/>
         <source>Removed</source>
         <translation>Removed</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="163"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="161"/>
         <source>Modified</source>
         <translation>Modified</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="166"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextfloweditormodel.cpp" line="164"/>
         <source>Active</source>
         <translation>Active</translation>
     </message>
@@ -6361,48 +6085,40 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFDocumentWriter</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="192"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="258"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="465"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="190"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="256"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="463"/>
         <source>Writing of encrypted documents is not supported.</source>
         <translation>l&apos;écriture de documents cryptés n&apos;est pas prise en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="207"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="218"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="240"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="205"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="216"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="238"/>
         <source>File &apos;%1&apos; can&apos;t be opened for writing. %2</source>
         <translation>le fichier « %1 » ne peut pas être ouvert en écriture. %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="249"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="439"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="247"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="437"/>
         <source>Device is not writable.</source>
         <translation>L&apos;appareil n&apos;est pas accessible en écriture.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="449"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="447"/>
         <source>Original document cannot be read, so it cannot be updated incrementally.</source>
         <translation>Le document d&apos;origine ne peut pas être lu, il ne peut donc pas être mis à jour de façon incrémentale.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="456"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentwriter.cpp" line="454"/>
         <source>Cross-reference section of the original document was not found, so it cannot be updated incrementally.</source>
         <translation>La table des références croisées du document d&apos;origine est introuvable, il ne peut donc pas être mis à jour de façon incrémentale.</translation>
     </message>
 </context>
 <context>
-    <name>pdf::PDFEditObjectDialog</name>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="1141"/>
-        <source>Edit Annotation</source>
-        <translation>Modifier l&apos;annotation</translation>
-    </message>
-</context>
-<context>
     <name>pdf::PDFExtractImageTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="2001"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="1999"/>
         <source>Image of size %1 x %2 pixels was copied to the clipboard.</source>
         <translation>une image de taille %1 x %2 pixels a été copiée dans le presse-papiers.</translation>
     </message>
@@ -6410,38 +6126,38 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFFindTextTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="493"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="778"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="491"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="776"/>
         <source>Find</source>
         <translation>Trouver</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="505"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="503"/>
         <source>Case sensitive</source>
         <translation>Sensible à la casse</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="506"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="504"/>
         <source>Whole words only</source>
         <translation>Mots entiers uniquement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="507"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="505"/>
         <source>Previous</source>
         <translation>Previous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="508"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="506"/>
         <source>Next</source>
         <translation>Next</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="532"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="530"/>
         <source>Search text</source>
         <translation>Texte de recherche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="782"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="780"/>
         <source>Find (%1/%2)</source>
         <translation>Rechercher (%1/%2)</translation>
     </message>
@@ -6449,37 +6165,37 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFFontDialog</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="42"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="40"/>
         <source>Font</source>
         <translation>Police</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="46"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="44"/>
         <source>Search font family</source>
         <translation>Rechercher une famille de polices</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="55"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="53"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="66"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="64"/>
         <source>The quick brown fox jumps over the lazy dog. 0123456789</source>
         <translation>Portez ce vieux whisky au juge blond qui fume. 0123456789</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="75"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="73"/>
         <source>Family</source>
         <translation>Famille</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="80"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="78"/>
         <source>Size</source>
         <translation>Taille</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="94"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdffontdialog.cpp" line="92"/>
         <source>Preview</source>
         <translation>Aperçu</translation>
     </message>
@@ -6505,846 +6221,116 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFLexicalAnalyzer</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="89"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="87"/>
         <source>Expected a number, but end of stream reached.</source>
         <translation>nombre attendu, mais fin du flux atteinte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="153"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="151"/>
         <source>Invalid format of number. Character &apos;%1&apos; appeared.</source>
         <translation>format de numéro non valide. Le personnage &apos;%1&apos; est apparu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="160"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="158"/>
         <source>Both &apos;+&apos; and &apos;-&apos; appeared in number. Invalid format of number.</source>
         <translation>«&#xa0;+&#xa0;» et «&#xa0;-&#xa0;» apparaissent en nombre. Format de numéro non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="165"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="163"/>
         <source>Bad format of number - no digits appeared.</source>
         <translation>mauvais format du numéro - aucun chiffre n&apos;est apparu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="171"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="169"/>
         <source>Real number overflow.</source>
         <translation>Dépassement de nombre réel.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="348"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="346"/>
         <source>Hexadecimal number must follow character &apos;#&apos; in the name.</source>
         <translation>le nombre hexadécimal doit suivre le caractère «&#xa0;#&#xa0;» dans le nom.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="429"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="427"/>
         <source>Invalid character in hexadecimal string.</source>
         <translation>caractère non valide dans la chaîne hexadécimale.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="433"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="431"/>
         <source>Unexpected end of stream reached while scanning hexadecimal string.</source>
         <translation>fin inattendue du flux atteinte lors de l&apos;analyse de la chaîne hexadécimale.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="449"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="447"/>
         <source>Invalid character &apos;%1&apos;</source>
         <translation>caractère non valide «&#xa0;%1&#xa0;»</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="495"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="499"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="493"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="497"/>
         <source>Unexpected character &apos;%1&apos; in the stream.</source>
         <translation>caractère inattendu «&#xa0;%1&#xa0;» dans le flux.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="517"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="515"/>
         <source>Trying to seek stream position to %1 bytes from the start, byte offset is invalid.</source>
         <translation>tentative de recherche de la position du flux sur %1 octets depuis le début, le décalage d&apos;octet n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="569"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="567"/>
         <source>Can&apos;t read %1 bytes from the input stream. Input stream end reached.</source>
         <translation>impossible de lire les octets %1 du flux d&apos;entrée. Fin du flux d’entrée atteinte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="629"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="627"/>
         <source>Unexpected end of stream reached.</source>
         <translation>fin inattendue du flux atteinte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="676"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="674"/>
         <source>Error near position %1. %2</source>
         <translation>erreur à proximité de la position %1. %2</translation>
     </message>
 </context>
 <context>
-    <name>pdf::PDFObjectEditorAnnotationsModel</name>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="487"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="488"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="510"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="515"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="516"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="556"/>
-        <source>General</source>
-        <translation>General</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="487"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="488"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="583"/>
-        <source>Type</source>
-        <translation>Type</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="491"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="658"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="661"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="666"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="671"/>
-        <source>Text</source>
-        <translation>Text</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="492"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="598"/>
-        <source>Link</source>
-        <translation>Link</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="493"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="608"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="609"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="610"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="613"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="615"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="617"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="622"/>
-        <source>Free text</source>
-        <translation>Texte libre</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="494"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="625"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="627"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="632"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="636"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="640"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="644"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="650"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="658"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="661"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="666"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="671"/>
-        <source>Line</source>
-        <translation>Line</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="495"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="859"/>
-        <source>Square</source>
-        <translation>Square</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="496"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="860"/>
-        <source>Circle</source>
-        <translation>Circle</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="497"/>
-        <source>Polygon</source>
-        <translation>Polygon</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="498"/>
-        <source>Polyline</source>
-        <translation>Polyline</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="499"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="598"/>
-        <source>Highlight</source>
-        <translation>Highlight</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="500"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="569"/>
-        <source>Underline</source>
-        <translation>Underline</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="501"/>
-        <source>Squiggly</source>
-        <translation>Squiggly</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="502"/>
-        <source>Strike Out</source>
-        <translation>Barré</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="503"/>
-        <source>Caret</source>
-        <translation>Caret</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="504"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="677"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="691"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="693"/>
-        <source>Stamp</source>
-        <translation>Stamp</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="505"/>
-        <source>Ink</source>
-        <translation>Ink</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="506"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="698"/>
-        <source>File attachment</source>
-        <translation>Pièce jointe</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="507"/>
-        <source>Redaction</source>
-        <translation>Redaction</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="510"/>
-        <source>Rectangle</source>
-        <translation>Rectangle</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="511"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="512"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="513"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="514"/>
-        <source>Contents</source>
-        <translation>Contents</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="511"/>
-        <source>Author</source>
-        <translation>Author</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="512"/>
-        <source>Subject</source>
-        <translation>Subject</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="514"/>
-        <source>Annotation name</source>
-        <translation>Nom de l&apos;annotation</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="515"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="516"/>
-        <source>Info</source>
-        <translation>Info</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="515"/>
-        <source>Modified</source>
-        <translation>Modified</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="516"/>
-        <source>Created</source>
-        <translation>Created</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="517"/>
-        <source>Options</source>
-        <translation>Options</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="520"/>
-        <source>Invisible</source>
-        <translation>Invisible</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="521"/>
-        <source>Hidden</source>
-        <translation>Hidden</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="522"/>
-        <source>Print</source>
-        <translation>Imprimer</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="523"/>
-        <source>No Zoom</source>
-        <translation>Pas de zoom</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="524"/>
-        <source>No Rotate</source>
-        <translation>Pas de rotation</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="525"/>
-        <source>No View</source>
-        <translation>Aucune vue</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="526"/>
-        <source>Readonly</source>
-        <translation>Readonly</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="527"/>
-        <source>Locked</source>
-        <translation>Locked</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="528"/>
-        <source>Toggle No View</source>
-        <translation>Basculer sur Aucune vue</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="529"/>
-        <source>Locked Contents</source>
-        <translation>Contenu verrouillé</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="534"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="536"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="538"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="540"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="549"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="552"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="707"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="708"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="709"/>
-        <source>Appearance</source>
-        <translation>Appearance</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="534"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="536"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="538"/>
-        <source>Colors</source>
-        <translation>Colors</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="534"/>
-        <source>Color</source>
-        <translation>Couleur</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="536"/>
-        <source>Interior color</source>
-        <translation>Couleur intérieure</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="538"/>
-        <source>Background color</source>
-        <translation>Couleur d&apos;arrière-plan</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="540"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="549"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="552"/>
-        <source>Transparency</source>
-        <translation>Transparency</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="540"/>
-        <source>Blend mode</source>
-        <translation>Mode Fusion</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="549"/>
-        <source>Fill opacity</source>
-        <translation>Remplir l&apos;opacité</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="552"/>
-        <source>Stroke opacity</source>
-        <translation>Opacité du trait</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="556"/>
-        <source>Language</source>
-        <translation>Language</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="560"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="563"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="572"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="578"/>
-        <source>Border</source>
-        <translation>Border</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="560"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="563"/>
-        <source>Border Style</source>
-        <translation>Style de bordure</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="560"/>
-        <source>Width</source>
-        <translation>Width</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="563"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="572"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="598"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="608"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="609"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="610"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="613"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="615"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="622"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="625"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="627"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="632"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="636"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="640"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="644"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="650"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="677"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="691"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="698"/>
-        <source>Style</source>
-        <translation>Style</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="565"/>
-        <source>Solid</source>
-        <translation>Solid</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="566"/>
-        <source>Dashed</source>
-        <translation>Dashed</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="567"/>
-        <source>Beveled</source>
-        <translation>Beveled</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="568"/>
-        <source>Inset</source>
-        <translation>Inset</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="572"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="578"/>
-        <source>Border Effect</source>
-        <translation>Effet de bordure</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="574"/>
-        <source>Cloudy</source>
-        <translation>Cloudy</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="575"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="601"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="652"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="858"/>
-        <source>None</source>
-        <translation>Aucun</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="578"/>
-        <source>Intensity</source>
-        <translation>Intensity</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="583"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="595"/>
-        <source>Sticky note</source>
-        <translation>Pense-bête</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="586"/>
-        <source>Comment</source>
-        <translation>Comment</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="587"/>
-        <source>Key</source>
-        <translation>Key</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="588"/>
-        <source>Note</source>
-        <translation>Note</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="589"/>
-        <source>Help</source>
-        <translation>Aide</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="590"/>
-        <source>New Paragraph</source>
-        <translation>Nouveau paragraphe</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="591"/>
-        <source>Paragraph</source>
-        <translation>Paragraph</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="592"/>
-        <source>Insert</source>
-        <translation>Insérer</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="595"/>
-        <source>Open</source>
-        <translation>Ouvrir</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="602"/>
-        <source>Invert</source>
-        <translation>Invert</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="603"/>
-        <source>Outline</source>
-        <translation>Outline</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="604"/>
-        <source>Push</source>
-        <translation>Push</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="608"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="709"/>
-        <source>Alignment</source>
-        <translation>Alignment</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="609"/>
-        <source>Font</source>
-        <translation>Police</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="610"/>
-        <source>Size</source>
-        <translation>Taille</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="613"/>
-        <source>Text color</source>
-        <translation>Couleur du texte</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="615"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="644"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="650"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="691"/>
-        <source>Intent</source>
-        <translation>Intent</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="618"/>
-        <source>Callout</source>
-        <translation>Callout</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="619"/>
-        <source>Typewriter</source>
-        <translation>Typewriter</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="622"/>
-        <source>Callout line ending</source>
-        <translation>Fin de la ligne de légende</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="625"/>
-        <source>Line start</source>
-        <translation>Début de ligne</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="627"/>
-        <source>Line end</source>
-        <translation>Fin de ligne</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="632"/>
-        <source>Leader line length (negative for the other side)</source>
-        <translation>Longueur de la ligne d&apos;attache (négative pour l&apos;autre côté)</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="636"/>
-        <source>Leader line extension</source>
-        <translation>Extension de la ligne de repère</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="640"/>
-        <source>Leader line offset</source>
-        <translation>Décalage de la ligne de repère</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="646"/>
-        <source>Arrow</source>
-        <translation>Arrow</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="647"/>
-        <source>Dimension</source>
-        <translation>Dimension</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="653"/>
-        <source>Cloud</source>
-        <translation>Cloud</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="654"/>
-        <source>Line dimension</source>
-        <translation>Dimension de ligne</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="655"/>
-        <source>Polygon dimension</source>
-        <translation>Dimension du polygone</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="658"/>
-        <source>Caption</source>
-        <translation>Caption</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="661"/>
-        <source>Caption offset along the line</source>
-        <translation>Décalage de la légende le long de la ligne</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="666"/>
-        <source>Caption offset perpendicular to the line</source>
-        <translation>Décalage de la légende perpendiculairement à la ligne</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="671"/>
-        <source>Caption position</source>
-        <translation>Position de la légende</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="673"/>
-        <source>Inline</source>
-        <translation>Inline</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="674"/>
-        <source>Top</source>
-        <translation>Haut</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="677"/>
-        <source>Name</source>
-        <translation>Nom</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="694"/>
-        <source>Image</source>
-        <translation>Image</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="695"/>
-        <source>Snapshot</source>
-        <translation>Snapshot</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="698"/>
-        <source>Icon</source>
-        <translation>Icon</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="700"/>
-        <source>Graph</source>
-        <translation>Graph</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="701"/>
-        <source>Push-pin</source>
-        <translation>Push-pin</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="702"/>
-        <source>Paperclip</source>
-        <translation>Paperclip</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="703"/>
-        <source>Tag</source>
-        <translation>Tag</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="707"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="708"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="709"/>
-        <source>Redact</source>
-        <translation>Redact</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="707"/>
-        <source>Overlay text</source>
-        <translation>Texte superposé</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="708"/>
-        <source>Repeat overlay text</source>
-        <translation>Répéter le texte de superposition</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="845"/>
-        <source>Left</source>
-        <translation>Gauche</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="846"/>
-        <source>Center</source>
-        <translation>Center</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="847"/>
-        <source>Right</source>
-        <translation>Droite</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="861"/>
-        <source>Diamond</source>
-        <translation>Diamond</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="862"/>
-        <source>Open arrow</source>
-        <translation>Flèche d&apos;ouverture</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="863"/>
-        <source>Closed arrow</source>
-        <translation>Flèche fermée</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="864"/>
-        <source>Butt</source>
-        <translation>Butt</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="865"/>
-        <source>Reversed open arrow</source>
-        <translation>Flèche ouverte inversée</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="866"/>
-        <source>Reversed closed arrow</source>
-        <translation>Flèche fermée inversée</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjecteditormodel.cpp" line="867"/>
-        <source>Slash</source>
-        <translation>Slash</translation>
-    </message>
-</context>
-<context>
-    <name>pdf::PDFObjectEditorMappedColorAdapter</name>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="1040"/>
-        <source>none (transparent)</source>
-        <translation>aucune (transparent)</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="1102"/>
-        <source>custom</source>
-        <translation>custom</translation>
-    </message>
-</context>
-<context>
-    <name>pdf::PDFObjectEditorMappedRectangleAdapter</name>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="798"/>
-        <source>[%1; %2] %3 × %4</source>
-        <translation>[%1 ; %2] %3 × %4</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="803"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="812"/>
-        <source>Rectangle</source>
-        <translation>Rectangle</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="816"/>
-        <source>Left (X)</source>
-        <translation>Gauche (X)</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="816"/>
-        <source>Bottom (Y)</source>
-        <translation>Bas (Y)</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="816"/>
-        <source>Width</source>
-        <translation>Largeur</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="816"/>
-        <source>Height</source>
-        <translation>Hauteur</translation>
-    </message>
-</context>
-<context>
-    <name>pdf::PDFObjectEditorWidgetMapper</name>
-    <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfobjecteditorwidget.cpp" line="382"/>
-        <source>Rectangle</source>
-        <translation>Rectangle</translation>
-    </message>
-</context>
-<context>
     <name>pdf::PDFOptimizer</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="138"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="137"/>
         <source>Stage %1</source>
         <translation>Étape %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="146"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="145"/>
         <source>Pass %1</source>
         <translation>Réussir %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="202"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="201"/>
         <source>Simple objects dereferenced and embedded: %1</source>
         <translation>Objets simples déréférencés et intégrés&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="221"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="220"/>
         <source>Null objects entries from dictionaries removed: %1</source>
         <translation>entrées d&apos;objets nuls des dictionnaires supprimées&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="246"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="245"/>
         <source>Unused objects removed: %1</source>
         <translation>Objets inutilisés supprimés&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="319"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="318"/>
         <source>Identical objects merged: %1</source>
         <translation>Objets identiques fusionnés&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="415"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="414"/>
         <source>Object list shrinked by: %1</source>
         <translation>liste d&apos;objets réduite de&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="465"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptimizer.cpp" line="464"/>
         <source>Bytes saved by recompressing stream: %1</source>
         <translation>octets enregistrés par recompression du flux&#xa0;: %1</translation>
     </message>
@@ -7352,52 +6338,52 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFOptionalContentTreeItemModel</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="296"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="294"/>
         <source>Shown - click to hide the layer</source>
         <translation>Affiché - cliquer pour masquer le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="296"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="294"/>
         <source>Hidden - click to show the layer</source>
         <translation>Masqué - cliquer pour afficher le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="300"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="298"/>
         <source>Shown</source>
         <translation>Affiché</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="300"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="298"/>
         <source>Hidden</source>
         <translation>Masqué</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="319"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="317"/>
         <source>Printed - click to print the document without the layer</source>
         <translation>Imprimé - cliquer pour imprimer le document sans le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="319"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="317"/>
         <source>Not printed - click to print the layer</source>
         <translation>Non imprimé - cliquer pour imprimer le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="323"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="321"/>
         <source>Printed</source>
         <translation>Imprimé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="323"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="321"/>
         <source>Not printed</source>
         <translation>Non imprimé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="352"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="350"/>
         <source>Active layer - the new drawings and texts are created in this layer</source>
         <translation>Calque actif - les nouveaux dessins et textes sont créés dans ce calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="356"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="354"/>
         <source>Click to make it the active layer (the new drawings and texts are created in the active layer)</source>
         <translation>Cliquer pour en faire le calque actif (les nouveaux dessins et textes sont créés dans le calque actif)</translation>
     </message>
@@ -7405,7 +6391,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFOutlineTreeItemModel</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="955"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfitemmodels.cpp" line="953"/>
         <source>Item %1</source>
         <translation>Élément %1</translation>
     </message>
@@ -7580,298 +6566,298 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFPageGeometryDialog</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="88"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="86"/>
         <source>Page Geometry</source>
         <translation>Géométrie de la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="94"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="92"/>
         <source>Pages</source>
         <translation>Pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="96"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="94"/>
         <source>Document page count: 0</source>
         <translation>Nombre de pages du document : 0</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="99"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="97"/>
         <source>All pages</source>
         <translation>Toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="100"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="98"/>
         <source>Odd pages</source>
         <translation>Pages impaires</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="101"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="99"/>
         <source>Even pages</source>
         <translation>Pages paires</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="102"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="100"/>
         <source>Portrait pages</source>
         <translation>Pages en portrait</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="103"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="101"/>
         <source>Landscape pages</source>
         <translation>Pages en paysage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="105"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="103"/>
         <source>Page range</source>
         <translation>Plage de pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="106"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="104"/>
         <source>Subset</source>
         <translation>Sous-ensemble</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="109"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="107"/>
         <source>Reference and Target Boxes</source>
         <translation>Zones de référence et cibles</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="112"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="110"/>
         <source>Media box</source>
         <translation>Zone de média</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="113"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="111"/>
         <source>Crop box</source>
         <translation>Zone de recadrage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="114"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="112"/>
         <source>Bleed box</source>
         <translation>Zone de fond perdu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="115"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="113"/>
         <source>Trim box</source>
         <translation>Zone de coupe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="116"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="114"/>
         <source>Art box</source>
         <translation>Zone graphique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="118"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="116"/>
         <source>Media</source>
         <translation>Média</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="119"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="117"/>
         <source>Crop</source>
         <translation>Recadrage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="120"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="118"/>
         <source>Bleed</source>
         <translation>Fond perdu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="121"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="119"/>
         <source>Trim</source>
         <translation>Coupe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="122"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="120"/>
         <source>Art</source>
         <translation>Graphique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="126"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="124"/>
         <source>Reference box</source>
         <translation>Zone de référence</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="128"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="126"/>
         <source>Apply to</source>
         <translation>Appliquer à</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="136"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="134"/>
         <source>Size and Margins</source>
         <translation>Taille et marges</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="139"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="137"/>
         <source>Use target page size</source>
         <translation>Utiliser la taille de page cible</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="141"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="139"/>
         <source>Custom</source>
         <translation>Personnalisée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="142"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="140"/>
         <source>A5 148 x 210</source>
         <translation>A5 148 x 210</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="143"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="141"/>
         <source>A4 210 x 297</source>
         <translation>A4 210 x 297</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="144"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="142"/>
         <source>A3 297 x 420</source>
         <translation>A3 297 x 420</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="145"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="143"/>
         <source>Letter 216 x 279</source>
         <translation>Letter 216 x 279</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="146"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="144"/>
         <source>Legal 216 x 356</source>
         <translation>Legal 216 x 356</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="160"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="158"/>
         <source>Preset</source>
         <translation>Préréglage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="162"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="160"/>
         <source>Width</source>
         <translation>Largeur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="164"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="162"/>
         <source>Height</source>
         <translation>Hauteur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="166"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="164"/>
         <source>Left margin</source>
         <translation>Marge gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="168"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="166"/>
         <source>Top margin</source>
         <translation>Marge haute</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="170"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="168"/>
         <source>Right margin</source>
         <translation>Marge droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="172"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="170"/>
         <source>Bottom margin</source>
         <translation>Marge basse</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="176"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="174"/>
         <source>Placement and Content</source>
         <translation>Position et contenu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="180"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="178"/>
         <source>Top left</source>
         <translation>En haut à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="181"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="179"/>
         <source>Top center</source>
         <translation>En haut au centre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="182"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="180"/>
         <source>Top right</source>
         <translation>En haut à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="183"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="181"/>
         <source>Middle left</source>
         <translation>Au milieu à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="184"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="182"/>
         <source>Middle center</source>
         <translation>Au milieu au centre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="185"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="183"/>
         <source>Middle right</source>
         <translation>Au milieu à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="186"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="184"/>
         <source>Bottom left</source>
         <translation>En bas à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="187"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="185"/>
         <source>Bottom center</source>
         <translation>En bas au centre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="188"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="186"/>
         <source>Bottom right</source>
         <translation>En bas à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="194"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="192"/>
         <source>Scale content</source>
         <translation>Mettre le contenu à l&apos;échelle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="195"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="193"/>
         <source>Preserve aspect ratio</source>
         <translation>Conserver les proportions</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="196"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="194"/>
         <source>Scale comments and form fields</source>
         <translation>Mettre à l&apos;échelle les commentaires et les champs de formulaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="200"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="198"/>
         <source>Anchor</source>
         <translation>Ancrage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="202"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="200"/>
         <source>Offset X</source>
         <translation>Décalage X</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="204"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="202"/>
         <source>Offset Y</source>
         <translation>Décalage Y</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="211"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="209"/>
         <source>Tip: if content scaling is disabled, page geometry is adjusted only by page boxes (non-destructive).</source>
         <translation>Astuce : si la mise à l&apos;échelle du contenu est désactivée, la géométrie de la page est modifiée seulement par les zones de la page (sans modifier le contenu).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="229"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="227"/>
         <source>Document page count: %1</source>
         <translation>Nombre de pages du document : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="328"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="337"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="326"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="335"/>
         <source>Error</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="328"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="326"/>
         <source>Select at least one target page box.</source>
         <translation>Choisissez au moins une zone de page cible.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="337"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagegeometrydialog.cpp" line="335"/>
         <source>Target page size must be greater than zero.</source>
         <translation>La taille de la page cible doit être supérieure à zéro.</translation>
     </message>
@@ -7879,7 +6865,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFPageRangeWidget</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfpagerangewidget.cpp" line="125"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfpagerangewidget.cpp" line="123"/>
         <source>Selected page range is empty.</source>
         <translation>La plage de pages sélectionnée est vide.</translation>
     </message>
@@ -7887,67 +6873,67 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFParser</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="882"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="880"/>
         <source>Stream ended inside array.</source>
         <translation>Le flux s&apos;est terminé à l&apos;intérieur du tableau.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="911"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="909"/>
         <source>Dictionary key must be a name.</source>
         <translation>la clé du dictionnaire doit être un nom.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="926"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="924"/>
         <source>End of stream inside dictionary reached.</source>
         <translation>fin du flux dans le dictionnaire atteinte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="939"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="937"/>
         <source>Streams are not allowed in this context.</source>
         <translation>les flux ne sont pas autorisés dans ce contexte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="948"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="946"/>
         <source>Stream length is not specified.</source>
         <translation>la longueur du flux n&apos;est pas spécifiée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="954"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="952"/>
         <source>Bad value of stream length. It should be an integer number.</source>
         <translation>valeur incorrecte de la longueur du flux. Ce devrait être un nombre entier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="960"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="958"/>
         <source>Length of the stream buffer is negative (%1). It must be a positive number.</source>
         <translation>la longueur du tampon de flux est négative (%1). Ce doit être un nombre positif.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="974"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="972"/>
         <source>External stream files are not allowed in this context.</source>
         <translation>Les fichiers de flux externes ne sont pas autorisés dans ce contexte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="981"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="979"/>
         <source>Stream data should be in external file, but invalid file name is specified.</source>
         <translation>les données du flux doivent se trouver dans un fichier externe, mais un nom de fichier non valide est spécifié.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="992"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="990"/>
         <source>Can&apos;t open stream data stored in external file &apos;%1&apos;.</source>
         <translation>impossible d&apos;ouvrir les données de flux stockées dans le fichier externe «&#xa0;%1&#xa0;».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="1009"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="1007"/>
         <source>End of stream should end in keyword &apos;endstream&apos;.</source>
         <translation>la fin du flux doit se terminer par le mot-clé «&#xa0;endstream&#xa0;».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="1031"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="1029"/>
         <source>Cannot read object. Unexpected token appeared.</source>
         <translation>impossible de lire l&apos;objet. Un jeton inattendu est apparu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="1037"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="1035"/>
         <source>Cannot read object. End of stream reached.</source>
         <translation>impossible de lire l&apos;objet. Fin du flux atteinte.</translation>
     </message>
@@ -7955,113 +6941,113 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFParsingContext</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="758"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfparser.cpp" line="756"/>
         <source>Cyclical reference found while parsing object %1 %2.</source>
         <translation>référence cyclique trouvée lors de l&apos;analyse de l&apos;objet %1 %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="82"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="80"/>
         <source>Function dictionary expected.</source>
         <translation>Dictionnaire de fonctions attendu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="93"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="91"/>
         <source>Fuction has invalid domain.</source>
         <translation>La fonction a un domaine non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="98"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="96"/>
         <source>Fuction has invalid range.</source>
         <translation>La fonction a une plage non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="113"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="111"/>
         <source>Sampled function has invalid sample size.</source>
         <translation>la fonction échantillonnée a une taille d&apos;échantillon non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="118"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="116"/>
         <source>Sampled function has invalid count of bits per sample.</source>
         <translation>la fonction échantillonnée a un nombre de bits par échantillon non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="142"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="140"/>
         <source>Sampled function hasn&apos;t any output.</source>
         <translation>la fonction échantillonnée n&apos;a aucune sortie.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="147"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="145"/>
         <source>Sampled function has invalid encode array.</source>
         <translation>la fonction échantillonnée a un tableau d&apos;encodage non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="152"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="150"/>
         <source>Sampled function has invalid decode array.</source>
         <translation>la fonction échantillonnée a un tableau de décodage non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="182"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="180"/>
         <source>Not enough samples for sampled function.</source>
         <translation>pas assez d&apos;échantillons pour la fonction échantillonnée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="206"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="204"/>
         <source>Exponential function can have only one input value.</source>
         <translation>la fonction exponentielle ne peut avoir qu&apos;une seule valeur d&apos;entrée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="211"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="216"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="209"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="214"/>
         <source>Invalid domain of exponential function.</source>
         <translation>domaine non valide de la fonction exponentielle.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="236"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="234"/>
         <source>Invalid parameter of exponential function (at x = 0.0).</source>
         <translation>paramètre non valide de la fonction exponentielle (à x = 0,0).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="240"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="238"/>
         <source>Invalid parameter of exponential function (at x = 1.0).</source>
         <translation>paramètre non valide de la fonction exponentielle (à x = 1,0).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="253"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="251"/>
         <source>Stitching function can have only one input value.</source>
         <translation>la fonction d&apos;assemblage ne peut avoir qu&apos;une seule valeur d&apos;entrée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="264"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="262"/>
         <source>Stitching function has different function count. Expected %1, actual %2.</source>
         <translation>la fonction d&apos;assemblage a un nombre de fonctions différent. %1 attendu, %2 réel.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="272"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="270"/>
         <source>Stitching function has invalid encode array. Expected %1 items, actual %2.</source>
         <translation>la fonction d&apos;assemblage a un tableau d&apos;encodage non valide. Éléments %1 attendus, %2 réels.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="301"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="299"/>
         <source>Functions in stitching function has different number of output variables.</source>
         <translation>les fonctions de la fonction d&apos;assemblage ont un nombre différent de variables de sortie.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="309"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="307"/>
         <source>Stitching function has invalid functions.</source>
         <translation>la fonction d&apos;assemblage a des fonctions non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="314"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="312"/>
         <source>Stitching function hasn&apos;t functions array.</source>
         <translation>la fonction d&apos;assemblage n&apos;a pas de tableau de fonctions.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="327"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="325"/>
         <source>Empty program in PostScript function.</source>
         <translation>programme vide dans la fonction PostScript.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="335"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="333"/>
         <source>Invalid function type: %1.</source>
         <translation>Type de fonction non valide&#xa0;: %1.</translation>
     </message>
@@ -8069,7 +7055,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFPickTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="1810"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="1808"/>
         <source>Use key &apos;C&apos; to show/hide large cross.</source>
         <translation>utilisez la touche «&#xa0;C&#xa0;» pour afficher/masquer une grande croix.</translation>
     </message>
@@ -8077,37 +7063,37 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFRenderingErrorsWidget</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="42"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="41"/>
         <source>Page</source>
         <translation>Page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="42"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="41"/>
         <source>Error type</source>
         <translation>Type d&apos;erreur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="42"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="41"/>
         <source>Description</source>
         <translation>Description</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="62"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="61"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="68"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="67"/>
         <source>Warning</source>
         <translation>Warning</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="74"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="73"/>
         <source>Not implemented</source>
         <translation>Non implémentée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="80"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfrenderingerrorswidget.cpp" line="79"/>
         <source>Not supported</source>
         <translation>Non pris en charge</translation>
     </message>
@@ -8115,7 +7101,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFSelectPagesDialog</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfselectpagesdialog.cpp" line="70"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfselectpagesdialog.cpp" line="69"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
@@ -8123,7 +7109,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFSelectTableTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="2334"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgettool.cpp" line="2332"/>
         <source>Table region was selected. Use left/right mouse buttons to add/remove rows/columns, then use Enter key to copy the table.</source>
         <translation>la région du tableau a été sélectionnée. Utilisez les boutons gauche/droit de la souris pour ajouter/supprimer des lignes/colonnes, puis utilisez la touche Entrée pour copier le tableau.</translation>
     </message>
@@ -8131,94 +7117,94 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFSignatureFactory</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="361"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="348"/>
         <source>Url &apos;%1&apos; of the timestamp authority is not valid.</source>
         <translation>L&apos;URL « %1 » de l&apos;autorité d&apos;horodatage n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="403"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="390"/>
         <source>Timestamp authority &apos;%1&apos; cannot be contacted. %2</source>
         <translation>L&apos;autorité d&apos;horodatage « %1 » ne peut pas être contactée. %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="409"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="396"/>
         <source>Timestamp authority &apos;%1&apos; answered with the http status code %2.</source>
         <translation>L&apos;autorité d&apos;horodatage « %1 » a répondu avec le code d&apos;état HTTP %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="415"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="402"/>
         <source>Timestamp authority &apos;%1&apos; answered with an empty response.</source>
         <translation>L&apos;autorité d&apos;horodatage « %1 » a envoyé une réponse vide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="459"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="446"/>
         <source>Signature to be timestamped cannot be decoded.</source>
         <translation>La signature à horodater ne peut pas être décodée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="468"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="455"/>
         <source>Signature to be timestamped has no signer.</source>
         <translation>La signature à horodater n&apos;a pas de signataire.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="483"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="470"/>
         <source>Timestamp cannot be added to the signature.</source>
         <translation>L&apos;horodatage ne peut pas être ajouté à la signature.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="490"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="500"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="477"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="487"/>
         <source>Timestamped signature cannot be encoded.</source>
         <translation>La signature horodatée ne peut pas être encodée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="517"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="504"/>
         <source>Url of the timestamp authority is not set.</source>
         <translation>L&apos;URL de l&apos;autorité d&apos;horodatage n&apos;est pas définie.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="526"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="513"/>
         <source>Digest of the timestamped data cannot be calculated.</source>
         <translation>L&apos;empreinte des données horodatées ne peut pas être calculée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="538"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="555"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="525"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="542"/>
         <source>Timestamp request cannot be created.</source>
         <translation>La demande d&apos;horodatage ne peut pas être créée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="561"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="548"/>
         <source>Timestamp request cannot be encoded.</source>
         <translation>La demande d&apos;horodatage ne peut pas être encodée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="579"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="566"/>
         <source>Answer of the timestamp authority &apos;%1&apos; is not a timestamp response.</source>
         <translation>La réponse de l&apos;autorité d&apos;horodatage « %1 » n&apos;est pas une réponse d&apos;horodatage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="588"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="575"/>
         <source>Timestamp authority &apos;%1&apos; rejected the timestamp request, status is %2.</source>
         <translation>L&apos;autorité d&apos;horodatage « %1 » a refusé la demande d&apos;horodatage, l&apos;état est %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="596"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="583"/>
         <source>Timestamp authority &apos;%1&apos; did not answer with a timestamp token.</source>
         <translation>L&apos;autorité d&apos;horodatage « %1 » n&apos;a pas répondu avec un jeton d&apos;horodatage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="625"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="612"/>
         <source>Timestamp token of the authority &apos;%1&apos; does not belong to the timestamp request.</source>
         <translation>Le jeton d&apos;horodatage de l&apos;autorité « %1 » ne correspond pas à la demande d&apos;horodatage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="632"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="619"/>
         <source>Timestamp token of the authority &apos;%1&apos; cannot be encoded.</source>
         <translation>Le jeton d&apos;horodatage de l&apos;autorité « %1 » ne peut pas être encodé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="642"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcertificatemanager.cpp" line="629"/>
         <source>Timestamp token of the authority &apos;%1&apos; does not match the timestamped data.</source>
         <translation>Le jeton d&apos;horodatage de l&apos;autorité « %1 » ne correspond pas aux données horodatées.</translation>
     </message>
@@ -8226,3270 +7212,3258 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFTranslationContext</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfaction.cpp" line="64"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfaction.cpp" line="63"/>
         <source>Circular dependence in actions found.</source>
         <translation>dépendance circulaire dans les actions trouvées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfaction.cpp" line="77"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfaction.cpp" line="76"/>
         <source>Invalid action.</source>
         <translation>Action non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="258"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="256"/>
         <location filename="../Pdf4QtLibWidgets/sources/pdfpagecontentelements.cpp" line="2856"/>
         <source>Text</source>
         <translation>Text</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="261"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="267"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="259"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="265"/>
         <source>Line</source>
         <translation>Line</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="264"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="262"/>
         <source>Free Text</source>
         <translation>Texte libre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="270"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="268"/>
         <source>Square</source>
         <translation>Square</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="273"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="271"/>
         <source>Circle</source>
         <translation>Circle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="276"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="274"/>
         <source>Polygon</source>
         <translation>Polygon</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="279"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="277"/>
         <source>Polyline</source>
         <translation>Polyline</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="282"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="280"/>
         <source>Highlight</source>
         <translation>Highlight</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="285"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="283"/>
         <source>Underline</source>
         <translation>Underline</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="288"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="286"/>
         <source>Squiggly</source>
         <translation>Squiggly</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="291"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="289"/>
         <source>Strike Out</source>
         <translation>Barré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="294"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="292"/>
         <source>Stamp</source>
         <translation>Stamp</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="297"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="295"/>
         <source>Caret</source>
         <translation>Caret</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="300"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="298"/>
         <source>Ink</source>
         <translation>Ink</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="303"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="301"/>
         <source>Popup</source>
         <translation>Popup</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="306"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="304"/>
         <source>File Attachment</source>
         <translation>Pièce jointe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="309"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="307"/>
         <source>Sound</source>
         <translation>Sound</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="312"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="310"/>
         <source>Movie</source>
         <translation>Movie</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="315"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="313"/>
         <source>Widget</source>
         <translation>Widget</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="318"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="212"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="316"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="211"/>
         <source>Screen</source>
         <translation>Screen</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="321"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="319"/>
         <source>Printer Mark</source>
         <translation>Marque de l&apos;imprimante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="324"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="322"/>
         <source>Trap Net</source>
         <translation>Trap Net</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="327"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="325"/>
         <source>Watermark</source>
         <translation>Watermark</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="330"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="328"/>
         <source>Redaction</source>
         <translation>Redaction</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="333"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="331"/>
         <source>Projection</source>
         <translation>Projection</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="336"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="334"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="339"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1022"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="337"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1021"/>
         <source>Rich Media</source>
         <translation>Rich Media</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="348"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="346"/>
         <source>Reply</source>
         <translation>Répondre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3340"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3338"/>
         <source>&amp;Approved</source>
         <translation>&amp;Approuvé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3341"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3339"/>
         <source>APPROVED</source>
         <translation>APPROVED</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3345"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3343"/>
         <source>As &amp;Is</source>
         <translation>Tel &amp;quel</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3346"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3344"/>
         <source>AS IS</source>
         <translation>TEL QUEL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3350"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3348"/>
         <source>&amp;Confidential</source>
         <translation>&amp;Confidentiel</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3351"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3349"/>
         <source>CONFIDENTIAL</source>
         <translation>CONFIDENTIAL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3355"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3353"/>
         <source>&amp;Departmental</source>
         <translation>&amp;Départemental</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3356"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3354"/>
         <source>DEPARTMENTAL</source>
         <translation>DEPARTMENTAL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3360"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3358"/>
         <source>Dra&amp;ft</source>
         <translation>&amp;Brouillon</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3361"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3359"/>
         <source>DRAFT</source>
         <translation>DRAFT</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3365"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3363"/>
         <source>&amp;Experimental</source>
         <translation>&amp;Expérimental</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3366"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3364"/>
         <source>EXPERIMENTAL</source>
         <translation>EXPERIMENTAL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3370"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3368"/>
         <source>E&amp;xpired</source>
         <translation>&amp;Expiré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3371"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3369"/>
         <source>EXPIRED</source>
         <translation>EXPIRED</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3375"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3373"/>
         <source>Fina&amp;l</source>
         <translation>&amp;Final</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3376"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3374"/>
         <source>FINAL</source>
         <translation>FINAL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3380"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3378"/>
         <source>For Co&amp;mment</source>
         <translation>Pour &amp;commentaires</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3381"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3379"/>
         <source>FOR COMMENT</source>
         <translation>POUR COMMENTAIRES</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3385"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3383"/>
         <source>For P&amp;ublic Release</source>
         <translation>pour &amp;diffusion publique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3386"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3384"/>
         <source>FOR PUBLIC RELEASE</source>
         <translation>POUR DIFFUSION PUBLIQUE</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3390"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3388"/>
         <source>Not A&amp;pproved</source>
         <translation>Non &amp;approuvé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3391"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3389"/>
         <source>NOT APPROVED</source>
         <translation>NON APPROUVÉ</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3395"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3393"/>
         <source>N&amp;ot For Public Release</source>
         <translation>&amp;Pas destiné au public</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3396"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3394"/>
         <source>NOT FOR PUBLIC RELEASE</source>
         <translation>PAS POUR DIFFUSION PUBLIQUE</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3400"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3398"/>
         <source>&amp;Sold</source>
         <translation>&amp;Vendu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3401"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3399"/>
         <source>SOLD</source>
         <translation>SOLD</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3405"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3403"/>
         <source>&amp;Top Secret</source>
         <translation>&amp;Top&#xa0;Secret</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3406"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3404"/>
         <source>TOP SECRET</source>
         <translation>TOP SECRET</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="208"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="207"/>
         <source>Normal</source>
         <translation>Normal</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="210"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="209"/>
         <source>Multiply</source>
         <translation>Multiply</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="214"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="213"/>
         <source>Overlay</source>
         <translation>Overlay</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="216"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="215"/>
         <source>Darken</source>
         <translation>Darken</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="218"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="217"/>
         <source>Lighten</source>
         <translation>Lighten</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="220"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="219"/>
         <source>ColorDodge</source>
         <translation>ColorDodge</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="222"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="221"/>
         <source>ColorBurn</source>
         <translation>ColorBurn</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="224"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="223"/>
         <source>HardLight</source>
         <translation>HardLight</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="226"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="225"/>
         <source>SoftLight</source>
         <translation>SoftLight</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="228"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="227"/>
         <source>Difference</source>
         <translation>Difference</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="230"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="229"/>
         <source>Exclusion</source>
         <translation>Exclusion</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="232"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="231"/>
         <source>Hue</source>
         <translation>Hue</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="234"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="233"/>
         <source>Saturation</source>
         <translation>Saturation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="236"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="235"/>
         <source>Color</source>
         <translation>Couleur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="238"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="237"/>
         <source>Luminosity</source>
         <translation>Luminosity</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="244"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2050"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="243"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1380"/>
         <location filename="../Pdf4QtLibWidgets/sources/pdfpagecontentelements.cpp" line="2869"/>
         <source>Unknown</source>
         <translation>Inconnu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="116"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="115"/>
         <source>CCITT b2 index out of range.</source>
         <translation>index CCITT b2 hors plage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="47"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="46"/>
         <source>Invalid number of columns (%1) of the CCITT image.</source>
         <translation>Nombre de colonnes (%1) de l&apos;image CCITT non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="154"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="153"/>
         <source>Invalid vertical encoding data in CCITT stream.</source>
         <translation>données de codage vertical non valides dans le flux CCITT.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="337"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="336"/>
         <source>Invalid index of CCITT changing element a1: a1 = %1, columns = %2.</source>
         <translation>index non valide de l&apos;élément de modification CCITT a1&#xa0;: a1 = %1, colonnes = %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="418"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="417"/>
         <source>Invalid CCITT run length code word.</source>
         <translation>mot de code de longueur d&apos;exécution CCITT non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="440"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxdecoder.cpp" line="439"/>
         <source>Invalid CCITT 2D mode.</source>
         <translation>Mode CCITT 2D non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="348"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="685"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="180"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="517"/>
         <source>Conversion from gray to output device using CMS failed.</source>
         <translation>la conversion du gris vers le périphérique de sortie à l&apos;aide du CMS a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="360"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="700"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="192"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="532"/>
         <source>Conversion from gray to output device using CMS failed - invalid data format.</source>
         <translation>échec de la conversion du gris vers le périphérique de sortie à l&apos;aide du CMS - format de données non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="372"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="712"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="204"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="544"/>
         <source>Conversion from RGB to output device using CMS failed.</source>
         <translation>la conversion du RVB vers le périphérique de sortie à l&apos;aide du CMS a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="385"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="727"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="217"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="559"/>
         <source>Conversion from RGB to output device using CMS failed - invalid data format.</source>
         <translation>échec de la conversion du RVB vers le périphérique de sortie à l&apos;aide du CMS - format de données non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="397"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="739"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="229"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="571"/>
         <source>Conversion from CMYK to output device using CMS failed.</source>
         <translation>la conversion de CMJN vers le périphérique de sortie à l&apos;aide de CMS a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="415"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="754"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="247"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="586"/>
         <source>Conversion from CMYK to output device using CMS failed - invalid data format.</source>
         <translation>échec de la conversion de CMJN vers le périphérique de sortie à l&apos;aide de CMS - format de données non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="427"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="766"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="259"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="598"/>
         <source>Conversion from XYZ to output device using CMS failed.</source>
         <translation>la conversion de XYZ vers le périphérique de sortie à l&apos;aide de CMS a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="457"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="782"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="289"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="614"/>
         <source>Conversion from XYZ to output device using CMS failed - invalid data format.</source>
         <translation>échec de la conversion de XYZ vers le périphérique de sortie à l&apos;aide de CMS - format de données non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="469"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="851"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="301"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="668"/>
         <source>Conversion from icc profile space to output device using CMS failed.</source>
         <translation>la conversion de l&apos;espace de profil icc vers le périphérique de sortie à l&apos;aide du CMS a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="498"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="873"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="330"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcms.cpp" line="690"/>
         <source>Conversion from icc profile space to output device using CMS failed - invalid data format.</source>
         <translation>échec de la conversion de l&apos;espace de profil icc vers le périphérique de sortie à l&apos;aide du CMS - format de données non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextflow.cpp" line="316"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextflow.cpp" line="315"/>
         <source>Structure tree item for MCID %1 not found.</source>
         <translation>élément d&apos;arborescence structurelle pour MCID %1 introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextflow.cpp" line="715"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextflow.cpp" line="773"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextflow.cpp" line="714"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextflow.cpp" line="772"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrproject.cpp" line="992"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrexport.cpp" line="134"/>
-        <location filename="../UnitTests/tst_ocrtest.cpp" line="5317"/>
-        <location filename="../UnitTests/tst_ocrtest.cpp" line="5319"/>
-        <location filename="../UnitTests/tst_ocrtest.cpp" line="5322"/>
+        <location filename="../UnitTests/tst_ocrtest.cpp" line="5300"/>
+        <location filename="../UnitTests/tst_ocrtest.cpp" line="5302"/>
+        <location filename="../UnitTests/tst_ocrtest.cpp" line="5305"/>
         <source>Page %1</source>
         <translation>Page %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextflow.cpp" line="745"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumenttextflow.cpp" line="744"/>
         <source>Valid tagged document required.</source>
         <translation>Document balisé valide requis.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1033"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1032"/>
         <source>JBIG2 invalid header - bad referred segments.</source>
         <translation>en-tête JBIG2 non valide - segments référencés incorrects.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1163"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1162"/>
         <source>JBIG2 invalid segment type %1.</source>
         <translation>type de segment JBIG2 non valide %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1228"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1227"/>
         <source>Invalid JBIG2 file header.</source>
         <translation>En-tête de fichier JBIG2 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1295"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1294"/>
         <source>Invalid JBIG2 file - segment length is not defined.</source>
         <translation>fichier JBIG2 non valide - la longueur du segment n&apos;est pas définie.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1417"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1416"/>
         <source>JBIG2 bad segment data - handler doesn&apos;t process all segment data - %1 bytes left.</source>
         <translation>données de segment incorrectes JBIG2 - le gestionnaire ne traite pas toutes les données de segment - %1 octets restants.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1422"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1421"/>
         <source>JBIG2 bad segment data - handler reads %1 bytes past segment end.</source>
         <translation>données de segment incorrectes JBIG2 - le gestionnaire lit %1 octets après la fin du segment.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1726"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1733"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1742"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1749"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1754"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1725"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1732"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1741"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1748"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1753"/>
         <source>JBIG2 invalid flags for symbol dictionary segment.</source>
         <translation>indicateurs JBIG2 non valides pour le segment du dictionnaire de symboles.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1797"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1815"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2318"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2371"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2389"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2407"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2425"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2439"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4529"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1796"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1814"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2317"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2370"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2388"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2406"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2424"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2438"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4528"/>
         <source>JBIG2 invalid user huffman code table.</source>
         <translation>table de codes Huffman d&apos;utilisateur non valide JBIG2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1846"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1845"/>
         <source>JBIG2 invalid number of huffam code table - %1 unused.</source>
         <translation>numéro JBIG2 non valide de la table de codes Huffam - %1 inutilisé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1856"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1873"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1855"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1872"/>
         <source>JBIG2 trying to use aritmetic decoder context from previous symbol dictionary, but it doesn&apos;t exist.</source>
         <translation>JBIG2 essaie d&apos;utiliser le contexte du décodeur aritmétique du dictionnaire de symboles précédent, mais il n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1969"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1968"/>
         <source>JBIG2 symbol height class has more symbols, than defined in the symbol dictionary header.</source>
         <translation>la classe de hauteur de symbole JBIG2 contient plus de symboles que ce qui est défini dans l&apos;en-tête du dictionnaire de symboles.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2040"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2039"/>
         <source>Trying to use reference bitmap %1, but number of decoded bitmaps is %2.</source>
         <translation>tentative d&apos;utilisation du bitmap de référence %1, mais le nombre de bitmaps décodés est %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2191"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2190"/>
         <source>JBIG2 - invalid export flags in symbol dictionary.</source>
         <translation>JBIG2&#xa0;-&#xa0;indicateurs d&apos;exportation non valides dans le dictionnaire de symboles.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2463"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2462"/>
         <source>JBIG2 no referred symbols in text region segment.</source>
         <translation>JBIG2 aucun symbole référencé dans le segment de la région de texte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2504"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2521"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2503"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2520"/>
         <source>JBIG2 invalid symbol length code table for text region segment.</source>
         <translation>table de codes de longueur de symbole invalide JBIG2 pour le segment de région de texte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3026"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3025"/>
         <source>JBIG2 - invalid bitmap for generic region.</source>
         <translation>JBIG2 - bitmap non valide pour la région générique.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2593"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2592"/>
         <source>JBIG2 invalid pattern dictionary flags.</source>
         <translation>indicateurs du dictionnaire de modèles JBIG2 non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2659"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2658"/>
         <source>JBIG2 invalid pattern dictionary collective bitmap.</source>
         <translation>bitmap collectif du dictionnaire de modèles JBIG2 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2734"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4034"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2733"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4033"/>
         <source>JBIG2 region segment information - invalid bit operation mode.</source>
         <translation>informations sur le segment de région JBIG2 - mode de fonctionnement des bits non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2740"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2739"/>
         <source>JBIG2 invalid referenced pattern dictionaries for halftone segment.</source>
         <translation>dictionnaires de motifs référencés JBIG2 non valides pour le segment en demi-teintes.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2865"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2864"/>
         <source>JBIG2 invalid halftone grayscale bit plane image.</source>
         <translation>image du plan de bits en niveaux de gris en demi-teintes JBIG2 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2900"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2899"/>
         <source>JBIG2 halftoning pattern index %1 out of bounds [0, %2]</source>
         <translation>index du motif de demi-teintes JBIG2 %1 hors limites [0, %2]</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2979"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2978"/>
         <source>JBIG2 - end of data byte sequence not found for generic region.</source>
         <translation>JBIG2 - fin de la séquence d&apos;octets de données introuvable pour la région générique.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3047"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3046"/>
         <source>JBIG2 - invalid flags for generic refinement region.</source>
         <translation>JBIG2&#xa0;-&#xa0;indicateurs non valides pour la région de raffinement générique.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3068"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3067"/>
         <source>JBIG2 - operation must be REPLACE for generic refinement region.</source>
         <translation>JBIG2 - l&apos;opération doit être REPLACE pour la région de raffinement générique.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3090"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3089"/>
         <source>JBIG2 - invalid referred segments (%1) for generic refinement region.</source>
         <translation>JBIG2 - segments référencés non valides (%1) pour la région de raffinement générique.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3095"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3094"/>
         <source>JBIG2 - invalid referred bitmap size [%1 x %2] instead of [%3 x %4] for generic refinement region.</source>
         <translation>JBIG2 - taille de bitmap référencée non valide [%1 x %2] au lieu de [%3 x %4] pour la région de raffinement générique.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3185"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3184"/>
         <source>JBIG2 end-of-page segment shouldn&apos;t contain any data, but has extra data of %1 bytes.</source>
         <translation>le segment de fin de page JBIG2 ne doit contenir aucune donnée, mais contient des données supplémentaires de %1 octets.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3194"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3193"/>
         <source>JBIG2 end-of-page segment detected and ignored.</source>
         <translation>segment de fin de page JBIG2 détecté et ignoré.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3224"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3223"/>
         <source>JBIG2 end-of-file segment shouldn&apos;t contain any data, but has extra data of %1 bytes.</source>
         <translation>le segment de fin de fichier JBIG2 ne doit contenir aucune donnée, mais contient des données supplémentaires de %1 octets.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3240"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3239"/>
         <source>JBIG2 end-of-file segment detected and ignored.</source>
         <translation>segment de fin de fichier JBIG2 détecté et ignoré.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3263"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3262"/>
         <source>JBIG2 underflow of the low value in huffman table.</source>
         <translation>sous-dépassement JBIG2 de la valeur faible dans la table Huffman.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3326"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3325"/>
         <source>JBIG2 unknown extension %1 necessary for decoding the image.</source>
         <translation>extension inconnue JBIG2 %1 nécessaire au décodage de l&apos;image.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3341"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3340"/>
         <source>JBIG2 segment %1 is not a bitmap.</source>
         <translation>le segment JBIG2 %1 n&apos;est pas un bitmap.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3349"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3348"/>
         <source>JBIG2 bitmap segment %1 not found.</source>
         <translation>segment bitmap JBIG2 %1 introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3862"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3861"/>
         <source>JBIG2 symbol index %1 not found in symbol table of length %2.</source>
         <translation>index de symboles JBIG2 %1 introuvable dans la table des symboles de longueur %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4008"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4007"/>
         <source>JBIG2 region segment information flags are invalid.</source>
         <translation>les indicateurs d&apos;informations sur le segment de région JBIG2 ne sont pas valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4100"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4099"/>
         <source>JBIG2 invalid referred segment %1 referenced by segment %2.</source>
         <translation>segment référencé non valide JBIG2 %1 référencé par le segment %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2628"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4149"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2627"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4148"/>
         <source>JBIG2 maximum bitmap size exceeded (%1 &gt; %2).</source>
         <translation>taille maximale du bitmap JBIG2 dépassée (%1 &gt; %2).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="38"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="37"/>
         <source>JBIG2 integer value out of range.</source>
         <translation>JBIG2 : valeur entière hors limites.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="48"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="47"/>
         <source>JBIG2 invalid refinement data length %1.</source>
         <translation>JBIG2 : longueur %1 des données d&apos;affinage non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="780"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="779"/>
         <source>JBIG2 invalid symbol ID bit count %1.</source>
         <translation>JBIG2 : nombre de bits %1 de l&apos;identifiant de symbole non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="928"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="927"/>
         <source>JBIG2 decoding work limit exceeded or invalid state.</source>
         <translation>JBIG2 : limite de travail du décodage dépassée ou état non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="942"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="941"/>
         <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.h" line="155"/>
         <source>JBIG2 invalid arithmetic state.</source>
         <translation>JBIG2 : état arithmétique non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1044"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1082"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1547"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1043"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1081"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1546"/>
         <source>JBIG2 invalid referred segment count.</source>
         <translation>JBIG2 : nombre de segments référencés non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1053"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1065"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1052"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1064"/>
         <source>JBIG2 invalid retention padding bits.</source>
         <translation>JBIG2 : bits de remplissage de rétention non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1090"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1089"/>
         <source>JBIG2 reference must precede its segment.</source>
         <translation>JBIG2 : une référence doit précéder son segment.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1178"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1219"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1177"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1218"/>
         <source>JBIG2 input size limit exceeded.</source>
         <translation>JBIG2 : limite de taille des données d&apos;entrée dépassée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1242"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1241"/>
         <source>Unsupported JBIG2 file header flags (extended templates are not supported).</source>
         <translation>Indicateurs d&apos;en-tête de fichier JBIG2 non pris en charge (les gabarits étendus ne sont pas pris en charge).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1251"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1250"/>
         <source>Unsupported JBIG2 file - expected one page (%1).</source>
         <translation>Fichier JBIG2 non pris en charge - une seule page attendue (%1).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1280"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1279"/>
         <source>JBIG2 segment count limit exceeded.</source>
         <translation>JBIG2 : limite du nombre de segments dépassée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1303"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1302"/>
         <source>JBIG2 extra data after random-access file segments.</source>
         <translation>JBIG2 : données supplémentaires après les segments d&apos;un fichier à accès aléatoire.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1317"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1316"/>
         <source>JBIG2 file is missing its end-of-file segment.</source>
         <translation>JBIG2 : il manque au fichier son segment de fin de fichier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1333"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1332"/>
         <source>JBIG2 unknown data length of the segment %1 - it is allowed for an immediate generic region only.</source>
         <translation>JBIG2 : longueur de données inconnue du segment %1 - elle n&apos;est permise que pour une région générique immédiate.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1346"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1345"/>
         <source>JBIG2 invalid segment data length.</source>
         <translation>JBIG2 : longueur de données du segment non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1448"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1447"/>
         <source>JBIG2 duplicate segment, segment limit exceeded or data after EOF.</source>
         <translation>JBIG2 : segment en double, limite de segments dépassée ou données après la fin du fichier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1452"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1451"/>
         <source>JBIG2 global segment is associated with a page.</source>
         <translation>JBIG2 : un segment global est associé à une page.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1460"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1459"/>
         <source>JBIG2 duplicate or unassociated page information; only one page is supported.</source>
         <translation>JBIG2 : informations de page en double ou non associées ; une seule page est prise en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1467"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1466"/>
         <source>JBIG2 invalid page association or segment after end of page.</source>
         <translation>JBIG2 : association de page non valide ou segment après la fin de la page.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1473"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1472"/>
         <source>JBIG2 invalid segment page association.</source>
         <translation>JBIG2 : association du segment à une page non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1481"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1480"/>
         <source>JBIG2 intermediate region on a page which does not announce auxiliary buffers; the page flag is ignored.</source>
         <translation>JBIG2 : région intermédiaire sur une page qui n&apos;annonce pas de tampons auxiliaires ; l&apos;indicateur de la page est ignoré.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1486"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1485"/>
         <source>JBIG2 refinement region on a page which does not announce refinements; the page flag is ignored.</source>
         <translation>JBIG2 : région d&apos;affinage sur une page qui n&apos;annonce pas d&apos;affinages ; l&apos;indicateur de la page est ignoré.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1495"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1494"/>
         <source>JBIG2 duplicate segment reference.</source>
         <translation>JBIG2 : référence de segment en double.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1502"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1501"/>
         <source>JBIG2 invalid extension reference.</source>
         <translation>JBIG2 : référence d&apos;extension non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1511"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1510"/>
         <source>JBIG2 invalid referred segment or reference across pages.</source>
         <translation>JBIG2 : segment référencé non valide ou référence entre pages.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1515"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1514"/>
         <source>JBIG2 reuses a non-retained segment; kept under the decoding memory limit for compatibility.</source>
         <translation>JBIG2 : réutilisation d&apos;un segment non conservé ; gardé sous la limite de mémoire du décodage pour la compatibilité.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1538"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1537"/>
         <source>JBIG2 invalid referred segment type.</source>
         <translation>JBIG2 : type de segment référencé non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1612"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1611"/>
         <source>JBIG2 region crosses a stripe boundary.</source>
         <translation>JBIG2 : une région traverse une limite de bande.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1631"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1630"/>
         <source>JBIG2 region combination operator contradicts the page flags; the operator of the region is used.</source>
         <translation>JBIG2 : l&apos;opérateur de combinaison de la région contredit les indicateurs de la page ; l&apos;opérateur de la région est utilisé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1639"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1638"/>
         <source>JBIG2 unknown page height requires a final end-of-stripe segment.</source>
         <translation>JBIG2 : une hauteur de page inconnue exige un segment final de fin de bande.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1691"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1690"/>
         <source>JBIG2 symbol dictionary uses the text region decoding procedure for a single symbol instance aggregation.</source>
         <translation>JBIG2 : le dictionnaire de symboles utilise la procédure de décodage de région de texte pour une agrégation d&apos;une seule instance de symbole.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1721"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1720"/>
         <source>JBIG2 maximum symbol count exceeded (%1 / %2 &gt; %3).</source>
         <translation>JBIG2 : nombre maximal de symboles dépassé (%1 / %2 &gt; %3).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1764"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1763"/>
         <source>JBIG2 maximum combined symbol count exceeded.</source>
         <translation>JBIG2 : nombre maximal de symboles combinés dépassé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1771"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1770"/>
         <source>JBIG2 incompatible or unretained arithmetic coding context.</source>
         <translation>JBIG2 : contexte de codage arithmétique incompatible ou non conservé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1840"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1839"/>
         <source>JBIG2 invalid OOB capability of dictionary huffman table.</source>
         <translation>JBIG2 : capacité OOB de la table de Huffman du dictionnaire non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1948"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1947"/>
         <source>JBIG2 invalid symbol height.</source>
         <translation>JBIG2 : hauteur de symbole non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1975"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="1974"/>
         <source>JBIG2 invalid symbol or collective bitmap width.</source>
         <translation>JBIG2 : largeur de symbole ou de bitmap collective non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2010"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2009"/>
         <source>JBIG2 invalid number of symbol instances in the aggregation (%1).</source>
         <translation>JBIG2 : nombre d&apos;instances de symbole dans l&apos;agrégation non valide (%1).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2123"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2122"/>
         <source>JBIG2 empty symbol height class.</source>
         <translation>JBIG2 : classe de hauteur de symbole vide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2133"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2132"/>
         <source>JBIG2 invalid collective bitmap data length.</source>
         <translation>JBIG2 : longueur des données de la bitmap collective non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2185"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2184"/>
         <source>JBIG2 excessive export flag runs.</source>
         <translation>JBIG2 : séries d&apos;indicateurs d&apos;exportation excessives.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2206"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2205"/>
         <source>JBIG2 invalid exported symbol count.</source>
         <translation>JBIG2 : nombre de symboles exportés non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2448"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2447"/>
         <source>JBIG2 invalid text region huffman tables.</source>
         <translation>JBIG2 : tables de Huffman de la région de texte non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2617"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2616"/>
         <source>JBIG2 invalid pattern size (%1 x %2) in the pattern dictionary.</source>
         <translation>JBIG2 : taille de motif (%1 x %2) non valide dans le dictionnaire de motifs.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2687"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2686"/>
         <source>JBIG2 invalid MMR halftone flags.</source>
         <translation>JBIG2 : indicateurs de demi-teinte MMR non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2707"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2706"/>
         <source>JBIG2 invalid halftone grid dimensions.</source>
         <translation>JBIG2 : dimensions de la grille de demi-teinte non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2941"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2940"/>
         <source>JBIG2 - malformed or unsupported generic region flags (extended templates are not supported).</source>
         <translation>JBIG2 - indicateurs de région générique incorrects ou non pris en charge (les gabarits étendus ne sont pas pris en charge).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2991"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="2990"/>
         <source>JBIG2 invalid actual generic region row count.</source>
         <translation>JBIG2 : nombre réel de lignes de la région générique non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3083"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3082"/>
         <source>JBIG2 refinement reference region metadata mismatch.</source>
         <translation>JBIG2 : métadonnées de la région de référence d&apos;affinage incohérentes.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3150"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3149"/>
         <source>JBIG2 invalid page information flags or size.</source>
         <translation>JBIG2 : indicateurs ou taille des informations de page non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3156"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3155"/>
         <source>JBIG2 invalid maximum stripe height.</source>
         <translation>JBIG2 : hauteur maximale de bande non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3202"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3201"/>
         <source>JBIG2 invalid end-of-stripe segment.</source>
         <translation>JBIG2 : segment de fin de bande non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3209"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3208"/>
         <source>JBIG2 invalid stripe end row.</source>
         <translation>JBIG2 : ligne de fin de bande non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3229"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3228"/>
         <source>JBIG2 end of file before end of page.</source>
         <translation>JBIG2 : fin du fichier avant la fin de la page.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3234"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3233"/>
         <source>JBIG2 end-of-file segment is incorrectly associated with the decoded page.</source>
         <translation>JBIG2 : le segment de fin de fichier est mal associé à la page décodée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3257"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3256"/>
         <source>JBIG2 invalid huffman table header.</source>
         <translation>JBIG2 : en-tête de table de Huffman non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3282"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3281"/>
         <source>JBIG2 unsupported huffman table size or code length.</source>
         <translation>JBIG2 : taille de table de Huffman ou longueur de code non prise en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3379"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3378"/>
         <source>JBIG2 truncated MMR bitmap.</source>
         <translation>JBIG2 : bitmap MMR tronquée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3388"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3387"/>
         <source>JBIG2 missing MMR end-of-block marker.</source>
         <translation>JBIG2 : marqueur de fin de bloc MMR manquant.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3783"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3782"/>
         <source>JBIG2 maximum symbol instance count exceeded.</source>
         <translation>JBIG2 : nombre maximal d&apos;instances de symbole dépassé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3840"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3839"/>
         <source>JBIG2 text region has more symbol instances, than defined in its header (%1).</source>
         <translation>JBIG2 : la région de texte a plus d&apos;instances de symbole que celles définies dans son en-tête (%1).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3852"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3851"/>
         <source>JBIG2 invalid symbol position within strip.</source>
         <translation>JBIG2 : position de symbole dans la bande non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3871"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3870"/>
         <source>JBIG2 invalid refinement indicator.</source>
         <translation>JBIG2 : indicateur d&apos;affinage non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3910"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="3909"/>
         <source>JBIG2 invalid size (%1 x %2) of a refined symbol instance bitmap.</source>
         <translation>JBIG2 : taille (%1 x %2) non valide de la bitmap d&apos;une instance de symbole affinée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4052"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4051"/>
         <source>JBIG2 non-causal adaptive template pixel.</source>
         <translation>JBIG2 : pixel de gabarit adaptatif non causal.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4119"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4118"/>
         <source>JBIG2 invalid data length %1 of the segment %2.</source>
         <translation>JBIG2 : longueur de données %1 du segment %2 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4129"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4446"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4128"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4445"/>
         <source>JBIG2 decoding work limit exceeded.</source>
         <translation>JBIG2 : limite de travail du décodage dépassée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4139"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4138"/>
         <source>JBIG2 cumulative decoding memory limit exceeded.</source>
         <translation>JBIG2 : limite cumulée de mémoire du décodage dépassée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4162"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4204"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4161"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4203"/>
         <source>JBIG2 invalid bitmap size (%1 x %2).</source>
         <translation>taille de bitmap non valide JBIG2 (%1 x %2).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4400"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4399"/>
         <source>JBIG2 invalid huffman code length or prefix.</source>
         <translation>JBIG2 : longueur de code ou préfixe de Huffman non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4472"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4471"/>
         <source>JBIG2 invalid huffman prefix.</source>
         <translation>JBIG2 : préfixe de Huffman non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4482"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4481"/>
         <source>JBIG2 maximum referenced symbol count exceeded.</source>
         <translation>JBIG2 : nombre maximal de symboles référencés dépassé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4505"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4504"/>
         <source>JBIG2 maximum referenced pattern count exceeded.</source>
         <translation>JBIG2 : nombre maximal de motifs référencés dépassé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4181"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4180"/>
         <source>JBIG2 can&apos;t read integer.</source>
         <translation>JBIG2 ne peut pas lire les entiers.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4213"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4212"/>
         <source>JBIG2 maximum bitmap pixel count exceeded (%1 x %2 &gt; %3).</source>
         <translation>JBIG2 : nombre maximal de pixels de bitmap dépassé (%1 x %2 &gt; %3).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4259"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4258"/>
         <source>JBIG2 expanded bitmap height out of range.</source>
         <translation>JBIG2 : hauteur de bitmap étendue hors limites.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4305"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4304"/>
         <source>JBIG2 - invalid bitmap paint operation.</source>
         <translation>JBIG2 - opération de peinture bitmap non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4322"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4321"/>
         <source>JBIG2 - invalid bitmap copy row operation.</source>
         <translation>JBIG2 - opération de copie de ligne de bitmap non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4356"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4355"/>
         <source>JBIG2 unsupported huffman code length.</source>
         <translation>JBIG2 : longueur de code de Huffman non prise en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4361"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2decoder.cpp" line="4360"/>
         <source>JBIG2 overflow of prefix bit values in huffman table.</source>
         <translation>dépassement JBIG2 des valeurs de bits de préfixe dans la table Huffman.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="243"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="242"/>
         <source>Null</source>
         <translation>Null</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="246"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="245"/>
         <source>Boolean</source>
         <translation>Boolean</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="249"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="248"/>
         <source>Integer</source>
         <translation>Integer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="252"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="251"/>
         <source>Real</source>
         <translation>Real</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="255"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="254"/>
         <source>String</source>
         <translation>String</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="258"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="257"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="261"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="260"/>
         <source>Array</source>
         <translation>Array</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="264"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="263"/>
         <source>Dictionary</source>
         <translation>Dictionary</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="267"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="266"/>
         <source>Stream</source>
         <translation>Stream</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="270"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobjectutils.cpp" line="269"/>
         <source>Reference</source>
         <translation>Reference</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="71"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="77"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="70"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="76"/>
         <source>Invalid optional content properties.</source>
         <translation>Propriétés de contenu facultatives non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="118"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="137"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="144"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="168"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="117"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="136"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="143"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="167"/>
         <source>Invalid optional content configuration.</source>
         <translation>Configuration de contenu facultatif non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="231"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="253"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="230"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="252"/>
         <source>Invalid optional content group.</source>
         <translation>Groupe de contenu facultatif non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="544"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="543"/>
         <source>Cyclic reference error in optional content visibility expression.</source>
         <translation>erreur de référence cyclique dans l&apos;expression facultative de visibilité du contenu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="556"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="581"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="602"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="555"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="580"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfoptionalcontent.cpp" line="601"/>
         <source>Invalid optional content visibility expression.</source>
         <translation>expression facultative de visibilité du contenu non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocument.cpp" line="290"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocument.cpp" line="289"/>
         <source>Invalid number of matrix elements. Expected 6, actual %1.</source>
         <translation>nombre d&apos;éléments de matrice non valide. Attendu 6, réel %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="329"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="327"/>
         <source>Reading contents of document...</source>
         <translation>Lecture du contenu du document...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="396"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="394"/>
         <source>Authorization failed. Bad password provided.</source>
         <translation>échec de l&apos;autorisation. Mauvais mot de passe fourni.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="425"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="423"/>
         <source>Decrypting encrypted contents of document...</source>
         <translation>déchiffrement du contenu crypté du document...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="468"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="466"/>
         <source>Object stream %1 not found.</source>
         <translation>flux d&apos;objets %1 introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="481"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="490"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="497"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="509"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="524"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="531"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="549"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="479"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="488"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="495"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="507"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="522"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="529"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="547"/>
         <source>Object stream %1 is invalid.</source>
         <translation>le flux d&apos;objets %1 n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="779"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfdocumentreader.cpp" line="777"/>
         <source>Trailer dictionary is not valid.</source>
         <translation>le dictionnaire de bande-annonce n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="117"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="115"/>
         <source>Invalid tiling pattern - wrong paint type %1.</source>
         <translation>motif de carrelage non valide - mauvais type de peinture %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="121"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="119"/>
         <source>Invalid tiling pattern - wrong tiling type %1.</source>
         <translation>modèle de mosaïque non valide - type de mosaïque incorrect %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="125"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="123"/>
         <source>Invalid tiling pattern - bounding box is invalid.</source>
         <translation>modèle de mosaïque non valide - le cadre de délimitation n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="129"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="127"/>
         <source>Invalid tiling pattern - steps are invalid.</source>
         <translation>modèle de mosaïque non valide&#xa0;: les étapes ne sont pas valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="153"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="157"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1002"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1117"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="151"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="155"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1000"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1115"/>
         <source>Invalid pattern.</source>
         <translation>Modèle non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="174"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="172"/>
         <source>Invalid shading.</source>
         <translation>Ombrage non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="196"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="194"/>
         <source>Pattern color space is not valid for shading patterns.</source>
         <translation>l&apos;espace colorimétrique du motif n&apos;est pas valide pour les motifs d&apos;ombrage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="225"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="223"/>
         <source>Invalid shading pattern extends. Expected 2, but %1 provided.</source>
         <translation>extension du motif d&apos;ombrage non valide. Attendu 2, mais %1 fourni.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="258"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="256"/>
         <source>Invalid function shading pattern domain. Expected 4 values, but %1 provided.</source>
         <translation>domaine de modèle d&apos;ombrage de fonction non valide. 4 valeurs attendues, mais %1 fournies.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="262"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="260"/>
         <source>Invalid function shading pattern domain. Invalid domain ranges.</source>
         <translation>domaine de modèle d&apos;ombrage de fonction non valide. Plages de domaines non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="270"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="312"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="268"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="310"/>
         <source>Invalid axial shading pattern color functions. Expected %1 functions, but %2 provided.</source>
         <translation>fonctions de couleur du motif d&apos;ombrage axial non valides. Fonctions %1 attendues, mais %2 fournies.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="296"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="294"/>
         <source>Invalid axial shading pattern coordinates. Expected 4, but %1 provided.</source>
         <translation>coordonnées du motif d&apos;ombrage axial non valides. Attendu 4, mais %1 fourni.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="306"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="304"/>
         <source>Invalid axial shading pattern domain. Expected 2, but %1 provided.</source>
         <translation>domaine de motif d&apos;ombrage axial non valide. Attendu 2, mais %1 fourni.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="342"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="340"/>
         <source>Invalid radial shading pattern coordinates. Expected 6, but %1 provided.</source>
         <translation>coordonnées du motif d&apos;ombrage radial non valides. Attendu 6, mais %1 fourni.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="352"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="350"/>
         <source>Invalid radial shading pattern domain. Expected 2, but %1 provided.</source>
         <translation>domaine de motif d&apos;ombrage radial non valide. Attendu 2, mais %1 fourni.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="358"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="356"/>
         <source>Invalid radial shading pattern color functions. Expected %1 functions, but %2 provided.</source>
         <translation>fonctions de couleur du motif d&apos;ombrage radial non valides. Fonctions %1 attendues, mais %2 fournies.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="363"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="361"/>
         <source>Radial shading cannot have negative circle radius.</source>
         <translation>l&apos;ombrage radial ne peut pas avoir un rayon de cercle négatif.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="434"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="432"/>
         <source>Invalid bits per coordinate (%1) for shading.</source>
         <translation>bits non valides par coordonnée (%1) pour l&apos;ombrage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="439"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="437"/>
         <source>Invalid bits per component (%1) for shading.</source>
         <translation>bits non valides par composant (%1) pour l&apos;ombrage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="447"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="445"/>
         <source>Invalid domain for shading. Expected size is 6, actual size is %1.</source>
         <translation>domaine non valide pour l&apos;ombrage. La taille attendue est 6, la taille réelle est %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="455"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="453"/>
         <source>Invalid domain for shading. Expected size is %1, actual size is %2.</source>
         <translation>domaine non valide pour l&apos;ombrage. La taille attendue est %1, la taille réelle est %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="485"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="483"/>
         <source>Invalid bits per flag (%1) for shading.</source>
         <translation>bits non valides par indicateur (%1) pour l&apos;ombrage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="496"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="494"/>
         <source>Invalid vertices per row (%1) for lattice-form gourad triangle meshing.</source>
         <translation>sommets par ligne non valides (%1) pour le maillage triangulaire de gourad en forme de treillis.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="510"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="508"/>
         <source>Invalid shading pattern type (%1).</source>
         <translation>type de motif d&apos;ombrage non valide (%1).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="761"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="894"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="759"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="892"/>
         <source>Error occured during mesh generation of shading: %1</source>
         <translation>une erreur s&apos;est produite lors de la génération du maillage de l&apos;ombrage&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="1010"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="1020"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="1584"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="1594"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2517"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2527"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="1008"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="1018"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="1582"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="1592"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2515"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2525"/>
         <source>Error occured during mesh creation of shading: %1</source>
         <translation>une erreur s&apos;est produite lors de la création du maillage de l&apos;ombrage&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2293"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2291"/>
         <source>Invalid free form gourad triangle data stream.</source>
         <translation>flux de données en forme de triangle de gourad libre non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2461"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2459"/>
         <source>Invalid lattice form gourad triangle data stream.</source>
         <translation>flux de données de triangle de gourad en forme de treillis non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2976"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="3019"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="3062"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="2974"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="3017"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="3060"/>
         <source>Nonzero flag for first patch (flags = %1).</source>
         <translation>indicateur différent de zéro pour le premier correctif (drapeaux = %1).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="3122"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="3120"/>
         <source>Invalid data in tensor product patch shading.</source>
         <translation>données non valides dans l&apos;ombrage du patch du produit tensoriel.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="3720"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpattern.cpp" line="3718"/>
         <source>Invalid data in coons patch shading.</source>
         <translation>données non valides dans l&apos;ombrage du patch Coons.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="323"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="316"/>
         <source>Unknown crypt filter &apos;%1&apos;.</source>
         <translation>filtre de chiffrement inconnu &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="349"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="342"/>
         <source>Revision %1 of standard security handler is not supported.</source>
         <translation>la révision %1 du gestionnaire de sécurité standard n&apos;est pas prise en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="368"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="361"/>
         <source>Expected %1 characters long string in entry &apos;%2&apos;. Provided length is %3.</source>
         <translation>chaîne longue de %1 caractères attendue dans l&apos;entrée « %2 ». La longueur fournie est %3.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="378"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="371"/>
         <source>Expected %1 characters long string in entry &apos;%2&apos;.</source>
         <translation>chaîne longue de %1 caractères attendue dans l&apos;entrée « %2 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="414"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="407"/>
         <source>Invalid encryption dictionary.</source>
         <translation>Dictionnaire de chiffrement non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="422"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="415"/>
         <source>Unknown security handler.</source>
         <translation>Gestionnaire de sécurité inconnu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="430"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="423"/>
         <source>Unsupported version of document encryption (V = %1).</source>
         <translation>version non prise en charge du cryptage des documents (V = %1).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="699"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="692"/>
         <source>Invalid value for entry &apos;%1&apos; in encryption dictionary. Name expected.</source>
         <translation>valeur non valide pour l&apos;entrée « %1 » dans le dictionnaire de chiffrement. Nom attendu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="715"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="708"/>
         <source>Invalid value for entry &apos;%1&apos; in encryption dictionary. Boolean expected.</source>
         <translation>valeur non valide pour l&apos;entrée « %1 » dans le dictionnaire de chiffrement. Booléen attendu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="731"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="724"/>
         <source>Invalid value for entry &apos;%1&apos; in encryption dictionary. Integer expected.</source>
         <translation>valeur non valide pour l&apos;entrée « %1 » dans le dictionnaire de chiffrement. Entier attendu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="744"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="737"/>
         <source>Crypt filter is not a dictionary!</source>
         <translation>le filtre Crypt n&apos;est pas un dictionnaire&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="769"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="762"/>
         <source>Unsupported encryption algorithm &apos;%1&apos;.</source>
         <translation>algorithme de chiffrement non pris en charge &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="783"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsecurityhandler.cpp" line="776"/>
         <source>Unsupported authorization event &apos;%1&apos;.</source>
         <translation>événement d&apos;autorisation non pris en charge « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="258"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="251"/>
         <source>No signature handler for signature format &apos;%1&apos;.</source>
         <translation>aucun gestionnaire de signature pour le format de signature « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="264"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="257"/>
         <source>Certificate format is invalid.</source>
         <translation>Le format du certificat n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="270"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="263"/>
         <source>No signatures in certificate data.</source>
         <translation>aucune signature dans les données du certificat.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="276"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="269"/>
         <source>Certificate is missing.</source>
         <translation>Le certificat est manquant.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="282"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="275"/>
         <source>Generic error occured during certificate validation.</source>
         <translation>une erreur générique s&apos;est produite lors de la validation du certificat.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="288"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="281"/>
         <source>Certificate has expired.</source>
         <translation>Le certificat a expiré.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="294"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="287"/>
         <source>Certificate is self-signed.</source>
         <translation>Le certificat est auto-signé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="300"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="293"/>
         <source>Self-signed certificate in chain.</source>
         <translation>certificat auto-signé en chaîne.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="306"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="299"/>
         <source>Trusted certificate not found.</source>
         <translation>Certificat de confiance introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="312"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="305"/>
         <source>Certificate has been revoked.</source>
         <translation>Le certificat a été révoqué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="318"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="311"/>
         <source>Certificate validation failed with code %1.</source>
         <translation>la validation du certificat a échoué avec le code %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="324"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="317"/>
         <source>Signature is invalid.</source>
         <translation>La signature n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="330"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="323"/>
         <source>No signatures found in certificate.</source>
         <translation>aucune signature trouvée dans le certificat.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="336"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="329"/>
         <source>Signature certificate is missing.</source>
         <translation>Le certificat de signature est manquant.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="342"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="335"/>
         <source>Signed data has different hash function digest.</source>
         <translation>les données signées ont un résumé de fonction de hachage différent.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="348"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="341"/>
         <source>Signed data are invalid.</source>
         <translation>Les données signées ne sont pas valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="354"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="347"/>
         <source>Data covered by signature are not present.</source>
         <translation>les données couvertes par la signature ne sont pas présentes.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="362"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="355"/>
         <source>%1 bytes are not covered by signature.</source>
         <translation>les octets %1 ne sont pas couverts par la signature.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="371"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="364"/>
         <source>Timestamp of the signature could not be verified, the time of the signing is not attested by a timestamp authority.</source>
         <translation>L&apos;horodatage de la signature n&apos;a pas pu être vérifié, l&apos;heure de la signature n&apos;est pas attestée par une autorité d&apos;horodatage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="380"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="373"/>
         <source>Certificate revocation list (CRL) not checked, validity time has expired.</source>
         <translation>liste de révocation de certificats (CRL) non vérifiée, la durée de validité a expiré.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="389"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="382"/>
         <source>Qualified certificate statement not verified.</source>
         <translation>déclaration de certificat qualifié non vérifiée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="398"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="391"/>
         <source>Unable to get CRL.</source>
         <translation>Impossible d&apos;obtenir la CRL.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="493"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="486"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="496"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="489"/>
         <source>Warning</source>
         <translation>Warning</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="499"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfsignaturehandler.cpp" line="492"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrdocumentrunner.cpp" line="1214"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="186"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="982"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="981"/>
         <source>Transformation between blending color space failed.</source>
         <translation>la transformation entre l&apos;espace colorimétrique de fusion a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1229"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1228"/>
         <source>Invalid clear color - process color %1 was not found in clear color.</source>
         <translation>couleur claire non valide - la couleur quadrichromie %1 n&apos;a pas été trouvée dans la couleur claire.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1238"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1237"/>
         <source>More colors in clear color (%1) than process color channel count (%2).</source>
         <translation>plus de couleurs en couleur claire (%1) que le nombre de canaux de couleur quadri (%2).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1455"/>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1472"/>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1481"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1454"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1471"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1480"/>
         <source>Transformation of spot color to blend color space failed.</source>
         <translation>la transformation de la couleur d&apos;accompagnement pour mélanger l&apos;espace colorimétrique a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1505"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1443"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1636"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1441"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1634"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1504"/>
         <source>Invalid number bits of image mask (should be 1 bit instead of %1 bits).</source>
         <translation>nombre de bits du masque d&apos;image non valide (doit être 1 bit au lieu de %1 bits).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1510"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1426"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1451"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1641"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1424"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1449"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1639"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1509"/>
         <source>Invalid size of image (%1x%2)</source>
         <translation>taille d&apos;image non valide (%1x%2)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1636"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1635"/>
         <source>Invalid image color space.</source>
         <translation>Espace colorimétrique de l&apos;image non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1653"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1652"/>
         <source>Invalid base color space of indexed color space.</source>
         <translation>espace colorimétrique de base non valide de l&apos;espace colorimétrique indexé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1661"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2346"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2389"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2344"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2387"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1660"/>
         <source>Invalid colors for indexed color space. Color space has %1 colors. Provided color count is %4.</source>
         <translation>couleurs non valides pour l&apos;espace colorimétrique indexé. L&apos;espace colorimétrique a %1 couleurs. Le nombre de couleurs fourni est %4.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1689"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1688"/>
         <source>Conversion of indexed image to base color space failed.</source>
         <translation>la conversion de l&apos;image indexée vers l&apos;espace colorimétrique de base a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1751"/>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1995"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="677"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2507"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="675"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2505"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1750"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1994"/>
         <source>Image masking not implemented!</source>
         <translation>Masquage d&apos;image non implémenté&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1766"/>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1828"/>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1921"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="365"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="456"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="568"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2446"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="363"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="454"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="566"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2444"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1765"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1827"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1920"/>
         <source>Invalid colors for color space. Color space has %1 colors. Provided color count is %4.</source>
         <translation>couleurs non valides pour l&apos;espace colorimétrique. L&apos;espace colorimétrique a %1 couleurs. Le nombre de couleurs fourni est %4.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1772"/>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1834"/>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2027"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="371"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="462"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="746"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="369"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="460"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="744"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1771"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1833"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2026"/>
         <source>Invalid size of the decode array. Expected %1, actual %2.</source>
         <translation>taille non valide du tableau de décodage. %1 attendu, %2 réel.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1820"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1819"/>
         <source>Invalid matte color.</source>
         <translation>Couleur mate non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1928"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="575"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2453"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="573"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2451"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1927"/>
         <source>Invalid number of color components in color key mask. Expected %1, provided %2.</source>
         <translation>nombre non valide de composants de couleur dans le masque de clé de couleur. %1 attendu, fourni %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="1934"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="581"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2459"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="579"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2457"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="1933"/>
         <source>Invalid size of the decoded array. Expected %1, actual %2.</source>
         <translation>taille non valide du tableau décodé. %1 attendu, %2 réel.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2008"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="727"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="725"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2007"/>
         <source>Soft mask can&apos;t have masking.</source>
         <translation>le masque logiciel ne peut pas avoir de masquage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2013"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="732"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="730"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2012"/>
         <source>Invalid size of soft mask.</source>
         <translation>taille du masque logiciel non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2021"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="740"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="738"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2020"/>
         <source>Soft mask should have only 1 color component (alpha) instead of %1.</source>
         <translation>le masque logiciel ne doit avoir qu&apos;un seul composant de couleur (alpha) au lieu de %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2092"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2091"/>
         <source>Invalind soft mask.</source>
         <translation>Masque logiciel non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2105"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2104"/>
         <source>Invalid blend color space of soft mask definition.</source>
         <translation>espace colorimétrique de mélange non valide de la définition du masque logiciel.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2139"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2138"/>
         <source>Invalid soft mask type.</source>
         <translation>Type de masque logiciel non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2161"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2160"/>
         <source>Evaulation of soft mask transfer function failed.</source>
         <translation>l&apos;évaluation de la fonction de transfert de masque logiciel a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2341"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2340"/>
         <source>Cannot create shading sampler.</source>
         <translation>Impossible de créer un échantillonneur d&apos;ombrage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2785"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2784"/>
         <source>Image painting not implemented.</source>
         <translation>Peinture d&apos;image non implémentée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2792"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2791"/>
         <source>Mesh painting not implemented.</source>
         <translation>Peinture de maillage non implémentée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2947"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2946"/>
         <source>Invalid source ink index %1.</source>
         <translation>index d&apos;encre source non valide %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="2954"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="2953"/>
         <source>Invalid target ink index %1.</source>
         <translation>index d&apos;encre cible non valide %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3002"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3001"/>
         <source>Transformation from source color space to target blending color space failed.</source>
         <translation>la transformation de l&apos;espace colorimétrique source vers l&apos;espace colorimétrique de fusion cible a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3170"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3169"/>
         <source>Gray</source>
         <translation>Gray</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3187"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3186"/>
         <source>Red</source>
         <translation>Rouge</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3198"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3197"/>
         <source>Green</source>
         <translation>Vert</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3209"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3208"/>
         <source>Blue</source>
         <translation>Bleu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3226"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3225"/>
         <source>Cyan</source>
         <translation>Cyan</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3237"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3236"/>
         <source>Magenta</source>
         <translation>Magenta</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3248"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3247"/>
         <source>Yellow</source>
         <translation>Jaune</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3259"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3258"/>
         <source>Black</source>
         <translation>Extra-gras</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdftransparencyrenderer.cpp" line="3275"/>
+        <location filename="../UnitTests/pdftransparencyrenderer.cpp" line="3274"/>
         <source>Process Generic%1</source>
         <translation>Processus générique%1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="99"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="79"/>
         <source>Invalid bit reader size or component length.</source>
         <translation>Taille du lecteur de bits ou longueur de composante non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="108"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="135"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="88"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="115"/>
         <source>Invalid bit count %1.</source>
         <translation>Nombre de bits %1 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="121"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="101"/>
         <source>Not enough data to read %1-bit value.</source>
         <translation>données insuffisantes pour lire la valeur %1&#xa0;bit.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="165"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="145"/>
         <source>Can&apos;t seek to position %1.</source>
         <translation>impossible de chercher à positionner %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="173"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="180"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="153"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="160"/>
         <source>Can&apos;t skip %1 bytes.</source>
         <translation>Impossible de sauter %1 octets.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="228"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="208"/>
         <source>Invalid substream length %1.</source>
         <translation>Longueur de sous-flux %1 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="233"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfutils.cpp" line="213"/>
         <source>Can&apos;t get substream - remaining %1 bits in buffer.</source>
         <translation>impossible d&apos;obtenir le sous-flux - bits %1 restants dans le tampon.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="11856"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="11854"/>
         <source>Rendering of content type &apos;%1&apos; is not implemented.</source>
         <translation>le rendu du type de contenu « %1 » n&apos;est pas implémenté.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="11931"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="11929"/>
         <source>Image encoded by &apos;package&apos; mode not decoded.</source>
         <translation>image codée par le mode «&#xa0;package&#xa0;» non décodée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="11948"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="11946"/>
         <source>Image of type &apos;%1&apos; not decoded.</source>
         <translation>image de type « %1 » non décodée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12006"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12175"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12004"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12173"/>
         <source>XFA: Buttons not implemented.</source>
         <translation>XFA&#xa0;: boutons non implémentés.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12189"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12187"/>
         <source>XFA: Uknown ui.</source>
         <translation>XFA&#xa0;: interface utilisateur inconnue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12544"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12542"/>
         <source>Barcode not implemented!</source>
         <translation>Code-barres non implémenté&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12848"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="12846"/>
         <source>XFA: Unknown fill pattern.</source>
         <translation>XFA&#xa0;: motif de remplissage inconnu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="13246"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="13303"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="13244"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxfaengine.cpp" line="13301"/>
         <source>XFA: special stroke is not supported.</source>
         <translation>XFA&#xa0;: le trait spécial n&apos;est pas pris en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="181"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="338"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="180"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="337"/>
         <source>Catalog must be a dictionary.</source>
         <translation>le catalogue doit être un dictionnaire.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="975"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="974"/>
         <source>Required features %1 are unsupported. Document processing can be limited.</source>
         <translation>les fonctionnalités requises %1 ne sont pas prises en charge. Le traitement des documents peut être limité.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="986"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="985"/>
         <source>Optional Content User Interaction</source>
         <translation>Interaction facultative avec l&apos;utilisateur du contenu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="988"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="987"/>
         <source>Optional Content Usage</source>
         <translation>Utilisation facultative du contenu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="990"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="989"/>
         <source>Acrobat Forms</source>
         <translation>Acrobat Forms</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="992"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="991"/>
         <source>Navigation</source>
         <translation>Navigation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="994"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="993"/>
         <source>Markup Annotations</source>
         <translation>Annotations de balisage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="996"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="995"/>
         <source>Markup of 3D Content</source>
         <translation>Balisage du contenu 3D</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="998"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="997"/>
         <source>Multimedia</source>
         <translation>Multimedia</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1000"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="999"/>
         <source>U3D Format of PDF 3D</source>
         <translation>Format U3D du PDF 3D</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1002"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1001"/>
         <source>PRC Format of PDF 3D</source>
         <translation>format PRC du PDF 3D</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1004"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1003"/>
         <source>Actions</source>
         <translation>Actions</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1006"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1005"/>
         <source>JavaScript</source>
         <translation>JavaScript</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1008"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1007"/>
         <source>Attached Files</source>
         <translation>Fichiers joints</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1010"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1009"/>
         <source>Attached Files Modification</source>
         <translation>Modification des fichiers joints</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1012"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1011"/>
         <source>Collections of Attached Files</source>
         <translation>Collections de fichiers joints</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1014"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1013"/>
         <source>Collections of Attached Files (editation)</source>
         <translation>Collections de fichiers joints (édition)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1016"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1015"/>
         <source>Digital Signature Validation</source>
         <translation>Validation de signature numérique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1018"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1017"/>
         <source>Apply Digital Signature</source>
         <translation>Appliquer une signature numérique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1020"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1019"/>
         <source>Digital Signature Validation (with MDP)</source>
         <translation>validation de signature numérique (avec MDP)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1024"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1023"/>
         <source>Geospatial 2D Features</source>
         <translation>Fonctionnalités géospatiales 2D</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1026"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1025"/>
         <source>Geospatial 3D Features</source>
         <translation>Fonctionnalités géospatiales 3D</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1028"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1027"/>
         <source>Navigation for Document Parts</source>
         <translation>Navigation pour les parties de document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1030"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1029"/>
         <source>Separation Simulation</source>
         <translation>Simulation de séparation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1032"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1031"/>
         <source>Transitions/Presentations</source>
         <translation>Transitions/Présentations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1034"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1033"/>
         <source>Encryption</source>
         <translation>Encryption</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="97"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="96"/>
         <source>Invalid page rotation.</source>
         <translation>Rotation des pages non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="284"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="299"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="283"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="298"/>
         <source>Expected valid kids in page tree.</source>
         <translation>enfants valides attendus dans l&apos;arborescence des pages.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="290"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="289"/>
         <source>Detected cycles in page tree.</source>
         <translation>cycles détectés dans l&apos;arborescence des pages.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="350"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="355"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="349"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="354"/>
         <source>Expected valid type item in page tree.</source>
         <translation>élément de type valide attendu dans l&apos;arborescence des pages.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="360"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpage.cpp" line="359"/>
         <source>Expected dictionary in page tree.</source>
         <translation>dictionnaire attendu dans l&apos;arborescence des pages.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="273"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="271"/>
         <source>Invalid code in the LZW stream.</source>
         <translation>code non valide dans le flux LZW.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="405"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="403"/>
         <source>Failed to initialize flate compression stream.</source>
         <translation>échec de l&apos;initialisation du flux de compression plate.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="436"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="543"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="434"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="541"/>
         <source>zlib code: %1</source>
         <translation>code zlib&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="439"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="437"/>
         <source>Error compressing by flate method: %1</source>
         <translation>Erreur de compression par la méthode flate&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="503"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="501"/>
         <source>Failed to initialize flate decompression stream.</source>
         <translation>échec de l&apos;initialisation du flux de décompression plate.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="546"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="544"/>
         <source>Error decompressing by flate method: %1</source>
         <translation>Erreur de décompression par la méthode flate&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="767"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="765"/>
         <source>Property &apos;%1&apos; should be in range from %2 to %3.</source>
         <translation>la propriété « %1 » doit être comprise entre %2 et %3.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="777"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="775"/>
         <source>Invalid property &apos;%1&apos; of the stream predictor parameters.</source>
         <translation>propriété non valide &apos;%1&apos; des paramètres du prédicteur de flux.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="811"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="809"/>
         <source>Invalid predictor algorithm.</source>
         <translation>Algorithme de prédicteur non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="954"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfstreamfilters.cpp" line="952"/>
         <source>Security handler required, but not provided.</source>
         <translation>gestionnaire de sécurité requis, mais non fourni.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="717"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="715"/>
         <source>Invalid number of color components. Expected number is %1, actual number is %2.</source>
         <translation>nombre de composants de couleur non valide. Le numéro attendu est %1, le numéro réel est %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1361"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1359"/>
         <source>Transformation between color spaces failed.</source>
         <translation>La transformation entre les espaces colorimétriques a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1368"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1366"/>
         <source>CMS transformation between color spaces failed. Simplified fallback conversion was used.</source>
         <translation>La transformation CMS entre les espaces colorimétriques a échoué. Une conversion simplifiée de remplacement a été utilisée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1460"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1561"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1458"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1559"/>
         <source>Can&apos;t load color space, because color space structure is too complex.</source>
         <translation>impossible de charger l&apos;espace colorimétrique, car la structure de l&apos;espace colorimétrique est trop complexe.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1549"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1615"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2150"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2521"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2544"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1547"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="1613"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2148"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2519"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2542"/>
         <source>Invalid color space.</source>
         <translation>Espace colorimétrique non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2190"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2188"/>
         <source>Can&apos;t determine alternate color space for ICC based profile. Number of components is %1.</source>
         <translation>impossible de déterminer un espace colorimétrique alternatif pour le profil basé sur ICC. Le nombre de composants est %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2198"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2196"/>
         <source>Can&apos;t determine alternate color space for ICC based profile.</source>
         <translation>impossible de déterminer un espace colorimétrique alternatif pour le profil basé sur ICC.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2209"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2207"/>
         <source>Too much color components for ICC based profile.</source>
         <translation>trop de composants de couleur pour le profil basé sur ICC.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2358"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2404"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2356"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2402"/>
         <source>Operation cancelled!</source>
         <translation>Opération annulée&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2528"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2526"/>
         <source>Can&apos;t determine base color space for indexed color space.</source>
         <translation>impossible de déterminer l&apos;espace colorimétrique de base pour l&apos;espace colorimétrique indexé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2554"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2552"/>
         <source>Invalid colors for indexed color space. Color space has %1 colors, %2 color components and must have %3 size. Provided size is %4.</source>
         <translation>couleurs non valides pour l&apos;espace colorimétrique indexé. L&apos;espace colorimétrique comprend des couleurs %1, des composants de couleur %2 et doit avoir une taille %3. La taille fournie est %4.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2739"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2737"/>
         <source>Can&apos;t determine color name for separation color space.</source>
         <translation>impossible de déterminer le nom de la couleur pour l&apos;espace colorimétrique de séparation.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2747"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2745"/>
         <source>Can&apos;t determine alternate color space for separation color space.</source>
         <translation>impossible de déterminer un espace colorimétrique alternatif pour l&apos;espace colorimétrique de séparation.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2753"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2751"/>
         <source>Can&apos;t determine tint transform for separation color space.</source>
         <translation>impossible de déterminer la transformation de teinte pour l&apos;espace colorimétrique de séparation.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2805"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2803"/>
         <source>Pattern doesn&apos;t have defined uniform color.</source>
         <translation>le motif n&apos;a pas de couleur uniforme définie.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2970"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2968"/>
         <source>Invalid colorants for DeviceN color space.</source>
         <translation>colorants non valides pour l&apos;espace colorimétrique DeviceN.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2984"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2982"/>
         <source>Can&apos;t determine alternate color space for DeviceN color space.</source>
         <translation>impossible de déterminer un espace colorimétrique alternatif pour l&apos;espace colorimétrique DeviceN.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2990"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfcolorspaces.cpp" line="2988"/>
         <source>Can&apos;t determine tint transform for DeviceN color space.</source>
         <translation>impossible de déterminer la transformation de teinte pour l&apos;espace colorimétrique DeviceN.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="189"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="208"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="225"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="187"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="206"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="223"/>
         <source>Page %1 doesn&apos;t exist.</source>
         <translation>la page %1 n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="408"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="406"/>
         <source>Start at %1...</source>
         <translation>Commencer à %1...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="414"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="412"/>
         <source>Rendering document into images.</source>
         <translation>Rendu du document en images.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="439"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="437"/>
         <source>Page %1 not found.</source>
         <translation>Page %1 introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="523"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="521"/>
         <source>Finished at %1...</source>
         <translation>Terminé à %1...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="524"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="522"/>
         <source>%1 miliseconds elapsed to render %2 pages...</source>
         <translation>%1 millisecondes écoulées pour afficher les pages %2...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="674"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="672"/>
         <source>Image_%</source>
         <translation>Image_%</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="756"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="754"/>
         <source>Target directory is empty.</source>
         <translation>Le répertoire cible est vide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="764"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="762"/>
         <source>Target directory &apos;%1&apos; doesn&apos;t exist.</source>
         <translation>le répertoire cible « %1 » n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="770"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="768"/>
         <source>File template is empty.</source>
         <translation>Le modèle de fichier est vide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="776"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="774"/>
         <source>File template must contain character &apos;%&apos; for page number.</source>
         <translation>le modèle de fichier doit contenir le caractère «&#xa0;%&#xa0;» pour le numéro de page.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="789"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="787"/>
         <source>Page list is invalid. It should have form such as &apos;1-12,17,24,27-29&apos;.</source>
         <translation>la liste des pages n&apos;est pas valide. Il devrait avoir une forme telle que « 1-12,17,24,27-29 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="795"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="793"/>
         <source>Page list contains page, which is not in the document (%1).</source>
         <translation>la liste des pages contient une page qui ne figure pas dans le document (%1).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="805"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="803"/>
         <source>DPI resolution should be in range %1 to %2.</source>
         <translation>la résolution DPI doit être comprise entre %1 et %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="811"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfrenderer.cpp" line="809"/>
         <source>Pixel resolution should be in range %1 to %2.</source>
         <translation>la résolution en pixels doit être comprise entre %1 et %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="370"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="392"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="368"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="390"/>
         <source>Invalid page contents.</source>
         <translation>Contenu de la page non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="398"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="396"/>
         <source>Graphic state stack was saved more times, than was restored.</source>
         <translation>la pile d&apos;état graphique a été enregistrée plus de fois qu&apos;elle n&apos;a été restaurée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="585"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="583"/>
         <source>Transparency group blending color space is invalid.</source>
         <translation>l&apos;espace colorimétrique de fusion du groupe de transparence n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="642"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="640"/>
         <source>Invalid inline image dictionary, ID operator is missing.</source>
         <translation>dictionnaire d&apos;images en ligne non valide, l&apos;opérateur ID est manquant.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="679"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="730"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="677"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="728"/>
         <source>Expected name in the inline image dictionary stream.</source>
         <translation>nom attendu dans le flux du dictionnaire d&apos;images en ligne.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="762"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="760"/>
         <source>Invalid inline image stream.</source>
         <translation>Flux d&apos;images en ligne non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="968"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1069"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="966"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1067"/>
         <source>Shading pattern graphic state is invalid.</source>
         <translation>l&apos;état graphique du motif d&apos;ombrage n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1170"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1168"/>
         <source>Uncolored tiling pattern has not underlying color space.</source>
         <translation>le motif de mosaïque non coloré n&apos;a pas d&apos;espace colorimétrique sous-jacent.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1213"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1211"/>
         <source>Tiling pattern is too complex (%1 tiles) and it was not painted.</source>
         <translation>Le motif de pavage est trop complexe (%1 pavés) et il n&apos;a pas été dessiné.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1724"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1722"/>
         <source>Unknown operator &apos;%1&apos;.</source>
         <translation>opérateur inconnu &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1730"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1728"/>
         <source>Not implemented operator &apos;%1&apos;.</source>
         <translation>opérateur non implémenté &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1746"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1744"/>
         <source>Current point of path is not set. Path is empty.</source>
         <translation>le point de chemin actuel n&apos;est pas défini. Le chemin est vide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1906"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1913"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3000"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1904"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1911"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2998"/>
         <source>Invalid line dash pattern.</source>
         <translation>Motif de tiret de ligne non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1974"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="1972"/>
         <source>Marked content is not well formed (not enough EMC operators).</source>
         <translation>le contenu marqué n&apos;est pas bien formé (pas assez d&apos;opérateurs EMC).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2057"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2055"/>
         <source>Blend mode &apos;%1&apos; is invalid.</source>
         <translation>le mode de fusion &apos;%1&apos; n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2179"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2177"/>
         <source>Graphic state &apos;%1&apos; found, but invalid in resource dictionary.</source>
         <translation>état graphique &apos;%1&apos; trouvé, mais non valide dans le dictionnaire de ressources.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2184"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2182"/>
         <source>Graphic state &apos;%1&apos; not found in resource dictionary.</source>
         <translation>état graphique « %1 » introuvable dans le dictionnaire de ressources.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2189"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2187"/>
         <source>Invalid graphic state resource dictionary.</source>
         <translation>dictionnaire de ressources d&apos;état graphique non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2205"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2203"/>
         <source>Trying to restore graphic state more times than it was saved.</source>
         <translation>tentative de restauration de l&apos;état graphique plus de fois qu&apos;il n&apos;a été enregistré.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2241"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2239"/>
         <source>Transformation matrix is not invertible.</source>
         <translation>la matrice de transformation n&apos;est pas inversible.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2262"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2260"/>
         <source>Can&apos;t read operand (real number) on index %1. Operand is of type &apos;%2&apos;.</source>
         <translation>impossible de lire l&apos;opérande (nombre réel) sur l&apos;index %1. L&apos;opérande est de type &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2267"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2265"/>
         <source>Can&apos;t read operand (real number) on index %1. Only %2 operands provided.</source>
         <translation>impossible de lire l&apos;opérande (nombre réel) sur l&apos;index %1. Seuls les opérandes %2 sont fournis.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2284"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2282"/>
         <source>Can&apos;t read operand (integer) on index %1. Operand is of type &apos;%2&apos;.</source>
         <translation>impossible de lire l&apos;opérande (entier) sur l&apos;index %1. L&apos;opérande est de type &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2289"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2287"/>
         <source>Can&apos;t read operand (integer) on index %1. Only %2 operands provided.</source>
         <translation>impossible de lire l&apos;opérande (entier) sur l&apos;index %1. Seuls les opérandes %2 sont fournis.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2306"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2304"/>
         <source>Can&apos;t read operand (name) on index %1. Operand is of type &apos;%2&apos;.</source>
         <translation>impossible de lire l&apos;opérande (nom) sur l&apos;index %1. L&apos;opérande est de type &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2311"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2309"/>
         <source>Can&apos;t read operand (name) on index %1. Only %2 operands provided.</source>
         <translation>impossible de lire l&apos;opérande (nom) sur l&apos;index %1. Seuls les opérandes %2 sont fournis.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2329"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2327"/>
         <source>Can&apos;t read operand (string) on index %1. Operand is of type &apos;%2&apos;.</source>
         <translation>impossible de lire l&apos;opérande (chaîne) sur l&apos;index %1. L&apos;opérande est de type &apos;%2&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2334"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2332"/>
         <source>Can&apos;t read operand (string) on index %1. Only %2 operands provided.</source>
         <translation>impossible de lire l&apos;opérande (chaîne) sur l&apos;index %1. Seuls les opérandes %2 sont fournis.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2573"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2651"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2571"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2649"/>
         <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.h" line="982"/>
         <source>Invalid color component count. Provided %1, required %2.</source>
         <translation>nombre de composants de couleur non valide. Fourni %1, requis %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2613"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2617"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2691"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2695"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2611"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2615"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2689"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2693"/>
         <source>Invalid pattern for Pattern color space.</source>
         <translation>motif non valide pour l&apos;espace colorimétrique du motif.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2799"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2797"/>
         <source>Text object already started.</source>
         <translation>Objet texte déjà démarré.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2809"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2807"/>
         <source>Text object ended more than once.</source>
         <translation>l&apos;objet texte s&apos;est terminé plusieurs fois.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2889"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2887"/>
         <source>Font &apos;%1&apos; not found in font dictionary.</source>
         <translation>la police « %1 » est introuvable dans le dictionnaire des polices.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2894"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2892"/>
         <source>Invalid font dictionary.</source>
         <translation>Dictionnaire de polices non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2971"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2983"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3016"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3053"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3532"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2969"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2981"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3014"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3051"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3530"/>
         <source>Invalid font, text can&apos;t be printed.</source>
         <translation>police invalide, le texte ne peut pas être imprimé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2993"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="2991"/>
         <source>Invalid parameters of text operator with individual character spacing.</source>
         <translation>paramètres non valides de l&apos;opérateur de texte avec espacement individuel des caractères.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3044"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3042"/>
         <source>Invalid operand of text show operator.</source>
         <translation>opérande non valide de l&apos;opérateur d&apos;affichage de texte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3086"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3084"/>
         <source>Shading &apos;%1&apos; not found.</source>
         <translation>ombrage « %1 » introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3126"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3124"/>
         <source>Invalid color space of the image.</source>
         <translation>espace colorimétrique de l&apos;image non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3158"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3156"/>
         <source>Can&apos;t decode the image.</source>
         <translation>impossible de décoder l&apos;image.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3166"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3164"/>
         <source>Color operators are not allowed in uncolored tilling pattern.</source>
         <translation>les opérateurs de couleur ne sont pas autorisés dans les motifs de labour non colorés.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3234"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3232"/>
         <source>Reference to optional content expected.</source>
         <translation>référence au contenu facultatif attendu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3249"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3247"/>
         <source>Form of type %1 not supported.</source>
         <translation>forme de type %1 non prise en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3256"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3254"/>
         <source>Unknown XObject type &apos;%1&apos;.</source>
         <translation>type XObject inconnu &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3261"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3259"/>
         <source>Invalid format of XObject. Dictionary expected.</source>
         <translation>format de XObject non valide. Dictionnaire attendu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3266"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3264"/>
         <source>XObject resource dictionary not found.</source>
         <translation>dictionnaire de ressources XObject introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3314"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3312"/>
         <source>Mismatched begin/end of marked content.</source>
         <translation>début/fin du contenu marqué ne correspondent pas.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3330"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3328"/>
         <source>Compatibility operator begin/end mismatch.</source>
         <translation>incompatibilité de début/fin de l&apos;opérateur de compatibilité.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3467"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3465"/>
         <source>Type 3 font matrix is not invertible.</source>
         <translation>la matrice de polices de type 3 n&apos;est pas inversible.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3568"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3566"/>
         <source>Invalid stroking color.</source>
         <translation>Couleur de trait non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3576"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="3574"/>
         <source>Invalid filling color.</source>
         <translation>Couleur de remplissage non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="4242"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagecontentprocessor.cpp" line="4240"/>
         <source>Invalid soft mask transfer function.</source>
         <translation>fonction de transfert de masque logiciel non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpainter.cpp" line="92"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpainter.cpp" line="90"/>
         <source>Blend mode &apos;%1&apos; not supported.</source>
         <translation>le mode de fusion &apos;%1&apos; n&apos;est pas pris en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpainter.cpp" line="100"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpainter.cpp" line="98"/>
         <source>Blend mode &apos;%1&apos; is in transparency group, which is not supported.</source>
         <translation>le mode de fusion &apos;%1&apos; se trouve dans le groupe de transparence, qui n&apos;est pas pris en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpainter.cpp" line="106"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpainter.cpp" line="104"/>
         <source>Soft masks not supported.</source>
         <translation>Masques logiciels non pris en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="424"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="533"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="599"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1839"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="422"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="531"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="597"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1837"/>
         <source>Invalid number of operands for function. Expected %1, provided %2.</source>
         <translation>nombre d&apos;opérandes non valide pour la fonction. %1 attendu, fourni %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="428"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="537"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="603"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1843"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="426"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="535"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="601"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1841"/>
         <source>Invalid number of output variables for function. Expected %1, provided %2.</source>
         <translation>nombre non valide de variables de sortie pour la fonction. %1 attendu, fourni %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="650"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="648"/>
         <source>Invalid number of operands for identity function. Expected %1, provided %2.</source>
         <translation>nombre d&apos;opérandes non valide pour la fonction d&apos;identité. %1 attendu, fourni %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="800"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="798"/>
         <source>Invalid instruction pointer.</source>
         <translation>Pointeur d&apos;instruction non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="864"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="878"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="892"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="862"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="876"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="890"/>
         <source>Division by zero (PostScript engine).</source>
         <translation>Division par zéro (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="933"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="931"/>
         <source>Number expected for ceil function (PostScript engine).</source>
         <translation>numéro attendu pour la fonction ceil (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="946"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="944"/>
         <source>Number expected for floor function (PostScript engine).</source>
         <translation>numéro attendu pour la fonction d&apos;étage (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="959"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="957"/>
         <source>Number expected for round function (PostScript engine).</source>
         <translation>numéro attendu pour la fonction round (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="972"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="970"/>
         <source>Number expected for truncate function (PostScript engine).</source>
         <translation>numéro attendu pour la fonction de troncature (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="983"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="981"/>
         <source>Square root of negative value can&apos;t be computed (PostScript engine).</source>
         <translation>la racine carrée d&apos;une valeur négative ne peut pas être calculée (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1026"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1024"/>
         <source>Logarithm&apos;s input should be positive value  (PostScript engine).</source>
         <translation>l&apos;entrée du logarithme doit être une valeur positive (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1039"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1037"/>
         <source>Logarithm&apos;s input should be positive value (PostScript engine).</source>
         <translation>l&apos;entrée du logarithme doit être une valeur positive (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1054"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1052"/>
         <source>Real value expected for conversion to integer (PostScript engine).</source>
         <translation>valeur réelle attendue pour la conversion en entier (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1067"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1065"/>
         <source>Integer value expected for conversion to real (PostScript engine).</source>
         <translation>valeur entière attendue pour la conversion en réel (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1313"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1311"/>
         <source>Can&apos;t copy negative number of arguments (PostScript engine).</source>
         <translation>impossible de copier un nombre négatif d&apos;arguments (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1330"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1328"/>
         <source>Negative index of operand (PostScript engine).</source>
         <translation>index négatif de l&apos;opérande (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1344"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1342"/>
         <source>Negative number of operands (PostScript engine).</source>
         <translation>nombre d&apos;opérandes négatif (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1362"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1360"/>
         <source>Call stack underflow (PostScript engine).</source>
         <translation>dépassement insuffisant de la pile d&apos;appels (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1413"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1411"/>
         <source>Real value expected (PostScript engine).</source>
         <translation>valeur réelle attendue (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1430"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1428"/>
         <source>Integer value expected (PostScript engine).</source>
         <translation>valeur entière attendue (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1447"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1445"/>
         <source>Boolean value expected (PostScript engine).</source>
         <translation>valeur booléenne attendue (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1464"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1462"/>
         <source>Instruction pointer expected (PostScript engine).</source>
         <translation>pointeur d&apos;instruction attendu (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1487"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1485"/>
         <source>Number expected (PostScript engine).</source>
         <translation>Numéro attendu (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1576"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1574"/>
         <source>Stack overflow occured (PostScript engine).</source>
         <translation>un débordement de pile s&apos;est produit (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1584"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1582"/>
         <source>Stack underflow occured (PostScript engine).</source>
         <translation>un dépassement de pile s&apos;est produit (moteur PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1651"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1649"/>
         <source>Invalid operator (PostScript function) &apos;%1&apos;.</source>
         <translation>opérateur non valide (fonction PostScript) &apos;%1&apos;.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1721"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1719"/>
         <source>Invalid program - bad enclosing brackets (PostScript function).</source>
         <translation>programme non valide - crochets englobants incorrects (fonction PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1739"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1737"/>
         <source>Invalid program (PostScript function).</source>
         <translation>Programme non valide (fonction PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1746"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1744"/>
         <source>Empty program (PostScript function).</source>
         <translation>Programme vide (fonction PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1873"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffunction.cpp" line="1871"/>
         <source>Stack contains more values, than output size (%1 remains) (PostScript function).</source>
         <translation>la pile contient plus de valeurs que la taille de sortie (%1 reste) (fonction PostScript).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="895"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="915"/>
-        <source>Inexact font substitution: font %1 replaced by %2 using font family %3.</source>
-        <translation>substitution de police inexacte&#xa0;: police %1 remplacée par %2 à l&apos;aide de la famille de polices %3.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="937"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1140"/>
-        <source>Inexact font substitution: font %1 replaced by %2.</source>
-        <translation>substitution de police inexacte&#xa0;: police %1 remplacée par %2.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="951"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="630"/>
         <source>FontConfig error building pattern for font %1</source>
         <translation>modèle de création d&apos;erreur FontConfig pour la police %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1056"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="735"/>
         <source>Inexact font substitution: font %1 replaced by standard font Times New Roman.</source>
         <translation>substitution de police inexacte&#xa0;: police %1 remplacée par la police standard Times New Roman.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1421"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="751"/>
         <source>Fontconfig error</source>
         <translation>Erreur Fontconfig</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1755"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1085"/>
         <source>Glyph for simple font character code &apos;%1&apos; not found.</source>
         <translation>glyphe pour le code de caractère de police simple « %1 » introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1836"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1166"/>
         <source>Glyph for composite font character with cid &apos;%1&apos; not found.</source>
         <translation>glyphe pour le caractère de police composite avec l&apos;ID &apos;%1&apos; introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1961"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1291"/>
         <source>Details</source>
         <translation>Details</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1965"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1295"/>
         <source>Font</source>
         <translation>Font</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1969"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1299"/>
         <source>Style</source>
         <translation>Style</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1972"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1302"/>
         <source>Yes</source>
         <translation>Oui</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1973"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1303"/>
         <source>No</source>
         <translation>Non</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1975"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1305"/>
         <source>Glyph count</source>
         <translation>Nombre de glyphes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1976"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1306"/>
         <source>Is CID keyed</source>
         <translation>Le CID est-il saisi</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1977"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1307"/>
         <source>Is bold</source>
         <translation>Est en gras</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1978"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1308"/>
         <source>Is italics</source>
         <translation>En italique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1979"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1309"/>
         <source>Has vertical writing system</source>
         <translation>Possède un système d&apos;écriture vertical</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1980"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1310"/>
         <source>Has SFNT storage scheme</source>
         <translation>Dispose d&apos;un schéma de stockage SFNT</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1981"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1311"/>
         <source>Has glyph names</source>
         <translation>Contient des noms de glyphes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1985"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3343"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1315"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2673"/>
         <source>Encoding</source>
         <translation>Encoding</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1995"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1325"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1999"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1329"/>
         <source>Unicode</source>
         <translation>Unicode</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2003"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1333"/>
         <source>MS Symbol</source>
         <translation>Symbole MS</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2007"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1337"/>
         <source>Japanese Shift JIS</source>
         <translation>JIS Shift japonais</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2011"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1341"/>
         <source>PRC - Simplified Chinese</source>
         <translation>PRC&#xa0;– Chinois simplifié</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2015"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1345"/>
         <source>Traditional Chinese</source>
         <translation>Chinois traditionnel</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2019"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1349"/>
         <source>Korean Extended Wansung</source>
         <translation>Korean Extended Wansung</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2023"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1353"/>
         <source>Korean Standard</source>
         <translation>Norme coréenne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2027"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1357"/>
         <source>Adobe Standard</source>
         <translation>Adobe Standard</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2031"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1361"/>
         <source>Adobe Expert</source>
         <translation>Adobe Expert</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2034"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1364"/>
         <source>Adobe Custom</source>
         <translation>Adobe Custom</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2038"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1368"/>
         <source>Adobe Latin 1</source>
         <translation>Adobe Latin 1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2042"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1372"/>
         <source>Old Latin 1</source>
         <translation>Old Latin 1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2046"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1376"/>
         <source>Apple Roman</source>
         <translation>Apple Roman</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2054"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1384"/>
         <source>Platform/Encoding = %1 %2</source>
         <translation>Plate-forme/Encodage = %1 %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2268"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1598"/>
         <source>FreeType error code %1: %2</source>
         <translation>code d&apos;erreur FreeType %1&#xa0;: %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2358"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1688"/>
         <source>Can&apos;t load system font &apos;%1&apos;.</source>
         <translation>impossible de charger la police système « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2364"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1694"/>
         <source>System font &apos;%1&apos; is too large to be loaded by FreeType.</source>
         <translation>La police système « %1 » est trop grande pour être chargée par FreeType.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2499"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1829"/>
         <source>Font object must be a dictionary.</source>
         <translation>l&apos;objet Police doit être un dictionnaire.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2517"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1847"/>
         <source>Invalid font type.</source>
         <translation>Type de police non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2651"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2663"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2669"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1981"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1993"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="1999"/>
         <source>Invalid differences in encoding entry of the font.</source>
         <translation>différences non valides dans l&apos;entrée de codage de la police.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2675"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2721"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2005"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2051"/>
         <source>Invalid encoding entry of the font.</source>
         <translation>entrée d&apos;encodage non valide de la police.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2979"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2309"/>
         <source>Invalid CMAP in CID-keyed font.</source>
         <translation>CMAP non valide dans la police à clé CID.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2985"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2997"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2315"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2327"/>
         <source>Invalid descendant font in CID-keyed font.</source>
         <translation>police descendante non valide dans la police à clé CID.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2991"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2321"/>
         <source>Invalid number (%1) of descendant fonts in CID-keyed font - exactly one is required.</source>
         <translation>nombre non valide (%1) de polices descendantes dans la police à clé CID - une seule est requise.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3087"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2417"/>
         <source>Invalid Type 3 font matrix.</source>
         <translation>matrice de police de type 3 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3094"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2424"/>
         <source>Invalid Type 3 font character content streams.</source>
         <translation>flux de contenu de caractères de police de type 3 non valides.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3103"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2433"/>
         <source>Invalid Type 3 font character range (from %1 to %2).</source>
         <translation>plage de caractères de police de type 3 non valide (de %1 à %2).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3109"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3116"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2439"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2446"/>
         <source>Invalid Type 3 font encoding.</source>
         <translation>encodage de police de type 3 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3134"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3149"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2464"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2479"/>
         <source>Invalid differences in encoding entry of type 3 font.</source>
         <translation>différences non valides dans l&apos;entrée de codage de la police de type 3.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3301"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2631"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrconfiguration.cpp" line="440"/>
         <source>Standard</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3305"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2635"/>
         <source>Mac Roman</source>
         <translation>Mac Roman</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3309"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2639"/>
         <source>Win Ansi</source>
         <translation>Win Ansi</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3313"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2643"/>
         <source>PDF Doc</source>
         <translation>Document PDF</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3317"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2647"/>
         <source>Mac Expert</source>
         <translation>Mac Expert</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3321"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3404"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2651"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2734"/>
         <source>Symbol</source>
         <translation>Symbole</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3325"/>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3408"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2655"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2738"/>
         <source>Zapf Dingbats</source>
         <translation>Zapf Dingbats</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3329"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2659"/>
         <source>Mac OS Roman</source>
         <translation>Mac OS Roman</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3333"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2663"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrcompression.cpp" line="128"/>
         <source>Custom</source>
         <translation>Personnalisée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3386"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2716"/>
         <source>Times Roman</source>
         <translation>Times Roman</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3393"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2723"/>
         <source>Helvetica</source>
         <translation>Helvetica</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3400"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2730"/>
         <source>Courier</source>
         <translation>Courier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3416"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2746"/>
         <source>Standard font</source>
         <translation>Police standard</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3513"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2843"/>
         <source>Font &apos;%1&apos; is not embedded, using substitute font for real text drawing.</source>
         <translation>La police « %1 » n&apos;est pas intégrée, une police de substitution est utilisée pour dessiner le vrai texte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3665"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="2995"/>
         <source>Can&apos;t load CID font mapping named &apos;%1&apos;.</source>
         <translation>impossible de charger le mappage de police CID nommé «&#xa0;%1&#xa0;».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3704"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3034"/>
         <source>Can&apos;t fetch code from CMap definition.</source>
         <translation>impossible de récupérer le code de la définition CMap.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3714"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3044"/>
         <source>Can&apos;t fetch CID from CMap definition.</source>
         <translation>impossible de récupérer le CID à partir de la définition CMap.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3748"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3078"/>
         <source>Can&apos;t use cmap inside cmap file.</source>
         <translation>impossible d&apos;utiliser cmap dans le fichier cmap.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="4482"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3812"/>
         <source>Character count</source>
         <translation>Nombre de caractères</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="4559"/>
+        <location filename="../Pdf4QtLibCore/sources/pdffont.cpp" line="3889"/>
         <source>Content stream for type 3 font character code &apos;%1&apos; not found.</source>
         <translation>flux de contenu pour le code de caractère de police de type 3 « %1 » introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="94"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="92"/>
         <source>Failed to normalize image for monochrome conversion.</source>
         <translation>La normalisation de l&apos;image pour la conversion monochrome a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="100"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="98"/>
         <source>Failed to allocate intermediate image buffer.</source>
         <translation>L&apos;allocation du tampon d&apos;image intermédiaire a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="146"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="144"/>
         <source>Cannot encode empty image.</source>
         <translation>Impossible d&apos;encoder une image vide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="157"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="155"/>
         <source>Invalid target size for image encoding.</source>
         <translation>Taille cible non valide pour l&apos;encodage de l&apos;image.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="193"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="191"/>
         <source>Selected compression supports only 1-bit monochrome images; the image is converted to monochrome.</source>
         <translation>La compression choisie ne prend en charge que les images monochromes à 1 bit ; l&apos;image est convertie en monochrome.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="209"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="207"/>
         <source>Selected compression does not support 1-bit monochrome images; grayscale encoding will be used instead.</source>
         <translation>La compression choisie ne prend pas en charge les images monochromes à 1 bit ; un encodage en niveaux de gris sera utilisé à la place.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="284"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="282"/>
         <source>Failed to convert image to monochrome.</source>
         <translation>La conversion de l&apos;image en monochrome a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="290"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="288"/>
         <source>Unexpected pixel format after monochrome conversion.</source>
         <translation>Format de pixel inattendu après la conversion monochrome.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="304"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="302"/>
         <source>Unsupported image color mode.</source>
         <translation>Mode de couleur d&apos;image non pris en charge.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="310"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="308"/>
         <source>Image alpha channel was composited onto white background during encoding.</source>
         <translation>Le canal alpha de l&apos;image a été composé sur un fond blanc pendant l&apos;encodage.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="448"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="446"/>
         <source>JPEG encoder supports only 8-bit grayscale or RGB images.</source>
         <translation>L&apos;encodeur JPEG ne prend en charge que les images 8 bits en niveaux de gris ou RVB.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="460"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="458"/>
         <source>Error writing JPEG image: %1.</source>
         <translation>Erreur d&apos;écriture de l&apos;image JPEG : %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="606"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="604"/>
         <source>JPEG 2000 encoder supports only 8-bit grayscale or RGB images.</source>
         <translation>L&apos;encodeur JPEG 2000 ne prend en charge que les images 8 bits en niveaux de gris ou RVB.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="634"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="632"/>
         <source>Failed to allocate JPEG 2000 image structure.</source>
         <translation>L&apos;allocation de la structure d&apos;image JPEG 2000 a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="674"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="672"/>
         <source>Failed to create JPEG 2000 encoder.</source>
         <translation>La création de l&apos;encodeur JPEG 2000 a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="685"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="683"/>
         <source>Failed to setup JPEG 2000 encoder.</source>
         <translation>La configuration de l&apos;encodeur JPEG 2000 a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="698"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="696"/>
         <source>Failed to create JPEG 2000 stream.</source>
         <translation>La création du flux JPEG 2000 a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="725"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="723"/>
         <source>JPEG 2000 encoder error: %1</source>
         <translation>Erreur de l&apos;encodeur JPEG 2000 : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="730"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="728"/>
         <source>JPEG 2000 encoder failed to write image.</source>
         <translation>L&apos;encodeur JPEG 2000 n&apos;a pas pu écrire l&apos;image.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="738"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="736"/>
         <source>JPEG 2000 warning: %1</source>
         <translation>Avertissement JPEG 2000 : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="784"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="782"/>
         <source>Image has not data.</source>
         <translation>L&apos;image ne contient aucune donnée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="807"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="805"/>
         <source>Soft mask image can&apos;t have mask / soft mask itself.</source>
         <translation>l&apos;image du masque logiciel ne peut pas avoir de masque/masque logiciel elle-même.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="812"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="810"/>
         <source>Regular image can&apos;t have Matte entry (used for soft masks).</source>
         <translation>l&apos;image standard ne peut pas avoir d&apos;entrée Matte (utilisée pour les masques souples).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="854"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="852"/>
         <source>Invalid mask image.</source>
         <translation>Image de masque non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="885"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="883"/>
         <source>Invalid soft mask object.</source>
         <translation>Objet de masque logiciel non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="974"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="972"/>
         <source>Malformed data while reading JPEG stream. %1 bytes skipped.</source>
         <translation>données mal formées lors de la lecture du flux JPEG. %1 octets ignorés.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="983"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="981"/>
         <source>Error reading JPEG (DCT) image: %1.</source>
         <translation>erreur de lecture de l&apos;image JPEG (DCT)&#xa0;: %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1093"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1091"/>
         <source>JPEG 2000 Warning: %1</source>
         <translation>JPEG 2000 Avertissement&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1099"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1097"/>
         <source>JPEG 2000 Error: %1</source>
         <translation>JPEG 2000 Erreur&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1189"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1187"/>
         <source>Unknown color space for JPEG 2000 image.</source>
         <translation>espace colorimétrique inconnu pour l&apos;image JPEG 2000.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1242"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1240"/>
         <source>JPEG 2000 image has too much non-alpha channels. Ignoring %1 channels.</source>
         <translation>l&apos;image JPEG 2000 comporte trop de canaux non alpha. Ignorer les canaux %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1248"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1246"/>
         <source>JPEG 2000 image has too much alpha channels. Ignoring %1 alpha channels.</source>
         <translation>l&apos;image JPEG 2000 comporte trop de canaux alpha. Ignorer les canaux alpha %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1340"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1338"/>
         <source>Incompatible color components for JPEG 2000 image.</source>
         <translation>composants de couleur incompatibles pour l&apos;image JPEG 2000.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1374"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1372"/>
         <source>Invalid parameters for filter CCITT fax decode.</source>
         <translation>paramètres non valides pour le décodage de fax CCITT du filtre.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1421"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1419"/>
         <source>Invalid number of bits per component (%1).</source>
         <translation>nombre de bits non valide par composant (%1).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1484"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1482"/>
         <source>Image of the size %1 x %2 is too large for the JBIG2 coding; the CCITT fax coding is used instead.</source>
         <translation>L&apos;image de taille %1 x %2 est trop grande pour le codage JBIG2 ; le codage fax CCITT est utilisé à la place.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1537"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimage.cpp" line="1535"/>
         <source>Encoded image stream is empty.</source>
         <translation>Le flux de l&apos;image encodée est vide.</translation>
     </message>
@@ -11611,50 +10585,50 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Ombrage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfdrawspacecontroller.cpp" line="967"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfdrawspacecontroller.cpp" line="965"/>
         <source>Compile time:    %1 [ms]</source>
         <translation>Temps de compilation&#xa0;: %1 [ms]</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfdrawspacecontroller.cpp" line="969"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfdrawspacecontroller.cpp" line="967"/>
         <source>Draw time:       %1 [ms]</source>
         <translation>Temps d&apos;affichage&#xa0;: %1 [ms]</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxencoder.cpp" line="96"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfccittfaxencoder.cpp" line="95"/>
         <source>Invalid bitonal image for the CCITT fax encoding.</source>
         <translation>Image bitonale non valide pour l&apos;encodage fax CCITT.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="385"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="496"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="58"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="814"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="383"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="494"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="56"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="812"/>
         <source>Invalid document.</source>
         <translation>Document non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="501"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="499"/>
         <source>No target page box selected.</source>
         <translation>Aucune zone de page cible n&apos;est choisie.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="536"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="534"/>
         <source>Reference box on page %1 is invalid.</source>
         <translation>La zone de référence de la page %1 n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="555"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="553"/>
         <source>Target page size for page %1 is invalid.</source>
         <translation>La taille de page cible de la page %1 n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="565"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="563"/>
         <source>Margins for page %1 exceed target page size.</source>
         <translation>Les marges de la page %1 dépassent la taille de page cible.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="585"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpagegeometry.cpp" line="583"/>
         <source>Content scale for page %1 is invalid.</source>
         <translation>L&apos;échelle du contenu de la page %1 n&apos;est pas valide.</translation>
     </message>
@@ -11677,82 +10651,82 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>JBIG2 : contexte arithmétique hors limites.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="108"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="107"/>
         <source>Invalid JBIG2 arithmetic encoder state or bit.</source>
         <translation>État ou bit de l&apos;encodeur arithmétique JBIG2 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="116"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="115"/>
         <source>Invalid JBIG2 arithmetic probability state.</source>
         <translation>État de probabilité arithmétique JBIG2 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="176"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="175"/>
         <source>JBIG2 arithmetic encoder has already finished.</source>
         <translation>L&apos;encodeur arithmétique JBIG2 a déjà terminé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="275"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="274"/>
         <source>JBIG2 arithmetic output size limit exceeded.</source>
         <translation>JBIG2 : limite de taille de la sortie arithmétique dépassée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="366"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="365"/>
         <source>Invalid bitonal image for the JBIG2 encoding.</source>
         <translation>Image bitonale non valide pour l&apos;encodage JBIG2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="373"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="372"/>
         <source>Image of the size %1 x %2 is too large for the JBIG2 encoding, the maximum size is %3 x %3.</source>
         <translation>L&apos;image de taille %1 x %2 est trop grande pour l&apos;encodage JBIG2, la taille maximale est %3 x %3.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="381"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="380"/>
         <source>Image exceeds the JBIG2 encoding resource limit.</source>
         <translation>L&apos;image dépasse la limite de ressources de l&apos;encodage JBIG2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="391"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="390"/>
         <source>Invalid JBIG2 generic region template %1.</source>
         <translation>Gabarit de région générique JBIG2 %1 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="402"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="401"/>
         <source>Invalid JBIG2 adaptive template pixel position A%1 = (%2, %3).</source>
         <translation>Position du pixel de gabarit adaptatif JBIG2 A%1 = (%2, %3) non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="449"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="448"/>
         <source>Invalid JBIG2 arithmetic context size for the selected template.</source>
         <translation>Taille de contexte arithmétique JBIG2 non valide pour le gabarit choisi.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="456"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="455"/>
         <source>Invalid size (%1 x %2) of the JBIG2 skip bitmap, the image size is %3 x %4.</source>
         <translation>Taille (%1 x %2) de la bitmap de saut JBIG2 non valide, la taille de l&apos;image est %3 x %4.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="664"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfjbig2encoder.cpp" line="663"/>
         <source>JBIG2 encoded stream size limit exceeded.</source>
         <translation>JBIG2 : limite de taille du flux encodé dépassée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfimageoptimizer.cpp" line="882"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfimageoptimizer.cpp" line="880"/>
         <source>Optimizing images...</source>
         <translation>Optimisation des images...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfbitonaldocumentcreator.cpp" line="204"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfbitonaldocumentcreator.cpp" line="202"/>
         <source>Converting images...</source>
         <translation>Conversion des images...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfbitonaldocumentcreator.cpp" line="365"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfbitonaldocumentcreator.cpp" line="363"/>
         <source>Converting pages...</source>
         <translation>Conversion des pages...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfeditorfallbackfont.cpp" line="144"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfeditorfallbackfont.cpp" line="142"/>
         <source>Character &apos;%1&apos; (U+%2) is not available in any substitute font, an empty glyph is used.</source>
         <translation>Le caractère « %1 » (U+%2) n&apos;existe dans aucune police de substitution, un glyphe vide est utilisé.</translation>
     </message>
@@ -12036,39 +11010,39 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="739"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="764"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="769"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="571"/>
         <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="580"/>
         <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="589"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="598"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="622"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="687"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="613"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="678"/>
         <source>Orientation detection</source>
         <translation>Détection de l&apos;orientation</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibCore/sources/pdfocrengine.cpp" line="176"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="357"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="348"/>
         <source>Configuration belongs to a different engine.</source>
         <translation>La configuration appartient à un autre moteur.</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibCore/sources/pdfocrengine.cpp" line="198"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="708"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="699"/>
         <source>Engine is not prepared.</source>
         <translation>Le moteur n&apos;est pas prêt.</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibCore/sources/pdfocrengine.cpp" line="204"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrengine.cpp" line="225"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="598"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="728"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="589"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="719"/>
         <source>Recognition exceeded the time limit of the page.</source>
         <translation>La reconnaissance a dépassé le délai de la page.</translation>
     </message>
     <message>
         <location filename="../Pdf4QtLibCore/sources/pdfocrengine.cpp" line="218"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrengine.cpp" line="241"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="589"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="793"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="580"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="784"/>
         <source>Recognition was cancelled.</source>
         <translation>La reconnaissance a été annulée.</translation>
     </message>
@@ -12419,7 +11393,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <location filename="../Pdf4QtLibCore/sources/pdfocrproject.cpp" line="915"/>
-        <location filename="../UnitTests/tst_ocrtest.cpp" line="5324"/>
+        <location filename="../UnitTests/tst_ocrtest.cpp" line="5307"/>
         <source>recognition was cancelled</source>
         <translation>reconnaissance annulée</translation>
     </message>
@@ -12564,33 +11538,33 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Importé (origine non vérifiée)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1085"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1081"/>
         <source>not installed</source>
         <translation>non installé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1088"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1084"/>
         <source>built-in</source>
         <translation>intégré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1091"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1087"/>
         <source>downloaded</source>
         <translation>téléchargé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1094"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1090"/>
         <source>imported</source>
         <translation>importé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1171"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1167"/>
         <source>OCR data directory &apos;%1&apos; is locked by another instance of the application.</source>
         <translation>Le répertoire des données OCR « %1 » est verrouillé par une autre instance de l&apos;application.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1150"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1172"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1146"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1168"/>
         <source>Model management</source>
         <translation>Gestion des modèles</translation>
     </message>
@@ -12605,314 +11579,314 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Paquet du système</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="964"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="960"/>
         <source>Model was installed for the engine version %1, but the current engine version is %2. Download or import the model again.</source>
         <translation>Le modèle a été installé pour la version %1 du moteur, mais la version actuelle du moteur est %2. Téléchargez ou importez le modèle à nouveau.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1097"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1093"/>
         <source>system</source>
         <translation>système</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1149"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1145"/>
         <source>OCR data directory &apos;%1&apos; is not writable. Check the permissions of the directory.</source>
         <translation>Le répertoire des données OCR « %1 » n&apos;est pas accessible en écriture. Vérifiez les permissions du répertoire.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1306"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1302"/>
         <source>Model resolution</source>
         <translation>Résolution des modèles</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1313"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1309"/>
         <source>No language selected.</source>
         <translation>Aucune langue sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1352"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1348"/>
         <source>Language model &apos;%1&apos; is not installed for the profile &apos;%2&apos;.</source>
         <translation>Le modèle de langue « %1 » n&apos;est pas installé pour le profil « %2 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1367"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1419"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1363"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1415"/>
         <source>Two different models with the language code &apos;%1&apos; cannot be used together.</source>
         <translation>Deux modèles différents avec le code de langue « %1 » ne peuvent pas être utilisés ensemble.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1405"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1401"/>
         <source>Language model &apos;%1&apos; requires the model &apos;%2&apos;, which is not installed.</source>
         <translation>Le modèle de langue « %1 » nécessite le modèle « %2 », qui n&apos;est pas installé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1520"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1516"/>
         <source>Not enough free space in &apos;%1&apos; to prepare the model set (%2 MB required).</source>
         <translation>Espace libre insuffisant dans « %1 » pour préparer l&apos;ensemble de modèles (%2 Mo nécessaires).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1542"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1538"/>
         <source>Language model &apos;%1&apos; was changed or removed during the preparation of the recognition. Try it again.</source>
         <translation>Le modèle de langue « %1 » a été modifié ou supprimé pendant la préparation de la reconnaissance. Réessayez.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1552"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1548"/>
         <source>The runtime set &apos;%1&apos; is incomplete and it is used by another recognition. Try it again, when the recognition finishes.</source>
         <translation>L&apos;ensemble d&apos;exécution « %1 » est incomplet et il est utilisé par une autre reconnaissance. Réessayez quand la reconnaissance sera terminée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1557"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1553"/>
         <source>Cannot remove the incomplete runtime set directory &apos;%1&apos;.</source>
         <translation>Impossible de supprimer le dossier de l&apos;ensemble d&apos;exécution incomplet « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1571"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1567"/>
         <source>Cannot copy model &apos;%1&apos; into the runtime set directory &apos;%2&apos;.</source>
         <translation>Impossible de copier le modèle « %1 » dans le répertoire de l&apos;ensemble d&apos;exécution « %2 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1582"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1578"/>
         <source>Model file &apos;%1&apos; is damaged, its checksum does not match. Reinstall the application or download the model again.</source>
         <translation>Le fichier de modèle « %1 » est endommagé, sa somme de contrôle ne correspond pas. Réinstallez l&apos;application ou téléchargez le modèle à nouveau.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1611"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1607"/>
         <source>Cannot write into the runtime set directory &apos;%1&apos;.</source>
         <translation>Impossible d&apos;écrire dans le répertoire de l&apos;ensemble d&apos;exécution « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1621"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1617"/>
         <source>Cannot acquire the lease of the runtime set &apos;%1&apos;.</source>
         <translation>Impossible de réserver l&apos;ensemble d&apos;exécution « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1757"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1753"/>
         <source>Model &apos;%1&apos; is not in the catalog.</source>
         <translation>Le modèle « %1 » n&apos;est pas dans le catalogue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1795"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1791"/>
         <source>Invalid or insecure download URL.</source>
         <translation>URL de téléchargement non valide ou non sécurisée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1796"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1792"/>
         <source>Invalid or insecure download URL &apos;%1&apos;.</source>
         <translation>URL de téléchargement « %1 » non valide ou non sécurisée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1804"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1800"/>
         <source>Invalid target path.</source>
         <translation>Chemin de destination non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1805"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1801"/>
         <source>Invalid target path of the model &apos;%1&apos;.</source>
         <translation>Chemin de destination du modèle « %1 » non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1813"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1809"/>
         <source>Not enough free space in &apos;%1&apos; for the model &apos;%2&apos; (%3 MB required).</source>
         <translation>Espace libre insuffisant dans « %1 » pour le modèle « %2 » (%3 Mo nécessaires).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1836"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1832"/>
         <source>Cannot create temporary file &apos;%1&apos; (%2).</source>
         <translation>Impossible de créer le fichier temporaire « %1 » (%2).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1933"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1929"/>
         <source>Downloaded data cannot be written into &apos;%1&apos;. Check the free space on the disk.</source>
         <translation>Les données téléchargées ne peuvent pas être écrites dans « %1 ». Vérifiez l&apos;espace libre sur le disque.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1940"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2266"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1936"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2262"/>
         <source>Download was cancelled.</source>
         <translation>Le téléchargement a été annulé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1940"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1936"/>
         <source>Downloaded file is larger than declared in the catalog.</source>
         <translation>Le fichier téléchargé est plus grand que celui déclaré dans le catalogue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1947"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1943"/>
         <source>Network error: %1</source>
         <translation>Erreur réseau : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1950"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1946"/>
         <source>Network error (HTTP %1): %2</source>
         <translation>Erreur réseau (HTTP %1) : %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1960"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1956"/>
         <source>Server returned a HTML page instead of the model file.</source>
         <translation>Le serveur a renvoyé une page HTML au lieu du fichier de modèle.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1967"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1963"/>
         <source>Downloaded file has size %1 bytes, but %2 bytes were expected.</source>
         <translation>Le fichier téléchargé a une taille de %1 octets, mais %2 octets étaient attendus.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1979"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="1975"/>
         <source>Downloaded file is a HTML page, not a model file.</source>
         <translation>Le fichier téléchargé est une page HTML, pas un fichier de modèle.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2024"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2020"/>
         <source>Unexpected error during the verification of the model.</source>
         <translation>Erreur inattendue pendant la vérification du modèle.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2043"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2039"/>
         <source>Checksum of the downloaded file does not match the catalog.</source>
         <translation>La somme de contrôle du fichier téléchargé ne correspond pas au catalogue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2085"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2081"/>
         <source>Cannot write the checksum of the model &apos;%1&apos;. Check the free space and the permissions of the directory.</source>
         <translation>Impossible d&apos;écrire la somme de contrôle du modèle « %1 ». Vérifiez l&apos;espace libre et les permissions du dossier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2106"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2102"/>
         <source>Cannot write the installation data of the model &apos;%1&apos;. Check the free space and the permissions of the directory.</source>
         <translation>Impossible d&apos;écrire les données d&apos;installation du modèle « %1 ». Vérifiez l&apos;espace libre et les permissions du dossier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2129"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2125"/>
         <source>Model &apos;%1&apos; was installed.</source>
         <translation>Le modèle « %1 » a été installé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2184"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2180"/>
         <source>Cannot prepare the model for verification.</source>
         <translation>Impossible de préparer le modèle pour la vérification.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2184"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2192"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="1112"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2180"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2188"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="1103"/>
         <source>Model verification</source>
         <translation>Vérification du modèle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2192"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2188"/>
         <source>Model cannot be verified: %1</source>
         <translation>Le modèle ne peut pas être vérifié : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2233"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2229"/>
         <source>Cannot write the model into &apos;%1&apos;. Check the free space and the permissions of the directory.</source>
         <translation>Impossible d&apos;écrire le modèle dans « %1 ». Vérifiez l&apos;espace libre et les permissions du répertoire.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2233"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2242"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2252"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2229"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2238"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2248"/>
         <source>Model installation</source>
         <translation>Installation du modèle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2242"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2238"/>
         <source>Cannot replace the existing model &apos;%1&apos;.</source>
         <translation>Impossible de remplacer le modèle existant « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2252"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2248"/>
         <source>Cannot activate the model &apos;%1&apos;.</source>
         <translation>Impossible d&apos;activer le modèle « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2343"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2339"/>
         <source>File &apos;%1&apos; does not exist.</source>
         <translation>Le fichier « %1 » n&apos;existe pas.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2343"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2348"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2354"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2377"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2396"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2339"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2344"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2350"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2373"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2392"/>
         <source>Model import</source>
         <translation>Importation du modèle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2348"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2344"/>
         <source>File &apos;%1&apos; is not a Tesseract model (.traineddata).</source>
         <translation>Le fichier « %1 » n&apos;est pas un modèle Tesseract (.traineddata).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2354"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2350"/>
         <source>Invalid language code &apos;%1&apos;.</source>
         <translation>Code de langue « %1 » non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2377"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2373"/>
         <source>Cannot copy the model into &apos;%1&apos;.</source>
         <translation>Impossible de copier le modèle dans « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2385"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2381"/>
         <source>%1 (imported)</source>
         <translation>%1 (importé)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2396"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2392"/>
         <source>Cannot write into &apos;%1&apos;.</source>
         <translation>Impossible d&apos;écrire dans « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2417"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2413"/>
         <source>Model &apos;%1&apos; was not found.</source>
         <translation>Le modèle « %1 » est introuvable.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2417"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2422"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2427"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2432"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2438"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2454"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2461"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2413"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2418"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2423"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2428"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2434"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2450"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2457"/>
         <source>Model removal</source>
         <translation>Suppression du modèle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2422"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2418"/>
         <source>Built-in model &apos;%1&apos; cannot be removed. It can be hidden in the language selection.</source>
         <translation>Le modèle intégré « %1 » ne peut pas être supprimé. Il peut être masqué dans la sélection des langues.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2427"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2423"/>
         <source>Model &apos;%1&apos; is installed in the system, it is removed with its package. It can be hidden in the language selection.</source>
         <translation>Le modèle « %1 » est installé dans le système, il est supprimé avec son paquet. Il peut être masqué dans la sélection des langues.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2432"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2428"/>
         <source>Model &apos;%1&apos; is being downloaded.</source>
         <translation>Le modèle « %1 » est en cours de téléchargement.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2438"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2434"/>
         <source>Model &apos;%1&apos; is not a user model.</source>
         <translation>Le modèle « %1 » n&apos;est pas un modèle de l&apos;utilisateur.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2454"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2461"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2450"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2457"/>
         <source>Cannot remove the model &apos;%1&apos;.</source>
         <translation>Impossible de supprimer le modèle « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2495"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2491"/>
         <source>Cannot remove the runtime set &apos;%1&apos;. A model set may be in use.</source>
         <translation>Impossible de supprimer l&apos;ensemble d&apos;exécution « %1 ». Un ensemble de modèles est peut-être en cours d&apos;utilisation.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2495"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2491"/>
         <source>Cache cleanup</source>
         <translation>Nettoyage du cache</translation>
     </message>
@@ -12929,10 +11903,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="362"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="366"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="638"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="431"/>
         <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="440"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="449"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="497"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="543"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="488"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="534"/>
         <source>Initialization</source>
         <translation>Initialisation</translation>
     </message>
@@ -12989,7 +11963,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="670"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="725"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="730"/>
-        <location filename="../UnitTests/tst_ocrtest.cpp" line="6057"/>
+        <location filename="../UnitTests/tst_ocrtest.cpp" line="6040"/>
         <source>Rendering</source>
         <translation>Rendu</translation>
     </message>
@@ -13030,12 +12004,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="1026"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="1032"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrjobcontroller.cpp" line="1050"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="708"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="714"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="729"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="749"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="793"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="807"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="699"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="705"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="720"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="740"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="784"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="798"/>
         <source>Recognition</source>
         <translation>Reconnaissance</translation>
     </message>
@@ -13186,7 +12160,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     </message>
     <message>
         <location filename="../Pdf4QtLibCore/sources/pdfocrsession.cpp" line="1489"/>
-        <location filename="../UnitTests/tst_ocrtest.cpp" line="4992"/>
+        <location filename="../UnitTests/tst_ocrtest.cpp" line="4975"/>
         <source>Merge lines</source>
         <translation>Fusionner les lignes</translation>
     </message>
@@ -13677,7 +12651,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <location filename="../Pdf4QtLibCore/sources/pdfocrapplyprocessor.cpp" line="542"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrapplyprocessor.cpp" line="607"/>
         <location filename="../Pdf4QtLibCore/sources/pdfocrdocumentrunner.cpp" line="118"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2216"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfocrmodelmanager.cpp" line="2212"/>
         <source>Unexpected error.</source>
         <translation>Erreur inattendue.</translation>
     </message>
@@ -14013,208 +12987,208 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Les annotations des pages redressées ne sont pas tournées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="274"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="273"/>
         <source>boolean</source>
         <translation>booléen</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="278"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="277"/>
         <source>integer</source>
         <translation>entier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="282"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="281"/>
         <source>real number</source>
         <translation>nombre réel</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="287"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="286"/>
         <source>string</source>
         <translation>chaîne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="291"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="290"/>
         <source>array</source>
         <translation>tableau</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="295"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="294"/>
         <source>dictionary</source>
         <translation>dictionnaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="299"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="298"/>
         <source>stream</source>
         <translation>flux</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="303"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="302"/>
         <source>reference</source>
         <translation>référence</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="311"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfobject.cpp" line="310"/>
         <source>Invalid type of the object, %1 was expected.</source>
         <translation>Type d&apos;objet non valide, %1 était attendu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="64"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="822"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="62"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="820"/>
         <source>Invalid page %1.</source>
         <translation>Page %1 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="74"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="72"/>
         <source>Page tree of the document is invalid.</source>
         <translation>L&apos;arbre des pages du document n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="775"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="773"/>
         <source>The last page of the document can&apos;t be removed.</source>
         <translation>La dernière page du document ne peut pas être supprimée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="791"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfpageorganizer.cpp" line="789"/>
         <source>Invalid target page %1.</source>
         <translation>Page cible %1 non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="315"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="306"/>
         <source>Preserve multiple spaces between the words in the text output.</source>
         <translation>Conserver les espaces multiples entre les mots dans le texte produit.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="316"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="307"/>
         <source>Resolution assumed by the engine, when the image does not declare it (DPI).</source>
         <translation>Résolution supposée par le moteur quand l&apos;image ne la déclare pas (PPP).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="317"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="308"/>
         <source>Try also the inverted image (light text on a dark background).</source>
         <translation>Essayer aussi l&apos;image inversée (texte clair sur fond sombre).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="318"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="309"/>
         <source>Alternative symbol choices of the LSTM recognizer (0 = none, 1 = per symbol, 2 = per timestep).</source>
         <translation>Choix de symboles alternatifs du module de reconnaissance LSTM (0 = aucun, 1 = par symbole, 2 = par pas de temps).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="319"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="310"/>
         <source>Numeric only mode of the classifier.</source>
         <translation>Mode numérique seul du classifieur.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="320"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="311"/>
         <source>Minimal number of characters required by the orientation and script detection.</source>
         <translation>Nombre minimal de caractères requis par la détection de l&apos;orientation et de l&apos;écriture.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="321"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="312"/>
         <source>Load the system dictionary of the language.</source>
         <translation>Charger le dictionnaire système de la langue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="322"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="313"/>
         <source>Load the dictionary of the frequent words of the language.</source>
         <translation>Charger le dictionnaire des mots fréquents de la langue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="323"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="314"/>
         <source>Load the punctuation patterns of the language.</source>
         <translation>Charger les motifs de ponctuation de la langue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="324"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="315"/>
         <source>Load the number patterns of the language.</source>
         <translation>Charger les motifs de nombres de la langue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="357"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="362"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="348"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="353"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="360"/>
         <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="369"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="378"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="374"/>
         <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="383"/>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="392"/>
         <source>Configuration</source>
         <translation>Configuration</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="362"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="353"/>
         <source>No language model is available.</source>
         <translation>Aucun modèle de langue n&apos;est disponible.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="369"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="360"/>
         <source>Language model &apos;%1&apos; is not part of the resolved model set.</source>
         <translation>Le modèle de langue « %1 » ne fait pas partie de l&apos;ensemble de modèles résolu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="377"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="368"/>
         <source>Engine mode &apos;%1&apos; is not supported by the LSTM models of the profile &apos;%2&apos;.</source>
         <translation>Le mode du moteur « %1 » n&apos;est pas pris en charge par les modèles LSTM du profil « %2 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="383"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="374"/>
         <source>Layout &apos;segmentation only&apos; does not recognize any text.</source>
         <translation>La mise en page « segmentation uniquement » ne reconnaît aucun texte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="439"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="430"/>
         <source>User words cannot be written into the working directory &apos;%1&apos;.</source>
         <translation>Les mots de l&apos;utilisateur ne peuvent pas être écrits dans le répertoire de travail « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="448"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="439"/>
         <source>User words cannot be used, the path &apos;%1&apos; cannot be passed to the engine.</source>
         <translation>Les mots de l&apos;utilisateur ne peuvent pas être utilisés, le chemin « %1 » ne peut pas être transmis au moteur.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="496"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="487"/>
         <source>Tesseract cannot be initialized with the languages &apos;%1&apos; from &apos;%2&apos;.</source>
         <translation>Tesseract ne peut pas être initialisé avec les langues « %1 » depuis « %2 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="542"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="533"/>
         <source>Parameters &apos;%1&apos; were not accepted by the engine.</source>
         <translation>Les paramètres « %1 » n&apos;ont pas été acceptés par le moteur.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="580"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="571"/>
         <source>Orientation data (osd) are not available.</source>
         <translation>Les données d&apos;orientation (osd) ne sont pas disponibles.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="622"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="613"/>
         <source>Orientation detection cannot be initialized.</source>
         <translation>La détection de l&apos;orientation ne peut pas être initialisée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="687"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="678"/>
         <source>Orientation was not detected (not enough text).</source>
         <translation>L&apos;orientation n&apos;a pas été détectée (pas assez de texte).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="714"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="705"/>
         <source>Input image is empty.</source>
         <translation>L&apos;image d&apos;entrée est vide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="728"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="719"/>
         <source>Recognition exceeded the time limit of %1 s.</source>
         <translation>La reconnaissance a dépassé le délai de %1 s.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="749"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="740"/>
         <source>Cannot convert the input image.</source>
         <translation>Impossible de convertir l&apos;image d&apos;entrée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="807"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="798"/>
         <source>Tesseract recognition failed (code %1).</source>
         <translation>La reconnaissance Tesseract a échoué (code %1).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="1111"/>
+        <location filename="../Pdf4QtOcrTesseract/pdftesseractocrengine.cpp" line="1102"/>
         <source>Model &apos;%1&apos; cannot be loaded by Tesseract %2.</source>
         <translation>Le modèle « %1 » ne peut pas être chargé par Tesseract %2.</translation>
     </message>
@@ -14590,42 +13564,60 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFXRefTable</name>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="78"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="171"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="176"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="183"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="356"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="76"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="169"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="174"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="181"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="354"/>
         <source>Invalid format of reference table.</source>
         <translation>format de table de référence non valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="103"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="108"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="113"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="101"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="106"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="111"/>
         <source>Bad format of reference table entry.</source>
         <translation>format incorrect de l&apos;entrée de la table de référence.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="134"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="132"/>
         <source>Trailer dictionary is invalid.</source>
         <translation>Le dictionnaire de bande-annonce n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="151"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="149"/>
         <source>Offset of previous reference table is invalid.</source>
         <translation>le décalage de la table de référence précédente n&apos;est pas valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="196"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="236"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="253"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="194"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="234"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="251"/>
         <source>Invalid format of cross-reference stream.</source>
         <translation>format non valide du flux de références croisées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="281"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfxreftable.cpp" line="279"/>
         <source>Invalid format of cross-reference stream - not enough data in the stream.</source>
         <translation>format non valide du flux de références croisées - pas assez de données dans le flux.</translation>
+    </message>
+</context>
+<context>
+    <name>pdfplugin::CreateRedactedDocumentDialog</name>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.cpp" line="88"/>
+        <source>File Name</source>
+        <translation>Nom du fichier</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.cpp" line="118"/>
+        <source>Error</source>
+        <translation>Erreur</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/createredacteddocumentdialog.cpp" line="118"/>
+        <source>Cannot convert &apos;%1&apos; to color value.</source>
+        <translation>Impossible de convertir «&#xa0;%1&#xa0;» en couleur.</translation>
     </message>
 </context>
 <context>
@@ -15095,6 +14087,64 @@ L&apos;outil de création reste actif après la création d&apos;un élément et
     </message>
 </context>
 <context>
+    <name>pdfplugin::RedactPlugin</name>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="58"/>
+        <source>Redact &amp;Rectangle</source>
+        <translation>Caviarder un &amp;rectangle</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="59"/>
+        <source>Redact &amp;Text</source>
+        <translation>Caviarder du &amp;texte</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="60"/>
+        <source>Redact Text &amp;Selection</source>
+        <translation>Caviarder la &amp;sélection de texte</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="61"/>
+        <source>Redact &amp;Page(s)</source>
+        <translation>Caviarder des &amp;pages</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="62"/>
+        <source>Create Redacted &amp;Document</source>
+        <translation>Créer le &amp;document caviardé</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="104"/>
+        <source>Redac&amp;t</source>
+        <translation>Ca&amp;viarder</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="120"/>
+        <source>Information</source>
+        <translation>Information</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="120"/>
+        <source>Select text via &apos;Advanced Search&apos; tool, and then redact it using this tool. Select rows in &apos;Result&apos; table to select particular results.</source>
+        <translation>Recherchez le texte avec l&apos;outil «&#xa0;Recherche avancée&#xa0;», puis caviardez-le avec cet outil. Sélectionnez des lignes du tableau «&#xa0;Résultat&#xa0;» pour ne caviarder que ces résultats.</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="155"/>
+        <source>Redact Pages</source>
+        <translation>Caviarder des pages</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="155"/>
+        <source>Page Range to be Redacted</source>
+        <translation>Pages à caviarder</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/RedactPlugin/redactplugin.cpp" line="209"/>
+        <source>Error</source>
+        <translation>Erreur</translation>
+    </message>
+</context>
+<context>
     <name>pdfplugin::SignDialog</name>
     <message>
         <location filename="../Pdf4QtEditorPlugins/SignaturePlugin/signdialog.cpp" line="63"/>
@@ -15289,27 +14339,27 @@ L&apos;outil de création reste actif après la création d&apos;un élément et
 <context>
     <name>pdfviewer::ImagePreviewDelegate</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1620"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1618"/>
         <source>Convert this item to the bitonal format using the selected conversion method.</source>
         <translation>Convertir cet élément au format bitonal avec la méthode de conversion choisie.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1623"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1621"/>
         <source>Convert this item to the bitonal format using the selected conversion method and then swap its black and white pixels.</source>
         <translation>Convertir cet élément au format bitonal avec la méthode de conversion choisie, puis inverser ses pixels noirs et blancs.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1626"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1624"/>
         <source>Leave this item unchanged.</source>
         <translation>Laisser cet élément inchangé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1629"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1627"/>
         <source>Replace this item with a black area.</source>
         <translation>Remplacer cet élément par une zone noire.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1632"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1630"/>
         <source>Replace this item with a white area.</source>
         <translation>Remplacer cet élément par une zone blanche.</translation>
     </message>
@@ -15317,37 +14367,37 @@ L&apos;outil de création reste actif après la création d&apos;un élément et
 <context>
     <name>pdfviewer::PDFAboutDialog</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="122"/>
+        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="121"/>
         <source>Tesseract language models (built-in, %1, %2 models)</source>
         <translation>Modèles de langue Tesseract (intégrés, %1, %2 modèles)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="138"/>
+        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="137"/>
         <source>Library</source>
         <translation>Library</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="138"/>
+        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="137"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="138"/>
+        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="137"/>
         <source>License</source>
         <translation>License</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="138"/>
+        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="137"/>
         <source>URL</source>
         <translation>URL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="138"/>
+        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="137"/>
         <source>License text</source>
         <translation>Texte de la licence</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="162"/>
+        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="161"/>
         <source>%1
 
 Double-click the row to open the license text.</source>
@@ -15356,12 +14406,12 @@ Double-click the row to open the license text.</source>
 Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="167"/>
+        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="166"/>
         <source>%1 (missing)</source>
         <translation>%1 (absent)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="168"/>
+        <location filename="../Pdf4QtLibGui/pdfaboutdialog.cpp" line="167"/>
         <source>The license text %1 is not distributed with this installation.</source>
         <translation>Le texte de licence %1 n&apos;est pas distribué avec cette installation.</translation>
     </message>
@@ -15377,37 +14427,37 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
 <context>
     <name>pdfviewer::PDFAdvancedFindWidget</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="46"/>
+        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="44"/>
         <source>Page No.</source>
         <translation>Numéro de page.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="46"/>
+        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="44"/>
         <source>Phrase</source>
         <translation>Phrase</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="46"/>
+        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="44"/>
         <source>Context</source>
         <translation>Context</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="129"/>
+        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="127"/>
         <source>Search error</source>
         <translation>Erreur de recherche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="129"/>
+        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="127"/>
         <source>Search phrase regular expression has error &apos;%1&apos; near symbol %2.</source>
         <translation>l&apos;expression régulière de l&apos;expression de recherche comporte l&apos;erreur « %1 » à côté du symbole %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="204"/>
+        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="202"/>
         <source>Results (%1)</source>
         <translation>Résultats (%1)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="204"/>
+        <location filename="../Pdf4QtLibGui/pdfadvancedfindwidget.cpp" line="202"/>
         <source>Results</source>
         <translation>Results</translation>
     </message>
@@ -15415,431 +14465,410 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
 <context>
     <name>pdfviewer::PDFAnnotationStyleToolBar</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="38"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="36"/>
         <source>Style</source>
         <translation>Style</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
         <source>Black</source>
         <translation>Noir</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
         <source>Green</source>
         <translation>Vert</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
         <source>Light Blue</source>
         <translation>Bleu clair</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
         <source>Light Green</source>
         <translation>Vert clair</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
         <source>Blue</source>
         <translation>Bleu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
         <source>Gray</source>
         <translation>Gris</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
         <source>Red</source>
         <translation>Rouge</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
         <source>Magenta</source>
         <translation>Magenta</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
         <source>Orange</source>
         <translation>Orange</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
         <source>Yellow</source>
         <translation>Jaune</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
         <source>White</source>
         <translation>Blanc</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="65"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="63"/>
         <source>Color: %1 (Ctrl+click: fill color)</source>
         <translation>Couleur : %1 (Ctrl+clic : couleur de remplissage)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="74"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="72"/>
         <source>Choose another color (Ctrl+click: fill color)</source>
         <translation>Choisir une autre couleur (Ctrl+clic : couleur de remplissage)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="572"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="570"/>
         <source>Select Fill Color</source>
         <translation>Choisir une couleur de remplissage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="72"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="70"/>
         <source>Other Color...</source>
         <translation>Autre couleur...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="80"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="78"/>
         <source>Fill</source>
         <translation>Remplissage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="83"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="81"/>
         <source>Fill the shapes with a light tint of the color, the background of the inline text in white (Ctrl+Shift+B); Ctrl+click on a color chooses the fill color</source>
         <translation>Remplir les formes d’une teinte claire de la couleur, le fond du texte en ligne en blanc (Ctrl+Maj+B) ; Ctrl+clic sur une couleur choisit la couleur de remplissage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="84"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="82"/>
         <source>Ctrl+Shift+B</source>
         <translation>Ctrl+Shift+B</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="89"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="517"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="87"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="515"/>
         <source>Fine</source>
         <translation>Fin</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="89"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="517"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="87"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="515"/>
         <source>Medium</source>
         <translation>Moyen</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="89"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="517"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="87"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="515"/>
         <source>Thick</source>
         <translation>Épais</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="97"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="524"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="95"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="522"/>
         <source>Pen width: %1 (%2 pt)</source>
         <translation>Épaisseur du trait : %1 (%2 pt)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="109"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="107"/>
         <source>Solid Line</source>
         <translation>Trait plein</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="109"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="107"/>
         <source>Dashed Line</source>
         <translation>Tirets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="109"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="107"/>
         <source>Dash-Dotted Line</source>
         <translation>Tirets et points</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="109"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="107"/>
         <source>Dotted Line</source>
         <translation>Pointillés</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="123"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="121"/>
         <source>Line Style</source>
         <translation>Style de trait</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="125"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="123"/>
         <source>Style of the line: solid, dashed, dash-dotted or dotted</source>
         <translation>Style du trait : plein, tirets, tirets et points ou pointillés</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="134"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="532"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="132"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="530"/>
         <source>Font</source>
         <translation>Police</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="136"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="134"/>
         <source>Font of the inline text</source>
         <translation>Police du texte en ligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="147"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="145"/>
         <source>Align Left</source>
         <translation>Aligner à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="147"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="145"/>
         <source>Align Center</source>
         <translation>Centrer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="147"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="145"/>
         <source>Align Right</source>
         <translation>Aligner à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="161"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="159"/>
         <source>Text Alignment</source>
         <translation>Alignement du texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="163"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="161"/>
         <source>Alignment of the inline text</source>
         <translation>Alignement du texte en ligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="572"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="570"/>
         <source>Select Color</source>
         <translation>Choisir une couleur</translation>
     </message>
 </context>
 <context>
-    <name>pdfviewer::PDFBookmarkItemDelegate</name>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfbookmarkui.cpp" line="165"/>
-        <source>Page %1 | Generated</source>
-        <translation>Page %1 | Généré</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfbookmarkui.cpp" line="169"/>
-        <source>Page %1</source>
-        <translation>Page %1</translation>
-    </message>
-</context>
-<context>
-    <name>pdfviewer::PDFBookmarkManager</name>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfbookmarkmanager.cpp" line="199"/>
-        <source>User bookmark for page %1</source>
-        <translation>signet utilisateur pour la page %1</translation>
-    </message>
-</context>
-<context>
     <name>pdfviewer::PDFCreateBitonalDocumentDialog</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="196"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="194"/>
         <source>ORIGINAL</source>
         <translation>ORIGINAL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="197"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1393"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1447"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="195"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1391"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1445"/>
         <source>BITONAL</source>
         <translation>BITONAL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="217"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="215"/>
         <source>Images</source>
         <translation>Images</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="218"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="216"/>
         <source>Whole pages</source>
         <translation>Pages entières</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="227"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="225"/>
         <source>Automatic (Otsu&apos;s 1D method)</source>
         <translation>Automatique (méthode 1D d&apos;Otsu)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="228"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="226"/>
         <source>User-defined threshold</source>
         <translation>Seuil défini par l&apos;utilisateur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="229"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="227"/>
         <source>Adaptive thresholding</source>
         <translation>Seuillage adaptatif</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="230"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="228"/>
         <source>Dithering (Floyd-Steinberg)</source>
         <translation>Tramage (Floyd-Steinberg)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="232"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="230"/>
         <source>Automatic (smallest result)</source>
         <translation>Automatique (plus petit résultat)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="233"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="231"/>
         <source>Flate</source>
         <translation>Flate</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="234"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="232"/>
         <source>RunLength</source>
         <translation>RunLength</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="235"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="233"/>
         <source>CCITT Group 4</source>
         <translation>CCITT groupe 4</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="236"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="234"/>
         <source>JBIG2</source>
         <translation>JBIG2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="255"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="253"/>
         <source>Perform</source>
         <translation>Perform</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="436"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1146"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1154"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1356"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="434"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1144"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1152"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1354"/>
         <source>Detect Blank Pages</source>
         <translation>Détecter les pages blanches</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="436"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="434"/>
         <source>Blank page detection could not examine all pages. No page modes have been changed.</source>
         <translation>La détection des pages blanches n&apos;a pas pu examiner toutes les pages. Aucun mode de page n&apos;a été modifié.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="470"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1005"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="468"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1003"/>
         <source>Not available</source>
         <translation>Non disponible</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="487"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="502"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="485"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="500"/>
         <source>Create Bitonal Document</source>
         <translation>Créer un document bitonal</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="487"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="485"/>
         <source>The bitonal document has not been created. No item of the document could be converted.</source>
         <translation>Le document bitonal n&apos;a pas été créé. Aucun élément du document n&apos;a pu être converti.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="498"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="496"/>
         <source>%1 of %2 items could not be converted and they are left unchanged. Do you want to use the partially converted document?</source>
         <translation>%1 éléments sur %2 n&apos;ont pas pu être convertis et restent inchangés. Voulez-vous utiliser le document converti en partie ?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="601"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="599"/>
         <source>Selected items (%1)</source>
         <translation>Éléments sélectionnés (%1)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="601"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="599"/>
         <source>All items</source>
         <translation>Tous les éléments</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="609"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="607"/>
         <source>Convert using the selected method</source>
         <translation>Convertir avec la méthode choisie</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="610"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="608"/>
         <source>Convert using the selected method, inverted</source>
         <translation>Convertir avec la méthode choisie, inversé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="611"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="609"/>
         <source>Leave unchanged</source>
         <translation>Laisser inchangé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="612"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="610"/>
         <source>Fill with black</source>
         <translation>Remplir en noir</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="613"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="611"/>
         <source>Fill with white</source>
         <translation>Remplir en blanc</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="735"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="749"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="733"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="747"/>
         <source>Generating...</source>
         <translation>Génération...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="735"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1279"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="733"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1277"/>
         <source>Image %1</source>
         <translation>Image %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="749"/>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1282"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="747"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1280"/>
         <source>Page %1</source>
         <translation>Page %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1146"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1144"/>
         <source>No blank page has been found in the document.</source>
         <translation>Aucune page blanche n&apos;a été trouvée dans le document.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1150"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1148"/>
         <source>%1 of %2 pages seem to be blank. Do you want to replace them by a white fill?</source>
         <translation>%1 pages sur %2 semblent blanches. Voulez-vous les remplacer par un remplissage blanc ?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1156"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1154"/>
         <source>Blank pages: %1</source>
         <translation>Pages blanches : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1228"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1226"/>
         <source>%1-%2</source>
         <translation>%1-%2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1236"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1234"/>
         <source>%1, ...</source>
         <translation>%1, ...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1355"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1353"/>
         <source>Stop Detection (%1/%2)</source>
         <translation>Arrêter la détection (%1/%2)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1450"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1448"/>
         <source>BITONAL INVERTED</source>
         <translation>BITONAL INVERSÉ</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1453"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1451"/>
         <source>UNCHANGED</source>
         <translation>INCHANGÉ</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1456"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1454"/>
         <source>FILLED BLACK</source>
         <translation>REMPLI EN NOIR</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1459"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1457"/>
         <source>FILLED WHITE</source>
         <translation>REMPLI EN BLANC</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1475"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="1473"/>
         <source>%1 - PREVIEW AT %2 DPI</source>
         <translation>%1 - APERÇU À %2 DPI</translation>
     </message>
@@ -15847,7 +14876,7 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
 <context>
     <name>pdfviewer::PDFCreateBitonalDocumentPreviewWidget</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="148"/>
+        <location filename="../Pdf4QtLibGui/pdfcreatebitonaldocumentdialog.cpp" line="146"/>
         <source>Generating...</source>
         <translation>Génération...</translation>
     </message>
@@ -15855,426 +14884,426 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
 <context>
     <name>pdfviewer::PDFDocumentPropertiesDialog</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="122"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="120"/>
         <source>Properties</source>
         <translation>Properties</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="126"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="124"/>
         <source>PDF version</source>
         <translation>Version PDF</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="127"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="125"/>
         <source>Title</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="128"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="126"/>
         <source>Subject</source>
         <translation>Subject</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="129"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="127"/>
         <source>Author</source>
         <translation>Author</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="130"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="128"/>
         <source>Keywords</source>
         <translation>Keywords</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="131"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="129"/>
         <source>Creator</source>
         <translation>Creator</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="132"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="130"/>
         <source>Producer</source>
         <translation>Producer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="133"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="131"/>
         <source>Creation date</source>
         <translation>Date de création</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="134"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="215"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="132"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="213"/>
         <source>Modified date</source>
         <translation>Date de modification</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="140"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="201"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="279"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="287"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="405"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="574"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="138"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="199"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="277"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="285"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="403"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="572"/>
         <source>Yes</source>
         <translation>Oui</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="144"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="201"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="279"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="287"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="405"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="574"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="142"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="199"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="277"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="285"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="403"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="572"/>
         <source>No</source>
         <translation>Non</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="148"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="146"/>
         <source>Unknown</source>
         <translation>Inconnu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="156"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="154"/>
         <source>Content</source>
         <translation>Content</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="158"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="156"/>
         <source>Page count</source>
         <translation>Nombre de pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="167"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="165"/>
         <source>Paper format</source>
         <translation>Format papier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="168"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="166"/>
         <source>Paper size</source>
         <translation>Format du papier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="170"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="168"/>
         <source>Trapped</source>
         <translation>Trapped</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="177"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="175"/>
         <source>Custom properties</source>
         <translation>Propriétés personnalisées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="197"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="195"/>
         <source>File information</source>
         <translation>Informations sur le fichier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="199"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="197"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="200"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="198"/>
         <source>Directory</source>
         <translation>Directory</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="201"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="199"/>
         <source>Writable</source>
         <translation>Writable</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="213"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="211"/>
         <source>Size</source>
         <translation>Taille</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="214"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="212"/>
         <source>Created date</source>
         <translation>Date de création</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="216"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="214"/>
         <source>Last read date</source>
         <translation>Date de la dernière lecture</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="227"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="225"/>
         <source>Security</source>
         <translation>Security</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="234"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="537"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="554"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="232"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="535"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="552"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="238"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="236"/>
         <source>Standard</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="242"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="240"/>
         <source>Public Key</source>
         <translation>Clé publique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="246"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="244"/>
         <source>Custom</source>
         <translation>Personnalisée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="258"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="256"/>
         <source>No authorization required</source>
         <translation>Aucune autorisation requise</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="262"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="260"/>
         <source>Authorized as owner</source>
         <translation>Autorisé en tant que propriétaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="266"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="264"/>
         <source>Authorized as user</source>
         <translation>Autorisé en tant qu&apos;utilisateur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="274"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="272"/>
         <source>Document encryption</source>
         <translation>Chiffrement des documents</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="275"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="273"/>
         <source>Authorized as</source>
         <translation>Autorisé en tant que</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="279"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="277"/>
         <source>Metadata encrypted</source>
         <translation>Métadonnées chiffrées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="280"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="278"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="283"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="281"/>
         <source>Permissions</source>
         <translation>Permissions</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="289"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="287"/>
         <source>Print (low resolution)</source>
         <translation>Imprimer (basse résolution)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="290"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="288"/>
         <source>Print (high resolution)</source>
         <translation>Imprimer (haute résolution)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="291"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="289"/>
         <source>Content extraction</source>
         <translation>Extraction de contenu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="292"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="290"/>
         <source>Content extraction (accessibility)</source>
         <translation>Extraction de contenu (accessibilité)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="293"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="291"/>
         <source>Page assembling</source>
         <translation>Assemblage de pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="294"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="292"/>
         <source>Modify content</source>
         <translation>Modifier le contenu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="295"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="293"/>
         <source>Modify interactive items</source>
         <translation>Modifier les éléments interactifs</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="296"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="294"/>
         <source>Fill form fields</source>
         <translation>Remplir les champs du formulaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="375"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="373"/>
         <source>TrueType</source>
         <translation>TrueType</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="379"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="377"/>
         <source>Type0 (CID keyed)</source>
         <translation>Type0 (clé CID)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="383"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="381"/>
         <source>Type1 (8 bit keyed)</source>
         <translation>Type1 (clé 8&#xa0;bits)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="387"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="385"/>
         <source>MMType1 (8 bit keyed)</source>
         <translation>MMType1 (clé 8&#xa0;bits)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="391"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="389"/>
         <source>Type3 (content streams for font glyphs)</source>
         <translation>Type3 (flux de contenu pour les glyphes de police)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="399"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="397"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="402"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="400"/>
         <source>Font family</source>
         <translation>Famille de polices</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="405"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="403"/>
         <source>Embedded subset</source>
         <translation>Sous-ensemble intégré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="452"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="450"/>
         <source>Viewer settings</source>
         <translation>Paramètres de la visionneuse</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="453"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="451"/>
         <source>Default printer settings</source>
         <translation>Paramètres d&apos;imprimante par défaut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="459"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="457"/>
         <source>Single page</source>
         <translation>Page unique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="463"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="461"/>
         <source>Continuous column</source>
         <translation>Colonne continue</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="468"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="466"/>
         <source>Two continuous columns</source>
         <translation>Deux colonnes continues</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="473"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="471"/>
         <source>Two pages</source>
         <translation>Deux&#xa0;pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="485"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="483"/>
         <source>Default</source>
         <translation>Default</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="489"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="487"/>
         <source>Show outlines</source>
         <translation>Afficher les contours</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="493"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="491"/>
         <source>Show thumbnails</source>
         <translation>Afficher les vignettes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="497"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="495"/>
         <source>Fullscreen</source>
         <translation>Fullscreen</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="501"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="499"/>
         <source>Show optional content</source>
         <translation>Afficher le contenu facultatif</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="505"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="503"/>
         <source>Show attachments</source>
         <translation>Afficher les pièces jointes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="517"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="515"/>
         <source>Left to right</source>
         <translation>De gauche à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="521"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="519"/>
         <source>Right to left</source>
         <translation>De droite à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="529"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="527"/>
         <source>Page layout</source>
         <translation>Mise en page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="530"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="528"/>
         <source>View mode</source>
         <translation>Mode d&apos;affichage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="531"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="529"/>
         <source>Writing direction</source>
         <translation>Sens d&apos;écriture</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="541"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="539"/>
         <source>Application default</source>
         <translation>Valeur par défaut de l&apos;application</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="548"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="546"/>
         <source>Scale</source>
         <translation>Scale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="558"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="556"/>
         <source>Simplex</source>
         <translation>Simplex</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="562"/>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="566"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="560"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="564"/>
         <source>Duplex (flip long edge)</source>
         <translation>Duplex (retourner le bord long)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="573"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="571"/>
         <source>Duplex mode</source>
         <translation>Mode duplex</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="574"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="572"/>
         <source>Pick tray by page size</source>
         <translation>sélectionner le bac par format de page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="582"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="580"/>
         <source>Default print page ranges</source>
         <translation>Plages de pages d&apos;impression par défaut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="583"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="581"/>
         <source>Number of copies</source>
         <translation>Nombre de copies</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="620"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="618"/>
         <source>XMP Metadata</source>
         <translation>Métadonnées XMP</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="620"/>
+        <location filename="../Pdf4QtLibGui/pdfdocumentpropertiesdialog.cpp" line="618"/>
         <source>XMP metadata already exist in this document.</source>
         <translation>Les métadonnées XMP existent déjà dans ce document.</translation>
     </message>
@@ -16282,328 +15311,328 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
 <context>
     <name>pdfviewer::PDFEditorMainWindow</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="132"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="125"/>
         <source>Standard</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="282"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="264"/>
         <source>Navigation</source>
         <translation>Navigation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="287"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="269"/>
         <source>Page Number</source>
         <translation>Numéro de page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="288"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="270"/>
         <source>Page Count</source>
         <translation>Nombre de pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="303"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="285"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="315"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="297"/>
         <source>Text Selection</source>
         <translation>Sélection de texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="323"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="305"/>
         <source>Text Markup</source>
         <translation>Marquage du texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="354"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="336"/>
         <source>&amp;Sidebar</source>
         <translation>&amp;Barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="379"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="361"/>
         <source>Advanced find</source>
         <translation>Recherche avancée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="387"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="369"/>
         <source>Ad&amp;vanced Find...</source>
         <translation>&amp;Recherche avancée...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="548"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="524"/>
         <source> / %1</source>
         <translation> / %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="650"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="626"/>
         <source>&amp;Add Blank Page After</source>
         <translation>&amp;Ajouter une page blanche après</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="650"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="626"/>
         <source>Add a blank page after the current page, with the same size and background</source>
         <translation>Ajouter une page blanche après la page courante, avec la même taille et le même fond</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="651"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="627"/>
         <source>&amp;Insert Blank Page Before</source>
         <translation>&amp;Insérer une page blanche avant</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="651"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="627"/>
         <source>Insert a blank page before the current page, with the same size and background</source>
         <translation>Insérer une page blanche avant la page courante, avec la même taille et le même fond</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="652"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="628"/>
         <source>&amp;Duplicate Page</source>
         <translation>&amp;Dupliquer la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="652"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="628"/>
         <source>Insert a copy of the current page after it, including its annotations</source>
         <translation>Insérer une copie de la page courante après elle, avec ses annotations</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="653"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="629"/>
         <source>D&amp;elete Page</source>
         <translation>Su&amp;pprimer la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="653"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="629"/>
         <source>Delete the current page</source>
         <translation>Supprimer la page courante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="654"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="630"/>
         <source>Move Page &amp;Up</source>
         <translation>Déplacer la page vers le &amp;haut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="654"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="630"/>
         <source>Move the current page before the previous page</source>
         <translation>Déplacer la page courante avant la page précédente</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="655"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="631"/>
         <source>Move Page Do&amp;wn</source>
         <translation>Déplacer la page vers le &amp;bas</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="655"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="631"/>
         <source>Move the current page after the next page</source>
         <translation>Déplacer la page courante après la page suivante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="660"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="636"/>
         <source>&amp;Background</source>
         <translation>&amp;Fond</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="662"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="638"/>
         <source>&amp;All Pages</source>
         <translation>&amp;Toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="679"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="655"/>
         <source>Remove the background of the current page</source>
         <translation>Supprimer le fond de la page courante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="680"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="656"/>
         <source>Remove the background of all pages</source>
         <translation>Supprimer le fond de toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="684"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="660"/>
         <source>Set a ruled background on the current page</source>
         <translation>Mettre un fond réglé sur la page courante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="685"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="661"/>
         <source>Set a ruled background on all pages</source>
         <translation>Mettre un fond réglé sur toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="691"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="667"/>
         <source>Set the background &quot;%1&quot; on the current page</source>
         <translation>Mettre le fond « %1 » sur la page courante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="695"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="671"/>
         <source>Set the background &quot;%1&quot; on all pages</source>
         <translation>Mettre le fond « %1 » sur toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="727"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="703"/>
         <source>Background of the page</source>
         <translation>Fond de la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="731"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="707"/>
         <source>&amp;Pages</source>
         <translation>&amp;Pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="745"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="721"/>
         <source>Add to the &amp;Outline</source>
         <translation>Ajouter au &amp;plan</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="747"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="723"/>
         <source>Create a bookmark of the PDF (outline item) pointing to the page</source>
         <translation>Créer un signet du PDF (élément du plan) vers la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="768"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="744"/>
         <source>Pages</source>
         <translation>Pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="799"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="775"/>
         <source>Insert</source>
         <translation>Insérer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="808"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="784"/>
         <source>Sticky Notes</source>
         <translation>Pense-bêtes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="817"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="793"/>
         <source>Shapes</source>
         <translation>Formes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="828"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="804"/>
         <source>Erasers</source>
         <translation>Gommes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="839"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="815"/>
         <source>&amp;Plain</source>
         <translation>&amp;Uni</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="841"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="817"/>
         <source>&amp;Ruled</source>
         <translation>&amp;Réglé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="843"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="819"/>
         <source>&amp;Lines</source>
         <translation>&amp;Lignes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="845"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="821"/>
         <source>Lines with &amp;Margin</source>
         <translation>Lignes avec &amp;marge</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="847"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="823"/>
         <source>Lines with Margin on the Righ&amp;t</source>
         <translation>Lignes avec marge à droi&amp;te</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="849"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="825"/>
         <source>&amp;Graph</source>
         <translation>&amp;Quadrillage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="851"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="827"/>
         <source>Graph with &amp;Border</source>
         <translation>Quadrillage avec &amp;bordure</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="853"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="829"/>
         <source>Graph with Border, Every 5th Line B&amp;old</source>
         <translation>Quadrillage avec bordure, une ligne sur 5 en gr&amp;as</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="855"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="831"/>
         <source>&amp;Dotted</source>
         <translation>&amp;Pointillé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="857"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="833"/>
         <source>&amp;Isometric Dotted</source>
         <translation>Pointillé &amp;isométrique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="859"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="835"/>
         <source>Isometric Grap&amp;h</source>
         <translation>Quadrillage isométri&amp;que</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="861"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="837"/>
         <source>&amp;Staves</source>
         <translation>P&amp;ortées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="873"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="849"/>
         <source>Find Action</source>
         <translation>Rechercher une action</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="978"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="936"/>
         <source>Page number</source>
         <translation>Numéro de page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="989"/>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="993"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="947"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="951"/>
         <source>Detach the sidebar</source>
         <translation>Détacher la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="993"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="951"/>
         <source>Attach the sidebar</source>
         <translation>Attacher la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="995"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="953"/>
         <source>Close the sidebar</source>
         <translation>Fermer la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1026"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="984"/>
         <source>Expand the sidebar</source>
         <translation>Déplier la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1026"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="984"/>
         <source>Collapse the sidebar</source>
         <translation>Replier la barre latérale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1083"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1041"/>
         <source> of %1 </source>
         <translation> sur %1 </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1094"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1052"/>
         <source>Status &amp;Bar</source>
         <translation>&amp;Barre d&apos;état</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1098"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1056"/>
         <source>Show or hide the status bar</source>
         <translation>Afficher ou masquer la barre d&apos;état</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1112"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1070"/>
         <source>&amp;Toolbar Position</source>
         <translation>&amp;Position des barres d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1114"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1072"/>
         <source>&amp;Top</source>
         <translation>En &amp;haut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1118"/>
+        <location filename="../Pdf4QtLibGui/pdfeditormainwindow.cpp" line="1076"/>
         <source>&amp;Right</source>
         <translation>À &amp;droite</translation>
     </message>
@@ -16611,32 +15640,32 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
 <context>
     <name>pdfviewer::PDFEncryptionSettingsDialog</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="51"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="49"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="52"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="50"/>
         <source>RC4 128-bit | R4</source>
         <translation>RC4 128 bits | R4</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="53"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="51"/>
         <source>AES 128-bit | R4</source>
         <translation>AES 128 bits | R4</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="54"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="52"/>
         <source>AES 256-bit | R6</source>
         <translation>AES 256 bits | R6</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="55"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="53"/>
         <source>Certificate Encryption</source>
         <translation>Cryptage du certificat</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="257"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionsettingsdialog.cpp" line="255"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
@@ -16644,27 +15673,27 @@ Double-cliquez sur la ligne pour ouvrir le texte de la licence.</translation>
 <context>
     <name>pdfviewer::PDFEncryptionStrengthHintWidget</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="42"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="40"/>
         <source>Very weak</source>
         <translation>Très faible</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="43"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="41"/>
         <source>Weak</source>
         <translation>Weak</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="44"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="42"/>
         <source>Moderate</source>
         <translation>Moderate</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="45"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="43"/>
         <source>Strong</source>
         <translation>Strong</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="46"/>
+        <location filename="../Pdf4QtLibGui/pdfencryptionstrengthhintwidget.cpp" line="44"/>
         <source>Very strong</source>
         <translation>Très forte</translation>
     </message>
@@ -19644,12 +18673,12 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
 <context>
     <name>pdfviewer::PDFOCRQuickRecognizer</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="43"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="41"/>
         <source>The recognition was cancelled, the document is not changed.</source>
         <translation>La reconnaissance a été annulée, le document n&apos;est pas modifié.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="47"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="45"/>
         <source>The text of %n page(s) was recognized (%1 words), it is in the layer &quot;text (OCR)&quot;.</source>
         <translation>
             <numerusform>Le texte de %n page a été reconnu (%1 mots), il est dans le calque « text (OCR) ».</numerusform>
@@ -19657,12 +18686,12 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="51"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="49"/>
         <source>No text was added to the document.</source>
         <translation>Aucun texte n&apos;a été ajouté au document.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="56"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="54"/>
         <source>%n page(s) skipped: they already contain text or need a decision in Recognize Text (Advanced).</source>
         <translation>
             <numerusform>%n page ignorée : elle contient déjà du texte ou demande une décision dans Reconnaître le texte (avancé).</numerusform>
@@ -19670,7 +18699,7 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="60"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="58"/>
         <source>The recognition of %n page(s) failed.</source>
         <translation>
             <numerusform>La reconnaissance de %n page a échoué.</numerusform>
@@ -19678,7 +18707,7 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="64"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="62"/>
         <source>%n word(s) are uncertain (confidence below the review threshold).</source>
         <translation>
             <numerusform>%n mot est incertain (confiance sous le seuil de relecture).</numerusform>
@@ -19686,43 +18715,43 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="84"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="82"/>
         <source>The orientation data are not installed (system package tesseract-ocr-osd): the orientation of the pages was not detected.</source>
         <translation>Les données d&apos;orientation ne sont pas installées (paquet du système tesseract-ocr-osd) : l&apos;orientation des pages n&apos;a pas été détectée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="132"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="130"/>
         <source>The document has no page.</source>
         <translation>Le document n&apos;a pas de page.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="137"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="135"/>
         <source>The language models are not available.</source>
         <translation>Les modèles de langue ne sont pas disponibles.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="145"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="143"/>
         <source>The OCR engine is not available. %1</source>
         <translation>Le moteur d&apos;OCR n&apos;est pas disponible. %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="153"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="151"/>
         <source>The language models are not installed: %1. Install them (tesseract-ocr-* system packages, or Manage OCR Languages), or choose other languages in Tools &gt; Options &gt; OCR.</source>
         <translation>Les modèles de langue ne sont pas installés : %1. Installez-les (paquets du système tesseract-ocr-*, ou Gérer les langues de l&apos;OCR), ou choisissez d&apos;autres langues dans Outils &gt; Options &gt; OCR.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="173"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="171"/>
         <source>The document is signed. Use Recognize Text (Advanced), which shows how the signatures are affected.</source>
         <translation>Le document est signé. Utilisez Reconnaître le texte (avancé), qui montre comment les signatures sont affectées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="209"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="207"/>
         <source>Page %1: recognized at %2 DPI, the page size of the options is used for the resolution.</source>
         <translation>Page %1 : reconnue à %2 PPP, la taille de page des options est utilisée pour la résolution.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="238"/>
-        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="246"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="236"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquickrecognizer.cpp" line="244"/>
         <source>Page %1: %2</source>
         <translation>Page %1 : %2</translation>
     </message>
@@ -19730,37 +18759,37 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
 <context>
     <name>pdfviewer::PDFOCRQuickSettings</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="135"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="133"/>
         <source>Closest standard size</source>
         <translation>Format standard le plus proche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="137"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="135"/>
         <source>Size of the page in the document</source>
         <translation>Taille de la page dans le document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="139"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="137"/>
         <source>A3</source>
         <translation>A3</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="141"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="139"/>
         <source>A4</source>
         <translation>A4</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="143"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="141"/>
         <source>A5</source>
         <translation>A5</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="145"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="143"/>
         <source>Letter</source>
         <translation>Lettre US</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="147"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettings.cpp" line="145"/>
         <source>Legal</source>
         <translation>Légal US</translation>
     </message>
@@ -19768,118 +18797,118 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
 <context>
     <name>pdfviewer::PDFOCRQuickSettingsWidget</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="43"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="41"/>
         <source>Turn the pages to their reading orientation</source>
         <translation>Tourner les pages dans leur sens de lecture</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="44"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="42"/>
         <source>Straighten the skewed pages (deskew)</source>
         <translation>Redresser les pages inclinées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="45"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="43"/>
         <source>Compress the scanned images without loss</source>
         <translation>Compresser les images numérisées sans perte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="66"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="64"/>
         <source>Fast models come from the system packages (tesseract-ocr-*) and need no download. Quality models are larger and slower; they are not always better.</source>
         <translation>Les modèles rapides proviennent des paquets du système (tesseract-ocr-*) et ne nécessitent aucun téléchargement. Les modèles de qualité sont plus grands et plus lents ; ils ne sont pas toujours meilleurs.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="72"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="70"/>
         <source>Paper of the scanned pages. It sets the size of the text for the recognition when the page size saved by the scanner is wrong; the pages themselves are not resized.</source>
         <translation>Papier des pages numérisées. Il fixe la taille du texte pour la reconnaissance quand la taille de page enregistrée par le scanner est fausse ; les pages elles-mêmes ne sont pas redimensionnées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="76"/>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="144"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="74"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="142"/>
         <source>%1 DPI</source>
         <translation>%1 PPP</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="78"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="76"/>
         <source>Resolution at which the pages are rendered for the recognition. 300 DPI suits most documents; use more for small text.</source>
         <translation>Résolution à laquelle les pages sont rendues pour la reconnaissance. 300 PPP conviennent à la plupart des documents ; utilisez plus pour un petit texte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="80"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="78"/>
         <source>All pages</source>
         <translation>Toutes les pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="81"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="79"/>
         <source>Current page</source>
         <translation>Page courante</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="83"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="81"/>
         <source>Second language of the documents, for example English in French documents.</source>
         <translation>Deuxième langue des documents, par exemple l&apos;anglais dans des documents en français.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="89"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="87"/>
         <source>Edit &gt; Recognize Text uses these options without a dialog. The pages which already contain text are skipped. Edit &gt; Recognize Text (Advanced) offers all the options and the review of the text.</source>
         <translation>Modifier &gt; Reconnaître le texte utilise ces options sans boîte de dialogue. Les pages qui contiennent déjà du texte sont ignorées. Modifier &gt; Reconnaître le texte (avancé) offre toutes les options et la relecture du texte.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="93"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="91"/>
         <source>Language 1</source>
         <translation>Langue 1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="94"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="92"/>
         <source>Language 2</source>
         <translation>Langue 2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="95"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="93"/>
         <source>Model quality</source>
         <translation>Qualité des modèles</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="96"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="94"/>
         <source>Page size</source>
         <translation>Taille de page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="97"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="95"/>
         <source>Resolution</source>
         <translation>Résolution</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="98"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="96"/>
         <source>Pages</source>
         <translation>Pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="199"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="197"/>
         <source>Automatic: %1</source>
         <translation>Automatique : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="200"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="198"/>
         <source>The language of the user interface, when its model is installed, English otherwise.</source>
         <translation>La langue de l&apos;interface, si son modèle est installé, l&apos;anglais sinon.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="201"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="199"/>
         <source>None</source>
         <translation>Aucune</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="243"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="241"/>
         <source>%1 - not installed</source>
         <translation>%1 - non installée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="265"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="263"/>
         <source>The language model is not installed for the quality &quot;%1&quot;: %2. Install it with Manage Languages (or the tesseract-ocr-* system packages for the Fast models).</source>
         <translation>Le modèle de langue n&apos;est pas installé pour la qualité « %1 » : %2. Installez-le avec Gérer les langues de l&apos;OCR (ou les paquets du système tesseract-ocr-* pour les modèles rapides).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="270"/>
+        <location filename="../Pdf4QtLibGui/pdfocrquicksettingswidget.cpp" line="268"/>
         <source>The orientation data are not installed (system package tesseract-ocr-osd): the orientation of the pages is not detected.</source>
         <translation>Les données d&apos;orientation ne sont pas installées (paquet du système tesseract-ocr-osd) : l&apos;orientation des pages n&apos;est pas détectée.</translation>
     </message>
@@ -19887,72 +18916,72 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
 <context>
     <name>pdfviewer::PDFOptimizeDocumentDialog</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="58"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="56"/>
         <source>Embed (dereference) simple objects, such as int, bool, real</source>
         <translation>incorporer (déréférencer) des objets simples, tels que int, bool, real</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="59"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="57"/>
         <source>Remove null objects from dictionary entries</source>
         <translation>supprimer les objets nuls des entrées du dictionnaire</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="60"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="58"/>
         <source>Remove unused objects (objects unreachable from document root object)</source>
         <translation>supprime les objets inutilisés (objets inaccessibles à partir de l&apos;objet racine du document)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="61"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="59"/>
         <source>Merge identical objects</source>
         <translation>Fusionner des objets identiques</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="62"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="60"/>
         <source>Shrink object storage (squeeze free entries)</source>
         <translation>Réduire le stockage des objets (presser les entrées libres)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="63"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="61"/>
         <source>Recompress flate streams by maximal compression</source>
         <translation>recompresser les flux plats par compression maximale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="65"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="63"/>
         <source>Optimize</source>
         <translation>Optimize</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="117"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="115"/>
         <source>Optimization started!</source>
         <translation>Optimisation lancée&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="128"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="126"/>
         <source>Optimization finished!</source>
         <translation>Optimisation terminée&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="138"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="136"/>
         <source>Optimized in %1 msecs</source>
         <translation>Optimisée en %1 msecs</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="142"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="140"/>
         <source>Bytes before optimization: %1</source>
         <translation>Octets avant optimisation&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="143"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="141"/>
         <source>Bytes after optimization:  %1</source>
         <translation>Octets après optimisation&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="144"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="142"/>
         <source>Bytes saved by optimization: %1</source>
         <translation>octets enregistrés par l&apos;optimisation&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="152"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizedocumentdialog.cpp" line="150"/>
         <source>Compression ratio: %1 %</source>
         <translation>Taux de compression&#xa0;: %1&#xa0;%</translation>
     </message>
@@ -19960,348 +18989,348 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
 <context>
     <name>pdfviewer::PDFOptimizeImagesDialog</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="177"/>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="180"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="175"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="178"/>
         <source>Auto</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="178"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="176"/>
         <source>Custom</source>
         <translation>Personnalisé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="181"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="179"/>
         <source>Preserve</source>
         <translation>Conserver</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="182"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="180"/>
         <source>Color (RGB)</source>
         <translation>Couleur (RVB)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="183"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="181"/>
         <source>Grayscale</source>
         <translation>Niveaux de gris</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="184"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="182"/>
         <source>Bitonal</source>
         <translation>Bitonal</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="186"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="184"/>
         <source>Prefer quality</source>
         <translation>Privilégier la qualité</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="187"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="185"/>
         <source>Minimum size</source>
         <translation>Taille minimale</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="224"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="222"/>
         <source>Optimize</source>
         <translation>Optimiser</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="237"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="235"/>
         <source>&lt;b&gt;Mode&lt;/b&gt;&lt;br/&gt;Auto uses image analysis to pick color mode and compression.&lt;br/&gt;Custom respects the selected color mode and profiles.</source>
         <translation>&lt;b&gt;Mode&lt;/b&gt;&lt;br/&gt;Auto analyse l&apos;image pour choisir le mode de couleur et la compression.&lt;br/&gt;Personnalisé respecte le mode de couleur et les profils choisis.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="238"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="236"/>
         <source>&lt;b&gt;Color mode&lt;/b&gt;&lt;br/&gt;Choose output color space or let the optimizer decide.</source>
         <translation>&lt;b&gt;Mode de couleur&lt;/b&gt;&lt;br/&gt;Choisissez l&apos;espace colorimétrique de sortie ou laissez l&apos;optimiseur décider.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="239"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="237"/>
         <source>&lt;b&gt;Goal&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Prefer quality&lt;/b&gt; keeps more detail.&lt;br/&gt;&lt;b&gt;Minimum size&lt;/b&gt; prefers smaller output.</source>
         <translation>&lt;b&gt;Objectif&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Privilégier la qualité&lt;/b&gt; garde plus de détails.&lt;br/&gt;&lt;b&gt;Taille minimale&lt;/b&gt; privilégie un résultat plus petit.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="240"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="238"/>
         <source>&lt;b&gt;Keep original if larger&lt;/b&gt;&lt;br/&gt;Leaves the original image if re-encoding does not shrink it.</source>
         <translation>&lt;b&gt;Garder l&apos;original s&apos;il est plus petit&lt;/b&gt;&lt;br/&gt;Laisse l&apos;image d&apos;origine si le réencodage ne la réduit pas.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="241"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="239"/>
         <source>&lt;b&gt;Preserve transparency&lt;/b&gt;&lt;br/&gt;Stores alpha as a soft mask when possible.</source>
         <translation>&lt;b&gt;Conserver la transparence&lt;/b&gt;&lt;br/&gt;Enregistre la transparence comme masque doux si possible.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="243"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="241"/>
         <source>&lt;b&gt;Algorithm&lt;/b&gt;&lt;br/&gt;Compression for color images (Auto picks based on content).</source>
         <translation>&lt;b&gt;Algorithme&lt;/b&gt;&lt;br/&gt;Compression des images en couleur (Auto choisit selon le contenu).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="244"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="242"/>
         <source>&lt;b&gt;Algorithm&lt;/b&gt;&lt;br/&gt;Compression for grayscale images (Auto picks based on content).</source>
         <translation>&lt;b&gt;Algorithme&lt;/b&gt;&lt;br/&gt;Compression des images en niveaux de gris (Auto choisit selon le contenu).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="245"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="243"/>
         <source>&lt;b&gt;Algorithm&lt;/b&gt;&lt;br/&gt;Compression for bitonal images (Auto picks JBIG2, which is lossless and usually the smallest).</source>
         <translation>&lt;b&gt;Algorithme&lt;/b&gt;&lt;br/&gt;Compression des images bitonales (Auto choisit JBIG2, sans perte et en général le plus petit).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="247"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="245"/>
         <source>&lt;b&gt;Target DPI&lt;/b&gt;&lt;br/&gt;Downsample color images to this DPI (0 keeps original).</source>
         <translation>&lt;b&gt;DPI cible&lt;/b&gt;&lt;br/&gt;Réduit la résolution des images en couleur à ce DPI (0 garde l&apos;original).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="248"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="246"/>
         <source>&lt;b&gt;Target DPI&lt;/b&gt;&lt;br/&gt;Downsample grayscale images to this DPI (0 keeps original).</source>
         <translation>&lt;b&gt;DPI cible&lt;/b&gt;&lt;br/&gt;Réduit la résolution des images en niveaux de gris à ce DPI (0 garde l&apos;original).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="249"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="247"/>
         <source>&lt;b&gt;Target DPI&lt;/b&gt;&lt;br/&gt;Downsample bitonal images to this DPI (0 keeps original).</source>
         <translation>&lt;b&gt;DPI cible&lt;/b&gt;&lt;br/&gt;Réduit la résolution des images bitonales à ce DPI (0 garde l&apos;original).</translation>
     </message>
     <message>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="249"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="250"/>
         <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="251"/>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="252"/>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="253"/>
         <source>&lt;b&gt;Resample&lt;/b&gt;&lt;br/&gt;Scaling filter used when resizing images.</source>
         <translation>&lt;b&gt;Rééchantillonnage&lt;/b&gt;&lt;br/&gt;Filtre utilisé pour redimensionner les images.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="255"/>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="256"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="253"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="254"/>
         <source>&lt;b&gt;JPEG quality&lt;/b&gt;&lt;br/&gt;Higher values preserve detail but increase size.</source>
         <translation>&lt;b&gt;Qualité JPEG&lt;/b&gt;&lt;br/&gt;Une valeur plus élevée garde plus de détails mais augmente la taille.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="258"/>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="259"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="256"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="257"/>
         <source>&lt;b&gt;JPEG2000 rate&lt;/b&gt;&lt;br/&gt;0 = lossless, higher values increase compression.</source>
         <translation>&lt;b&gt;Taux JPEG2000&lt;/b&gt;&lt;br/&gt;0 = sans perte, une valeur plus élevée augmente la compression.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="261"/>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="262"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="259"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="260"/>
         <source>&lt;b&gt;PNG predictor&lt;/b&gt;&lt;br/&gt;Improves Flate compression for continuous-tone images.</source>
         <translation>&lt;b&gt;Prédicteur PNG&lt;/b&gt;&lt;br/&gt;Améliore la compression Flate des images en tons continus.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="263"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="261"/>
         <source>&lt;b&gt;PNG predictor&lt;/b&gt;&lt;br/&gt;Improves Flate compression for 1-bit images.</source>
         <translation>&lt;b&gt;Prédicteur PNG&lt;/b&gt;&lt;br/&gt;Améliore la compression Flate des images à 1 bit.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="265"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="263"/>
         <source>&lt;b&gt;Threshold&lt;/b&gt;&lt;br/&gt;Manual threshold for bitonal conversion (0-255).</source>
         <translation>&lt;b&gt;Seuil&lt;/b&gt;&lt;br/&gt;Seuil manuel de la conversion bitonale (0-255).</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="266"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="264"/>
         <source>&lt;b&gt;Auto threshold&lt;/b&gt;&lt;br/&gt;Let the optimizer pick an automatic threshold.</source>
         <translation>&lt;b&gt;Seuil automatique&lt;/b&gt;&lt;br/&gt;Laisser l&apos;optimiseur choisir un seuil automatique.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="268"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="266"/>
         <source>&lt;b&gt;Enable compression&lt;/b&gt;&lt;br/&gt;Exclude the selected images from optimization when unchecked.</source>
         <translation>&lt;b&gt;Activer la compression&lt;/b&gt;&lt;br/&gt;Décoché, exclut les images sélectionnées de l&apos;optimisation.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="269"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="267"/>
         <source>&lt;b&gt;Override settings&lt;/b&gt;&lt;br/&gt;Use custom settings for the selected images.</source>
         <translation>&lt;b&gt;Remplacer les réglages&lt;/b&gt;&lt;br/&gt;Utiliser des réglages particuliers pour les images sélectionnées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="270"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="268"/>
         <source>&lt;b&gt;Images&lt;/b&gt;&lt;br/&gt;Hold Ctrl or Shift while clicking to select multiple images, or press Ctrl+A to select all of them. The settings editor and the check boxes below then apply to the whole selection.</source>
         <translation>&lt;b&gt;Images&lt;/b&gt;&lt;br/&gt;Maintenez Ctrl ou Maj en cliquant pour sélectionner plusieurs images, ou appuyez sur Ctrl+A pour toutes les sélectionner. L&apos;éditeur de réglages et les cases à cocher ci-dessous s&apos;appliquent alors à toute la sélection.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="272"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="270"/>
         <source>&lt;b&gt;Optimize&lt;/b&gt;&lt;br/&gt;Run image optimization with the current settings.</source>
         <translation>&lt;b&gt;Optimiser&lt;/b&gt;&lt;br/&gt;Lancer l&apos;optimisation des images avec les réglages actuels.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="405"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="403"/>
         <source>Image %1</source>
         <translation>Image %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="406"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="404"/>
         <source>%1 x %2 px</source>
         <translation>%1 x %2 px</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="414"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="412"/>
         <source>disabled</source>
         <translation>désactivée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="419"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="417"/>
         <source>override</source>
         <translation>réglage particulier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="431"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="429"/>
         <source>will keep original</source>
         <translation>gardera l&apos;original</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="437"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="435"/>
         <source>Status: %1</source>
         <translation>État : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="442"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="440"/>
         <source>Min DPI: %1 x %2</source>
         <translation>DPI min. : %1 x %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="446"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="444"/>
         <source>ColorSpace: %1</source>
         <translation>Espace colorimétrique : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="450"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="448"/>
         <source>Filter: %1</source>
         <translation>Filtre : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="456"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="454"/>
         <source>Size: %1</source>
         <translation>Taille : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="460"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="458"/>
         <source>Size: %1 -&gt; %2</source>
         <translation>Taille : %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="502"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="500"/>
         <source>Original images size: %1</source>
         <translation>Taille d&apos;origine des images : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="503"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="501"/>
         <source>Estimated optimized size: %1</source>
         <translation>Taille optimisée estimée : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="508"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="506"/>
         <source>Compression ratio: %1%</source>
         <translation>Taux de compression : %1%</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="512"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="510"/>
         <source>Compression ratio: n/a</source>
         <translation>Taux de compression : n/d</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="580"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="578"/>
         <source>Edits on the right apply to the overrides of %1 selected images. Each override started as a copy of the global settings.</source>
         <translation>Les modifications à droite s&apos;appliquent aux réglages particuliers de %1 images sélectionnées. Chaque réglage particulier a commencé comme une copie des réglages globaux.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="585"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="583"/>
         <source>Edits on the right currently apply only to this image. The override started as a copy of the global settings.</source>
         <translation>Les modifications à droite s&apos;appliquent pour l&apos;instant à cette image seulement. Son réglage particulier a commencé comme une copie des réglages globaux.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="591"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="589"/>
         <source>Edits on the right currently change the global settings used by images without an override.</source>
         <translation>Les modifications à droite changent pour l&apos;instant les réglages globaux utilisés par les images sans réglage particulier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="595"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="593"/>
         <source>%1 of the selected images use an override and are not affected.</source>
         <translation>%1 des images sélectionnées utilisent un réglage particulier et ne sont pas concernées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="603"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="601"/>
         <source>Selected images: %1</source>
         <translation>Images sélectionnées : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="604"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="602"/>
         <source>Enabled for optimization: %1</source>
         <translation>Activées pour l&apos;optimisation : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="605"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="603"/>
         <source>Original size of selection: %1</source>
         <translation>Taille d&apos;origine de la sélection : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="610"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="608"/>
         <source>Reference: %1 %2</source>
         <translation>Référence : %1 %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="613"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="611"/>
         <source>Transparency: %1</source>
         <translation>Transparence : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="613"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="611"/>
         <source>Yes</source>
         <translation>Oui</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="613"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="611"/>
         <source>No</source>
         <translation>Non</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="616"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="614"/>
         <source>Soft mask: Yes</source>
         <translation>Masque doux : oui</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="621"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="619"/>
         <source>BPC: %1</source>
         <translation>BPC : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="664"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="662"/>
         <source>Settings Editor - Global Defaults</source>
         <translation>Éditeur de réglages - réglages globaux</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="665"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="663"/>
         <source>These settings currently modify the global defaults used by images without an override.</source>
         <translation>Ces réglages modifient pour l&apos;instant les réglages globaux utilisés par les images sans réglage particulier.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="669"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="667"/>
         <source>Settings Editor - Selected Image Overrides</source>
         <translation>Éditeur de réglages - réglages particuliers des images sélectionnées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="670"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="668"/>
         <source>These settings currently modify the overrides of all selected images.</source>
         <translation>Ces réglages modifient pour l&apos;instant les réglages particuliers de toutes les images sélectionnées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="674"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="672"/>
         <source>Settings Editor - Selected Image Override</source>
         <translation>Éditeur de réglages - réglage particulier de l&apos;image sélectionnée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="675"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="673"/>
         <source>These settings currently modify only the selected image override.</source>
         <translation>Ces réglages modifient pour l&apos;instant seulement le réglage particulier de l&apos;image sélectionnée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="1040"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="1038"/>
         <source>Optimization is disabled for the selected image. The original image will be kept.</source>
         <translation>L&apos;optimisation est désactivée pour l&apos;image sélectionnée. L&apos;image d&apos;origine sera gardée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="1054"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="1052"/>
         <source>Estimated size: %1 -&gt; %2</source>
         <translation>Taille estimée : %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="1058"/>
+        <location filename="../Pdf4QtLibGui/pdfoptimizeimagesdialog.cpp" line="1056"/>
         <source> (will keep original)</source>
         <translation> (gardera l&apos;original)</translation>
     </message>
@@ -20309,133 +19338,109 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
 <context>
     <name>pdfviewer::PDFProgramController</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="956"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="857"/>
         <source>Printing document</source>
         <translation>Impression du document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1017"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="918"/>
         <source>Go to action</source>
         <translation>Accéder à l&apos;action</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1017"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="918"/>
         <source>Failed to go to destination &apos;%1&apos;. Destination wasn&apos;t found.</source>
         <translation>échec de l&apos;accès à la destination « %1 ». La destination n&apos;a pas été trouvée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1043"/>
-        <source>Would you like to launch application &apos;%1&apos; in working directory &apos;%2&apos; with parameters &apos;%3&apos;?</source>
-        <translation>Souhaitez-vous lancer l&apos;application &apos;%1&apos; dans le répertoire de travail &apos;%2&apos; avec les paramètres &apos;%3&apos;&#xa0;?</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1044"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1059"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1072"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1078"/>
-        <source>Launch application</source>
-        <translation>Lancer l&apos;application</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1059"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1078"/>
-        <source>Executing application failed. Error code is %1.</source>
-        <translation>échec de l&apos;exécution de l&apos;application. Le code d&apos;erreur est %1.</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1071"/>
-        <source>Would you like to launch application &apos;%1&apos;?</source>
-        <translation>Souhaitez-vous lancer l&apos;application «&#xa0;%1&#xa0;»&#xa0;?</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1100"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="954"/>
         <source>Would you like to open URL &apos;%1&apos;?</source>
         <translation>souhaitez-vous ouvrir l&apos;URL «&#xa0;%1&#xa0;»&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1101"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1106"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="955"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="960"/>
         <source>Open URL</source>
         <translation>Ouvrir l&apos;URL</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1106"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="960"/>
         <source>Opening url &apos;%1&apos; failed.</source>
         <translation>échec de l&apos;ouverture de l&apos;URL « %1 ».</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1411"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1260"/>
         <source>Save As</source>
         <translation>Enregistrer sous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1411"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1260"/>
         <source>Portable Document (*.pdf);;All files (*.*)</source>
         <translation>Document portable (*.pdf);&#xa0;Tous les fichiers (*.*)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1505"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1790"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1833"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1354"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1625"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1668"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1427"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1446"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1571"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1276"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1295"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1420"/>
         <source>Save Document</source>
         <translation>Enregistrer le document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1427"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1276"/>
         <source>The file &apos;%1&apos; was changed by another program after it was opened. Do you want to overwrite it?</source>
         <translation>Le fichier « %1 » a été modifié par un autre programme après son ouverture. Voulez-vous l’écraser ?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1447"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1296"/>
         <source>Changes made by the plugin &apos;%1&apos; have not been written to the document yet and they will not be saved. Do you wish to write them to the document before it is saved?</source>
         <translation>Les modifications faites par le module « %1 » n&apos;ont pas encore été écrites dans le document et elles ne seront pas enregistrées. Voulez-vous les écrire dans le document avant de l&apos;enregistrer ?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1572"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1421"/>
         <source>Do you wish to save modified document before it is closed?</source>
         <translation>Souhaitez-vous enregistrer le document modifié avant sa fermeture&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1743"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1744"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1578"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1579"/>
         <source>No external link annotations found.</source>
         <translation>aucune annotation de lien externe trouvée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1761"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1762"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1596"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1597"/>
         <source>External link annotations removed: %1.</source>
         <translation>annotations de lien externe supprimées&#xa0;: %1.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1944"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1779"/>
         <source>Recognize Text</source>
         <translation>Reconnaître le texte</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1963"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1798"/>
         <source>Recognize Text (Advanced)...</source>
         <translation>Reconnaître le texte (avancé)...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1974"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1809"/>
         <source>Preparing the pages...</source>
         <translation>Préparation des pages...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1974"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1809"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1989"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1824"/>
         <source>Recognizing the text: %1 of %n page(s)</source>
         <translation>
             <numerusform>Reconnaissance du texte : %1 sur %n page</numerusform>
@@ -20443,22 +19448,22 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2019"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1854"/>
         <source>Put OCR Text in a Layer</source>
         <translation>Mettre le texte OCR dans un calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2023"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1858"/>
         <source>No recognized text outside of a layer was found in the document.</source>
         <translation>Aucun texte reconnu hors d&apos;un calque n&apos;a été trouvé dans le document.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2028"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1863"/>
         <source>The document is signed. Changing it invalidates the signatures. Do you want to continue?</source>
         <translation>Le document est signé. Le modifier invalide les signatures. Voulez-vous continuer ?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2044"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1879"/>
         <source>The recognized text of %n page(s) is now in the layer &quot;%1&quot; of the Layers page.</source>
         <translation>
             <numerusform>Le texte reconnu de %n page est maintenant dans le calque « %1 » de la page Calques.</numerusform>
@@ -20466,120 +19471,104 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2090"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1925"/>
         <source>Permission to change document security is denied.</source>
         <translation>l&apos;autorisation de modifier la sécurité du document est refusée.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2109"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1944"/>
         <source>Failed to create security handler.</source>
         <translation>échec de la création du gestionnaire de sécurité.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2122"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2133"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1957"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="1968"/>
         <source>Reauthorization is required to change document encryption.</source>
         <translation>une nouvelle autorisation est requise pour modifier le cryptage des documents.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2222"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2057"/>
         <source>Encrypted document</source>
         <translation>Document chiffré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2222"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2057"/>
         <source>Enter password to access document content</source>
         <translation>saisissez le mot de passe pour accéder au contenu du document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2518"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2351"/>
         <source>The file &apos;%1&apos; was changed by another program, but it cannot be read.</source>
         <translation>Le fichier « %1 » a été modifié par un autre programme, mais il ne peut pas être lu.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2569"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2402"/>
         <source>The file &apos;%1&apos; was changed by another program. It is not reloaded, because the document has unsaved changes.</source>
         <translation>Le fichier « %1 » a été modifié par un autre programme. Il n’est pas rechargé, car le document contient des modifications non enregistrées.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2601"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2434"/>
         <source>The file &apos;%1&apos; was changed by another program. It is not reloaded, because it needs a password.</source>
         <translation>Le fichier « %1 » a été modifié par un autre programme. Il n’est pas rechargé, car il nécessite un mot de passe.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2761"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2587"/>
         <source>The form contains fields, whose values are calculated by scripts. Scripts are not executed, so these fields were unlocked and you have to fill in their values manually.</source>
         <translation>Le formulaire contient des champs dont les valeurs sont calculées par des scripts. Les scripts ne sont pas exécutés : ces champs ont été déverrouillés et vous devez saisir leurs valeurs à la main.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2775"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2601"/>
         <source>Document &apos;%1&apos; was successfully loaded!</source>
         <translation>le document &apos;%1&apos; a été chargé avec succès&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2781"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2607"/>
         <source>Document read error: %1</source>
         <translation>Erreur de lecture du document&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2988"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="2793"/>
         <source>%1 - %2</source>
         <translation>%1 - %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3266"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3273"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3065"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3072"/>
         <source>Reset Settings</source>
         <translation>Réinitialiser les paramètres</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3266"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3065"/>
         <source>Do you wish to restore the default factory settings of the program? All settings changed by the user will be deleted. Application will be closed.</source>
         <translation>Souhaitez-vous restaurer les paramètres d&apos;usine par défaut du programme&#xa0;? Tous les paramètres modifiés par l&apos;utilisateur seront supprimés. La candidature sera close.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3273"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3072"/>
         <source>Default factory settings were restored. Application will be now closed.</source>
         <translation>les paramètres d&apos;usine par défaut ont été restaurés. La candidature sera désormais close.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3315"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3114"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3315"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3114"/>
         <source>Plugin on/off state has been changed. Please restart application to apply settings.</source>
         <translation>l&apos;état d&apos;activation/désactivation du plug-in a été modifié. Veuillez redémarrer l&apos;application pour appliquer les paramètres.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3343"/>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3413"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3142"/>
         <source>Select PDF document</source>
         <translation>Sélectionnez le document PDF</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3343"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3142"/>
         <source>PDF document (*.pdf *.PDF)</source>
         <translation>Document PDF (*.pdf *.PDF)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3398"/>
-        <source>Export Bookmarks As</source>
-        <translation>Exporter les signets sous</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3398"/>
-        <source>JSON (*.json);;All files (*.*)</source>
-        <translation>JSON (*.json);;Tous les fichiers (*.*)</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3413"/>
-        <source>JSON (*.json)</source>
-        <translation>JSON (*.json)</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3432"/>
+        <location filename="../Pdf4QtLibGui/pdfprogramcontroller.cpp" line="3174"/>
         <source>Rendering of page %1: %2 errors occured.</source>
         <translation>rendu de la page %1&#xa0;: des erreurs %2 se sont produites.</translation>
     </message>
@@ -20587,12 +19576,12 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
 <context>
     <name>pdfviewer::PDFRecentFileManager</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfrecentfilemanager.cpp" line="110"/>
+        <location filename="../Pdf4QtLibGui/pdfrecentfilemanager.cpp" line="109"/>
         <source>(&amp;%1) %2</source>
         <translation>(&amp;%1) %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfrecentfilemanager.cpp" line="116"/>
+        <location filename="../Pdf4QtLibGui/pdfrecentfilemanager.cpp" line="115"/>
         <source>Recent file dummy &amp;%1</source>
         <translation>fichier factice &amp;récent %1</translation>
     </message>
@@ -20600,24 +19589,24 @@ S&apos;il existe une version intégrée de la langue, elle sera de nouveau utili
 <context>
     <name>pdfviewer::PDFRenderToImagesDialog</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfrendertoimagesdialog.cpp" line="261"/>
+        <location filename="../Pdf4QtLibGui/pdfrendertoimagesdialog.cpp" line="259"/>
         <source>%1
 Page %2: %3</source>
         <translation>%1
 Page %2&#xa0;: %3</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfrendertoimagesdialog.cpp" line="285"/>
+        <location filename="../Pdf4QtLibGui/pdfrendertoimagesdialog.cpp" line="283"/>
         <source>Select output directory</source>
         <translation>Sélectionnez le répertoire de sortie</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfrendertoimagesdialog.cpp" line="354"/>
+        <location filename="../Pdf4QtLibGui/pdfrendertoimagesdialog.cpp" line="352"/>
         <source>Cannot write page image to file &apos;%1&apos;, because: %2.</source>
         <translation>impossible d&apos;écrire l&apos;image de la page dans le fichier &apos;%1&apos;, car&#xa0;: %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfrendertoimagesdialog.cpp" line="364"/>
+        <location filename="../Pdf4QtLibGui/pdfrendertoimagesdialog.cpp" line="362"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
@@ -20625,87 +19614,87 @@ Page %2&#xa0;: %3</translation>
 <context>
     <name>pdfviewer::PDFSanitizeDocumentDialog</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="59"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="57"/>
         <source>Remove document info</source>
         <translation>Supprimer les informations sur le document</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="60"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="58"/>
         <source>Remove all metadata</source>
         <translation>Supprimer toutes les métadonnées</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="61"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="59"/>
         <source>Remove outline</source>
         <translation>Supprimer le contour</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="62"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="60"/>
         <source>Remove file attachments</source>
         <translation>Supprimer les pièces jointes</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="63"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="61"/>
         <source>Remove embedded search index</source>
         <translation>Supprimer l&apos;index de recherche intégré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="64"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="62"/>
         <source>Remove comments and other markup annotations</source>
         <translation>supprimer les commentaires et autres annotations de balisage</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="65"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="63"/>
         <source>Remove page thumbnails</source>
         <translation>Supprimer les vignettes de page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="66"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="64"/>
         <source>Remove page labels</source>
         <translation>Supprimer les étiquettes de page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="67"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="65"/>
         <source>Remove invisible text (OCR layer)</source>
         <translation>Supprimer le texte invisible (couche OCR)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="69"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="67"/>
         <source>Sanitize</source>
         <translation>Sanitize</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="121"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="119"/>
         <source>Sanitization started!</source>
         <translation>La désinfection a commencé&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="132"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="130"/>
         <source>Sanitization finished!</source>
         <translation>Assainissement terminé&#xa0;!</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="142"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="140"/>
         <source>Sanitized in %1 msecs</source>
         <translation>Nettoyée en %1 msecs</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="146"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="144"/>
         <source>Bytes before sanitization: %1</source>
         <translation>Octets avant nettoyage&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="147"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="145"/>
         <source>Bytes after sanitization:  %1</source>
         <translation>Octets après nettoyage&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="148"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="146"/>
         <source>Bytes saved by sanitization: %1</source>
         <translation>octets enregistrés par nettoyage&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="156"/>
+        <location filename="../Pdf4QtLibGui/pdfsanitizedocumentdialog.cpp" line="154"/>
         <source>Compression ratio: %1 %</source>
         <translation>Taux de compression&#xa0;: %1&#xa0;%</translation>
     </message>
@@ -21356,323 +20345,323 @@ Page %2&#xa0;: %3</translation>
 <context>
     <name>pdfviewer::PDFSidebarWidget</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1010"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1026"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1042"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1046"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="982"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="998"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1014"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1018"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="592"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="564"/>
         <source>Signature - %1</source>
         <translation>Signature - %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="596"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="568"/>
         <source>Timestamp - %1</source>
         <translation>Horodatage - %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="607"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="579"/>
         <source>Unknown</source>
         <translation>Inconnu</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="625"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="597"/>
         <source>Certificate is valid.</source>
         <translation>Le certificat est valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="631"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="603"/>
         <source>Signature is valid.</source>
         <translation>La signature est valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="650"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="622"/>
         <source>Hash algorithm: %1</source>
         <translation>Algorithme de hachage&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="670"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="642"/>
         <source>Certificate validation chain</source>
         <translation>Chaîne de validation des certificats</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="695"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="667"/>
         <source>Protected by RSA method, %1-bit key</source>
         <translation>protégée par la méthode RSA, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="699"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="671"/>
         <source>Protected by DSA method, %1-bit key</source>
         <translation>protégée par la méthode DSA, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="703"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="675"/>
         <source>Protected by EC method, %1-bit key</source>
         <translation>protégée par la méthode EC, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="707"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="679"/>
         <source>Protected by DH method, %1-bit key</source>
         <translation>protégée par la méthode DH, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="711"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="683"/>
         <source>Unknown protection method, %1-bit key</source>
         <translation>méthode de protection inconnue, clé %1 bits</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="719"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="691"/>
         <source>Country</source>
         <translation>Country</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="720"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="692"/>
         <source>Organization</source>
         <translation>Organization</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="721"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="693"/>
         <source>Org. unit</source>
         <translation>Org. unité</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="722"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="694"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="723"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="695"/>
         <source>State</source>
         <translation>State</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="724"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="696"/>
         <source>Serial number</source>
         <translation>Numéro de série</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="725"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="697"/>
         <source>Locality</source>
         <translation>Locality</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="726"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="698"/>
         <source>Title</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="727"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="699"/>
         <source>Surname</source>
         <translation>Surname</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="728"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="700"/>
         <source>Forename</source>
         <translation>Forename</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="729"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="701"/>
         <source>Initials</source>
         <translation>Initials</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="730"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="702"/>
         <source>Pseudonym</source>
         <translation>Pseudonym</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="731"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="703"/>
         <source>Qualifier</source>
         <translation>Qualifier</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="732"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="704"/>
         <source>Email</source>
         <translation>Email</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="755"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="727"/>
         <source>Digital signatures</source>
         <translation>Signatures numériques</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="759"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="731"/>
         <source>Non-repudiation</source>
         <translation>Non-repudiation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="763"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="735"/>
         <source>Key encipherement</source>
         <translation>Chiffrement de clé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="767"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="739"/>
         <source>Application data encipherement</source>
         <translation>Chiffrement des données d&apos;application</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="771"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="743"/>
         <source>Key agreement</source>
         <translation>Accord clé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="775"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="747"/>
         <source>Verify signatures on certificates</source>
         <translation>Vérifier les signatures sur les certificats</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="779"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="751"/>
         <source>Verify signatures on revocation information</source>
         <translation>vérifier les signatures sur les informations de révocation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="783"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="755"/>
         <source>Encipher data during key agreement</source>
         <translation>chiffrer les données pendant l&apos;accord de clé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="787"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="759"/>
         <source>Decipher data during key agreement</source>
         <translation>déchiffrer les données lors de l&apos;accord de clé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="791"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="763"/>
         <source>Trusted timestamping</source>
         <translation>Horodatage fiable</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="796"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="768"/>
         <source>Key usages</source>
         <translation>Utilisations clés</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="867"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="839"/>
         <source>User</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="875"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1468"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="847"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1440"/>
         <source>Page %1</source>
         <translation>Page %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="987"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1061"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="959"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1033"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1044"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1059"/>
         <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1072"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1087"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1100"/>
         <source>Open Attachment</source>
         <translation>Ouvrir la pièce jointe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="988"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="960"/>
         <source>Save to File...</source>
         <translation>Enregistrer dans un fichier...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1002"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="974"/>
         <source>Save attachment</source>
         <translation>Enregistrer la pièce jointe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1042"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1046"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1014"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1018"/>
         <source>Failed to save attachment to file. %1</source>
         <translation>échec de l&apos;enregistrement de la pièce jointe dans le fichier. %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2141"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2031"/>
         <source>New Layer...</source>
         <translation>Nouveau calque...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2143"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2033"/>
         <source>Create a new layer at the top, the new drawings and texts go in it</source>
         <translation>Créer un nouveau calque en haut, les nouveaux dessins et textes y vont</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2144"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2034"/>
         <source>Rename Layer</source>
         <translation>Renommer le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2146"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2036"/>
         <source>Delete Layer...</source>
         <translation>Supprimer le calque...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2148"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2038"/>
         <source>Delete the layer, with its objects or moving them to another layer</source>
         <translation>Supprimer le calque, avec ses objets ou en les déplaçant dans un autre calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2149"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2039"/>
         <source>Move Layer Up</source>
         <translation>Monter le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2151"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2041"/>
         <source>Move the layer up: its objects are drawn above the objects of the layer below</source>
         <translation>Monter le calque : ses objets sont dessinés au-dessus des objets du calque en dessous</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2152"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2042"/>
         <source>Move Layer Down</source>
         <translation>Descendre le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2154"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2044"/>
         <source>Move the layer down: its objects are drawn below the objects of the layer above</source>
         <translation>Descendre le calque : ses objets sont dessinés en dessous des objets du calque au-dessus</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2374"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2264"/>
         <source>Active Layer</source>
         <translation>Calque actif</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2378"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2268"/>
         <source>Show</source>
         <translation>Afficher</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2382"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2272"/>
         <source>Print</source>
         <translation>Imprimer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2410"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2300"/>
         <source>New Layer</source>
         <translation>Nouveau calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2410"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2300"/>
         <source>Name of the layer:</source>
         <translation>Nom du calque :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2410"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2300"/>
         <source>Layer %1</source>
         <translation>Calque %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2432"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2452"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2466"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2322"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2342"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2356"/>
         <source>Delete Layer</source>
         <translation>Supprimer le calque</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2432"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2322"/>
         <source>Delete the layer &apos;%1&apos;?</source>
         <translation>Supprimer le calque « %1 » ?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2453"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2343"/>
         <source>The layer &apos;%1&apos; contains %n object(s). Delete them with the layer, or move them to another layer?</source>
         <translation>
             <numerusform>Le calque « %1 » contient %n objet. Le supprimer avec le calque, ou le déplacer dans un autre calque ?</numerusform>
@@ -21680,224 +20669,219 @@ Page %2&#xa0;: %3</translation>
         </translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2455"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2345"/>
         <source>Delete Objects</source>
         <translation>Supprimer les objets</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2456"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2346"/>
         <source>Move to Layer...</source>
         <translation>Déplacer dans le calque...</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2466"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="2356"/>
         <source>Move the objects to the layer:</source>
         <translation>Déplacer les objets dans le calque :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1010"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1026"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="982"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="998"/>
         <source>Failed to save attachment to file. Attachment is corrupted.</source>
         <translation>échec de l&apos;enregistrement de la pièce jointe dans le fichier. La pièce jointe est corrompue.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1138"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1110"/>
         <source>Add to trusted certificates</source>
         <translation>Ajouter aux certificats de confiance</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1142"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1114"/>
         <source>Add to Trusted Certificate Store</source>
         <translation>Ajouter au magasin de certificats de confiance</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1142"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1114"/>
         <source>Are you sure want to add &apos;%1&apos; to the trusted certificate store?</source>
         <translation>êtes-vous sûr de vouloir ajouter «&#xa0;%1&#xa0;» au magasin de certificats de confiance&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1146"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1118"/>
         <source>Trusted Certificate Store Error</source>
         <translation>Erreur du magasin de certificats de confiance</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1146"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1118"/>
         <source>Failed to add certificate to the trusted certificate store.</source>
         <translation>échec de l&apos;ajout du certificat au magasin de certificats approuvés.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1182"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1154"/>
         <source>Follow</source>
         <translation>Follow</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1189"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1161"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1190"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1162"/>
         <source>Rename</source>
         <translation>Rename</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1212"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1184"/>
         <source>Font Bold</source>
         <translation>Police en gras</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1214"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1186"/>
         <source>Font Italic</source>
         <translation>Police italique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1896"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1868"/>
         <source>Set Target</source>
         <translation>Définir la cible</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1705"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1677"/>
         <source>Select Named Destination</source>
         <translation>Sélectionnez la destination nommée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1716"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1688"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1717"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1689"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1224"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1196"/>
         <source>Named Destination</source>
         <translation>Destination nommée</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="193"/>
-        <source>Delete Bookmark</source>
-        <translation>Supprimer le favori</translation>
-    </message>
-    <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1061"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1033"/>
         <source>Opening attachments is disabled by application launch security settings.</source>
         <translation>L&apos;ouverture des pièces jointes est désactivée par les réglages de sécurité du lancement d&apos;applications.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1068"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1040"/>
         <source>attachment</source>
         <translation>pièce jointe</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1071"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1043"/>
         <source>Would you like to open attachment &apos;%1&apos; using the associated application?</source>
         <translation>Voulez-vous ouvrir la pièce jointe « %1 » avec l&apos;application associée ?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1087"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1059"/>
         <source>Failed to create temporary directory for attachment.</source>
         <translation>Impossible de créer le dossier temporaire pour la pièce jointe.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1100"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1072"/>
         <source>Opening attachment &apos;%1&apos; failed.</source>
         <translation>L&apos;ouverture de la pièce jointe « %1 » a échoué.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1174"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1146"/>
         <source>Outline</source>
         <translation>Plan</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1186"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1158"/>
         <source>New Outline Item</source>
         <translation>Nouvel élément du plan</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1199"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1171"/>
         <source>Create a new outline item pointing to the current page and start editing its title.</source>
         <translation>Créer un nouvel élément du plan pointant vers la page courante et commencer à modifier son titre.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1201"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1173"/>
         <source>Move Up</source>
         <translation>Monter</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1203"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1175"/>
         <source>Move Down</source>
         <translation>Descendre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1205"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1177"/>
         <source>Move Left</source>
         <translation>Déplacer à gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1207"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1179"/>
         <source>Move the item one level up in the outline hierarchy.</source>
         <translation>Remonter l&apos;élément d&apos;un niveau dans la hiérarchie du plan.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1208"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1180"/>
         <source>Move Right</source>
         <translation>Déplacer à droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1210"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1182"/>
         <source>Make the item a child of the preceding item.</source>
         <translation>Faire de l&apos;élément un enfant de l&apos;élément précédent.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1225"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1197"/>
         <source>Fit Page</source>
         <translation>Ajuster la page</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1226"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1198"/>
         <source>Fit Page Horizontally</source>
         <translation>Ajuster la page horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1227"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1199"/>
         <source>Fit Page Vertically</source>
         <translation>Ajuster la page verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1228"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1200"/>
         <source>Fit Rectangle</source>
         <translation>Ajuster le rectangle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1229"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1201"/>
         <source>Fit Bounding Box</source>
         <translation>Ajuster le cadre de sélection</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1230"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1202"/>
         <source>Fit Bounding Box Horizontally</source>
         <translation>Ajuster le cadre de sélection horizontalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1231"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1203"/>
         <source>Fit Bounding Box Vertically</source>
         <translation>Ajuster le cadre de sélection verticalement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1232"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1204"/>
         <source>XYZ</source>
         <translation>XYZ</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1245"/>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1830"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1217"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1802"/>
         <source>Inherit Zoom for All Chapters</source>
         <translation>hériter du zoom pour tous les chapitres</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1831"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1803"/>
         <source>%1 link(s) will be fixed to inherit zoom.
 
 Do you want to perform this action?</source>
@@ -21906,7 +20890,7 @@ Do you want to perform this action?</source>
 Voulez-vous effectuer cette action&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1244"/>
+        <location filename="../Pdf4QtLibGui/pdfsidebarwidget.cpp" line="1216"/>
         <source>Inherit Zoom</source>
         <translation>Hériter du zoom</translation>
     </message>
@@ -21914,92 +20898,92 @@ Voulez-vous effectuer cette action&#xa0;?</translation>
 <context>
     <name>pdfviewer::PDFToolBarsSettingsWidget</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="53"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="51"/>
         <source>&amp;Add</source>
         <translation>&amp;Ajouter</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="54"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="52"/>
         <source>&amp;Remove</source>
         <translation>&amp;Retirer</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="55"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="53"/>
         <source>Move &amp;Up</source>
         <translation>&amp;Monter</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="56"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="54"/>
         <source>Move &amp;Down</source>
         <translation>&amp;Descendre</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="57"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="55"/>
         <source>&amp;Separator</source>
         <translation>&amp;Séparateur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="58"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="56"/>
         <source>Rese&amp;t</source>
         <translation>Ré&amp;initialiser</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="75"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="73"/>
         <source>Add the selected actions to the toolbar</source>
         <translation>Ajouter les actions sélectionnées à la barre d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="76"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="74"/>
         <source>Remove the selected item from the toolbar</source>
         <translation>Retirer l&apos;élément sélectionné de la barre d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="77"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="75"/>
         <source>Insert a separator after the selected item</source>
         <translation>Insérer un séparateur après l&apos;élément sélectionné</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="78"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="76"/>
         <source>Restore the default content of the toolbar</source>
         <translation>Rétablir le contenu par défaut de la barre d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="79"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="77"/>
         <source>Search</source>
         <translation>Rechercher</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="90"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="88"/>
         <source>All</source>
         <translation>Tout</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="102"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="100"/>
         <source>Other Items</source>
         <translation>Autres éléments</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="149"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="147"/>
         <source>A&amp;ctions</source>
         <translation>A&amp;ctions</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="163"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="161"/>
         <source>Tool&amp;bar</source>
         <translation>&amp;Barre d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="287"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="285"/>
         <source>— Separator —</source>
         <translation>— Séparateur —</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="370"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="368"/>
         <source>Already in the toolbar</source>
         <translation>Déjà dans la barre d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="377"/>
+        <location filename="../Pdf4QtLibGui/pdftoolbarssettingswidget.cpp" line="375"/>
         <source>Already in the toolbar &quot;%1&quot;</source>
         <translation>Déjà dans la barre d&apos;outils « %1 »</translation>
     </message>
@@ -22007,403 +20991,403 @@ Voulez-vous effectuer cette action&#xa0;?</translation>
 <context>
     <name>pdfviewer::PDFViewerSettingsDialog</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="76"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="74"/>
         <source>%1: %2</source>
         <translation>%1 : %2</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="127"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="125"/>
         <source>Engine</source>
         <translation>Engine</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="128"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="126"/>
         <source>Rendering</source>
         <translation>Rendering</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="129"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="127"/>
         <source>Shading</source>
         <translation>Shading</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="130"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="128"/>
         <source>Cache</source>
         <translation>Cache</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="131"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="129"/>
         <source>Shortcuts</source>
         <translation>Shortcuts</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="132"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="130"/>
         <source>Colors | CMS</source>
         <translation>Couleurs | CMS</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="133"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="131"/>
         <source>Colors | Postprocessing</source>
         <translation>Couleurs | Post-traitement</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="134"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="132"/>
         <source>Security</source>
         <translation>Security</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="135"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="133"/>
         <source>UI - General</source>
         <translation>Interface - Général</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="136"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="134"/>
         <source>Forms</source>
         <translation>Forms</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="137"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="135"/>
         <source>Signature</source>
         <translation>Signature</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="138"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="136"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="139"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="137"/>
         <source>OCR</source>
         <translation>OCR</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="149"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="147"/>
         <source>Engine: %1 %2 (license %3)</source>
         <translation>Moteur : %1 %2 (licence %3)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="154"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="152"/>
         <source>No OCR engine is available in this build.</source>
         <translation>Aucun moteur d&apos;OCR n&apos;est disponible dans cette version.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="156"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="154"/>
         <source>Built-in language models: %1</source>
         <translation>Modèles de langue intégrés : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="157"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="155"/>
         <source>Downloaded and imported language models: %1</source>
         <translation>Modèles de langue téléchargés et importés : %1</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="158"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="156"/>
         <source>The recognition works locally. The network is used only for an explicitly requested download of language models; documents and recognized text are never sent anywhere.</source>
         <translation>La reconnaissance se fait en local. Le réseau n&apos;est utilisé que pour un téléchargement de modèles de langue demandé explicitement ; les documents et le texte reconnu ne sont jamais envoyés nulle part.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="163"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="161"/>
         <source>Recognize Text - Default Options</source>
         <translation>Reconnaître le texte - options par défaut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="196"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="194"/>
         <source>Software | QPainter</source>
         <translation>Logiciel | QPainter</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="197"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="195"/>
         <source>Software | Blend2D | Parallel</source>
         <translation>Logiciel | Mélange2D | Parallèle</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="198"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="196"/>
         <source>Software | Blend2D | Sequential</source>
         <translation>Logiciel | Mélange2D | Séquentiel</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="200"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="198"/>
         <source>Single thread</source>
         <translation>Thread unique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="201"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="199"/>
         <source>Multithreading (load balanced)</source>
         <translation>Multithreading (charge équilibrée)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="202"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="200"/>
         <source>Multithreading (maximum threads)</source>
         <translation>Multithreading (threads maximum)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="213"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="211"/>
         <source>Auto</source>
         <translation>Auto</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="214"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="212"/>
         <source>Perceptual</source>
         <translation>Perceptual</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="215"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="213"/>
         <source>Relative colorimetric</source>
         <translation>Colorimétrie relative</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="216"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="214"/>
         <source>Absolute colorimetric</source>
         <translation>Colorimétrie absolue</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="217"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="215"/>
         <source>Saturation</source>
         <translation>Saturation</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="219"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="217"/>
         <source>Low</source>
         <translation>Low</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="220"/>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="235"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="218"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="233"/>
         <source>Medium</source>
         <translation>Moyen</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="221"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="219"/>
         <source>High</source>
         <translation>High</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="223"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="221"/>
         <source>None</source>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="224"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="222"/>
         <source>XYZ scaling</source>
         <translation>Mise à l&apos;échelle XYZ</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="225"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="223"/>
         <source>CAT97 matrix</source>
         <translation>Matrice CAT97</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="226"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="224"/>
         <source>CAT02 matrix</source>
         <translation>Matrice CAT02</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="227"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="225"/>
         <source>Bradford method</source>
         <translation>Méthode Bradford</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="230"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="228"/>
         <source>Anonymous (do not disclose the user name)</source>
         <translation>Anonyme (ne pas divulguer le nom de l&apos;utilisateur)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="231"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="229"/>
         <source>System user name</source>
         <translation>Nom de l&apos;utilisateur du système</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="232"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="230"/>
         <source>Custom name</source>
         <translation>Nom personnalisé</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="234"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="232"/>
         <source>Small</source>
         <translation>Small</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="236"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="234"/>
         <source>Large</source>
         <translation>Large</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="237"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="235"/>
         <source>Very Large</source>
         <translation>Très grand</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="242"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="240"/>
         <source>Automatic detection</source>
         <translation>Détection automatique</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="243"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="241"/>
         <source>English</source>
         <translation>English</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="244"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="242"/>
         <source>German</source>
         <translation>German</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="245"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="243"/>
         <source>Korean</source>
         <translation>Coréen</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="246"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="244"/>
         <source>Spanish</source>
         <translation>Spanish</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="247"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="245"/>
         <source>Czech</source>
         <translation>Czech</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="248"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="246"/>
         <source>Chinese (Simplified)</source>
         <translation>Chinois (simplifié)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="249"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="247"/>
         <source>Chinese (Traditional)</source>
         <translation>Chinois (traditionnel)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="250"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="248"/>
         <source>French</source>
         <translation>French</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="251"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="249"/>
         <source>Turkish</source>
         <translation>Turkish</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="252"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="250"/>
         <source>Russian</source>
         <translation>Russian</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="789"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="787"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="789"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="787"/>
         <source>Certificate</source>
         <translation>Certificate</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="789"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="787"/>
         <source>Organization</source>
         <translation>Organization</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="789"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="787"/>
         <source>Valid from</source>
         <translation>Valable à partir du</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="789"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="787"/>
         <source>Valid to</source>
         <translation>Valable jusqu&apos;à</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="797"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="795"/>
         <source>User</source>
         <translation>User</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="801"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="799"/>
         <source>System</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="841"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="839"/>
         <source>Action</source>
         <translation>Action</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="841"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="839"/>
         <source>Shortcut</source>
         <translation>Raccourci</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="870"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="868"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="870"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="868"/>
         <source>Shortcut &apos;%1&apos; is invalid for action %2.</source>
         <translation>le raccourci « %1 » n&apos;est pas valide pour l&apos;action %2.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="893"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="891"/>
         <source>Active</source>
         <translation>Active</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="893"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="891"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="893"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="891"/>
         <source>Author</source>
         <translation>Author</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="893"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="891"/>
         <source>Version</source>
         <translation>Version</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="893"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="891"/>
         <source>License</source>
         <translation>License</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="995"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="993"/>
         <source>Font of the inline text</source>
         <translation>Police du texte en ligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="999"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="997"/>
         <source>Font and size of a new inline text (also set by the Font button of the style toolbar)</source>
         <translation>Police et taille d&apos;un nouveau texte en ligne (aussi choisies par le bouton Police de la barre de style)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1017"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1015"/>
         <source>Alignment of the inline text</source>
         <translation>Alignement du texte en ligne</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1021"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1019"/>
         <source>Left</source>
         <translation>Gauche</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1022"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1020"/>
         <source>Center</source>
         <translation>Centré</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1023"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1021"/>
         <source>Right</source>
         <translation>Droite</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1080"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1078"/>
         <source>UI - Toolbars</source>
         <translation>Interface - Barres d&apos;outils</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1094"/>
+        <location filename="../Pdf4QtLibGui/pdfviewersettingsdialog.cpp" line="1092"/>
         <source>Select color profile directory</source>
         <translation>Sélectionnez le répertoire du profil de couleur</translation>
     </message>

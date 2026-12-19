@@ -111,8 +111,6 @@ add_library(Pdf4QtLibCore SHARED
     sources/pdfstructuretree.h
     sources/pdftextlayout.cpp
     sources/pdftextlayout.h
-    sources/pdftransparencyrenderer.cpp
-    sources/pdftransparencyrenderer.h
     sources/pdfutils.cpp
     sources/pdfutils.h
     sources/pdfxfaengine.cpp
