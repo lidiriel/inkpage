@@ -237,9 +237,6 @@ private:
     /// Returns the maximal width and height of the engine image (0 = unlimited)
     static int getMaximumImageDimension(const pdf::PDFOCREngineCapabilities& capabilities);
 
-    /// Returns true, if the engine provides the text for the export only (ENGINE-01)
-    static bool isExportOnlyEngine(const QString& engineId);
-
     void updateProfiles();
     void onSaveProfile();
     void onLoadProfile();
@@ -373,7 +370,6 @@ private:
     void onRemoveLayerClicked();
     void onApplyFinished(int generation, ApplyResult result);
     void onExportClicked();
-    void onSaveProject();
     void onOpenProject();
     bool confirmReadableTextOutput(const QString& title);
     bool saveProject();

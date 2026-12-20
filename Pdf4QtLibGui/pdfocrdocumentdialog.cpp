@@ -1730,12 +1730,6 @@ int PDFOCRDocumentDialog::getMaximumImageDimension(const pdf::PDFOCREngineCapabi
     return capabilities.maximumImageSize.isEmpty() ? 0 : qMin(capabilities.maximumImageSize.width(), capabilities.maximumImageSize.height());
 }
 
-bool PDFOCRDocumentDialog::isExportOnlyEngine(const QString& engineId)
-{
-    std::shared_ptr<pdf::PDFOCREngineFactory> factory = engineId.isEmpty() ? nullptr : pdf::PDFOCREngineRegistry::getInstance()->getFactory(engineId);
-    return factory && factory->getCapabilities().isExportOnly;
-}
-
 void PDFOCRDocumentDialog::updatePolicySummary()
 {
     // Numbers of pages to process, to skip and to decide manually (INPUT-04)
@@ -5597,11 +5591,6 @@ bool PDFOCRDocumentDialog::saveProject()
     m_session->setDirty(false);
     ui->progressLabel->setText(tr("The project was saved. It contains the recognized and corrected texts including the original recognitions, not the PDF document or page images."));
     return true;
-}
-
-void PDFOCRDocumentDialog::onSaveProject()
-{
-    saveProject();
 }
 
 void PDFOCRDocumentDialog::onOpenProject()

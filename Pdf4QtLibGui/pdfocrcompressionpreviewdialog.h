@@ -72,7 +72,6 @@ public:
 
     /// Position of the divider (0-1 of the width of the view)
     void setDividerPosition(double position);
-    double getDividerPosition() const { return m_divider; }
 
     virtual QSize sizeHint() const override;
 
