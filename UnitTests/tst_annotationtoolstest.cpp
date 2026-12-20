@@ -198,7 +198,7 @@ void AnnotationToolsTest::textMarkupAuthor()
     QVERIFY(tool.isActive());
 
     pdf::PDFDocumentPointer modifiedDocument;
-    connect(&fixture.tools, &pdf::PDFToolManager::documentModified, this, [&modifiedDocument](pdf::PDFModifiedDocument document)
+    connect(&fixture.tools, &pdf::PDFToolManager::documentModified, this, [&modifiedDocument](const pdf::PDFModifiedDocument& document)
     {
         modifiedDocument = document;
     });

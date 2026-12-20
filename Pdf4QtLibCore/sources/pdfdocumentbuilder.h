@@ -1699,7 +1699,7 @@ public:
     /// \param isOnTop The layer is put at the top of the list (otherwise at its bottom,
     ///        for example the layer of the backgrounds of the pages)
     /// \returns Reference to the layer
-    PDFObjectReference createOptionalContentGroup(QString name,
+    PDFObjectReference createOptionalContentGroup(const QString& name,
                                                   bool visible = true,
                                                   bool printed = true,
                                                   bool isOnTop = true);
@@ -1707,7 +1707,7 @@ public:
     /// Returns the first layer (optional content group) of the catalog with
     /// the name, or an invalid reference, if there is none.
     /// \param name Name of the layer
-    PDFObjectReference findOptionalContentGroup(QString name) const;
+    PDFObjectReference findOptionalContentGroup(const QString& name) const;
 
     /// Returns the layers in the order of the list shown to the user (Order of the default
     /// configuration, the groups of the list are flattened), the top layer first. Layers,
@@ -1717,7 +1717,7 @@ public:
     /// Renames the layer
     /// \param optionalContentGroup Layer (optional content group)
     /// \param name New name
-    void setOptionalContentGroupName(PDFObjectReference optionalContentGroup, QString name);
+    void setOptionalContentGroupName(PDFObjectReference optionalContentGroup, const QString& name);
 
     /// Sets, if the layer is printed: the print state of its usage, applied by the
     /// automatic states (AS) of the default configuration for the print event

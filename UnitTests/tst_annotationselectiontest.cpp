@@ -213,7 +213,7 @@ struct SelectionFixture
         widget.getDrawWidgetProxy()->setProgress(&progress);
         apply(PDFModifiedDocument(document, nullptr));
 
-        QObject::connect(&annotations, &PDFWidgetAnnotationManager::documentModified, &annotations, [this](PDFModifiedDocument modified)
+        QObject::connect(&annotations, &PDFWidgetAnnotationManager::documentModified, &annotations, [this](const PDFModifiedDocument& modified)
         {
             ++modificationCount;
             PDFDocumentPointer oldDocument = document;
@@ -3115,7 +3115,7 @@ void AnnotationSelectionTest::highlighterCreatesTranslucentInk()
     const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 200, 200));
     builder.createAnnotationSquare(page, QRectF(20, 80, 60, 40), 0.0, Qt::black, Qt::black, "Title", QString(), QString());
     SelectionFixture fixture(builder.build());
-    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &fixture.tools, [&fixture](PDFModifiedDocument modified)
+    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &fixture.tools, [&fixture](const PDFModifiedDocument& modified)
     {
         fixture.document = modified;
         fixture.apply(PDFModifiedDocument(fixture.document, nullptr, modified.getFlags()));
@@ -3128,7 +3128,7 @@ void AnnotationSelectionTest::highlighterCreatesTranslucentInk()
     tool.setActive(true);
 
     // The tool is not owned by the tool manager, it gets the modified document here (as in the application)
-    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &tool, [&fixture, &tool](PDFModifiedDocument modified)
+    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &tool, [&fixture, &tool](const PDFModifiedDocument& modified)
     {
         tool.setDocument(PDFModifiedDocument(fixture.document, nullptr, modified.getFlags()));
     });
@@ -3142,7 +3142,7 @@ void AnnotationSelectionTest::highlighterCreatesTranslucentInk()
         const QPoint start = fixture.device(QPointF(10, y));
         QMouseEvent press(QEvent::MouseButtonPress, start, fixture.widget.mapToGlobal(start), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
         tool.mousePressEvent(&fixture.widget, &press);
-        for (PDFReal x = 20; x < 150; x += 10)
+        for (int x = 20; x < 150; x += 10)
         {
             const QPoint point = fixture.device(QPointF(x, y));
             QMouseEvent move(QEvent::MouseMove, point, fixture.widget.mapToGlobal(point), Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
@@ -3338,7 +3338,7 @@ struct EraserDriver
 /// Connects the tool to the fixture: the modified document is applied (as in the application)
 static void connectTool(SelectionFixture& fixture, PDFWidgetTool* tool)
 {
-    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, tool, [&fixture, tool](PDFModifiedDocument modified)
+    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, tool, [&fixture, tool](const PDFModifiedDocument& modified)
     {
         ++fixture.modificationCount;
         fixture.document = modified;
@@ -3851,7 +3851,7 @@ void AnnotationSelectionTest::penKeepsEveryPreciseMove()
     PDFDocumentBuilder builder;
     builder.appendPage(QRectF(0, 0, 200, 200));
     SelectionFixture fixture(builder.build());
-    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &fixture.tools, [&fixture](PDFModifiedDocument modified)
+    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &fixture.tools, [&fixture](const PDFModifiedDocument& modified)
     {
         fixture.document = modified;
         fixture.apply(PDFModifiedDocument(fixture.document, nullptr, modified.getFlags()));
@@ -3907,7 +3907,7 @@ void AnnotationSelectionTest::penKeepsEveryPreciseMove()
     QVERIFY(std::abs(points.front().x() - 20.05) < 1e-6);
     QVERIFY(std::abs(points.front().y() - 100.05) < 1e-6);
 
-    for (PDFReal x = 30; x < 150; x += 10)
+    for (int x = 30; x < 150; x += 10)
     {
         send(QEvent::MouseMove, QPointF(x, 100.05 + (x - 30) / 4.0));
     }
@@ -3956,7 +3956,7 @@ void AnnotationSelectionTest::annotationIsHiddenWithItsLayer()
     QCOMPARE(properties->getOptionalContentGroup(answers).getName(), QString("Answers"));
 
     // Shown in the layer list (Order), hidden layer not shown and not printed
-    const PDFObject order = document.getObject(properties->getDefaultConfiguration().getOrder());
+    const PDFObject& order = document.getObject(properties->getDefaultConfiguration().getOrder());
     QVERIFY(order.isArray());
     QCOMPARE(order.getArray()->getCount(), size_t(2));
     PDFOptionalContentActivity viewActivity(&document, OCUsage::View, nullptr);
@@ -4004,17 +4004,17 @@ void AnnotationSelectionTest::drawingToolsPutTheirAnnotationsInTheNoteLayer()
     builder.appendPage(QRectF(0, 0, 300, 300));
     SelectionFixture fixture(builder.build());
     QVERIFY(!fixture.document->getCatalog()->getOptionalContentProperties()->isValid());
-    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &fixture.tools, [&fixture](PDFModifiedDocument modified)
+    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &fixture.tools, [&fixture](const PDFModifiedDocument& modified)
     {
         fixture.document = modified;
         fixture.apply(PDFModifiedDocument(fixture.document, nullptr, modified.getFlags()));
     });
 
     // The tools are not owned by the tool manager, they get the modified document here (as in the application)
-    auto useTool = [&fixture](PDFWidgetTool* tool, std::function<void()> draw)
+    auto useTool = [&fixture](PDFWidgetTool* tool, const std::function<void()>& draw)
     {
         tool->setDocument(PDFModifiedDocument(fixture.document, nullptr));
-        QMetaObject::Connection connection = QObject::connect(&fixture.tools, &PDFToolManager::documentModified, tool, [&fixture, tool](PDFModifiedDocument modified)
+        QMetaObject::Connection connection = QObject::connect(&fixture.tools, &PDFToolManager::documentModified, tool, [&fixture, tool](const PDFModifiedDocument& modified)
         {
             tool->setDocument(PDFModifiedDocument(fixture.document, nullptr, modified.getFlags()));
         });
@@ -4059,7 +4059,7 @@ void AnnotationSelectionTest::drawingToolsPutTheirAnnotationsInTheNoteLayer()
     auto drag = [&mouse](PDFWidgetTool* tool, PDFReal y)
     {
         mouse(tool, QEvent::MouseButtonPress, QPointF(20, y));
-        for (PDFReal x = 30; x < 150; x += 10)
+        for (int x = 30; x < 150; x += 10)
         {
             mouse(tool, QEvent::MouseMove, QPointF(x, y), true);
         }
@@ -4233,7 +4233,7 @@ void AnnotationSelectionTest::activeLayerGetsTheNewAnnotations()
     QAction action;
     action.setCheckable(true);
     PDFCreateFreehandCurveTool tool(fixture.widget.getDrawWidgetProxy(), &fixture.tools, &action, nullptr, PDFCreateFreehandCurveTool::Type::Pen);
-    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &tool, [&](PDFModifiedDocument modified)
+    QObject::connect(&fixture.tools, &PDFToolManager::documentModified, &tool, [&](const PDFModifiedDocument& modified)
     {
         fixture.document = modified;
         activity.setDocument(fixture.document.data());
@@ -4248,7 +4248,7 @@ void AnnotationSelectionTest::activeLayerGetsTheNewAnnotations()
         const QPoint start = fixture.device(QPointF(20, y));
         QMouseEvent press(QEvent::MouseButtonPress, start, fixture.widget.mapToGlobal(start), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
         tool.mousePressEvent(&fixture.widget, &press);
-        for (PDFReal x = 30; x <= 120; x += 10)
+        for (int x = 30; x <= 120; x += 10)
         {
             const QPoint point = fixture.device(QPointF(x, y));
             QMouseEvent move(QEvent::MouseMove, point, fixture.widget.mapToGlobal(point), Qt::NoButton, Qt::LeftButton, Qt::NoModifier);

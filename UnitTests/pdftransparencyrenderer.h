@@ -551,13 +551,13 @@ public:
     /// Sets device color space. This is final color space, to which
     /// is painted page transformed.
     /// \param colorSpace Color space
-    void setDeviceColorSpace(PDFColorSpacePointer colorSpace);
+    void setDeviceColorSpace(const PDFColorSpacePointer& colorSpace);
 
     /// Sets process color space. This color space is used for blending
     /// and intermediate results. If page has transparency group, then
     /// blending color space from transparency group is used.
     /// \param colorSpace Color space
-    void setProcessColorSpace(PDFColorSpacePointer colorSpace);
+    void setProcessColorSpace(const PDFColorSpacePointer& colorSpace);
 
     /// Starts painting on the device. This function must be called before page
     /// content stream is being processed (and must be called exactly once).

@@ -136,7 +136,7 @@ QIcon PDFAnnotationStyleIcons::createLineStyleIcon(PDFAnnotationBorder::LineStyl
     QPainter painter(&pixmap);
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setPen(pen);
-    painter.drawLine(QPointF(7, size / 2), QPointF(size - 7, size / 2));
+    painter.drawLine(QPointF(7, size / 2.0), QPointF(size - 7, size / 2.0));
     painter.end();
 
     return QIcon(pixmap);
@@ -192,7 +192,7 @@ QIcon PDFAnnotationStyleIcons::createLineEndingIcon(AnnotationLineEnding lineEnd
     painter.setBrush(Qt::NoBrush);
 
     // The tip of the line, the size of the ending
-    const QPointF tip(width - 12, height / 2);
+    const QPointF tip(width - 12, height / 2.0);
     const qreal size = 9.0;
     qreal lineEnd = tip.x();
 

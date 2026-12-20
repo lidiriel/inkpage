@@ -161,7 +161,7 @@ QString PDFOCRQuickRecognizer::checkPrerequisites(const Input& input)
     // The writing into the document: permissions, certification. A signed document is
     // left to the advanced dialog, which explains the consequences for the signatures.
     const pdf::PDFOCRApplyProcessor::Context context = pdf::PDFOCRApplyProcessor::createContext(input.document, input.fileName);
-    const QString permissionError = pdf::PDFOCRApplyProcessor::checkPermissions(context, pdf::PDFOCRApplyProcessor::OutputMode::ModifyDocument);
+    QString permissionError = pdf::PDFOCRApplyProcessor::checkPermissions(context, pdf::PDFOCRApplyProcessor::OutputMode::ModifyDocument);
     if (!permissionError.isEmpty())
     {
         return permissionError;

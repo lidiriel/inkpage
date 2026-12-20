@@ -1524,8 +1524,8 @@ void EditorMainWindowTest::findText()
     window.menuBar()->hide(); // The search field is not visible, so the box is used
     find->trigger();
 
-    QDialog* dialog = nullptr;
-    QTRY_VERIFY((dialog = [&window]() -> QDialog* {
+    auto findBox = [&window]() -> QDialog*
+    {
         for (QDialog* candidate : window.findChildren<QDialog*>())
         {
             if (candidate->isVisible() && candidate->windowTitle().startsWith("Find"))
@@ -1534,7 +1534,9 @@ void EditorMainWindowTest::findText()
             }
         }
         return nullptr;
-    }()));
+    };
+    QTRY_VERIFY(findBox() != nullptr);
+    QDialog* dialog = findBox();
 
     // The box is in the window (top right of the page view), on the screen of the window (it was
     // placed by coordinates relative to the window, outside the window, even outside the

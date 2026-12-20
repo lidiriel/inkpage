@@ -898,7 +898,7 @@ PDFFloatBitmapWithColorSpace::PDFFloatBitmapWithColorSpace(size_t width, size_t 
 
 PDFFloatBitmapWithColorSpace::PDFFloatBitmapWithColorSpace(size_t width, size_t height, PDFPixelFormat format, PDFColorSpacePointer blendColorSpace) :
     PDFFloatBitmap(width, height, format),
-    m_colorSpace(blendColorSpace)
+    m_colorSpace(std::move(blendColorSpace))
 {
 
 }
@@ -985,7 +985,7 @@ PDFTransparencyRenderer::PDFTransparencyRenderer(const PDFPage* page,
     m_processColorSpace.reset(new PDFDeviceCMYKColorSpace());
 }
 
-void PDFTransparencyRenderer::setDeviceColorSpace(PDFColorSpacePointer colorSpace)
+void PDFTransparencyRenderer::setDeviceColorSpace(const PDFColorSpacePointer& colorSpace)
 {
     if (!colorSpace || colorSpace->isBlendColorSpace())
     {
@@ -994,7 +994,7 @@ void PDFTransparencyRenderer::setDeviceColorSpace(PDFColorSpacePointer colorSpac
     }
 }
 
-void PDFTransparencyRenderer::setProcessColorSpace(PDFColorSpacePointer colorSpace)
+void PDFTransparencyRenderer::setProcessColorSpace(const PDFColorSpacePointer& colorSpace)
 {
     if (!colorSpace || colorSpace->isBlendColorSpace())
     {
@@ -1591,7 +1591,7 @@ PDFFloatBitmapWithColorSpace PDFTransparencyRenderer::getColoredImage(const PDFI
         throw PDFException(PDFTranslationContext::tr("Invalid image color space."));
     }
 
-    auto setColorSpaceAndMakeOpaque = [&](auto imageColorSpace)
+    auto setColorSpaceAndMakeOpaque = [&](const auto& imageColorSpace)
     {
         result.setColorSpace(imageColorSpace);
         result.makeOpaque();
@@ -2378,7 +2378,7 @@ bool PDFTransparencyRenderer::performPathPaintingUsingShading(const QPainterPath
                     pixel[drawBufferShapeChannel] = PDFBlendFunction::blend_Union(shapeValue, pixel[drawBufferShapeChannel]);
                     pixel[drawBufferOpacityChannel] = opacityValue;
 
-                    for (uint8_t colorChannelIndex = colorChannelStart; colorChannelIndex < colorChannelEnd; ++colorChannelIndex)
+                    for (uint32_t colorChannelIndex = colorChannelStart; colorChannelIndex < colorChannelEnd; ++colorChannelIndex)
                     {
                         pixel[colorChannelIndex] = texel[colorChannelIndex];
                     }

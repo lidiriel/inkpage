@@ -91,6 +91,7 @@ PDFDocument PageOrganizerTest::createDocument(int pageCount)
 std::vector<PDFObjectReference> PageOrganizerTest::pageReferences(const PDFDocument& document)
 {
     std::vector<PDFObjectReference> result;
+    result.reserve(document.getCatalog()->getPageCount());
     for (size_t i = 0; i < document.getCatalog()->getPageCount(); ++i)
     {
         result.push_back(document.getCatalog()->getPage(i)->getPageReference());

@@ -613,7 +613,7 @@ QString PDFSysUtils::getUserName()
     struct passwd* result = nullptr;
     if (getpwuid_r(getuid(), &entry, buffer.data(), buffer.size(), &result) == 0 && result)
     {
-        const QString realName = result->pw_gecos ? QString::fromLocal8Bit(result->pw_gecos).section(QLatin1Char(','), 0, 0).trimmed() : QString();
+        QString realName = result->pw_gecos ? QString::fromLocal8Bit(result->pw_gecos).section(QLatin1Char(','), 0, 0).trimmed() : QString();
         if (!realName.isEmpty())
         {
             return realName;

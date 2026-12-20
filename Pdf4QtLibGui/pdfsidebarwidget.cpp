@@ -158,7 +158,7 @@ PDFSidebarWidget::PDFSidebarWidget(pdf::PDFDrawWidgetProxy* proxy,
     connect(ui->optionalContentTreeView, &QTreeView::clicked, this, &PDFSidebarWidget::onLayerClicked);
     connect(ui->optionalContentTreeView, &QTreeView::customContextMenuRequested, this, &PDFSidebarWidget::onLayerContextMenuRequested);
     connect(ui->optionalContentTreeView->selectionModel(), &QItemSelectionModel::currentChanged, this, &PDFSidebarWidget::updateLayerActions);
-    connect(m_optionalContentTreeModel, &pdf::PDFOptionalContentTreeItemModel::layerRenamed, this, [this](pdf::PDFObjectReference layer, QString name)
+    connect(m_optionalContentTreeModel, &pdf::PDFOptionalContentTreeItemModel::layerRenamed, this, [this](pdf::PDFObjectReference layer, const QString& name)
     {
         // The document is changed after the editor of the name is closed (the model is reset)
         QMetaObject::invokeMethod(this, [this, layer, name]() { renameLayer(layer, name); }, Qt::QueuedConnection);

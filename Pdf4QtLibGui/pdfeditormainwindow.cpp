@@ -613,7 +613,7 @@ void PDFEditorMainWindow::onThumbnailContextMenuRequested(pdf::PDFInteger pageIn
 
 void PDFEditorMainWindow::initializePageActions()
 {
-    auto createAction = [this](PDFActionManager::Action type, QString text, QString toolTip, QString iconName, QString objectName)
+    auto createAction = [this](PDFActionManager::Action type, const QString& text, const QString& toolTip, const QString& iconName, const QString& objectName)
     {
         QAction* action = new QAction(QIcon(QString(":/resources/%1.svg").arg(iconName)), text, this);
         action->setToolTip(toolTip);

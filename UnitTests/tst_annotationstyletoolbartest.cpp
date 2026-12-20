@@ -57,7 +57,7 @@ private:
     static PDFAnnotationStyle defaultStyle();
 };
 
-static const QString STYLE_ID = QStringLiteral("UnitTestStyle");
+static constexpr const char* STYLE_ID = "UnitTestStyle";
 
 PDFAnnotationStyle AnnotationStyleToolBarTest::defaultStyle()
 {
@@ -255,7 +255,7 @@ void AnnotationStyleToolBarTest::fillColorWithModifier()
     manager.deactivateStyle();
 
     // A tool without fill gets the color as its stroke color
-    PDFAnnotationStyleManager lineManager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth, defaultStyle(), STYLE_ID + "2");
+    PDFAnnotationStyleManager lineManager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth, defaultStyle(), QString(STYLE_ID) + "2");
     lineManager.activateStyle();
     toolBar.applyFillColor(QColor(255, 255, 0));
     QCOMPARE(lineManager.getStyle().strokeColor, QColor(255, 255, 0));
@@ -276,7 +276,7 @@ void AnnotationStyleToolBarTest::itemsOfTheToolEnableActions()
     QVERIFY(!action(toolBar, "actionStyleWidth1")->isEnabled());
 
     // The toolbar follows the active tool
-    PDFAnnotationStyleManager freehandManager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth, defaultStyle(), STYLE_ID + "2");
+    PDFAnnotationStyleManager freehandManager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::PenWidth, defaultStyle(), QString(STYLE_ID) + "2");
     freehandManager.activateStyle();
     QVERIFY(!manager.isStyleActive());
     QVERIFY(action(toolBar, "actionStyleWidth1")->isEnabled());

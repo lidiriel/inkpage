@@ -3023,7 +3023,7 @@ void PDFDocumentBuilder::modifyOptionalContentProperties(const std::function<voi
     }
 }
 
-PDFObjectReference PDFDocumentBuilder::createOptionalContentGroup(QString name,
+PDFObjectReference PDFDocumentBuilder::createOptionalContentGroup(const QString& name,
                                                                 bool visible,
                                                                 bool printed,
                                                                 bool isOnTop)
@@ -3156,7 +3156,7 @@ PDFObjectReference PDFDocumentBuilder::createOptionalContentGroup(QString name,
     return group;
 }
 
-PDFObjectReference PDFDocumentBuilder::findOptionalContentGroup(QString name) const
+PDFObjectReference PDFDocumentBuilder::findOptionalContentGroup(const QString& name) const
 {
     PDFDocumentDataLoaderDecorator loader(&m_storage);
     const PDFDictionary* catalog = m_storage.getDictionaryFromObject(m_storage.getObjectByReference(getCatalogReference()));
@@ -3242,7 +3242,7 @@ std::vector<PDFObjectReference> PDFDocumentBuilder::getOptionalContentGroupsInOr
     return result;
 }
 
-void PDFDocumentBuilder::setOptionalContentGroupName(PDFObjectReference optionalContentGroup, QString name)
+void PDFDocumentBuilder::setOptionalContentGroupName(PDFObjectReference optionalContentGroup, const QString& name)
 {
     PDFObjectFactory objectBuilder;
     objectBuilder.beginDictionary();
@@ -3438,6 +3438,7 @@ bool PDFDocumentBuilder::moveOptionalContentGroup(PDFObjectReference optionalCon
         }
 
         std::vector<PDFObject> items;
+        items.reserve(array->getCount());
         for (size_t i = 0; i < array->getCount(); ++i)
         {
             items.push_back(array->getItem(i));
@@ -3455,7 +3456,7 @@ bool PDFDocumentBuilder::moveOptionalContentGroup(PDFObjectReference optionalCon
                 return object;
             }
 
-            PDFObject item = *it;
+            PDFObject item = std::move(*it);
             items.erase(it);
             items.insert(items.begin() + newIndex, item);
             isMoved = true;

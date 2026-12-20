@@ -994,8 +994,9 @@ QByteArray PDFPageOrganizer::createBackgroundContent(const PDFPage* page, Backgr
     }
 
     content.append("0.5 w 0.62 0.75 0.9 RG\n");
-    for (PDFReal y = size.height() - topMargin; y >= bottomMargin; y -= spacing)
+    for (int line = 0; size.height() - topMargin - line * spacing >= bottomMargin; ++line)
     {
+        const PDFReal y = size.height() - topMargin - line * spacing;
         PDFPageOrganizerHelper::appendLine(content, QPointF(0.0, y), QPointF(size.width(), y));
     }
 
