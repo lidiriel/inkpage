@@ -8,11 +8,19 @@
   <description>
     <p>
       inkpage is a simple PDF editor for Linux, based on PDF4QT by Jakub Melka.
-      It edits annotations, page content and pages of PDF documents.
+      It edits annotations (text, images, shapes, freehand drawing,
+      highlighter, sticky notes), page content, layers and pages of PDF
+      documents: pages are added, inserted, duplicated, deleted and moved,
+      with plain, ruled, graph, dotted, isometric or staves backgrounds.
     </p>
     <p>
       The text of scanned documents is recognized with Tesseract (OCR) and
       written as an invisible, searchable text layer.
+    </p>
+    <p>
+      Plugins add an object inspector, digital signatures, redaction and
+      scanning of paper documents. The toolbars can be placed at the top or
+      on the right side of the window.
     </p>
   </description>
   <url type="homepage">https://github.com/lidiriel/inkpage</url>

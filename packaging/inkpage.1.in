@@ -10,10 +10,15 @@ inkpage \- simple PDF editor
 .SH DESCRIPTION
 .B inkpage
 edits PDF documents: annotations (inline text, images, shapes, freehand
-drawing, highlighter, sticky notes), page content and pages (add, insert,
-duplicate, delete, move, ruled backgrounds).
+drawing, highlighter, sticky notes), page content, layers (optional content)
+and pages (add, insert, duplicate, delete, move, backgrounds: ruled, lines,
+graph, dotted, isometric, staves).
 The text of scanned documents is recognized with Tesseract (Edit > Recognize
 Text) and written as an invisible, searchable text layer.
+Plugins add an object inspector, digital signatures, redaction and, when
+built with SANE, scanning of paper documents.
+The toolbars can be placed at the top or on the right side of the window,
+and the keyboard shortcuts can be changed in the options.
 It is based on PDF4QT by Jakub Melka.
 .PP
 If \fIFILE\fR is given, the PDF document is opened.
