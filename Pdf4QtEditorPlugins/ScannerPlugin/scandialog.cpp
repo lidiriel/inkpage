@@ -28,8 +28,10 @@
 #include <QLabel>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QSignalBlocker>
 #include <QSpinBox>
 #include <QVBoxLayout>
+#include <QtConcurrent/QtConcurrentRun>
 
 namespace pdfplugin
 {
@@ -80,6 +82,7 @@ ScanDialog::ScanDialog(QWidget* parent) :
     connect(m_scanButton, &QPushButton::clicked, this, &ScanDialog::scan);
     connect(m_buttonBox, &QDialogButtonBox::accepted, this, &ScanDialog::accept);
     connect(m_buttonBox, &QDialogButtonBox::rejected, this, &ScanDialog::reject);
+    connect(&m_deviceSearch, &QFutureWatcher<ScannerDeviceSearch>::finished, this, &ScanDialog::onDevicesFound);
 
     m_buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
 
@@ -98,6 +101,16 @@ std::vector<ScannedPage> ScanDialog::takePages()
 
 void ScanDialog::reloadDevices()
 {
+    if (m_deviceSearch.isRunning())
+    {
+        return;
+    }
+
+    if (m_deviceComboBox->currentIndex() >= 0)
+    {
+        m_preferredDeviceId = m_deviceComboBox->currentData().toString();
+    }
+
     m_devices.clear();
     m_deviceComboBox->clear();
     m_sourceComboBox->clear();
@@ -111,23 +124,50 @@ void ScanDialog::reloadDevices()
         return;
     }
 
-    QString errorMessage;
-    m_devices = m_backend->devices(&errorMessage);
+    m_scanButton->setEnabled(false);
+    m_reloadButton->setEnabled(false);
+    m_deviceComboBox->setEnabled(false);
+    m_statusLabel->setText(tr("Searching for scanners..."));
 
-    for (const ScannerDevice& device : m_devices)
+    std::shared_ptr<ScannerBackend> backend = m_backend;
+    m_deviceSearch.setFuture(QtConcurrent::run([backend]()
     {
-        QString label = device.name;
-        if (!device.vendor.isEmpty() || !device.model.isEmpty())
+        ScannerDeviceSearch search;
+        search.devices = backend->devices(&search.errorMessage);
+        return search;
+    }));
+}
+
+void ScanDialog::onDevicesFound()
+{
+    ScannerDeviceSearch search = m_deviceSearch.result();
+    m_devices = std::move(search.devices);
+
+    m_reloadButton->setEnabled(true);
+    m_deviceComboBox->setEnabled(true);
+
+    // Sources are read once, for the device selected at the end
+    {
+        QSignalBlocker blocker(m_deviceComboBox);
+        for (const ScannerDevice& device : m_devices)
         {
-            label = tr("%1 (%2 %3)").arg(device.name, device.vendor, device.model).simplified();
+            QString label = device.name;
+            if (!device.vendor.isEmpty() || !device.model.isEmpty())
+            {
+                label = tr("%1 (%2 %3)").arg(device.name, device.vendor, device.model).simplified();
+            }
+            m_deviceComboBox->addItem(label, device.id);
         }
-        m_deviceComboBox->addItem(label, device.id);
+
+        // The devices are sorted with the cameras last: the first one is a scanner, if there is one
+        const int preferredIndex = m_deviceComboBox->findData(m_preferredDeviceId);
+        m_deviceComboBox->setCurrentIndex(preferredIndex >= 0 ? preferredIndex : (m_devices.empty() ? -1 : 0));
     }
 
     m_scanButton->setEnabled(!m_devices.empty());
     if (m_devices.empty())
     {
-        m_statusLabel->setText(errorMessage.isEmpty() ? tr("No scanner devices found.") : errorMessage);
+        m_statusLabel->setText(search.errorMessage.isEmpty() ? tr("No scanner devices found.") : search.errorMessage);
     }
     else
     {

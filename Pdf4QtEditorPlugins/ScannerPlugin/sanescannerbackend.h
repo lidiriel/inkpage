@@ -24,6 +24,8 @@
 
 #include <sane/sane.h>
 
+#include <mutex>
+
 namespace pdfplugin
 {
 
@@ -45,6 +47,9 @@ private:
     QImage readImage(SANE_Handle handle, int dpi, QString* errorMessage);
 
     bool m_initialized = false;
+
+    /// SANE backends are not reentrant: one call at a time
+    std::mutex m_mutex;
 };
 
 }   // namespace pdfplugin

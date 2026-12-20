@@ -167,10 +167,11 @@ set_target_properties(UnitTestsRedact PROPERTIES
 )
 add_test(UnitTestsRedact "${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}/UnitTestsRedact")
 
-# The builder of the Scanner plugin is compiled into the test: it does not need SANE
+# The builder and the device sorting of the Scanner plugin are compiled into the test: they do not need SANE
 add_executable(UnitTestsScannedPdfBuilder
 	tst_scannedpdfbuildertest.cpp
 	${CMAKE_SOURCE_DIR}/Pdf4QtEditorPlugins/ScannerPlugin/scannedpdfbuilder.cpp
+	${CMAKE_SOURCE_DIR}/Pdf4QtEditorPlugins/ScannerPlugin/scannerbackend.cpp
 )
 
 target_include_directories(UnitTestsScannedPdfBuilder PRIVATE ${CMAKE_SOURCE_DIR}/Pdf4QtEditorPlugins/ScannerPlugin)

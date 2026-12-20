@@ -42,7 +42,7 @@ add_library(ScannerPlugin SHARED
 )
 
 target_include_directories(ScannerPlugin PRIVATE ${SANE_INCLUDE_DIR})
-target_link_libraries(ScannerPlugin PRIVATE Pdf4QtLibCore Pdf4QtLibWidgets Qt6::Core Qt6::Gui Qt6::Widgets ${SANE_LIBRARY})
+target_link_libraries(ScannerPlugin PRIVATE Pdf4QtLibCore Pdf4QtLibWidgets Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Concurrent ${SANE_LIBRARY})
 
 set_target_properties(ScannerPlugin PROPERTIES
                       VERSION ${PDF4QT_VERSION}

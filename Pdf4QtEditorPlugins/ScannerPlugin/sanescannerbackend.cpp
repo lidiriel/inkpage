@@ -29,6 +29,32 @@
 namespace pdfplugin
 {
 
+static std::mutex& backendLifetimeMutex()
+{
+    static std::mutex mutex;
+    return mutex;
+}
+
+std::shared_ptr<ScannerBackend> createPlatformScannerBackend()
+{
+    // The last owner may be a device search thread: the deleter takes the
+    // lock, so that sane_exit never overlaps the sane_init of a new instance
+    static std::weak_ptr<ScannerBackend> instance;
+
+    std::lock_guard lock(backendLifetimeMutex());
+    std::shared_ptr<ScannerBackend> backend = instance.lock();
+    if (!backend)
+    {
+        backend = std::shared_ptr<ScannerBackend>(new SaneScannerBackend(), [](ScannerBackend* oldBackend)
+        {
+            std::lock_guard deleteLock(backendLifetimeMutex());
+            delete oldBackend;
+        });
+        instance = backend;
+    }
+    return backend;
+}
+
 SaneScannerBackend::SaneScannerBackend()
 {
     SANE_Int versionCode = 0;
@@ -50,6 +76,7 @@ QString SaneScannerBackend::backendName() const
 
 std::vector<ScannerDevice> SaneScannerBackend::devices(QString* errorMessage)
 {
+    std::lock_guard lock(m_mutex);
     std::vector<ScannerDevice> result;
     if (errorMessage)
     {
@@ -84,14 +111,18 @@ std::vector<ScannerDevice> SaneScannerBackend::devices(QString* errorMessage)
         device.name = QString::fromLocal8Bit(saneDevice->name);
         device.vendor = QString::fromLocal8Bit(saneDevice->vendor);
         device.model = QString::fromLocal8Bit(saneDevice->model);
+        device.type = QString::fromLocal8Bit(saneDevice->type);
         result.push_back(std::move(device));
     }
+
+    sortScannerDevices(result);
 
     return result;
 }
 
 QStringList SaneScannerBackend::sources(const QString& deviceId)
 {
+    std::lock_guard lock(m_mutex);
     QStringList result;
     if (!m_initialized)
     {
@@ -123,6 +154,7 @@ QStringList SaneScannerBackend::sources(const QString& deviceId)
 
 ScanResult SaneScannerBackend::scan(const ScanSettings& settings)
 {
+    std::lock_guard lock(m_mutex);
     ScanResult result;
     if (!m_initialized)
     {

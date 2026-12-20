@@ -23,6 +23,7 @@
 #include "scannerbackend.h"
 
 #include <QDialog>
+#include <QFutureWatcher>
 
 #include <memory>
 
@@ -35,6 +36,12 @@ class QSpinBox;
 namespace pdfplugin
 {
 
+struct ScannerDeviceSearch
+{
+    std::vector<ScannerDevice> devices;
+    QString errorMessage;
+};
+
 class ScanDialog : public QDialog
 {
     Q_OBJECT
@@ -46,12 +53,17 @@ public:
     std::vector<ScannedPage> takePages();
 
 private:
+    /// Searches the devices in a thread: network scanners take several
+    /// seconds to be found, the dialog stays responsive meanwhile
     void reloadDevices();
+    void onDevicesFound();
     void updateSources();
     void scan();
     ScanSettings getSettings() const;
 
-    std::unique_ptr<ScannerBackend> m_backend;
+    std::shared_ptr<ScannerBackend> m_backend;
+    QFutureWatcher<ScannerDeviceSearch> m_deviceSearch;
+    QString m_preferredDeviceId;
     std::vector<ScannerDevice> m_devices;
     std::vector<ScannedPage> m_pages;
 

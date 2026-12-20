@@ -4795,23 +4795,23 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation>Lanczos</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="63"/>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="129"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="90"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="161"/>
         <source>Failed to initialize SANE.</source>
         <translation>Impossible d&apos;initialiser SANE.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="167"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="199"/>
         <source>SANE returned an empty image.</source>
         <translation>SANE a renvoyé une image vide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="258"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="290"/>
         <source>The scanner did not report a valid image size.</source>
         <translation>Le scanner n&apos;a pas indiqué une taille d&apos;image valide.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="318"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/sanescannerbackend.cpp" line="350"/>
         <source>Unsupported SANE image format or bit depth.</source>
         <translation>Format d&apos;image ou profondeur de couleur SANE non pris en charge.</translation>
     </message>
@@ -5730,7 +5730,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFDeleteAnnotationTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="2890"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="2902"/>
         <source>Click on an annotation to delete it. Drag a rectangle to delete all annotations inside it.</source>
         <translation>Cliquez sur une annotation pour la supprimer. Tracez un rectangle pour supprimer toutes les annotations qu&apos;il contient.</translation>
     </message>
@@ -14173,97 +14173,102 @@ L&apos;outil de création reste actif après la création d&apos;un élément et
 <context>
     <name>pdfplugin::ScanDialog</name>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="41"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="43"/>
         <source>Scan Pages</source>
         <translation>Numériser des pages</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="49"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="51"/>
         <source>Reload Devices</source>
         <translation>Recharger les périphériques</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="51"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="53"/>
         <source>Scan</source>
         <translation>Numériser</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="53"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="55"/>
         <source>Color</source>
         <translation>Couleur</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="54"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="56"/>
         <source>Grayscale</source>
         <translation>Niveaux de gris</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="55"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="57"/>
         <source>Lineart</source>
         <translation>Noir et blanc</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="60"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="62"/>
         <source> dpi</source>
         <translation> ppp</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="66"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="68"/>
         <source>Device:</source>
         <translation>Périphérique :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="67"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="69"/>
         <source>Source:</source>
         <translation>Source :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="68"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="70"/>
         <source>Color mode:</source>
         <translation>Mode de couleur :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="69"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="71"/>
         <source>Resolution:</source>
         <translation>Résolution :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="70"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="72"/>
         <source>Pages:</source>
         <translation>Pages :</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="110"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="123"/>
         <source>No scanner backend is available for this platform.</source>
         <translation>Aucun pilote de scanner n&apos;est disponible sur cette plateforme.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="122"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="130"/>
+        <source>Searching for scanners...</source>
+        <translation>Recherche des scanners...</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="157"/>
         <source>%1 (%2 %3)</source>
         <translation>%1 (%2 %3)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="130"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="170"/>
         <source>No scanner devices found.</source>
         <translation>Aucun scanner trouvé.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="134"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="174"/>
         <source>%1 scanner backend ready.</source>
         <translation>Pilote de scanner %1 prêt.</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="151"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="191"/>
         <source>Default</source>
         <translation>Par défaut</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="176"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="216"/>
         <source>Scanner Error</source>
         <translation>Erreur du scanner</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="181"/>
+        <location filename="../Pdf4QtEditorPlugins/ScannerPlugin/scandialog.cpp" line="221"/>
         <source>Scanned pages: %1</source>
         <translation>Pages numérisées : %1</translation>
     </message>

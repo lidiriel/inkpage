@@ -39,6 +39,11 @@ struct ScannerDevice
     QString name;
     QString vendor;
     QString model;
+    QString type;
+
+    /// Webcams are also SANE devices (backend v4l), but they are seldom
+    /// used to scan pages
+    bool isCamera() const;
 };
 
 struct ScanSettings
@@ -83,8 +88,14 @@ public:
     virtual ScanResult scan(const ScanSettings& settings) = 0;
 };
 
-std::unique_ptr<ScannerBackend> createPlatformScannerBackend();
+/// Returns the scanner backend of the platform. Every dialog shares the same
+/// backend, which stays alive while a dialog or a device search uses it.
+/// Its functions may be called from any thread; they are serialized.
+std::shared_ptr<ScannerBackend> createPlatformScannerBackend();
 QString colorModeToScannerName(ScanSettings::ColorMode mode);
+
+/// Puts the cameras after the scanners, keeping the order of the backend otherwise
+void sortScannerDevices(std::vector<ScannerDevice>& devices);
 
 }   // namespace pdfplugin
 

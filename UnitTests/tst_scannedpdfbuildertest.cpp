@@ -30,6 +30,7 @@ class ScannedPdfBuilderTest : public QObject
 private slots:
     void pageSizeComesFromTheResolution();
     void pagesAreAppendedToAnExistingDocument();
+    void camerasAreListedAfterScanners();
 
 private:
     static QImage createImage(int width, int height);
@@ -112,6 +113,30 @@ void ScannedPdfBuilderTest::pagesAreAppendedToAnExistingDocument()
     QCOMPARE(modifiedDocument->getCatalog()->getPageCount(), size_t(2));
     QCOMPARE(modifiedDocument->getCatalog()->getPage(0)->getMediaBox(), QRectF(0, 0, 595, 842));
     QCOMPARE(modifiedDocument->getCatalog()->getPage(1)->getMediaBox(), QRectF(0, 0, 72, 72));
+}
+
+void ScannedPdfBuilderTest::camerasAreListedAfterScanners()
+{
+    // The order of "scanimage -L" with a webcam and a network scanner
+    auto device = [](const char* id, const char* type)
+    {
+        pdfplugin::ScannerDevice result;
+        result.id = QString::fromLatin1(id);
+        result.type = QString::fromLatin1(type);
+        return result;
+    };
+    std::vector<pdfplugin::ScannerDevice> devices = { device("v4l:/dev/video0", "virtual device"),
+                                                      device("escl:https://192.168.1.71:443", "flatbed scanner"),
+                                                      device("webcam:0", "Video camera"),
+                                                      device("airscan:e0:Printer", "eSCL network scanner") };
+    pdfplugin::sortScannerDevices(devices);
+
+    QStringList ids;
+    for (const pdfplugin::ScannerDevice& sortedDevice : devices)
+    {
+        ids << sortedDevice.id;
+    }
+    QCOMPARE(ids, QStringList({ "escl:https://192.168.1.71:443", "airscan:e0:Printer", "v4l:/dev/video0", "webcam:0" }));
 }
 
 QTEST_MAIN(ScannedPdfBuilderTest)

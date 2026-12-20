@@ -19,16 +19,18 @@
 
 #include "scannerbackend.h"
 
-#include "sanescannerbackend.h"
+#include <algorithm>
 
 namespace pdfplugin
 {
 
 ScannerBackend::~ScannerBackend() = default;
 
-std::unique_ptr<ScannerBackend> createPlatformScannerBackend()
+bool ScannerDevice::isCamera() const
 {
-    return std::make_unique<SaneScannerBackend>();
+    return id.startsWith(QLatin1String("v4l:")) ||
+           type.contains(QLatin1String("camera"), Qt::CaseInsensitive) ||
+           type.contains(QLatin1String("video"), Qt::CaseInsensitive);
 }
 
 QString colorModeToScannerName(ScanSettings::ColorMode mode)
@@ -44,6 +46,11 @@ QString colorModeToScannerName(ScanSettings::ColorMode mode)
     }
 
     return QStringLiteral("Color");
+}
+
+void sortScannerDevices(std::vector<ScannerDevice>& devices)
+{
+    std::stable_partition(devices.begin(), devices.end(), [](const ScannerDevice& device) { return !device.isCamera(); });
 }
 
 }   // namespace pdfplugin
