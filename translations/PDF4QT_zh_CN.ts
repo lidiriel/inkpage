@@ -13543,17 +13543,17 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6359"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6373"/>
         <source>Write a reply...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6363"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6377"/>
         <source>Reply</source>
         <translation type="unfinished">回复</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6784"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6798"/>
         <source>%1 | length %2 pt, angle %3°</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14085,6 +14085,112 @@ The creation tool stays active after an element has been created and the size of
         <location filename="../Pdf4QtEditorPlugins/ObjectInspectorPlugin/pdfobjectinspectortreeitemmodel.cpp" line="180"/>
         <source>Stream [%1 items, %2 data bytes]</source>
         <translation>流 [%1 项, %2 数据字节]</translation>
+    </message>
+</context>
+<context>
+    <name>pdfplugin::PredictiveTextPlugin</name>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextplugin.cpp" line="45"/>
+        <source>&amp;Enable Predictive Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextplugin.cpp" line="48"/>
+        <source>Suggest words while an inline text is typed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextplugin.cpp" line="50"/>
+        <source>&amp;Settings...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextplugin.cpp" line="52"/>
+        <source>Language of the words, keys, number of words</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextplugin.cpp" line="75"/>
+        <source>&amp;Predictive Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>pdfplugin::PredictiveTextSettingsDialog</name>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="33"/>
+        <source>Predictive Text Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="36"/>
+        <source>&amp;Suggest words while an inline text is typed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="41"/>
+        <source>Language of the interface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="42"/>
+        <source>French</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="43"/>
+        <source>English</source>
+        <translation type="unfinished">English</translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="52"/>
+        <source>Alt+1 to Alt+9 pick one of the visible words</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="57"/>
+        <source>The other words are reached with the arrow keys and Page Up / Page Down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="61"/>
+        <source>Enter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="62"/>
+        <source>Tab</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="63"/>
+        <source>Tab or Enter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="69"/>
+        <source>&amp;Language:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="70"/>
+        <source>Letters typed &amp;before the suggestions:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="71"/>
+        <source>&amp;Visible words:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="72"/>
+        <source>&amp;Words in the list:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtEditorPlugins/PredictiveTextPlugin/predictivetextsettingsdialog.cpp" line="73"/>
+        <source>&amp;Key putting the word in the text:</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

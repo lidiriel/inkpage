@@ -211,6 +211,8 @@ add_executable(UnitTestsPredictiveTextEditor
 	${PREDICTIVE_TEXT_DIR}/predictivetextcontroller.cpp
 	${PREDICTIVE_TEXT_DIR}/predictivetextpopup.cpp
 	${PREDICTIVE_TEXT_DIR}/predictivetextservice.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivetextsettings.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivetextsettingsdialog.cpp
 	${PREDICTIVE_TEXT_DIR}/predictivewordlist.cpp
 )
 

@@ -68,6 +68,19 @@ QString PredictiveTextService::getDefaultLanguage()
     return QStringLiteral("en_US");
 }
 
+void PredictiveTextService::applySettings(const PredictiveTextSettings& settings)
+{
+    PredictiveTextSettings normalized = settings;
+    normalized.normalize();
+
+    m_engine.setMinimumPrefix(normalized.minimumLetters);
+    m_engine.setMaximumSuggestions(normalized.maximumWords);
+    setVisibleRows(normalized.visibleWords);
+    setAcceptKeys(normalized.acceptKeys);
+    setLanguage(normalized.getEffectiveLanguage());
+    setEnabled(normalized.enabled);
+}
+
 void PredictiveTextService::setEnabled(bool enabled)
 {
     if (m_enabled == enabled)

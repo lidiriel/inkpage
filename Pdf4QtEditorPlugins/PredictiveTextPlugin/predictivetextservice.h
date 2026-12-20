@@ -19,6 +19,7 @@
 
 #include "predictiveengine.h"
 #include "predictivekeymap.h"
+#include "predictivetextsettings.h"
 
 #include <QFutureWatcher>
 #include <QObject>
@@ -58,6 +59,10 @@ public:
 
     /// Language used by default: French when the interface is in French, else English
     static QString getDefaultLanguage();
+
+    /// Applies the settings: language, keys, numbers of letters and words, and
+    /// turns the predictions on or off
+    void applySettings(const PredictiveTextSettings& settings);
 
     bool isEnabled() const { return m_enabled; }
 

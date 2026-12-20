@@ -18,6 +18,7 @@
 #define PREDICTIVETEXTPLUGIN_H
 
 #include "pdfplugin.h"
+#include "predictivetextsettings.h"
 
 namespace pdfplugin
 {
@@ -44,11 +45,15 @@ public:
 
 private:
     void onEnableToggled(bool enabled);
+    void onSettingsTriggered();
+    void applySettings();
     void readSettings();
     void writeSettings();
 
     QAction* m_enableAction = nullptr;
+    QAction* m_settingsAction = nullptr;
     PredictiveTextService* m_service = nullptr;
+    PredictiveTextSettings m_settings;
 };
 
 }   // namespace pdfplugin

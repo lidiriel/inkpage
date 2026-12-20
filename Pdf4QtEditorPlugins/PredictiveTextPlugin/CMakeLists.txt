@@ -22,6 +22,8 @@ add_library(PredictiveTextPlugin SHARED
     predictivetextplugin.cpp
     predictivetextpopup.cpp
     predictivetextservice.cpp
+    predictivetextsettings.cpp
+    predictivetextsettingsdialog.cpp
     predictivewordlist.cpp
 )
 

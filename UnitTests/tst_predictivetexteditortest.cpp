@@ -20,6 +20,8 @@
 #include "predictivetextcontroller.h"
 #include "predictivetextpopup.h"
 #include "predictivetextservice.h"
+#include "predictivetextsettings.h"
+#include "predictivetextsettingsdialog.h"
 
 #include "pdfdocumentbuilder.h"
 #include "pdfdocumentwriter.h"
@@ -30,6 +32,10 @@
 #include "pdfwidgetannotation.h"
 
 #include <QApplication>
+#include <QComboBox>
+#include <QCheckBox>
+#include <QDialogButtonBox>
+#include <QSpinBox>
 #include <QMainWindow>
 #include <QMessageBox>
 #include <QPushButton>
@@ -42,6 +48,8 @@
 using pdfplugin::PredictiveTextController;
 using pdfplugin::PredictiveTextPopup;
 using pdfplugin::PredictiveTextService;
+using pdfplugin::PredictiveTextSettings;
+using pdfplugin::PredictiveTextSettingsDialog;
 
 /// Event filter of the editor, as the annotation manager installs it for an
 /// inline text: Esc validates the text (and ends the editing)
@@ -96,6 +104,9 @@ private slots:
     void noListWhenDisabled();
     void wordListLoadedLater();
     void realInlineTextEditor();
+    void settingsLoadSaveAndRanges();
+    void settingsDialog();
+    void settingsApplied();
 
 private:
     PredictiveTextController* controller() const;
@@ -141,6 +152,8 @@ void PredictiveTextEditorTest::init()
     m_window->setCentralWidget(m_editor);
     m_filter = new InlineTextFilter(m_editor);
     m_editor->installEventFilter(m_filter);
+    m_window->activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(m_window));
     m_editor->setFocus(Qt::OtherFocusReason);
     QTRY_VERIFY(m_editor->hasFocus());
     QVERIFY(controller());
@@ -152,6 +165,14 @@ void PredictiveTextEditorTest::cleanup()
     m_editor = nullptr;
     m_filter = nullptr;
     m_service->setEnabled(true);
+}
+
+static PredictiveTextSettings frenchSettings()
+{
+    PredictiveTextSettings settings;
+    settings.enabled = true;
+    settings.language = "fr_FR";
+    return settings;
 }
 
 PredictiveTextController* PredictiveTextEditorTest::controller() const
@@ -417,6 +438,110 @@ void PredictiveTextEditorTest::realInlineTextEditor()
         }
     });
     window.close();
+}
+
+void PredictiveTextEditorTest::settingsLoadSaveAndRanges()
+{
+    QTemporaryDir directory;
+    QSettings settings(directory.filePath("settings.ini"), QSettings::IniFormat);
+
+    // Defaults: off, language of the interface, Enter
+    PredictiveTextSettings loaded;
+    loaded.load(settings);
+    QCOMPARE(loaded, PredictiveTextSettings());
+    QVERIFY(!loaded.enabled);
+    QCOMPARE(loaded.language, QString("auto"));
+    QCOMPARE(loaded.acceptKeys, pdfplugin::PredictiveKeyMap::AcceptKeys::Enter);
+    QVERIFY(PredictiveTextSettings::getLanguages().contains(loaded.getEffectiveLanguage()));
+
+    PredictiveTextSettings saved;
+    saved.enabled = true;
+    saved.language = "en_US";
+    saved.minimumLetters = 2;
+    saved.visibleWords = 4;
+    saved.maximumWords = 12;
+    saved.acceptKeys = pdfplugin::PredictiveKeyMap::AcceptKeys::TabOrEnter;
+    saved.save(settings);
+    loaded.load(settings);
+    QCOMPARE(loaded, saved);
+    QCOMPARE(loaded.getEffectiveLanguage(), QString("en_US"));
+
+    // Values out of range, unknown language
+    settings.setValue("PredictiveText/language", "xx_XX");
+    settings.setValue("PredictiveText/minimumLetters", 0);
+    settings.setValue("PredictiveText/visibleWords", 20);
+    settings.setValue("PredictiveText/maximumWords", 3);
+    settings.setValue("PredictiveText/acceptKeys", "bogus");
+    loaded.load(settings);
+    QCOMPARE(loaded.language, QString("auto"));
+    QCOMPARE(loaded.minimumLetters, 1);
+    QCOMPARE(loaded.visibleWords, 9);
+    QCOMPARE(loaded.maximumWords, 9); // at least the visible words
+    QCOMPARE(loaded.acceptKeys, pdfplugin::PredictiveKeyMap::AcceptKeys::Enter);
+}
+
+void PredictiveTextEditorTest::settingsDialog()
+{
+    PredictiveTextSettings settings;
+    settings.enabled = true;
+    settings.language = "en_US";
+    settings.minimumLetters = 4;
+    settings.visibleWords = 5;
+    settings.maximumWords = 20;
+    settings.acceptKeys = pdfplugin::PredictiveKeyMap::AcceptKeys::Tab;
+
+    PredictiveTextSettingsDialog dialog(settings, nullptr);
+    QCOMPARE(dialog.getSettings(), settings);
+
+    // The list shows at least the visible words
+    QSpinBox* visibleWords = dialog.findChild<QSpinBox*>("visibleWordsSpinBox");
+    QSpinBox* maximumWords = dialog.findChild<QSpinBox*>("maximumWordsSpinBox");
+    QVERIFY(visibleWords && maximumWords);
+    maximumWords->setValue(7);
+    visibleWords->setValue(9);
+    QCOMPARE(dialog.getSettings().maximumWords, 9);
+
+    QComboBox* language = dialog.findChild<QComboBox*>("languageComboBox");
+    language->setCurrentIndex(language->findData("fr_FR"));
+    QCOMPARE(dialog.getSettings().language, QString("fr_FR"));
+
+    // Restore Defaults keeps the predictions on
+    QDialogButtonBox* buttonBox = dialog.findChild<QDialogButtonBox*>();
+    buttonBox->button(QDialogButtonBox::RestoreDefaults)->click();
+    PredictiveTextSettings expected;
+    expected.enabled = true;
+    QCOMPARE(dialog.getSettings(), expected);
+
+    dialog.findChild<QCheckBox*>("enabledCheckBox")->setChecked(false);
+    QVERIFY(!dialog.getSettings().enabled);
+}
+
+void PredictiveTextEditorTest::settingsApplied()
+{
+    PredictiveTextSettings settings = frenchSettings();
+    settings.minimumLetters = 2;
+    settings.visibleWords = 3;
+    settings.maximumWords = 5;
+    settings.acceptKeys = pdfplugin::PredictiveKeyMap::AcceptKeys::Tab;
+    m_service->applySettings(settings);
+
+    type("je ma");
+    QVERIFY(controller()->isPopupVisible());
+    QCOMPARE(controller()->getWords().size(), 5);
+    QVERIFY(popup()->height() < popup()->sizeHintForRow(0) * 4); // 3 visible rows
+
+    // Tab accepts, Enter is a new line
+    QTest::keyClick(m_editor, Qt::Key_Tab);
+    QVERIFY(!m_editor->toPlainText().contains('\t'));
+    QVERIFY(m_editor->toPlainText().size() > 5);
+
+    // Off: the controllers are removed
+    settings.enabled = false;
+    m_service->applySettings(settings);
+    QVERIFY(!controller());
+
+    m_service->applySettings(frenchSettings());
+    QVERIFY(controller());
 }
 
 QTEST_MAIN(PredictiveTextEditorTest)
