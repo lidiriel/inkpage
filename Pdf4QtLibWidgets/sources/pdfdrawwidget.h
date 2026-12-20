@@ -214,7 +214,6 @@ private:
     enum class MouseOperation
     {
         None,
-        Translate,
         AutoScroll
     };
 

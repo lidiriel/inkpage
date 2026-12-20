@@ -504,9 +504,9 @@ void AnnotationSelectionTest::clickSelectsAnnotation()
     QVERIFY(fixture.click(fixture.device(QPointF(170, 170))));
     QVERIFY(fixture.annotations.getSelectedAnnotations() == std::vector<PDFObjectReference>{ squares.second });
 
-    // Click on an empty area clears the selection, but the event is not accepted,
-    // so the widget can still scroll the document by dragging
-    QVERIFY(!fixture.click(fixture.device(QPointF(250, 20))));
+    // Click on an empty area clears the selection (inkpage: the event is accepted, a drag
+    // from an empty area selects by a rubber band, it does not move the pages)
+    QVERIFY(fixture.click(fixture.device(QPointF(250, 20))));
     QVERIFY(!fixture.annotations.hasSelection());
     QCOMPARE(fixture.modificationCount, 0);
 }
@@ -539,6 +539,13 @@ void AnnotationSelectionTest::rubberBandSelectsContainedAnnotations()
     QVERIFY(fixture.move(fixture.device(QPointF(120, 100)), Qt::ControlModifier));
     QVERIFY(fixture.release(fixture.device(QPointF(120, 100)), Qt::ControlModifier));
     QVERIFY(fixture.annotations.getSelectedAnnotations() == std::vector<PDFObjectReference>{ squares.first });
+
+    // inkpage: without modifier, the rubber band replaces the selection
+    QVERIFY(fixture.press(fixture.device(QPointF(140, 140))));
+    QVERIFY(fixture.move(fixture.device(QPointF(250, 250))));
+    QVERIFY(fixture.release(fixture.device(QPointF(250, 250))));
+    QVERIFY(fixture.annotations.getSelectedAnnotations() == std::vector<PDFObjectReference>{ squares.second });
+    fixture.annotations.setSelectedAnnotations({ squares.first });
 
     // Rectangle, which intersects the second square only partially, does not select it,
     // the selection is additive
@@ -1458,11 +1465,11 @@ void AnnotationSelectionTest::handlesFollowCapabilities()
     QVERIFY(actions.count("Selected annotations: 2, pages: 1"));
 
     // The text box has no rotation handle - a press at its position hits an empty
-    // area, so it is not accepted and the selection is cleared
+    // area, so the selection is cleared (and a rubber band starts)
     fixture.annotations.setSelectedAnnotations({ freeText });
     const QRectF textFrame = fixture.pageToDevice().mapRect(fixture.rectangle(freeText)).normalized();
     const QPoint rotationHandle = QPointF(textFrame.center().x(), textFrame.top() - PDFWidgetUtils::scaleDPI_x(&fixture.widget, 24)).toPoint();
-    QVERIFY(!fixture.press(rotationHandle));
+    QVERIFY(fixture.press(rotationHandle));
     fixture.release(rotationHandle);
     QVERIFY(!fixture.annotations.hasSelection());
 
@@ -1474,19 +1481,21 @@ void AnnotationSelectionTest::handlesFollowCapabilities()
     QCOMPARE(fixture.modificationCount, 1);
     QVERIFY(fixture.rectangle(freeText).width() > 105.0);
 
-    // The note has no handles at all - the rotation handle is missing...
+    // The note has no handles at all - the rotation handle is missing (the press hits an
+    // empty area: the selection is cleared, a rubber band starts)...
     fixture.annotations.setSelectedAnnotations({ note });
     const QRectF noteFrame = fixture.displayedRectangle(note);
     const QPoint noteRotationHandle = QPointF(noteFrame.center().x(), noteFrame.top() - PDFWidgetUtils::scaleDPI_x(&fixture.widget, 24)).toPoint();
-    QVERIFY(!fixture.press(noteRotationHandle));
+    QVERIFY(fixture.press(noteRotationHandle));
     fixture.release(noteRotationHandle);
     QVERIFY(!fixture.annotations.hasSelection());
 
     // ...and a press just outside of its corner (where the resize handle would be) too
     fixture.annotations.setSelectedAnnotations({ note });
     const QPoint noteCorner = noteFrame.bottomRight().toPoint() + QPoint(3, 3);
-    QVERIFY(!fixture.press(noteCorner));
+    QVERIFY(fixture.press(noteCorner));
     fixture.release(noteCorner);
+    QVERIFY(!fixture.annotations.hasSelection());
     QCOMPARE(fixture.modificationCount, 1);
 }
 

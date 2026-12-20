@@ -121,6 +121,7 @@ private slots:
     void findText();
     void wheelChangesPageSmoothly();
     void handToolMovesPages();
+    void dragWithoutToolDoesNotMovePages();
     void reopensOnLastPageRead();
     void automaticDocumentRefresh();
     void inlineTextColor();
@@ -1349,6 +1350,77 @@ void EditorMainWindowTest::wheelChangesPageSmoothly()
     controller->openDocument(fileName);
     QTRY_VERIFY(controller->getDocument());
     QCOMPARE(proxy->getPageLayout(), pdf::PageLayout::OneColumn);
+}
+
+void EditorMainWindowTest::dragWithoutToolDoesNotMovePages()
+{
+    // Without a tool, a drag on an empty area of a page selects (rubber band), it does not
+    // move the pages like the hand tool, and the cursor is not a hand
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("pages.pdf");
+    pdf::PDFObjectReference square;
+    {
+        pdf::PDFDocumentBuilder builder;
+        for (int i = 0; i < 3; ++i)
+        {
+            const pdf::PDFObjectReference page = builder.appendPage(QRectF(0, 0, 595, 842));
+            const pdf::PDFObjectReference annotation = builder.createAnnotationSquare(page, QRectF(250, 380, 95, 80), 1.0, Qt::yellow, Qt::red, "Square", QString(), QString());
+            if (i == 0)
+            {
+                square = annotation;
+            }
+        }
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+
+    PDFEditorMainWindow window;
+    window.resize(1000, 800);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    PDFProgramController* controller = window.getProgramController();
+    controller->openDocument(fileName);
+    QTRY_VERIFY(controller->getDocument());
+
+    pdf::PDFWidget* pdfWidget = controller->getPdfWidget();
+    pdf::PDFDrawWidgetProxy* proxy = pdfWidget->getDrawWidgetProxy();
+    pdf::PDFWidgetAnnotationManager* annotationManager = proxy->getAnnotationManager();
+    QWidget* drawWidget = pdfWidget->getDrawWidget()->getWidget();
+    QScrollBar* verticalScrollbar = pdfWidget->getVerticalScrollbar();
+    QVERIFY(!window.findChild<QAction*>("actionHandTool")->isChecked());
+
+    // The square of the first page, on the screen
+    const pdf::PDFWidgetSnapshot snapshot = proxy->getSnapshot();
+    const pdf::PDFWidgetSnapshot::SnapshotItem* pageSnapshot = snapshot.getPageSnapshot(0);
+    QVERIFY(pageSnapshot);
+    const QRect squareRect = pageSnapshot->pageToDeviceMatrix.mapRect(QRectF(250, 380, 95, 80)).normalized().toRect();
+    QVERIFY(drawWidget->rect().contains(squareRect));
+
+    // A drag around the square, from an empty area of the page: the pages stay, the square is selected
+    const QPoint start = squareRect.topLeft() - QPoint(20, 20);
+    const QPoint end = squareRect.bottomRight() + QPoint(20, 20);
+    const int value = verticalScrollbar->value();
+    QTest::mousePress(drawWidget, Qt::LeftButton, Qt::NoModifier, start);
+    for (int i = 1; i <= 4; ++i)
+    {
+        const QPoint point = start + (end - start) * i / 4;
+        QMouseEvent moveEvent(QEvent::MouseMove, point, drawWidget->mapToGlobal(point), Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(drawWidget, &moveEvent);
+    }
+    QTest::mouseRelease(drawWidget, Qt::LeftButton, Qt::NoModifier, end);
+    QCOMPARE(verticalScrollbar->value(), value);
+    QVERIFY(annotationManager->getSelectedAnnotations() == std::vector<pdf::PDFObjectReference>{ square });
+
+    // A click on an empty area clears the selection, the pages stay
+    QTest::mouseClick(drawWidget, Qt::LeftButton, Qt::NoModifier, start);
+    QVERIFY(!annotationManager->hasSelection());
+    QCOMPARE(verticalScrollbar->value(), value);
+
+    // The cursor is not a hand
+    QVERIFY(drawWidget->cursor().shape() != Qt::OpenHandCursor);
+    QVERIFY(drawWidget->cursor().shape() != Qt::ClosedHandCursor);
 }
 
 void EditorMainWindowTest::handToolMovesPages()

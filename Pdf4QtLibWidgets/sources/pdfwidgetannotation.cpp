@@ -2615,11 +2615,16 @@ void PDFWidgetAnnotationManager::mousePressEvent(QWidget* widget, QMouseEvent* e
             return;
         }
 
-        // 5) Empty area of the page - rubber band selection, or clearing of the selection.
-        //    Plain click is not accepted, so the widget can scroll the document by mouse drag.
+        // 5) Empty area of the page - rubber band selection (added to the selection with
+        //    Ctrl or Shift). inkpage: a plain click clears the selection and a plain drag
+        //    selects too, it does not move the pages (the Hand Tool does).
         QPointF pagePoint;
         pageIndex = m_proxy->getPageUnderPoint(event->pos(), &pagePoint);
-        if (isSelectionModifier && pageIndex != -1)
+        if (!isSelectionModifier && hasSelection())
+        {
+            clearSelection();
+        }
+        if (pageIndex != -1)
         {
             const PDFWidgetSnapshot snapshot = m_proxy->getSnapshot();
             if (const PDFWidgetSnapshot::SnapshotItem* snapshotItem = snapshot.getPageSnapshot(pageIndex))
@@ -2636,17 +2641,12 @@ void PDFWidgetAnnotationManager::mousePressEvent(QWidget* widget, QMouseEvent* e
                     m_interaction.deviceToPage = deviceToPage;
                     m_interaction.startDevicePosition = event->pos();
                     m_interaction.currentDevicePosition = event->pos();
-                    m_interaction.isAdditive = true;
+                    m_interaction.isAdditive = isSelectionModifier;
                     event->accept();
                     requestRepaint();
                     return;
                 }
             }
-        }
-
-        if (!isSelectionModifier && hasSelection())
-        {
-            clearSelection();
         }
     }
 

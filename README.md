@@ -78,6 +78,10 @@ handwritten notes can be hidden in one click.
 ### Reading and navigating
 
 - **Hand Tool** (H): drag the pages without selecting or changing anything.
+  Without a tool, a click selects an annotation and a drag from an empty
+  area selects the annotations inside a rectangle (Ctrl or Shift adds them
+  to the selection); the pages are moved by the Hand Tool, the wheel and the
+  scroll bars.
 - Documents open in the continuous layout (the wheel scrolls smoothly from
   one page to the next); the last page read of a document is remembered.
 - Sidebar: outline (table of contents, editable: Add to the Outline from
@@ -362,7 +366,6 @@ conformance notes) are the documents of PDF4QT 1.7.0.0, kept for reference.
 
 - Translations: Spanish, German, then Czech and the other languages.
 - Predictive text while typing an inline text (word completion).
-- Select the Hand Tool automatically when a tool is left.
 - Remove the functions of the PDF4QT libraries that inkpage does not use.
 
 ## 8. History of the fork

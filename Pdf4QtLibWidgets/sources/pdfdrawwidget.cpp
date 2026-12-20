@@ -330,14 +330,6 @@ void PDFDrawWidget::performMouseOperation(QPoint currentMousePosition)
             // No operation performed
             break;
 
-        case MouseOperation::Translate:
-        {
-            QPoint difference = currentMousePosition - m_lastMousePosition;
-            m_widget->getDrawWidgetProxy()->scrollByPixels(difference);
-            m_lastMousePosition = currentMousePosition;
-            break;
-        }
-
         case MouseOperation::AutoScroll:
         {
             m_lastMousePosition = currentMousePosition;
@@ -434,11 +426,8 @@ void PDFDrawWidget::mousePressEvent(QMouseEvent* event)
         return;
     }
 
-    if (event->button() == Qt::LeftButton)
-    {
-        m_mouseOperation = MouseOperation::Translate;
-        m_lastMousePosition = event->pos();
-    }
+    // inkpage: a drag with the left button does not move the pages without a tool,
+    // the Hand Tool does (and the wheel, the scroll bars, the middle button)
 
     if (event->button() == Qt::MiddleButton)
     {
@@ -490,15 +479,6 @@ void PDFDrawWidget::mouseReleaseEvent(QMouseEvent* event)
     {
         case MouseOperation::None:
             break;
-
-        case MouseOperation::Translate:
-        {
-            if (event->button() != Qt::MiddleButton)
-            {
-                m_mouseOperation = MouseOperation::None;
-            }
-            break;
-        }
 
         case MouseOperation::AutoScroll:
             break;
@@ -601,11 +581,7 @@ void PDFDrawWidget::updateCursor()
         switch (m_mouseOperation)
         {
             case MouseOperation::None:
-                cursor = QCursor(Qt::OpenHandCursor);
-                break;
-
-            case MouseOperation::Translate:
-                cursor = QCursor(Qt::ClosedHandCursor);
+                // inkpage: the arrow, the pages are moved by the Hand Tool
                 break;
 
             case MouseOperation::AutoScroll:
