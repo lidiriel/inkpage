@@ -533,7 +533,7 @@ private:
                                                        const PDFStructureTreeAttributeDefinition* definition) const;
 
     QByteArray m_typeName;
-    Type m_standardType;
+    Type m_standardType = Invalid;
     QByteArray m_id;
     std::vector<PDFObjectReference> m_references;
     PDFObjectReference m_pageReference;

@@ -66,7 +66,7 @@ void PDFCertificateListHelper::fillComboBox(QComboBox* comboBox, const PDFCertif
 
     QStandardItemModel* model = qobject_cast<QStandardItemModel*>(comboBox->model());
     model->setRowCount(int(entries.size()));
-    for (int i = 0; i < entries.size(); ++i)
+    for (int i = 0; i < int(entries.size()); ++i)
     {
         const PDFCertificateEntry& entry = entries[i];
 

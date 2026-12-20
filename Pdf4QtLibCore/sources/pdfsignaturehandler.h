@@ -151,8 +151,8 @@ private:
     QString m_location; ///< CPU hostname or physical location of signing
     QString m_reason; ///< Reason for signing
     QString m_contactInfo; ///< Contact info for verifying the signature
-    PDFInteger m_R; ///< Version of signature handler. Obsolete.
-    PDFInteger m_V; ///< Version of signature dictionary format. 1 if References should be used.
+    PDFInteger m_R = 0; ///< Version of signature handler. Obsolete.
+    PDFInteger m_V = 0; ///< Version of signature dictionary format. 1 if References should be used.
     PDFObject m_propBuild;
     PDFInteger m_propTime = 0;
     AuthentificationType m_propType = AuthentificationType::Invalid;

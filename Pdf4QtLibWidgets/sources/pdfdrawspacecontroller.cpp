@@ -2018,7 +2018,7 @@ void PDFDrawWidgetProxy::setVerticalOffset(int value)
 
 void PDFDrawWidgetProxy::setBlockIndex(int index)
 {
-    if (m_currentBlock != index)
+    if (m_currentBlock != static_cast<size_t>(index))
     {
         m_currentBlock = static_cast<size_t>(index);
         update();

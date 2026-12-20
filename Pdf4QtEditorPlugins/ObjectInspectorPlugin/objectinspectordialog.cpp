@@ -125,7 +125,7 @@ ObjectInspectorDialog::~ObjectInspectorDialog()
 
 void ObjectInspectorDialog::onModeChanged()
 {
-    const PDFObjectInspectorTreeItemModel::Mode mode = static_cast<const PDFObjectInspectorTreeItemModel::Mode>(ui->modeComboBox->currentData().toInt());
+    const PDFObjectInspectorTreeItemModel::Mode mode = static_cast<PDFObjectInspectorTreeItemModel::Mode>(ui->modeComboBox->currentData().toInt());
     m_model->setMode(mode);
 }
 

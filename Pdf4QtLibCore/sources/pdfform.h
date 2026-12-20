@@ -67,7 +67,7 @@ public:
 private:
     PDFObjectReference m_page;
     PDFObjectReference m_widget;
-    PDFFormField* m_parentField;
+    PDFFormField* m_parentField = nullptr;
     PDFAnnotationAdditionalActions m_actions;
 };
 
@@ -404,7 +404,7 @@ private:
     friend PDFFormFieldPointer PDFFormField::parse(const PDFObjectStorage* storage, PDFObjectReference reference, PDFFormField* parentField);
 
     Options m_options;
-    PDFInteger m_topIndex;
+    PDFInteger m_topIndex = 0;
     PDFObject m_selection;
 
     /// Default appearance

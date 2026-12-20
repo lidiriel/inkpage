@@ -903,7 +903,7 @@ void JBIG2Test::test_generic_region_with_unknown_data_length()
 
     // The specification requires no end-of-block of the MMR encoding before the two zero
     // bytes, but an encoder may write one, so both of the forms must be decoded
-    for (const std::pair<bool, bool> coding : { std::make_pair(false, false), std::make_pair(true, false), std::make_pair(true, true) })
+    for (const std::pair<bool, bool>& coding : { std::make_pair(false, false), std::make_pair(true, false), std::make_pair(true, true) })
     {
         const bool MMR = coding.first;
         QByteArray stream = createEncodedStream(image, MMR, coding.second);
@@ -1303,7 +1303,7 @@ void JBIG2Test::test_refinement_region_segments()
     }
 
     // The referred bitmap must have the size of the region
-    for (const std::pair<uint32_t, uint32_t> size : { std::make_pair(5u, 3u), std::make_pair(6u, 2u) })
+    for (const std::pair<uint32_t, uint32_t>& size : { std::make_pair(5u, 3u), std::make_pair(6u, 2u) })
     {
         QByteArray mismatch = stream;
         const QByteArray data = createRefinementData(size.first, size.second, 1, 1, 0, 0, true, createTypicalRefinementData(3, 0));
@@ -1411,7 +1411,7 @@ void JBIG2Test::test_pattern_dictionary_rejects_zero_pattern_size()
     // A pattern dictionary (7.4.4) with an empty pattern has nothing to decode
     const QByteArray pageInformation = createPageInformationData(64, 32);
 
-    for (const std::pair<uint8_t, uint8_t> size : { std::make_pair(uint8_t(0), uint8_t(4)), std::make_pair(uint8_t(4), uint8_t(0)) })
+    for (const std::pair<uint8_t, uint8_t>& size : { std::make_pair(uint8_t(0), uint8_t(4)), std::make_pair(uint8_t(4), uint8_t(0)) })
     {
         QByteArray data;
         data.append(char(0x01));    // MMR coding

@@ -438,7 +438,7 @@ void PDFCreateObjectInspectorTreeItemFromObjectVisitor::visitDictionary(const pd
 
     acceptDictionary(dictionary);
 
-    Q_ASSERT(dictionaryRoot->getChildCount() == dictionary->getCount());
+    Q_ASSERT(size_t(dictionaryRoot->getChildCount()) == dictionary->getCount());
     for (size_t i = 0, count = dictionary->getCount(); i < count; ++i)
     {
         PDFObjectInspectorTreeItem* child = static_cast<PDFObjectInspectorTreeItem*>(dictionaryRoot->getChild(int(i)));
@@ -457,7 +457,7 @@ void PDFCreateObjectInspectorTreeItemFromObjectVisitor::visitStream(const pdf::P
     const pdf::PDFDictionary* dictionary = stream->getDictionary();
     acceptDictionary(dictionary);
 
-    Q_ASSERT(streamRoot->getChildCount() == dictionary->getCount());
+    Q_ASSERT(size_t(streamRoot->getChildCount()) == dictionary->getCount());
     for (size_t i = 0, count = dictionary->getCount(); i < count; ++i)
     {
         PDFObjectInspectorTreeItem* child = static_cast<PDFObjectInspectorTreeItem*>(streamRoot->getChild(int(i)));

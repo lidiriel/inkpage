@@ -51,9 +51,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(GNUInstallDirs)
 
-find_package(Qt6 REQUIRED COMPONENTS Core LinguistTools)
-
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Xml PrintSupport Concurrent Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Xml PrintSupport Concurrent Network LinguistTools)
 
 if(PDF4QT_BUILD_TESTS)
     find_package(Qt6 REQUIRED COMPONENTS Test)
@@ -115,15 +113,17 @@ set(CMAKE_AUTORCC ON)
 
 set(CMAKE_AUTORCC_OPTIONS "--threshold;0;--compress;9")
 
+# The build must stay warning-free with these warnings
+add_compile_options(-Wall -Wextra)
+
 if(PDF4QT_ENABLE_COVERAGE)
     if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-        message(FATAL_ERROR "The code coverage requires the clang compiler (clang).")
+        message(FATAL_ERROR "The code coverage requires the clang compiler.")
     endif()
 
     # Source based code coverage of clang - the profile is written by the instrumented
     # binaries when they exit, see the file named by the environment variable
-    # LLVM_PROFILE_FILE.
-    # The MC/DC coverage needs the conditions of the decisions instrumented as well
+    # LLVM_PROFILE_FILE. The MC/DC coverage needs the conditions of the decisions instrumented as well
     add_compile_options(-fprofile-instr-generate -fcoverage-mapping -fcoverage-mcdc)
 
     add_link_options(-fprofile-instr-generate)
@@ -139,11 +139,8 @@ endif()
 
 # inkpage: the libraries are private libraries of the application (no headers,
 # no stable interface), they are installed in a directory of their own
-set(PDF4QT_INSTALL_LIB_DIR_IMPL ${CMAKE_INSTALL_LIBDIR}/inkpage)
-set(PDF4QT_INSTALL_BIN_DIR_IMPL ${CMAKE_INSTALL_BINDIR})
-
-set(PDF4QT_INSTALL_LIB_DIR ${PDF4QT_INSTALL_LIB_DIR_IMPL})
-set(PDF4QT_INSTALL_BIN_DIR ${PDF4QT_INSTALL_BIN_DIR_IMPL})
+set(PDF4QT_INSTALL_LIB_DIR ${CMAKE_INSTALL_LIBDIR}/inkpage)
+set(PDF4QT_INSTALL_BIN_DIR ${CMAKE_INSTALL_BINDIR})
 set(PDF4QT_INSTALL_SHARE_DIR ${CMAKE_INSTALL_DATAROOTDIR})
 
 # The plugins are separated from the private libraries: every *.so file of the
@@ -344,13 +341,9 @@ if(PDF4QT_BUILD_TESTS)
 endif()
 
 qt_collect_translation_source_targets(i18n_targets)
-message("CMAKE_TRANSLATION_TARGETS = " ${i18n_targets})
 
 set(PDF4QT_TRANSLATION_TS_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/translations)
 set(PDF4QT_TRANSLATION_QM_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_TRANS_DIR})
-
-message("PDF4QT_TRANSLATION_TS_OUTPUT_DIRECTORY" ${PDF4QT_TRANSLATION_TS_OUTPUT_DIRECTORY})
-message("PDF4QT_TRANSLATION_QM_OUTPUT_DIRECTORY" ${PDF4QT_TRANSLATION_QM_OUTPUT_DIRECTORY})
 
 # The .ts files and the output directory of the .qm files are given in the way, which works
 # with Qt 6.8 too (TS_OUTPUT_DIRECTORY, QM_OUTPUT_DIRECTORY and MERGE_QT_TRANSLATIONS exist since
@@ -384,9 +377,6 @@ if(TARGET ${PDF4QT_LUPDATE_TARGET})
                        COMMENT "Normalizing TS files to CRLF")
 endif()
 
-message("CMAKE_PREFIX_PATH = " ${CMAKE_PREFIX_PATH})
-message("CMAKE_TOOLCHAIN_FILE = " ${CMAKE_TOOLCHAIN_FILE})
-
 install(FILES ${PDF4QT_QM_FILES}
         DESTINATION ${PDF4QT_INSTALL_TRANS_DIR})
 
@@ -401,15 +391,3 @@ install(FILES Desktop/io.github.inkpage.metainfo.xml
 
 # Debian package (cpack -G DEB), see scripts/build-deb.sh
 include(cmake/InkpagePackaging.cmake)
-
-#macro(dump_variables)
-#    message(STATUS "dump_variables------------------------------------------{")
-#    get_cmake_property(_variableNames VARIABLES)
-#    foreach (_variableName ${_variableNames})
-#        message(STATUS "${_variableName}=${${_variableName}}")
-#    endforeach()
-#    message(STATUS "dump_variables------------------------------------------}")
-#endmacro()
-#
-#dump_variables()
-

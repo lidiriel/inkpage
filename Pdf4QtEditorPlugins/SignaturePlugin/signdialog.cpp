@@ -124,7 +124,7 @@ QString SignDialog::getTimestampUrl() const
 const pdf::PDFCertificateEntry* SignDialog::getCertificate() const
 {
     const int index = ui->certificateCombo->currentIndex();
-    if (index >= 0 && index < m_certificates.size())
+    if (index >= 0 && size_t(index) < m_certificates.size())
     {
         return &m_certificates.at(index);
     }

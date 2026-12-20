@@ -236,7 +236,7 @@ void PDFEncryptionSettingsDialog::accept()
     settings.permissions = 0;
 
     const int currentCertificateIndex = ui->certificateComboBox->currentIndex();
-    if (currentCertificateIndex >= 0 && currentCertificateIndex < m_certificates.size())
+    if (currentCertificateIndex >= 0 && size_t(currentCertificateIndex) < m_certificates.size())
     {
         settings.certificate = m_certificates.at(currentCertificateIndex);
     }

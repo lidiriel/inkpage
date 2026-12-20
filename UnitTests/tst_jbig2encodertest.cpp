@@ -406,13 +406,13 @@ void JBIG2EncoderTest::test_arithmetic_encoder_roundtrip_data()
     QTest::addColumn<int>("count");
     QTest::addColumn<int>("contextBits");
 
-    for (const QString& distribution : { "zeros", "ones", "balanced", "rare", "frequent", "alternating" })
+    for (const char* distribution : { "zeros", "ones", "balanced", "rare", "frequent", "alternating" })
     {
         for (const int count : { 0, 1, 2, 17, 1000, 100000 })
         {
             for (const int contextBits : { 0, 4, 16 })
             {
-                QTest::newRow(qPrintable(QString("%1 %2 decisions %3 context bits").arg(distribution).arg(count).arg(contextBits))) << distribution << count << contextBits;
+                QTest::newRow(qPrintable(QString("%1 %2 decisions %3 context bits").arg(distribution).arg(count).arg(contextBits))) << QString(distribution) << count << contextBits;
             }
         }
     }

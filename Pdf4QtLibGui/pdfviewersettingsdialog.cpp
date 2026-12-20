@@ -786,7 +786,7 @@ void PDFViewerSettingsDialog::updateTrustedCertificatesTable()
     ui->trustedCertificateStoreTableWidget->setEditTriggers(QTableWidget::NoEditTriggers);
     ui->trustedCertificateStoreTableWidget->setHorizontalHeaderLabels(QStringList() << tr("Type") << tr("Certificate") << tr("Organization") << tr("Valid from") << tr("Valid to"));
 
-    for (int i = 0; i < certificates.size(); ++i)
+    for (int i = 0; i < int(certificates.size()); ++i)
     {
         QString type;
         switch (certificates[i].type)
@@ -892,7 +892,7 @@ void PDFViewerSettingsDialog::loadPluginsTable()
     ui->pluginsTableWidget->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     ui->pluginsTableWidget->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
 
-    for (int i = 0; i < m_plugins.size(); ++i)
+    for (int i = 0; i < int(m_plugins.size()); ++i)
     {
         const pdf::PDFPluginInfo& plugin = m_plugins[i];
 
@@ -912,7 +912,7 @@ void PDFViewerSettingsDialog::savePluginsTable()
 {
     QStringList enabledPlugins;
 
-    for (int i = 0; i < m_plugins.size(); ++i)
+    for (int i = 0; i < int(m_plugins.size()); ++i)
     {
         bool enabled = ui->pluginsTableWidget->item(i, 0)->data(Qt::CheckStateRole).toInt() == Qt::Checked;
         if (enabled)

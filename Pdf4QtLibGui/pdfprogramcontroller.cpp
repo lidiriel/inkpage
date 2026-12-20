@@ -936,7 +936,7 @@ void PDFProgramController::onActionTriggered(const pdf::PDFAction* action)
                     continue;
                 }
 
-                const pdf::PDFActionLaunch* typedAction = dynamic_cast<const pdf::PDFActionLaunch*>(currentAction);
+                // Launching of applications is not implemented on Linux
                 break;
             }
 

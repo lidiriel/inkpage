@@ -2493,7 +2493,8 @@ bool PDFOCRDocumentDialog::startRecognition(const std::vector<pdf::PDFInteger>& 
     QStringList languages = configuration.languages;
     for (pdf::PDFInteger page : pages)
     {
-        for (const QString& language : m_session->getEffectiveConfiguration(page).languages)
+        const pdf::PDFOCRConfiguration pageConfiguration = m_session->getEffectiveConfiguration(page);
+        for (const QString& language : pageConfiguration.languages)
         {
             if (!languages.contains(language))
             {

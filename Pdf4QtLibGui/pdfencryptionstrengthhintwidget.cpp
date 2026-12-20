@@ -79,8 +79,9 @@ void PDFEncryptionStrengthHintWidget::paintEvent(QPaintEvent* event)
 
     painter.translate(markSpacing, 0);
 
-    int currentLevel = qFloor(pdf::interpolate(m_currentValue, m_minValue, m_maxValue, 0, m_levels.size()));
-    if (currentLevel == m_levels.size())
+    const int levelCount = int(m_levels.size());
+    int currentLevel = qFloor(pdf::interpolate(m_currentValue, m_minValue, m_maxValue, 0, levelCount));
+    if (currentLevel == levelCount)
     {
         --currentLevel;
     }
@@ -90,7 +91,7 @@ void PDFEncryptionStrengthHintWidget::paintEvent(QPaintEvent* event)
     }
 
     Q_ASSERT(currentLevel >= -1);
-    Q_ASSERT(currentLevel == -1 || currentLevel < m_levels.size());
+    Q_ASSERT(currentLevel == -1 || currentLevel < levelCount);
 
     QColor fillColor = Qt::darkGray;
     if (currentLevel >= 0)
@@ -103,7 +104,7 @@ void PDFEncryptionStrengthHintWidget::paintEvent(QPaintEvent* event)
     QRect markRect(QPoint(0, (rect.height() - markSize.height()) / 2), markSize);
 
     painter.save();
-    for (size_t i = 0; i < m_levels.size(); ++i)
+    for (int i = 0; i < levelCount; ++i)
     {
         QColor color = (i <= currentLevel) ? fillColor : invalidColor;
         painter.fillRect(markRect, color);

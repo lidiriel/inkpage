@@ -1896,7 +1896,7 @@ void PDFSidebarWidget::onNotesTreeViewContextMenuRequested(const QPoint& pos)
         {
             const int annotationIndex = userData.toInt();
 
-            if (annotationIndex >= 0 && annotationIndex < m_markupAnnotations.size())
+            if (annotationIndex >= 0 && size_t(annotationIndex) < m_markupAnnotations.size())
             {
                 const auto& annotationItem = m_markupAnnotations[annotationIndex];
                 QPoint globalPos = ui->notesTreeView->viewport()->mapToGlobal(pos);
@@ -2005,7 +2005,7 @@ void PDFSidebarWidget::onNotesItemClicked(const QModelIndex& index)
     if (userData.isValid())
     {
         int i = userData.toInt();
-        if (i >= 0 && i < m_markupAnnotations.size())
+        if (i >= 0 && size_t(i) < m_markupAnnotations.size())
         {
             pdf::PDFInteger pageIndex = m_markupAnnotations[i].second;
             m_proxy->goToPage(pageIndex);

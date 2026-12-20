@@ -421,7 +421,7 @@ PDFObjectClassifier::Statistics PDFObjectClassifier::calculateStatistics(const P
 
     for (uint i = 0; i < 32; ++i)
     {
-        uint32_t mask = 1 << i;
+        uint32_t mask = 1u << i;
         if (m_allTypesUsed & mask)
         {
             result.statistics[Type(mask)];

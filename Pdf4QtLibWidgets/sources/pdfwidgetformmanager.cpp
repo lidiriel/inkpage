@@ -1850,7 +1850,7 @@ void PDFListBoxPseudowidget::keyPressEvent(QWidget* widget, QKeyEvent* event)
     if (event == QKeySequence::Copy)
     {
         // Copy the item text
-        if (m_currentIndex >= 0 && m_currentIndex < m_options.size())
+        if (m_currentIndex >= 0 && size_t(m_currentIndex) < m_options.size())
         {
             QApplication::clipboard()->setText(m_options[m_currentIndex].userString, QClipboard::Clipboard);
         }
@@ -1860,7 +1860,7 @@ void PDFListBoxPseudowidget::keyPressEvent(QWidget* widget, QKeyEvent* event)
     if (event == QKeySequence::SelectAll && isMultiSelect())
     {
         std::set<int> selection;
-        for (int i = 0; i < m_options.size(); ++i)
+        for (int i = 0; i < int(m_options.size()); ++i)
         {
             selection.insert(i);
         }

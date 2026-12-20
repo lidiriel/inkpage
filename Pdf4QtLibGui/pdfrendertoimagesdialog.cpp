@@ -254,7 +254,7 @@ void PDFRenderToImagesDialog::onRenderError(pdf::PDFInteger pageIndex, pdf::PDFR
 {
     QString text;
 
-    if (pageIndex != pdf::PDFCatalog::INVALID_PAGE_INDEX)
+    if (size_t(pageIndex) != pdf::PDFCatalog::INVALID_PAGE_INDEX)
     {
         text = tr("%1\nPage %2: %3").arg(ui->progressMessagesEdit->toPlainText(), QString::number(pageIndex + 1), error.message);
     }

@@ -10955,8 +10955,8 @@ void PDFXFALayoutEngine::visit(const xfa::XFA_pageArea* node)
 
             case pdf::xfa::XFA_BaseNode::ODDOREVEN::Odd:
             {
-                // Can we add even page (old page must be odd)
-                if (m_pages.empty() && m_pages.back().pageIndex % 2 == 1)
+                // Can we add odd page (old page must be even)
+                if (!m_pages.empty() && m_pages.back().pageIndex % 2 == 1)
                 {
                     return false;
                 }

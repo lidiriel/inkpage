@@ -163,7 +163,7 @@ void PDFAdvancedFindWidget::onResultItemDoubleClicked(int row, int column)
 {
     Q_UNUSED(column);
 
-    if (row >= 0 && row < m_findResults.size())
+    if (row >= 0 && size_t(row) < m_findResults.size())
     {
         const pdf::PDFFindResult& findResult = m_findResults[row];
         const pdf::PDFInteger pageIndex = findResult.textSelectionItems.front().first.pageIndex;
