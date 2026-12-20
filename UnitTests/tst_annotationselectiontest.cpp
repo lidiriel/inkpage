@@ -151,6 +151,7 @@ private slots:
     void highlighterCreatesTranslucentInk();
     void inkIsDrawnAsSmoothCurve();
     void filledFreehandCurve();
+    void filledPolylinePreview();
     void insertVerticalSpace();
     void insertVerticalSpaceOnRotatedPage();
     void eraserCutsStrokesOfTheNoteLayer();
@@ -3425,6 +3426,71 @@ static void connectTool(SelectionFixture& fixture, PDFWidgetTool* tool)
     });
     tool->setDocument(PDFModifiedDocument(fixture.document, nullptr));
     tool->setActive(true);
+}
+
+void AnnotationSelectionTest::filledPolylinePreview()
+{
+    // inkpage: the fill of a filled polyline is shown while it is drawn, not only when it
+    // is created
+    PDFDocumentBuilder builder;
+    builder.appendPage(QRectF(0, 0, 300, 300));
+    SelectionFixture fixture(builder.build());
+
+    QAction action;
+    action.setCheckable(true);
+    PDFCreateLineTypeTool tool(fixture.widget.getDrawWidgetProxy(), &fixture.tools, PDFCreateLineTypeTool::Type::PolyLine, &action, nullptr);
+    connectTool(fixture, &tool);
+    tool.setActive(true);
+    auto restoreStyle = qScopeGuard([&tool]() { tool.setFillColor(QColor()); });
+
+    auto send = [&](QEvent::Type type, QPointF pagePoint)
+    {
+        const QPointF position = fixture.pageToDevice().map(pagePoint);
+        const Qt::MouseButton button = (type == QEvent::MouseMove) ? Qt::NoButton : Qt::LeftButton;
+        const Qt::MouseButtons buttons = (type == QEvent::MouseButtonPress) ? Qt::MouseButtons(Qt::LeftButton) : Qt::MouseButtons(Qt::NoButton);
+        QMouseEvent event(type, position, fixture.widget.mapToGlobal(position), button, buttons, Qt::NoModifier);
+        switch (type)
+        {
+            case QEvent::MouseButtonPress: tool.mousePressEvent(&fixture.widget, &event); break;
+            case QEvent::MouseButtonRelease: tool.mouseReleaseEvent(&fixture.widget, &event); break;
+            default: tool.mouseMoveEvent(&fixture.widget, &event); break;
+        }
+    };
+    auto click = [&send](QPointF pagePoint)
+    {
+        send(QEvent::MouseMove, pagePoint);
+        send(QEvent::MouseButtonPress, pagePoint);
+        send(QEvent::MouseButtonRelease, pagePoint);
+    };
+
+    // The preview is drawn as in the widget (the mouse position is in its coordinates)
+    const QTransform pageToDevice = fixture.pageToDevice();
+    auto renderTool = [&]()
+    {
+        QImage image(fixture.widget.getDrawWidget()->getWidget()->size(), QImage::Format_RGB32);
+        image.fill(Qt::white);
+        QPainter painter(&image);
+        PDFTextLayoutGetter getter(nullptr, 0);
+        QList<PDFRenderError> errors;
+        tool.drawPage(&painter, 0, nullptr, getter, pageToDevice, PDFColorConvertor(), errors);
+        return image;
+    };
+    auto pixel = [&pageToDevice](const QImage& image, QPointF pagePoint) { return image.pixelColor(pageToDevice.map(pagePoint).toPoint()); };
+
+    // Three corners of a square are picked, the mouse is at the fourth one: the inside
+    // of the square is filled in the preview (with the transparency of the shapes)
+    tool.setFillColor(Qt::green);
+    click(QPointF(50, 50));
+    click(QPointF(150, 50));
+    click(QPointF(150, 150));
+    send(QEvent::MouseMove, QPointF(50, 150));
+    const QColor inside = pixel(renderTool(), QPointF(100, 100));
+    QVERIFY(inside != QColor(Qt::white));
+    QVERIFY(inside.green() > inside.red() + 20 && inside.green() > inside.blue() + 20);
+
+    // Without the fill, the inside stays empty
+    tool.setFillColor(QColor());
+    QCOMPARE(pixel(renderTool(), QPointF(100, 100)).rgb(), QColor(Qt::white).rgb());
 }
 
 void AnnotationSelectionTest::filledFreehandCurve()

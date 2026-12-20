@@ -1022,6 +1022,18 @@ void PDFCreateLineTypeTool::drawPage(QPainter* painter,
         case Type::Line:
         case Type::PolyLine:
         {
+            // inkpage: the fill of a filled polyline is shown while it is drawn, closed by an
+            // invisible edge from the mouse to the first point (as the created annotation)
+            if (m_type == Type::PolyLine && points.size() >= 2 && getAnnotationFillColor(style).isValid())
+            {
+                QPolygonF polygon(QList<QPointF>(points.cbegin(), points.cend()));
+                polygon << mousePoint;
+                painter->save();
+                painter->setPen(Qt::NoPen);
+                painter->drawPolygon(polygon);
+                painter->restore();
+            }
+
             for (size_t i = 1; i < points.size(); ++i)
             {
                 painter->drawLine(points[i - 1], points[i]);
