@@ -202,6 +202,30 @@ set_target_properties(UnitTestsPredictiveText PROPERTIES
 )
 add_test(UnitTestsPredictiveText "${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}/UnitTestsPredictiveText")
 
+# The plugin in a real text editor (the list of suggestions and its keys)
+add_executable(UnitTestsPredictiveTextEditor
+	tst_predictivetexteditortest.cpp
+	${PREDICTIVE_TEXT_DIR}/predictiveengine.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivegrammar.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivekeymap.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivetextcontroller.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivetextpopup.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivetextservice.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivewordlist.cpp
+)
+
+target_include_directories(UnitTestsPredictiveTextEditor PRIVATE ${PREDICTIVE_TEXT_DIR})
+target_compile_definitions(UnitTestsPredictiveTextEditor PRIVATE
+    PREDICTIVE_TEXT_DATA_DIR="${PREDICTIVE_TEXT_DIR}/data"
+    PREDICTIVE_TEXT_DATA_RELATIVE_PATH="../share/inkpage/predictive")
+target_link_libraries(UnitTestsPredictiveTextEditor PRIVATE Pdf4QtLibGui Pdf4QtLibWidgets Pdf4QtLibCore Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Concurrent Qt6::Test)
+
+set_target_properties(UnitTestsPredictiveTextEditor PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}
+)
+add_test(UnitTestsPredictiveTextEditor "${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}/UnitTestsPredictiveTextEditor")
+set_tests_properties(UnitTestsPredictiveTextEditor PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 add_executable(UnitTestsMeasure
 	tst_measuretest.cpp
 )

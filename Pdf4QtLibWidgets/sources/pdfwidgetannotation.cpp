@@ -5823,6 +5823,7 @@ bool PDFWidgetAnnotationManager::startInlineTextEditing(PDFObjectReference annot
     m_inlineTextEditing.fontSize = appearance.getFontSize() > 0.0 ? appearance.getFontSize() : PDFFreeTextStyle().fontSize;
     m_inlineTextEditing.originalText = freeTextAnnotation->getContents();
     m_inlineTextEditing.isVertical = freeTextAnnotation->isVertical();
+    updateInlineTextEditorPredictions();
 
     editor->setPlainText(m_inlineTextEditing.originalText);
     editor->moveCursor(QTextCursor::End);
@@ -5866,6 +5867,7 @@ void PDFWidgetAnnotationManager::setNewInlineTextStyle(const PDFFreeTextStyle& s
     if (m_inlineTextEditing.isVertical != style.vertical)
     {
         m_inlineTextEditing.isVertical = style.vertical;
+        updateInlineTextEditorPredictions();
         const QString text = style.vertical ? PDFDocumentBuilder::createVerticalFreeText(editor->toPlainText()) : PDFDocumentBuilder::removeVerticalFreeTextBreaks(editor->toPlainText());
         {
             const QSignalBlocker blocker(editor);
@@ -5911,6 +5913,7 @@ bool PDFWidgetAnnotationManager::startNewInlineTextEditing(PDFInteger pageIndex,
     m_inlineTextEditing.isNew = true;
     m_inlineTextEditing.isVertical = style.vertical;
     m_inlineTextEditing.newStyle = style;
+    updateInlineTextEditorPredictions();
 
     editor->installEventFilter(this);
     connect(editor, &QTextEdit::textChanged, this, &PDFWidgetAnnotationManager::updateVerticalInlineText);
@@ -5942,6 +5945,17 @@ QTextEdit* PDFWidgetAnnotationManager::createInlineTextEditor(const QColor& text
     textOption.setAlignment(alignment ? alignment : Qt::AlignLeft);
     editor->document()->setDefaultTextOption(textOption);
     return editor;
+}
+
+void PDFWidgetAnnotationManager::updateInlineTextEditorPredictions()
+{
+    // inkpage: the Predictive Text plugin suggests words in the editors with this
+    // property (PredictiveTextService::EDITOR_PROPERTY); it is false while the text
+    // is vertical (its letters are separated by line breaks)
+    if (QTextEdit* editor = m_inlineTextEditing.editor)
+    {
+        editor->setProperty("inkpagePredictiveText", !m_inlineTextEditing.isVertical);
+    }
 }
 
 void PDFWidgetAnnotationManager::updateVerticalInlineText()

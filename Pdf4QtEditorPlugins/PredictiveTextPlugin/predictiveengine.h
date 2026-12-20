@@ -80,6 +80,20 @@ public:
     /// elided word gives an empty string and the prefix (French only)
     static std::pair<QString, QString> splitElision(const QString& prefix, const QString& language);
 
+    /// Splits the text on the left of the cursor (from the start of its
+    /// paragraph) into the word being typed and the previous words.
+    /// A word is made of letters and digits, joined by apostrophes or hyphens
+    /// ("aujourd'hui", "peut-être", "l'arbre"); a joiner at the end is kept, so
+    /// "l'" or "peut-" is a prefix while it is typed.
+    /// \param textBeforeCursor Text from the start of the paragraph to the cursor
+    /// \param maximumContext Number of previous words returned at most
+    /// \returns The word on the left of the cursor (empty if there is none) and
+    ///          the previous words, oldest first
+    static std::pair<QString, QStringList> extractContext(const QString& textBeforeCursor, int maximumContext = 3);
+
+    /// True, if the character can be a part of a word (letter, digit, apostrophe, hyphen)
+    static bool isWordCharacter(QChar character);
+
     /// Grammatical expectation for the word being typed (French data only)
     static PredictiveGrammar::Expectation expectation(const QStringList& context, const QString& head, const PredictiveWordList* wordList);
 

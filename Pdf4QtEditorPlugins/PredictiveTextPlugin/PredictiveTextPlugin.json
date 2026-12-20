@@ -1,0 +1,7 @@
+{
+    "Name" : "PredictiveText",
+    "Author" : "Ludovic Mercier",
+    "Version" : "1.0.0",
+    "License" : "GPL v3 or later",
+    "Description" : "Suggest words while an inline text is typed (French and English word lists, French verb agreement)."
+}

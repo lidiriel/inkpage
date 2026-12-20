@@ -89,6 +89,46 @@ std::pair<QString, QString> PredictiveEngine::splitElision(const QString& prefix
     return { QString(), prefix };
 }
 
+std::pair<QString, QStringList> PredictiveEngine::extractContext(const QString& textBeforeCursor, int maximumContext)
+{
+    // Joiners: ASCII and typographic apostrophes, hyphen-minus and non-breaking hyphen
+    static const QString word = QStringLiteral("[\\p{L}\\p{N}]+(?:['\u2019\\-\u2011][\\p{L}\\p{N}]+)*['\u2019\\-\u2011]?");
+    static const QRegularExpression wordExpression(word);
+    static const QRegularExpression trailingWordExpression(QStringLiteral("(?:%1)$").arg(word));
+
+    // A word and a few words of context are enough
+    const QString text = textBeforeCursor.right(200);
+
+    QString prefix;
+    QString rest = text;
+    const QRegularExpressionMatch match = trailingWordExpression.match(text);
+    if (match.hasMatch())
+    {
+        prefix = match.captured(0);
+        rest = text.left(match.capturedStart(0));
+    }
+
+    QStringList context;
+    if (maximumContext > 0)
+    {
+        QRegularExpressionMatchIterator it = wordExpression.globalMatch(rest);
+        while (it.hasNext())
+        {
+            context << it.next().captured(0);
+        }
+        if (context.size() > maximumContext)
+        {
+            context = context.mid(context.size() - maximumContext);
+        }
+    }
+    return { prefix, context };
+}
+
+bool PredictiveEngine::isWordCharacter(QChar character)
+{
+    return character.isLetterOrNumber() || character == QLatin1Char('\'') || character == TYPOGRAPHIC_APOSTROPHE || character == QLatin1Char('-');
+}
+
 PredictiveGrammar::Expectation PredictiveEngine::expectation(const QStringList& context, const QString& head, const PredictiveWordList* wordList)
 {
     if (!wordList || !wordList->hasGrammar())

@@ -78,6 +78,9 @@ private slots:
     void engineElisionSuggestsAtOnceAndFilters();
     void engineCompletes();
     void engineOneLetterForms();
+    void engineExtractContext_data();
+    void engineExtractContext();
+    void engineExtractContextLimits();
 
     // Keys
     void keysAccept();
@@ -488,6 +491,57 @@ void PredictiveTextTest::engineOneLetterForms()
     engine.setMinimumCompletion(1);
     QCOMPARE(engine.suggest("mang", { "je" }, FR).value(0), QString("mange"));
     QCOMPARE(engine.suggest("mang", { "j'ai" }, FR).value(0), QString("mangé"));
+}
+
+void PredictiveTextTest::engineExtractContext_data()
+{
+    QTest::addColumn<QString>("text");
+    QTest::addColumn<QString>("prefix");
+    QTest::addColumn<QStringList>("context");
+
+    QTest::newRow("empty") << "" << "" << QStringList();
+    QTest::newRow("prédi") << "prédi" << "prédi" << QStringList();
+    QTest::newRow("La prédi") << "La prédi" << "prédi" << QStringList({ "La" });
+    QTest::newRow("five words") << "un deux trois quatre cinq" << "cinq" << QStringList({ "deux", "trois", "quatre" });
+    QTest::newRow("space") << "hello " << "" << QStringList({ "hello" });
+    QTest::newRow("comma") << "Bonjour, mon" << "mon" << QStringList({ "Bonjour" });
+    QTest::newRow("l'") << "c'est l'" << "l'" << QStringList({ "c'est" });
+    QTest::newRow("l’arb") << QStringLiteral("c\u2019est l\u2019arb") << QStringLiteral("l\u2019arb") << QStringList({ QStringLiteral("c\u2019est") });
+    QTest::newRow("aujourd'hui") << "aujourd'hui" << "aujourd'hui" << QStringList();
+    QTest::newRow("peut-être") << "peut-être" << "peut-être" << QStringList();
+    QTest::newRow("peut-") << "peut-" << "peut-" << QStringList();
+    QTest::newRow("sentence") << "fin. Début" << "Début" << QStringList({ "fin" });
+    QTest::newRow("snake_case") << "snake_case" << "case" << QStringList({ "snake" });
+    QTest::newRow("paren") << "(paren" << "paren" << QStringList();
+    QTest::newRow("hyphen alone") << "x -" << "" << QStringList({ "x" });
+    QTest::newRow("new line") << "je\nmang" << "mang" << QStringList({ "je" });
+}
+
+void PredictiveTextTest::engineExtractContext()
+{
+    QFETCH(QString, text);
+    QFETCH(QString, prefix);
+    QFETCH(QStringList, context);
+    const auto [actualPrefix, actualContext] = PredictiveEngine::extractContext(text);
+    QCOMPARE(actualPrefix, prefix);
+    QCOMPARE(actualContext, context);
+}
+
+void PredictiveTextTest::engineExtractContextLimits()
+{
+    QCOMPARE(PredictiveEngine::extractContext("a b c d", 1), std::make_pair(QString("d"), QStringList({ "c" })));
+    QCOMPARE(PredictiveEngine::extractContext("a b c d", 0), std::make_pair(QString("d"), QStringList()));
+
+    // A long paragraph: only its end is read
+    const QString text = QString("mot ").repeated(1000) + "fin";
+    QCOMPARE(PredictiveEngine::extractContext(text), std::make_pair(QString("fin"), QStringList({ "mot", "mot", "mot" })));
+
+    QVERIFY(PredictiveEngine::isWordCharacter(QChar(0x00E9)));
+    QVERIFY(PredictiveEngine::isWordCharacter(QChar(0x2019)));
+    QVERIFY(PredictiveEngine::isWordCharacter('-'));
+    QVERIFY(PredictiveEngine::isWordCharacter('7'));
+    QVERIFY(!PredictiveEngine::isWordCharacter(' '));
+    QVERIFY(!PredictiveEngine::isWordCharacter('.'));
 }
 
 // Keys --------------------------------------------------------------------------

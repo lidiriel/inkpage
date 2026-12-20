@@ -953,6 +953,9 @@ private:
     /// each letter (the user types the letters, the editor stacks them)
     void updateVerticalInlineText();
 
+    /// Allows the word predictions in the inline text editor, unless the text is vertical
+    void updateInlineTextEditorPredictions();
+
     /// Creates the editor of an inline text (the editing is started by the caller)
     /// \param textColor Color of the text
     /// \param backgroundColor Background of the editor (invalid: white)
