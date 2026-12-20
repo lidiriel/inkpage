@@ -1,3 +1,25 @@
+inkpage (0.7.0) unstable; urgency=medium
+
+  * Vertical inline text: the letters are stacked one below the other, as
+    in a crossword (style toolbar, Vertical Text).
+  * The style chosen for a selected inline text is remembered for the
+    next one.
+  * Without a tool, a drag from an empty area of a page selects the
+    annotations (rubber band) instead of moving the pages; the Hand Tool
+    moves them.
+  * The fill of a filled polyline is shown while it is drawn.
+  * Scanner (Tools > Scanner > Scan Pages): the plugin is part of the
+    package; network scanners are searched in the background, so the
+    dialog opens at once, and the scanners are listed before the cameras.
+  * Spanish and German translations complete; French translation of the
+    Scanner plugin.
+  * Cleanup of the code kept from PDF4QT: stamps, feature flags, inkpage
+    bookmarks, AudioBook, SoftProofing, CodeGenerator and the Windows and
+    macOS code removed; build with -Wall -Wextra, cppcheck and clang-tidy
+    findings fixed.
+
+ -- Ludovic Mercier <ludovic@scilink.net>  Sun, 20 Dec 2026 14:17:21 +0100
+
 inkpage (0.6.0) unstable; urgency=medium
 
   * Hand Tool (H, View menu and Navigation toolbar): a drag moves the

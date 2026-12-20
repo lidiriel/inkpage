@@ -109,9 +109,9 @@ handwritten notes can be hidden in one click.
 
 - Toolbars at the top or on the right side of the window (View > Toolbar
   Position), customizable in Tools > Options > UI - Toolbars.
-- Translations: French is complete; the other languages of PDF4QT (Czech,
-  German, Spanish, Korean, Russian, Turkish, Chinese) translate the
-  PDF4QT parts only.
+- Translations: French, Spanish and German are complete; the other
+  languages of PDF4QT (Czech, Korean, Russian, Turkish, Chinese) translate
+  the PDF4QT parts only.
 
 ### From PDF4QT
 
@@ -357,7 +357,7 @@ sets in use (blue `#3689e6`, orange `#ffb300`, grey `#555761`).
 The strings are extracted with the `inkpage_lupdate` target
 (`cmake --build build --target inkpage_lupdate`), translated with Qt
 Linguist in `translations/PDF4QT_<language>.ts` and compiled at the build.
-French is complete; Spanish and German come next, then Czech.
+French, Spanish and German are complete; Czech comes next.
 
 ### Upstream documents
 
@@ -366,7 +366,7 @@ conformance notes) are the documents of PDF4QT 1.7.0.0, kept for reference.
 
 ## 7. Roadmap
 
-- Translations: Spanish, German, then Czech and the other languages.
+- Translations: Czech, then the other languages.
 - Predictive text while typing an inline text (word completion).
 - Remove the functions of the PDF4QT libraries that inkpage does not use.
 
