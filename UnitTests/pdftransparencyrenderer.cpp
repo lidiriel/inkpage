@@ -121,23 +121,6 @@ PDFColorComponent PDFFloatBitmap::getPixelInkCoverage(size_t x, size_t y) const
     return inkCoverage;
 }
 
-PDFFloatBitmap PDFFloatBitmap::getInkCoverageBitmap() const
-{
-    PDFFloatBitmap result(getWidth(), getHeight(), PDFPixelFormat::createFormat(1, 0, false, true, false));
-
-    for (size_t y = 0; y < getHeight(); ++y)
-    {
-        for (size_t x = 0; x < getWidth(); ++x)
-        {
-            PDFColorComponent coverage = getPixelInkCoverage(x, y);
-            PDFColorBuffer targetProcessColorBuffer = result.getPixel(x, y);
-            targetProcessColorBuffer[0] = coverage;
-        }
-    }
-
-    return result;
-}
-
 const PDFColorComponent* PDFFloatBitmap::begin() const
 {
     return m_data.data();
@@ -184,11 +167,6 @@ void PDFFloatBitmap::makeOpaque()
     }
 }
 
-void PDFFloatBitmap::makeColorBlack()
-{
-    fillProcessColorChannels(m_format.hasProcessColorsSubtractive() ? 1.0 : 0.0);
-}
-
 void PDFFloatBitmap::makeColorWhite()
 {
     fillProcessColorChannels(m_format.hasProcessColorsSubtractive() ? 0.0 : 1.0);
@@ -230,28 +208,6 @@ void PDFFloatBitmap::setAllColorInactive()
 void PDFFloatBitmap::setColorActivity(uint32_t mask)
 {
     std::fill(m_activeColorMask.begin(), m_activeColorMask.end(), mask);
-}
-
-QImage PDFFloatBitmap::getChannelImage(uint8_t channelIndex) const
-{
-    if (channelIndex >= getPixelSize())
-    {
-        return QImage();
-    }
-
-    QImage image(int(getWidth()), int(getHeight()), QImage::Format_Grayscale8);
-
-    for (int y = 0; y < image.height(); ++y)
-    {
-        uchar* line = image.scanLine(y);
-        for (int x = 0; x < image.width(); ++x)
-        {
-            PDFConstColorBuffer buffer = getPixel(x, y);
-            line[x] = qRound(buffer[channelIndex] * 255);
-        }
-    }
-
-    return image;
 }
 
 PDFFloatBitmap PDFFloatBitmap::extractProcessColors() const
@@ -2169,11 +2125,6 @@ void PDFTransparencyRenderer::processSoftMask(const PDFDictionary* softMask)
     }
 }
 
-void PDFTransparencyRenderer::createOpaqueBitmap(PDFFloatBitmap& bitmap)
-{
-    bitmap.makeOpaque();
-}
-
 void PDFTransparencyRenderer::createPaperBitmap(PDFFloatBitmap& bitmap, const PDFRGB& paperColor)
 {
     bitmap.makeOpaque();
@@ -3299,118 +3250,6 @@ std::vector<PDFInkMapper::ColorInfo> PDFInkMapper::getSeparations(uint32_t proce
     return result;
 }
 
-void PDFInkMapper::createSpotColors(bool activate)
-{
-    m_spotColors.clear();
-    m_activeSpotColors = 0;
-
-    PDFRenderErrorReporterDummy renderErrorReporter;
-    PDFCMSPointer cms = m_cmsManager ? m_cmsManager->getCurrentCMS() : nullptr;
-
-    const PDFCatalog* catalog = m_document->getCatalog();
-    const size_t pageCount = catalog->getPageCount();
-    for (size_t i = 0; i < pageCount; ++i)
-    {
-        const PDFPage* page = catalog->getPage(i);
-        PDFObject resources = m_document->getObject(page->getResources());
-
-        if (resources.isDictionary() && resources.getDictionary()->hasKey("ColorSpace"))
-        {
-            const PDFDictionary* colorSpaceDictionary = m_document->getDictionaryFromObject(resources.getDictionary()->get("ColorSpace"));
-            if (colorSpaceDictionary)
-            {
-                std::size_t colorSpaces = colorSpaceDictionary->getCount();
-                for (size_t csIndex = 0; csIndex < colorSpaces; ++ csIndex)
-                {
-                    PDFColorSpacePointer colorSpacePointer;
-                    try
-                    {
-                        colorSpacePointer = PDFAbstractColorSpace::createColorSpace(colorSpaceDictionary, m_document, nullptr, m_document->getObject(colorSpaceDictionary->getValue(csIndex)));
-                    }
-                    catch (const PDFException&)
-                    {
-                        // Ignore invalid color spaces
-                        continue;
-                    }
-
-                    if (!colorSpacePointer)
-                    {
-                        continue;
-                    }
-
-                    switch (colorSpacePointer->getColorSpace())
-                    {
-                        case PDFAbstractColorSpace::ColorSpace::Separation:
-                        {
-                            const PDFSeparationColorSpace* separationColorSpace = dynamic_cast<const PDFSeparationColorSpace*>(colorSpacePointer.data());
-
-                            if (!separationColorSpace->isNone() && !separationColorSpace->isAll() && !separationColorSpace->getColorName().isEmpty())
-                            {
-                                // Try to add spot color
-                                const QByteArray& colorName = separationColorSpace->getColorName();
-                                if (!containsSpotColor(colorName) && !containsProcessColor(colorName))
-                                {
-                                    ColorInfo info;
-                                    info.name = colorName;
-                                    info.textName = PDFEncoding::convertTextString(info.name);
-                                    info.colorSpace = colorSpacePointer;
-                                    info.spotColorIndex = uint32_t(m_spotColors.size());
-                                    info.color = cms ? separationColorSpace->getColor(pdf::PDFColor(1.0f), cms.get(), pdf::RenderingIntent::Perceptual, &renderErrorReporter, true) : nullptr;
-                                    m_spotColors.emplace_back(qMove(info));
-                                }
-                            }
-
-                            break;
-                        }
-
-                        case PDFAbstractColorSpace::ColorSpace::DeviceN:
-                        {
-                            const PDFDeviceNColorSpace* deviceNColorSpace = dynamic_cast<const PDFDeviceNColorSpace*>(colorSpacePointer.data());
-
-                            if (!deviceNColorSpace->isNone())
-                            {
-                                const PDFDeviceNColorSpace::Colorants& colorants = deviceNColorSpace->getColorants();
-                                for (size_t ii = 0; ii < colorants.size(); ++ii)
-                                {
-                                    const PDFDeviceNColorSpace::ColorantInfo& colorantInfo = colorants[ii];
-                                    if (!containsSpotColor(colorantInfo.name) && !containsProcessColor(colorantInfo.name))
-                                    {
-                                        PDFColor color;
-                                        color.resize(deviceNColorSpace->getColorComponentCount());
-                                        color[ii] = 1.0f;
-
-                                        ColorInfo info;
-                                        info.name = colorantInfo.name;
-                                        info.textName = PDFEncoding::convertTextString(info.name);
-                                        info.colorSpaceIndex = uint32_t(ii);
-                                        info.colorSpace = colorSpacePointer;
-                                        info.spotColorIndex = uint32_t(m_spotColors.size());
-                                        info.color = cms ? deviceNColorSpace->getColor(color, cms.get(), pdf::RenderingIntent::Perceptual, &renderErrorReporter, true) : nullptr;
-                                        m_spotColors.emplace_back(qMove(info));
-                                    }
-                                }
-                            }
-
-                            break;
-                        }
-
-                        default:
-                            break;
-                    }
-                }
-            }
-        }
-    }
-
-    size_t minIndex = qMin<uint32_t>(uint32_t(m_spotColors.size()), MAX_SPOT_COLOR_COMPONENTS);
-    for (size_t i = 0; i < minIndex; ++i)
-    {
-        m_spotColors[i].canBeActive = true;
-    }
-
-    setSpotColorsActive(activate);
-}
-
 bool PDFInkMapper::containsSpotColor(const QByteArray& colorName) const
 {
     return getSpotColor(colorName) != nullptr;
@@ -3810,33 +3649,10 @@ void PDFInkCoverageCalculator::clear()
     m_inkCoverageResults.clear();
 }
 
-const std::vector<PDFInkCoverageCalculator::InkCoverageChannelInfo>* PDFInkCoverageCalculator::getInkCoverage(PDFInteger pageIndex) const
-{
-    auto it = m_inkCoverageResults.find(pageIndex);
-    if (it != m_inkCoverageResults.end())
-    {
-        return &it->second;
-    }
-
-    static const std::vector<PDFInkCoverageCalculator::InkCoverageChannelInfo> dummy;
-    return &dummy;
-}
-
 const PDFInkCoverageCalculator::InkCoverageChannelInfo* PDFInkCoverageCalculator::findCoverageInfoByName(const std::vector<PDFInkCoverageCalculator::InkCoverageChannelInfo>& infos,
                                                                                                          const QByteArray& name)
 {
     auto it = std::find_if(infos.cbegin(), infos.cend(), [&name](const auto& info) { return info.name == name; });
-    if (it != infos.cend())
-    {
-        return &*it;
-    }
-
-    return nullptr;
-}
-
-PDFInkCoverageCalculator::InkCoverageChannelInfo* PDFInkCoverageCalculator::findCoverageInfoByName(std::vector<PDFInkCoverageCalculator::InkCoverageChannelInfo>& infos, const QByteArray& name)
-{
-    auto it = std::find_if(infos.begin(), infos.end(), [&name](const auto& info) { return info.name == name; });
     if (it != infos.cend())
     {
         return &*it;

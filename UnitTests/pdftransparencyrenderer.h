@@ -61,7 +61,6 @@ public:
     constexpr bool hasActiveColorMask() const { return m_flags & FLAG_HAS_ACTIVE_COLOR_MASK; }
 
     constexpr uint8_t getFlags() const { return m_flags; }
-    constexpr uint8_t getMaximalColorChannelCount() const { return 32; }
     constexpr uint8_t getProcessColorChannelCount() const { return m_processColors; }
     constexpr uint8_t getSpotColorChannelCount() const { return m_spotColors; }
     constexpr uint8_t getColorChannelCount() const { return getProcessColorChannelCount() + getSpotColorChannelCount(); }
@@ -84,7 +83,6 @@ public:
     constexpr bool isValid() const { return getChannelCount() > 0; }
 
     inline void setProcessColors(const uint8_t& processColors) { m_processColors = processColors; }
-    inline void setSpotColors(const uint8_t& spotColors) { m_spotColors = spotColors; }
     inline void setProcessColorsSubtractive(bool subtractive)
     {
         if (subtractive)
@@ -98,13 +96,6 @@ public:
     }
 
     static constexpr PDFPixelFormat createOpacityMask() { return PDFPixelFormat(0, 0, FLAG_HAS_OPACITY_CHANNEL); }
-    static constexpr PDFPixelFormat createFormatDefaultGray(uint8_t spotColors) { return createFormat(1, spotColors, true, false, false); }
-    static constexpr PDFPixelFormat createFormatDefaultRGB(uint8_t spotColors) { return createFormat(3, spotColors, true, false, false); }
-    static constexpr PDFPixelFormat createFormatDefaultCMYK(uint8_t spotColors) { return createFormat(4, spotColors, true, true, false); }
-
-    static constexpr PDFPixelFormat removeProcessColors(PDFPixelFormat format) { return PDFPixelFormat(0, format.getSpotColorChannelCount(), format.getFlags()); }
-    static constexpr PDFPixelFormat removeSpotColors(PDFPixelFormat format) { return PDFPixelFormat(format.getProcessColorChannelCount(), 0, format.getFlags()); }
-    static constexpr PDFPixelFormat removeShapeAndOpacity(PDFPixelFormat format) { return PDFPixelFormat(format.getProcessColorChannelCount(), format.getSpotColorChannelCount(), format.hasProcessColorsSubtractive() ? FLAG_PROCESS_COLORS_SUBTRACTIVE : 0); }
 
     static constexpr uint32_t getAllColorsMask() { return 0xFFFFFFFFu; }
 
@@ -166,10 +157,6 @@ public:
     /// Returns ink coverage
     PDFColorComponent getPixelInkCoverage(size_t x, size_t y) const;
 
-    /// Returns ink coverage bitmap. Bitmap consists of one color channel,
-    /// which consists of ink coverage.
-    PDFFloatBitmap getInkCoverageBitmap() const;
-
     const PDFColorComponent* begin() const;
     const PDFColorComponent* end() const;
 
@@ -188,10 +175,6 @@ public:
     /// Fills both shape and opacity channel with 1.0 value.
     /// If bitmap doesn't have shape/opacity channel, nothing happens.
     void makeOpaque();
-
-    /// Fillss process color channels to a value, that corresponds to black,
-    /// so 0.0 for additive colors, 1.0 for subtractive colors.
-    void makeColorBlack();
 
     /// Fillss process color channels to a value, that corresponds to white,
     /// so 1.0 for additive colors, 0.0 for subtractive colors.
@@ -232,11 +215,6 @@ public:
     /// Sets color activity to all pixels
     /// \param mask Color activity
     void setColorActivity(uint32_t mask);
-
-    /// Returns gray image created from color channel. If color channel
-    /// is invalid, then empty image is returned.
-    /// \param channelIndex Channel index
-    QImage getChannelImage(uint8_t channelIndex) const;
 
     /// Extract process colors into another bitmap
     PDFFloatBitmap extractProcessColors() const;
@@ -399,10 +377,6 @@ public:
     /// \param processColorCount Process color count
     /// \param withSpots Add active spot colors?
     std::vector<ColorInfo> getSeparations(uint32_t processColorCount, bool withSpots = true) const;
-
-    /// Scan document for spot colors and fills color info
-    /// \param activate Set spot colors active?
-    void createSpotColors(bool activate);
 
     /// Returns true, if mapper contains given spot color
     /// \param colorName Color name
@@ -857,7 +831,6 @@ private:
     /// \param softMask Soft mask
     void processSoftMask(const PDFDictionary* softMask);
 
-    static void createOpaqueBitmap(PDFFloatBitmap& bitmap);
     static void createPaperBitmap(PDFFloatBitmap& bitmap, const PDFRGB& paperColor);
     static void createOpaqueSoftMask(PDFFloatBitmap& softMask, size_t width, size_t height) { softMask = PDFFloatBitmap::createOpaqueSoftMask(width, height); }
 
@@ -910,24 +883,12 @@ public:
     /// Clear all calculated ink coverage results
     void clear();
 
-    /// Clears calculated ink coverage for all pages. If ink coverage is not
-    /// calculated for given page index, empty vector is returned.
-    /// \param pageIndex Page index
-    const std::vector<InkCoverageChannelInfo>* getInkCoverage(PDFInteger pageIndex) const;
-
     /// Find coverage info in vector by colorant name. If coverage info with a given colorant
     /// name is not found, then nullptr is returned.
     /// \param infos Vector of coverage info
     /// \param name Colornant name
     /// \returns Info for a given colorant name, or nullptr, if it is not found
     static const InkCoverageChannelInfo* findCoverageInfoByName(const std::vector<InkCoverageChannelInfo>& infos, const QByteArray& name);
-
-    /// Find coverage info in vector by colorant name. If coverage info with a given colorant
-    /// name is not found, then nullptr is returned.
-    /// \param infos Vector of coverage info
-    /// \param name Colornant name
-    /// \returns Info for a given colorant name, or nullptr, if it is not found
-    static InkCoverageChannelInfo* findCoverageInfoByName(std::vector<InkCoverageChannelInfo>& infos, const QByteArray& name);
 
 private:
     const PDFDocument* m_document;
