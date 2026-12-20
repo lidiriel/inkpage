@@ -270,7 +270,6 @@ changelog or in the metainfo.
 | `CMAKE_PREFIX_PATH`          | Prefix where Blend2D and Clipper2 are installed          |
 | `PDF4QT_BUILD_TESTS`         | Build the unit tests, ON by default                      |
 | `PDF4QT_ENABLE_OCR`          | Build the OCR feature (Tesseract), ON by default         |
-| `INKPAGE_BUILD_DEV_TOOLS`    | Build the developer tools (CodeGenerator), OFF by default|
 | `INKPAGE_SCANNER_REQUIRED`   | Fail when SANE is not found instead of skipping the Scanner plugin, OFF by default (ON for the Debian package) |
 | `INKPAGE_BUNDLE_DEPS`        | Install Blend2D and Clipper2 with the private libraries (Debian package), OFF by default |
 | `INKPAGE_INSTALL_OCR_MODELS` | Install the built-in OCR language models of `ocr/tesseract`, ON by default (OFF for the Debian package) |
