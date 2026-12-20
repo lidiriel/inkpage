@@ -80,6 +80,7 @@ PDFAnnotationStyle PDFAnnotationStyleSettings::getStyle(const QString& styleId, 
     {
         style.textAlignment = textAlignment;
     }
+    style.verticalText = settings.value("verticalText", defaultStyle.verticalText).toBool();
 
     settings.endGroup();
     settings.endGroup();
@@ -98,6 +99,7 @@ void PDFAnnotationStyleSettings::setStyle(const QString& styleId, const PDFAnnot
     settings.setValue("fontFamily", style.fontFamily);
     settings.setValue("fontSize", style.fontSize);
     settings.setValue("textAlignment", style.textAlignment);
+    settings.setValue("verticalText", style.verticalText);
     settings.setValue("lineStyle", style.lineStyle);
     settings.endGroup();
     settings.endGroup();
@@ -165,6 +167,30 @@ QIcon PDFAnnotationStyleIcons::createAlignmentIcon(Qt::Alignment alignment)
             left = size - 6 - lengths[i];
         }
         painter.drawLine(left, y, left + lengths[i], y);
+    }
+    painter.end();
+
+    return QIcon(pixmap);
+}
+
+QIcon PDFAnnotationStyleIcons::createVerticalTextIcon()
+{
+    // Three letters one below the other, as in a crossword
+    const int size = 64;
+    QPixmap pixmap(size, size);
+    pixmap.fill(Qt::transparent);
+
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::TextAntialiasing);
+    painter.setPen(QColor(60, 60, 60));
+    QFont font = painter.font();
+    font.setBold(true);
+    font.setPixelSize(19);
+    painter.setFont(font);
+    const std::array<const char*, 3> letters = { "A", "B", "C" };
+    for (size_t i = 0; i < letters.size(); ++i)
+    {
+        painter.drawText(QRect(0, 2 + int(i) * 20, size, 20), Qt::AlignCenter, QString::fromLatin1(letters[i]));
     }
     painter.end();
 

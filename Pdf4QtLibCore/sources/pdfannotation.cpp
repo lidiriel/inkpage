@@ -22,6 +22,7 @@
 
 #include "pdfannotation.h"
 #include "pdfdocument.h"
+#include "pdfdocumentbuilder.h"
 #include "pdfencoding.h"
 #include "pdfpainter.h"
 #include "pdfcms.h"
@@ -606,6 +607,7 @@ PDFAnnotationPtr PDFAnnotation::parse(const PDFObjectStorage* storage, PDFObject
         freeTextAnnotation->m_intent = loader.readEnumByName(dictionary->get("IT"), intents.begin(), intents.end(), PDFFreeTextAnnotation::Intent::None);
         freeTextAnnotation->m_effect = PDFAnnotationBorderEffect::parse(storage, dictionary->get("BE"));
         freeTextAnnotation->m_interiorColor = loader.readNumberArrayFromDictionary(dictionary, "IC");
+        freeTextAnnotation->m_isVertical = loader.readBooleanFromDictionary(dictionary, PDFDocumentBuilder::FREE_TEXT_VERTICAL_KEY, false);
 
         std::vector<PDFReal> differenceRectangle = loader.readNumberArrayFromDictionary(dictionary, "RD");
         if (differenceRectangle.size() == 4)

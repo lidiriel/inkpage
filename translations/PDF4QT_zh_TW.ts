@@ -5122,7 +5122,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <message>
         <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="100"/>
         <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="102"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="347"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="354"/>
         <source>None</source>
         <translation type="unfinished">無</translation>
     </message>
@@ -5197,167 +5197,172 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="205"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="193"/>
+        <source>The letters of a vertical text are centered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="212"/>
         <source>Comment</source>
         <translation type="unfinished">評論</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="219"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="226"/>
         <source>Appearance</source>
         <translation type="unfinished">外觀</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="253"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="260"/>
         <source>Text color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="265"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="272"/>
         <source>Background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="265"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="272"/>
         <source>Fill</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="280"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="287"/>
         <source>Border</source>
         <translation type="unfinished">邊框</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="280"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="287"/>
         <source>Color</source>
         <translation type="unfinished">顏色</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="280"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="287"/>
         <source>Line color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="309"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="316"/>
         <source> pt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="313"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="320"/>
         <source>Solid</source>
         <translation type="unfinished">實線</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="314"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="321"/>
         <source>Dashed</source>
         <translation type="unfinished">虛線</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="315"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="322"/>
         <source>Dash-Dotted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="316"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="323"/>
         <source>Dotted</source>
         <translation type="unfinished">點線</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="327"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="334"/>
         <source>Border width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="327"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="334"/>
         <source>Width</source>
         <translation type="unfinished">寬度</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="327"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="334"/>
         <source>Line width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="336"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="343"/>
         <source>Line style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="348"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="355"/>
         <source>Open arrow</source>
         <translation type="unfinished">開放式箭頭</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="349"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="356"/>
         <source>Closed arrow</source>
         <translation type="unfinished">閉合式箭頭</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="350"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="357"/>
         <source>Reversed open arrow</source>
         <translation type="unfinished">反向開放式箭頭</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="351"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="358"/>
         <source>Reversed closed arrow</source>
         <translation type="unfinished">反向閉合式箭頭</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="352"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="359"/>
         <source>Square</source>
         <translation type="unfinished">正方形</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="353"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="360"/>
         <source>Circle</source>
         <translation type="unfinished">圓形</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="354"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="361"/>
         <source>Diamond</source>
         <translation type="unfinished">菱形標記</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="355"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="362"/>
         <source>Butt</source>
         <translation type="unfinished">平端</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="356"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="363"/>
         <source>Slash</source>
         <translation type="unfinished">斜線</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="371"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="378"/>
         <source>Start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="372"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="379"/>
         <source>End</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="390"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="397"/>
         <source>Background opacity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="390"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="397"/>
         <source>Opacity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="390"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="397"/>
         <source>Fill opacity</source>
         <translation type="unfinished">填充不透明度</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="511"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="518"/>
         <source>%1, %2 pt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="570"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfannotationpropertiesdialog.cpp" line="577"/>
         <source>%1 %</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5618,22 +5623,22 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFCreateImageTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="547"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="548"/>
         <source>Images (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="552"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="553"/>
         <source>Insert Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="563"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="564"/>
         <source>Error</source>
         <translation type="unfinished">錯誤</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="563"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="564"/>
         <source>Cannot read the image &apos;%1&apos;: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5659,17 +5664,17 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFCreateLineTypeTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="900"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="901"/>
         <source>Orthogonal mode is enabled.</source>
         <translation>正交模式已啟用。</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="904"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="905"/>
         <source>Orthogonal mode is disabled.</source>
         <translation>正交模式已停用。</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="627"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="628"/>
         <source>Use key &apos;C&apos; to show/hide large cross. Use key &apos;O&apos; to switch on/off orthogonal mode.</source>
         <translation>使用按鍵「C」顯示/隱藏大型十字線。&lt;br&gt;
 使用按鍵「O」開啟/關閉正交模式。</translation>
@@ -5709,7 +5714,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFDeleteAnnotationTool</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="2889"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfadvancedtools.cpp" line="2890"/>
         <source>Click on an annotation to delete it. Drag a rectangle to delete all annotations inside it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7227,286 +7232,286 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation type="unfinished">無效操作。</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="256"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="257"/>
         <location filename="../Pdf4QtLibWidgets/sources/pdfpagecontentelements.cpp" line="2856"/>
         <source>Text</source>
         <translation>文本</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="259"/>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="265"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="260"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="266"/>
         <source>Line</source>
         <translation>行</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="262"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="263"/>
         <source>Free Text</source>
         <translation>自由文本</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="268"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="269"/>
         <source>Square</source>
         <translation>正方形</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="271"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="272"/>
         <source>Circle</source>
         <translation>圓形</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="274"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="275"/>
         <source>Polygon</source>
         <translation>多邊形</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="277"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="278"/>
         <source>Polyline</source>
         <translation>折線</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="280"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="281"/>
         <source>Highlight</source>
         <translation>高亮</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="283"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="284"/>
         <source>Underline</source>
         <translation>下劃線</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="286"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="287"/>
         <source>Squiggly</source>
         <translation>波浪線</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="289"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="290"/>
         <source>Strike Out</source>
         <translation>刪除線</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="292"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="293"/>
         <source>Stamp</source>
         <translation>印章</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="295"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="296"/>
         <source>Caret</source>
         <translation>插入符</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="298"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="299"/>
         <source>Ink</source>
         <translation>墨水</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="301"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="302"/>
         <source>Popup</source>
         <translation>彈出</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="304"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="305"/>
         <source>File Attachment</source>
         <translation>文件附件</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="307"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="308"/>
         <source>Sound</source>
         <translation>聲音</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="310"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="311"/>
         <source>Movie</source>
         <translation>影片</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="313"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="314"/>
         <source>Widget</source>
         <translation>小部件</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="316"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="317"/>
         <location filename="../Pdf4QtLibCore/sources/pdfblendfunction.cpp" line="211"/>
         <source>Screen</source>
         <translation>屏幕</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="319"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="320"/>
         <source>Printer Mark</source>
         <translation>印刷標記</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="322"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="323"/>
         <source>Trap Net</source>
         <translation>陷印網絡</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="325"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="326"/>
         <source>Watermark</source>
         <translation>水印</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="328"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="329"/>
         <source>Redaction</source>
         <translation>塗黑</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="331"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="332"/>
         <source>Projection</source>
         <translation>數據映射</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="334"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="335"/>
         <source>3D</source>
         <translation>3D</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="337"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="338"/>
         <location filename="../Pdf4QtLibCore/sources/pdfcatalog.cpp" line="1021"/>
         <source>Rich Media</source>
         <translation>富媒體</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="346"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="347"/>
         <source>Reply</source>
         <translation>回覆</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3338"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3340"/>
         <source>&amp;Approved</source>
         <translation>批准(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3339"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3341"/>
         <source>APPROVED</source>
         <translation>批准</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3343"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3345"/>
         <source>As &amp;Is</source>
         <translation type="unfinished">保持原狀(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3344"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3346"/>
         <source>AS IS</source>
         <translation>保持原狀</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3348"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3350"/>
         <source>&amp;Confidential</source>
         <translation>保密(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3349"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3351"/>
         <source>CONFIDENTIAL</source>
         <translation>保密</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3353"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3355"/>
         <source>&amp;Departmental</source>
         <translation>部門相關(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3354"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3356"/>
         <source>DEPARTMENTAL</source>
         <translation>部門相關</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3358"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3360"/>
         <source>Dra&amp;ft</source>
         <translation>草稿(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3359"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3361"/>
         <source>DRAFT</source>
         <translation>草稿</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3363"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3365"/>
         <source>&amp;Experimental</source>
         <translation>實驗性功能(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3364"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3366"/>
         <source>EXPERIMENTAL</source>
         <translation>實驗性功能</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3368"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3370"/>
         <source>E&amp;xpired</source>
         <translation>已過期(&amp;X)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3369"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3371"/>
         <source>EXPIRED</source>
         <translation>已過期</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3373"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3375"/>
         <source>Fina&amp;l</source>
         <translation>最終版(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3374"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3376"/>
         <source>FINAL</source>
         <translation>最終版</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3378"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3380"/>
         <source>For Co&amp;mment</source>
         <translation type="unfinished">待審核(&amp;m)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3379"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3381"/>
         <source>FOR COMMENT</source>
         <translation>待審核</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3383"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3385"/>
         <source>For P&amp;ublic Release</source>
         <translation>公開發布(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3384"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3386"/>
         <source>FOR PUBLIC RELEASE</source>
         <translation>公開發布</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3388"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3390"/>
         <source>Not A&amp;pproved</source>
         <translation>未批准(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3389"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3391"/>
         <source>NOT APPROVED</source>
         <translation>未批准</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3393"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3395"/>
         <source>N&amp;ot For Public Release</source>
         <translation>不可公開發布(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3394"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3396"/>
         <source>NOT FOR PUBLIC RELEASE</source>
         <translation>不可公開發布</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3398"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3400"/>
         <source>&amp;Sold</source>
         <translation>已售(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3399"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3401"/>
         <source>SOLD</source>
         <translation>已售</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3403"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3405"/>
         <source>&amp;Top Secret</source>
         <translation>絕密(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3404"/>
+        <location filename="../Pdf4QtLibCore/sources/pdfannotation.cpp" line="3406"/>
         <source>TOP SECRET</source>
         <translation>絕密</translation>
     </message>
@@ -10560,12 +10565,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3788"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3851"/>
         <source>Info</source>
         <translation>資訊</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3794"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3857"/>
         <source>%1 (%2 replies)</source>
         <translation>%1（%2 條回覆）</translation>
     </message>
@@ -13184,367 +13189,367 @@ li.checked::marker { content: &quot;\2612&quot;; }
 <context>
     <name>pdf::PDFWidgetAnnotationManager</name>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1430"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1493"/>
         <source>This annotation cannot be modified.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1435"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1498"/>
         <source>This annotation can only be moved, its size is fixed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1440"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1503"/>
         <source>This annotation can be moved and resized, it cannot be rotated.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1445"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="1508"/>
         <source>This annotation can be rotated only in steps of 90°.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2734"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2793"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2797"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2856"/>
         <source>Annotation</source>
         <translation>註釋</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2738"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2840"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2801"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2903"/>
         <source>Show Popup Window</source>
         <translation>顯示彈出視窗</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2741"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2845"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2804"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2908"/>
         <source>Reply...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2749"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2853"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2812"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2916"/>
         <source>Edit...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2822"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2885"/>
         <source>Selected annotations: %1, pages: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2825"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2888"/>
         <source>%1 (%2 cannot be modified and will be skipped)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2860"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2923"/>
         <source>Geometry...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2872"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2935"/>
         <source>Cut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2877"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2940"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2882"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2945"/>
         <source>Paste</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2887"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2950"/>
         <source>Paste at Original Position</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2893"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2956"/>
         <source>Copy to Multiple Pages...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2902"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2965"/>
         <source>Rotate 90° Clockwise</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2906"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2969"/>
         <source>Rotate 90° Counterclockwise</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2910"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2973"/>
         <source>Rotate 180°</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2914"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2977"/>
         <source>Flip Horizontal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2918"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2981"/>
         <source>Flip Vertical</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2944"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3007"/>
         <source>Align</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2945"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3008"/>
         <source>Left</source>
         <translation type="unfinished">左</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2946"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3009"/>
         <source>Center Horizontally</source>
         <translation type="unfinished">水平居中</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2947"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3010"/>
         <source>Right</source>
         <translation type="unfinished">右</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2948"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3011"/>
         <source>Top</source>
         <translation type="unfinished">頂部</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2949"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3012"/>
         <source>Center Vertically</source>
         <translation type="unfinished">垂直居中</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2950"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3013"/>
         <source>Bottom</source>
         <translation type="unfinished">底部</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2959"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3022"/>
         <source>Distribute Horizontally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2963"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3026"/>
         <source>Distribute Vertically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2971"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3034"/>
         <source>Common Properties</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2974"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3037"/>
         <source>Color...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2977"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3040"/>
         <source>Color of Annotations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2980"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3043"/>
         <source>Opacity...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2984"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3047"/>
         <source>Opacity of Annotations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2984"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3047"/>
         <source>Opacity (%)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2991"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3054"/>
         <source>Line Width...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2995"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3058"/>
         <source>Line Width of Annotations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2995"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3058"/>
         <source>Line width (pt)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3007"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3070"/>
         <source>Replace Attached File...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3010"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3073"/>
         <source>Select File to Be Attached</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3019"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3082"/>
         <source>Error</source>
         <translation type="unfinished">錯誤</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3019"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3082"/>
         <source>File &apos;%1&apos; cannot be read: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3038"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3101"/>
         <source>Delete This Stroke</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3038"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3101"/>
         <source>Delete This Marked Area</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3064"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3127"/>
         <source>Erase Stroke at This Place</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3070"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3133"/>
         <source>Add Stroke</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3071"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3134"/>
         <source>Draw the new stroke by the mouse. Escape cancels it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3076"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3139"/>
         <source>Add Marked Text or Area</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3077"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3140"/>
         <source>Drag the mouse over the text (or over an area without a text), which should be marked too. Escape cancels it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3080"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3143"/>
         <source>Mark Another Text or Area Instead</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3081"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3144"/>
         <source>Drag the mouse over the text (or over an area without a text), which should be marked instead of the text, which is marked now. Escape cancels it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3089"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3152"/>
         <source>Remove Callout Line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3100"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3163"/>
         <source>Insert Point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3106"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3169"/>
         <source>Delete Point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3120"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3183"/>
         <source>Select Next Annotation at This Place</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3132"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3195"/>
         <source>Select All on Displayed Pages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3502"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3565"/>
         <source>changes %1 of %2 selected annotations (this page only)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3859"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3922"/>
         <source>Drag to make the marked line longer or shorter. Use the context menu to delete a marked line.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3863"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3926"/>
         <source>Drag to move the point. Hold Shift to constrain the direction to multiples of 45°, hold Ctrl to disable snapping. Alt + Left/Right selects a point for the keyboard.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3866"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3929"/>
         <source>%1 Use the context menu (or Insert and Delete keys) to insert or delete points.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3886"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3949"/>
         <source>Drag to rotate. Hold Shift to rotate in steps of 15°.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3887"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3950"/>
         <source>Drag to rotate in steps of 90°. This annotation cannot be rotated by an arbitrary angle.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3894"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3957"/>
         <source>Drag to resize the text box, the callout line stays at its target. Hold Shift to keep the aspect ratio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3895"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3958"/>
         <source>Drag to resize. Hold Shift to keep the aspect ratio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3918"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3981"/>
         <source>Drag the text box to move it, the callout line stays at its target. Drag the callout line (or hold Alt) to move the whole annotation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5603"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5666"/>
         <source>Copy Annotations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5603"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="5666"/>
         <source>Copy Annotations onto Multiple Pages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6240"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6359"/>
         <source>Write a reply...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6244"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6363"/>
         <source>Reply</source>
         <translation type="unfinished">回覆</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6665"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="6784"/>
         <source>%1 | length %2 pt, angle %3°</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2754"/>
-        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3137"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="2817"/>
+        <location filename="../Pdf4QtLibWidgets/sources/pdfwidgetannotation.cpp" line="3200"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
@@ -14561,192 +14566,202 @@ Double-click the row to open the license text.</source>
 <context>
     <name>pdfviewer::PDFAnnotationStyleToolBar</name>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="36"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="37"/>
         <source>Style</source>
         <translation type="unfinished">樣式</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
         <source>Black</source>
         <translation type="unfinished">黑</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
         <source>Green</source>
         <translation type="unfinished">綠</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
         <source>Light Blue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
         <source>Light Green</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
         <source>Blue</source>
         <translation type="unfinished">藍</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="53"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="55"/>
         <source>Gray</source>
         <translation type="unfinished">灰</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
         <source>Red</source>
         <translation type="unfinished">紅</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
         <source>Magenta</source>
         <translation type="unfinished">品紅</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
         <source>Orange</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
         <source>Yellow</source>
         <translation type="unfinished">黃</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="54"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="56"/>
         <source>White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="63"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="65"/>
         <source>Color: %1 (Ctrl+click: fill color)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="70"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="72"/>
         <source>Other Color...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="72"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="74"/>
         <source>Choose another color (Ctrl+click: fill color)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="78"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="80"/>
         <source>Fill</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="81"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="83"/>
         <source>Fill the shapes with a light tint of the color, the background of the inline text in white (Ctrl+Shift+B); Ctrl+click on a color chooses the fill color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="82"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="84"/>
         <source>Ctrl+Shift+B</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="87"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="515"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="89"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="575"/>
         <source>Fine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="87"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="515"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="89"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="575"/>
         <source>Medium</source>
         <translation type="unfinished">中</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="87"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="515"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="89"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="575"/>
         <source>Thick</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="95"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="522"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="97"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="582"/>
         <source>Pen width: %1 (%2 pt)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="107"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="109"/>
         <source>Solid Line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="107"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="109"/>
         <source>Dashed Line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="107"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="109"/>
         <source>Dash-Dotted Line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="107"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="109"/>
         <source>Dotted Line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="121"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="123"/>
         <source>Line Style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="123"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="125"/>
         <source>Style of the line: solid, dashed, dash-dotted or dotted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="132"/>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="530"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="134"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="590"/>
         <source>Font</source>
         <translation type="unfinished">字型</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="134"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="136"/>
         <source>Font of the inline text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="145"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="147"/>
         <source>Align Left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="145"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="147"/>
         <source>Align Center</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="145"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="147"/>
         <source>Align Right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="159"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="163"/>
+        <source>Vertical Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="165"/>
+        <source>Letters one below the other, as in a crossword</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="170"/>
         <source>Text Alignment</source>
         <translation type="unfinished">文本對齊</translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="161"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="172"/>
         <source>Alignment of the inline text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="570"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="635"/>
         <source>Select Fill Color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="570"/>
+        <location filename="../Pdf4QtLibGui/pdfannotationstyletoolbar.cpp" line="635"/>
         <source>Select Color</source>
         <translation type="unfinished">選取顏色</translation>
     </message>

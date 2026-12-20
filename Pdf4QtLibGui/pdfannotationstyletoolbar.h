@@ -117,6 +117,16 @@ public:
     /// \returns false, if the alignment cannot be set
     bool getCurrentAlignment(Qt::Alignment* alignment) const;
 
+    /// inkpage: makes the text of the active tool (inline text), or the selected inline
+    /// texts, vertical (the letters stacked one below the other); an alignment makes it
+    /// horizontal again
+    void applyVerticalText();
+
+    /// inkpage: returns, whether the text of the active tool, or the selected inline
+    /// text, is vertical
+    /// \returns false, if the text cannot be vertical
+    bool getCurrentVerticalText(bool* vertical) const;
+
     /// Updates the state of the actions from the active style or the selection
     void updateActions();
 
@@ -147,6 +157,7 @@ private:
     QAction* m_fontAction;
     QAction* m_alignmentAction; ///< Button of the alignment, its menu has the alignments
     std::array<QAction*, 3> m_alignmentActions;
+    QAction* m_verticalTextAction; ///< inkpage: vertical text, in the menu of the alignment
 };
 
 }   // namespace pdfviewer

@@ -498,9 +498,18 @@ public:
     /// \returns false, if no inline text is selected
     bool getSelectedInlineTextAlignment(Qt::Alignment* alignment) const;
 
-    /// inkpage: sets the horizontal alignment of the selected inline texts (one change of the document)
+    /// inkpage: sets the horizontal alignment of the selected inline texts (one change of the
+    /// document); a vertical text becomes horizontal
     /// \param alignment Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight
     void setSelectedAnnotationsAlignment(Qt::Alignment alignment);
+
+    /// inkpage: returns, whether the first selected inline text is vertical
+    /// \returns false, if no inline text is selected
+    bool getSelectedInlineTextVertical(bool* vertical) const;
+
+    /// inkpage: makes the selected inline texts vertical (letters stacked one below the
+    /// other, centered) or horizontal again; their frame fits the text (one change of the document)
+    void setSelectedAnnotationsVertical(bool vertical);
 
     /// Sets the font of the selected inline texts (free text annotations): their color
     /// is kept, their frame fits the text (one modification of the document)
@@ -940,6 +949,10 @@ private:
     /// at the current zoom, size fitting the text)
     void updateInlineTextEditorGeometry();
 
+    /// inkpage: the text of a vertical inline text being edited gets a line break after
+    /// each letter (the user types the letters, the editor stacks them)
+    void updateVerticalInlineText();
+
     /// Creates the editor of an inline text (the editing is started by the caller)
     /// \param textColor Color of the text
     /// \param backgroundColor Background of the editor (invalid: white)
@@ -1000,6 +1013,7 @@ private:
         PDFReal fontSize = 0.0;
         QString originalText;
         bool isNew = false;         ///< The annotation is created, when the text is validated
+        bool isVertical = false;    ///< Vertical text (a line break after each letter)
         PDFFreeTextStyle newStyle;  ///< Style of the new annotation
     };
     InlineTextEditing m_inlineTextEditing;

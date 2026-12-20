@@ -62,6 +62,10 @@ struct PDF4QTLIBWIDGETSSHARED_EXPORT PDFAnnotationStyle
     /// Horizontal alignment of a text (Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight)
     int textAlignment = Qt::AlignLeft;
 
+    /// inkpage: vertical text (letters stacked one below the other, centered), chosen
+    /// instead of an alignment
+    bool verticalText = false;
+
     /// Style of the line (PDFAnnotationBorder::LineStyle: solid, dashed, dash-dotted, dotted)
     int lineStyle = 0;
 
@@ -153,6 +157,9 @@ public:
     /// Lines of a paragraph aligned on the left, in the middle or on the right
     /// \param alignment Qt::AlignLeft, Qt::AlignHCenter or Qt::AlignRight
     static QIcon createAlignmentIcon(Qt::Alignment alignment);
+
+    /// inkpage: letters stacked one below the other (vertical text)
+    static QIcon createVerticalTextIcon();
 
     /// A horizontal line with the line ending on its right end (end of the line) or
     /// on its left end (start of the line)

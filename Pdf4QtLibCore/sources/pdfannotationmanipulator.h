@@ -82,6 +82,10 @@ struct PDF4QTLIBCORESHARED_EXPORT PDFAnnotationProperties
     Qt::Alignment alignment = Qt::AlignLeft;
     QColor textColor;
 
+    /// inkpage: vertical inline text (letters stacked one below the other). The text above
+    /// is then one line, the line breaks between the letters are written by setProperties.
+    bool vertical = false;
+
     /// Color of the line or of the border, invalid color means no border (zero width, only
     /// for the annotations with a border width)
     QColor strokeColor;

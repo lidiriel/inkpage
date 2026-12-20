@@ -472,6 +472,7 @@ PDFFreeTextStyle PDFCreateFreeTextTool::createFreeTextStyle() const
     style.textColor = toolStyle.strokeColor.isValid() ? toolStyle.strokeColor : QColor(Qt::black);
     style.backgroundColor = toolStyle.fillColor;
     style.textAlignment = TextAlignment(Qt::AlignTop | (Qt::Alignment(toolStyle.textAlignment) & Qt::AlignHorizontal_Mask));
+    style.vertical = toolStyle.verticalText;
     return style;
 }
 

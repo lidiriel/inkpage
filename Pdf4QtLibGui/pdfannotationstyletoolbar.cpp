@@ -45,7 +45,8 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
     m_lineStyleActions(),
     m_fontAction(nullptr),
     m_alignmentAction(nullptr),
-    m_alignmentActions()
+    m_alignmentActions(),
+    m_verticalTextAction(nullptr)
 {
     setObjectName("StyleToolBar");
     m_colorGroup->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
@@ -156,6 +157,15 @@ PDFAnnotationStyleToolBar::PDFAnnotationStyleToolBar(QWidget* parent) :
         connect(action, &QAction::triggered, this, [this, alignment]() { applyAlignment(alignment); });
         m_alignmentActions[i] = action;
     }
+
+    // inkpage: vertical text (letters stacked one below the other, as in a crossword)
+    alignmentMenu->addSeparator();
+    m_verticalTextAction = alignmentMenu->addAction(pdf::PDFAnnotationStyleIcons::createVerticalTextIcon(), tr("Vertical Text"));
+    m_verticalTextAction->setObjectName("actionStyleVerticalText");
+    m_verticalTextAction->setToolTip(tr("Letters one below the other, as in a crossword"));
+    m_verticalTextAction->setCheckable(true);
+    alignmentGroup->addAction(m_verticalTextAction);
+    connect(m_verticalTextAction, &QAction::triggered, this, &PDFAnnotationStyleToolBar::applyVerticalText);
 
     m_alignmentAction = addAction(pdf::PDFAnnotationStyleIcons::createAlignmentIcon(Qt::AlignLeft), tr("Text Alignment"));
     m_alignmentAction->setObjectName("actionStyleAlignment");
@@ -430,11 +440,16 @@ void PDFAnnotationStyleToolBar::applyAlignment(Qt::Alignment alignment)
     {
         pdf::PDFAnnotationStyle style = manager->getStyle();
         style.textAlignment = int(alignment);
+        style.verticalText = false;
         manager->setStyle(style);
     }
     else if (!manager && hasSelection())
     {
-        rememberInlineTextStyle([alignment](pdf::PDFAnnotationStyle& style) { style.textAlignment = int(alignment); });
+        rememberInlineTextStyle([alignment](pdf::PDFAnnotationStyle& style)
+        {
+            style.textAlignment = int(alignment);
+            style.verticalText = false;
+        });
         m_annotationManager->setSelectedAnnotationsAlignment(alignment);
     }
 
@@ -456,6 +471,41 @@ bool PDFAnnotationStyleToolBar::getCurrentAlignment(Qt::Alignment* alignment) co
     }
 
     return hasSelection() && m_annotationManager->getSelectedInlineTextAlignment(alignment);
+}
+
+void PDFAnnotationStyleToolBar::applyVerticalText()
+{
+    pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
+    if (manager && manager->getItems().testFlag(pdf::PDFAnnotationStyleManager::Font))
+    {
+        pdf::PDFAnnotationStyle style = manager->getStyle();
+        style.verticalText = true;
+        manager->setStyle(style);
+    }
+    else if (!manager && hasSelection())
+    {
+        rememberInlineTextStyle([](pdf::PDFAnnotationStyle& style) { style.verticalText = true; });
+        m_annotationManager->setSelectedAnnotationsVertical(true);
+    }
+
+    updateActions();
+}
+
+bool PDFAnnotationStyleToolBar::getCurrentVerticalText(bool* vertical) const
+{
+    const pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
+    if (manager)
+    {
+        if (!manager->getItems().testFlag(pdf::PDFAnnotationStyleManager::Font))
+        {
+            return false;
+        }
+
+        *vertical = manager->getStyle().verticalText;
+        return true;
+    }
+
+    return hasSelection() && m_annotationManager->getSelectedInlineTextVertical(vertical);
 }
 
 void PDFAnnotationStyleToolBar::onFontTriggered()
@@ -553,10 +603,15 @@ void PDFAnnotationStyleToolBar::updateActions()
     Qt::Alignment alignment = Qt::AlignLeft;
     const bool canSetAlignment = getCurrentAlignment(&alignment);
     m_alignmentAction->setEnabled(canSetAlignment);
-    m_alignmentAction->setIcon(pdf::PDFAnnotationStyleIcons::createAlignmentIcon(canSetAlignment ? alignment : Qt::AlignLeft));
+    bool isVertical = false;
+    getCurrentVerticalText(&isVertical);
+    isVertical = isVertical && canSetAlignment;
+    m_alignmentAction->setIcon(isVertical ? pdf::PDFAnnotationStyleIcons::createVerticalTextIcon()
+                                          : pdf::PDFAnnotationStyleIcons::createAlignmentIcon(canSetAlignment ? alignment : Qt::AlignLeft));
+    m_verticalTextAction->setChecked(isVertical);
     for (QAction* action : m_alignmentActions)
     {
-        action->setChecked(canSetAlignment && action->data().toInt() == int(alignment));
+        action->setChecked(canSetAlignment && !isVertical && action->data().toInt() == int(alignment));
     }
 }
 

@@ -185,6 +185,13 @@ PDFAnnotationPropertiesDialog::PDFAnnotationPropertiesDialog(const PDFAnnotation
             button->setToolTip(alignments[i].second);
             button->setCheckable(true);
             button->setChecked((properties.alignment & Qt::AlignHorizontal_Mask) == alignments[i].first);
+            if (properties.vertical)
+            {
+                // inkpage: the letters of a vertical text are centered (the alignment button
+                // of the style toolbar makes the text horizontal again)
+                button->setEnabled(false);
+                button->setToolTip(tr("The letters of a vertical text are centered"));
+            }
             m_alignmentGroup->addButton(button, int(alignments[i].first));
             fontLayout->addWidget(button);
         }

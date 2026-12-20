@@ -82,6 +82,7 @@ private slots:
     void fillOfSelectedAnnotations();
     void backgroundOfInlineText();
     void styleOfSelectedInlineTextIsRemembered();
+    void verticalTextOfSelectedInlineText();
     void lineStyleOfSelectedStrokes();
     void dashedStrokeIsDrawnByRenderers();
     void filledPolylineIsFilled();
@@ -688,6 +689,52 @@ void AnnotationIntegrationTest::styleOfSelectedInlineTextIsRemembered()
     QVERIFY(!manager.getStyle().fillColor.isValid());
     QCOMPARE(manager.getStyle().textAlignment, int(Qt::AlignRight));
     manager.deactivateStyle();
+}
+
+void AnnotationIntegrationTest::verticalTextOfSelectedInlineText()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    const PDFObjectReference text = builder.createAnnotationFreeText(page, QRectF(20, 20, 100, 30), "Title", QString(), "MOTS", PDFFreeTextStyle(), false);
+    IntegrationFixture fixture(builder.build());
+    PDFAnnotationStyleSettings::setStyle(PDFAnnotationStyleSettings::STYLE_INLINE_TEXT, PDFCreateFreeTextTool::createDefaultStyle());
+
+    auto freeText = [&fixture, text]() { return PDFAnnotation::parse(&fixture.document->getStorage(), text); };
+    auto isVertical = [&freeText]() { const PDFAnnotationPtr annotation = freeText(); return static_cast<const PDFFreeTextAnnotation*>(annotation.data())->isVertical(); };
+    auto storedVertical = []() { return PDFAnnotationStyleSettings::getStyle(PDFAnnotationStyleSettings::STYLE_INLINE_TEXT, PDFCreateFreeTextTool::createDefaultStyle()).verticalText; };
+
+    pdfviewer::PDFAnnotationStyleToolBar toolBar(nullptr);
+    toolBar.setAnnotationManager(&fixture.annotations);
+    QAction* vertical = toolBar.findChild<QAction*>("actionStyleVerticalText");
+    QAction* left = toolBar.findChild<QAction*>("actionStyleAlignLeft");
+    QVERIFY(vertical && left);
+
+    // The entry of the alignment menu makes the selected text vertical, the box fits the letters
+    fixture.annotations.setSelectedAnnotations({ text });
+    QVERIFY(!vertical->isChecked());
+    QVERIFY(left->isChecked());
+    vertical->trigger();
+    QVERIFY(isVertical());
+    QCOMPARE(freeText()->getContents(), QString("M\nO\nT\nS"));
+    const QRectF rectangle = PDFAnnotationManipulator::getFreeTextRectangle(&fixture.document->getStorage(), text).normalized();
+    QVERIFY(rectangle.height() > 2.0 * rectangle.width());
+    QVERIFY(vertical->isChecked());
+    QVERIFY(!left->isChecked());
+    QVERIFY(storedVertical());
+
+    // An alignment makes it horizontal again
+    left->trigger();
+    QVERIFY(!isVertical());
+    QCOMPARE(freeText()->getContents(), QString("MOTS"));
+    QCOMPARE(static_cast<const PDFFreeTextAnnotation*>(freeText().data())->getJustification(), PDFFreeTextAnnotation::Justification::Left);
+    QVERIFY(!vertical->isChecked());
+    QVERIFY(left->isChecked());
+    QVERIFY(!storedVertical());
+
+    // Both are one change of the document
+    QVERIFY(fixture.undoRedo.canUndo());
+    fixture.undoRedo.doUndo();
+    QVERIFY(isVertical());
 }
 
 void AnnotationIntegrationTest::lineStyleOfSelectedStrokes()

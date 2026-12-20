@@ -73,6 +73,10 @@ struct PDFFreeTextStyle
     /// inkpage: background of the text box (interior color /IC), an invalid color
     /// means a transparent background
     QColor backgroundColor = QColor();
+
+    /// inkpage: vertical text, the letters are stacked one below the other (a line break
+    /// after each letter, centered; see PDFDocumentBuilder::createVerticalFreeText)
+    bool vertical = false;
 };
 
 enum class AnnotationType
@@ -946,6 +950,11 @@ public:
     /// the appearance stream, so other programs display it)
     const std::vector<PDFReal>& getInteriorColor() const { return m_interiorColor; }
 
+    /// inkpage: vertical text (letters stacked one below the other): its text has a line
+    /// break after each letter, the private entry PDFDocumentBuilder::FREE_TEXT_VERTICAL_KEY
+    /// lets inkpage edit it as one line
+    bool isVertical() const { return m_isVertical; }
+
 protected:
     virtual QColor getFillColor() const override;
 
@@ -962,6 +971,7 @@ private:
     PDFAnnotationBorderEffect m_effect;
     AnnotationLineEnding m_startLineEnding = AnnotationLineEnding::None;
     AnnotationLineEnding m_endLineEnding = AnnotationLineEnding::None;
+    bool m_isVertical = false;
 };
 
 /// Line annotation, draws straight line on the page (in most simple form), or

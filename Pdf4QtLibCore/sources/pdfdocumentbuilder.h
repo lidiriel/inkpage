@@ -1788,6 +1788,19 @@ public:
 
     static QByteArray normalizeFreeTextFontName(QString fontName);
     static QString decodeFreeTextFontName(QByteArray fontName);
+
+    /// inkpage: private entry of a vertical inline text (free text annotation), see
+    /// PDFFreeTextStyle::vertical. Other programs ignore it and show the text with its
+    /// line breaks (vertical too); inkpage edits the text as one line.
+    static constexpr const char* FREE_TEXT_VERTICAL_KEY = "InkpageVertical";
+
+    /// inkpage: Returns the text of a vertical inline text: a line break after each letter
+    /// (the line breaks of the text are removed, a space is an empty line)
+    static QString createVerticalFreeText(const QString& text);
+
+    /// inkpage: Returns the text of a vertical inline text as one line (without the line
+    /// breaks between the letters)
+    static QString removeVerticalFreeTextBreaks(const QString& text);
     static QByteArray createFreeTextDefaultAppearance(const PDFFreeTextStyle& style);
     static PDFAnnotationDefaultAppearance getDefaultFreeTextAppearance(const PDFDictionary* dictionary);
     static QColor readColorFromPDFObject(const PDFObjectStorage* storage, PDFObject object, QColor defaultColor = Qt::black);

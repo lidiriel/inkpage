@@ -34,7 +34,9 @@ above the page, which stay editable and are shown by the other PDF readers.
 
 - **Inline text**: drag a box and type in it directly; font, alignment,
   text colour, white, transparent or coloured background (Fill button,
-  Ctrl+Shift+B). Double click to edit the text again.
+  Ctrl+Shift+B). Double click to edit the text again. **Vertical text**
+  (alignment button > Vertical Text): the letters are stacked one below the
+  other, as in a crossword; other PDF readers show it vertical too.
 - **Freehand pen** (mouse or graphics tablet, every pen sample, smooth
   curve) and **highlighter**; with a fill colour, the pen draws closed,
   filled shapes.

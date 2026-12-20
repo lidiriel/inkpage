@@ -573,9 +573,57 @@ bool PDFWidgetAnnotationManager::getSelectedInlineTextAlignment(Qt::Alignment* a
     return false;
 }
 
+bool PDFWidgetAnnotationManager::getSelectedInlineTextVertical(bool* vertical) const
+{
+    if (!m_document)
+    {
+        return false;
+    }
+
+    for (const SelectedAnnotation& item : m_selection)
+    {
+        const PageAnnotation* pageAnnotation = findPageAnnotation(item.pageIndex, item.annotation);
+        if (const PDFFreeTextAnnotation* freeTextAnnotation = pageAnnotation ? dynamic_cast<const PDFFreeTextAnnotation*>(pageAnnotation->annotation.data()) : nullptr)
+        {
+            if (vertical)
+            {
+                *vertical = freeTextAnnotation->isVertical();
+            }
+            return true;
+        }
+    }
+
+    return false;
+}
+
+void PDFWidgetAnnotationManager::setSelectedAnnotationsVertical(bool vertical)
+{
+    modifySelectedAnnotations([this, vertical](PDFDocumentBuilder* builder, const PageAnnotation& pageAnnotation)
+    {
+        const PDFFreeTextAnnotation* freeTextAnnotation = dynamic_cast<const PDFFreeTextAnnotation*>(pageAnnotation.annotation.data());
+        if (!freeTextAnnotation || freeTextAnnotation->isVertical() == vertical)
+        {
+            return false;
+        }
+
+        const PDFObjectReference annotation = pageAnnotation.annotation->getSelfReference();
+        PDFAnnotationProperties properties = PDFAnnotationManipulator::getProperties(builder->getStorage(), annotation);
+        properties.vertical = vertical;
+        properties.alignment = Qt::AlignHCenter;
+        if (!PDFAnnotationManipulator::setProperties(builder, annotation, properties))
+        {
+            return false;
+        }
+
+        // The frame fits the stacked letters (or the line)
+        fitInlineText(builder, annotation, findAnnotationPage(annotation));
+        return true;
+    });
+}
+
 void PDFWidgetAnnotationManager::setSelectedAnnotationsAlignment(Qt::Alignment alignment)
 {
-    modifySelectedAnnotations([alignment](PDFDocumentBuilder* builder, const PageAnnotation& pageAnnotation)
+    modifySelectedAnnotations([this, alignment](PDFDocumentBuilder* builder, const PageAnnotation& pageAnnotation)
     {
         if (pageAnnotation.annotation->getType() != AnnotationType::FreeText)
         {
@@ -583,6 +631,21 @@ void PDFWidgetAnnotationManager::setSelectedAnnotationsAlignment(Qt::Alignment a
         }
 
         const PDFObjectReference annotation = pageAnnotation.annotation->getSelfReference();
+
+        // inkpage: the alignment of a vertical text makes it horizontal again
+        const PDFFreeTextAnnotation* freeTextAnnotation = static_cast<const PDFFreeTextAnnotation*>(pageAnnotation.annotation.data());
+        if (freeTextAnnotation->isVertical())
+        {
+            PDFAnnotationProperties properties = PDFAnnotationManipulator::getProperties(builder->getStorage(), annotation);
+            properties.vertical = false;
+            properties.alignment = alignment & Qt::AlignHorizontal_Mask;
+            if (!PDFAnnotationManipulator::setProperties(builder, annotation, properties))
+            {
+                return false;
+            }
+            fitInlineText(builder, annotation, findAnnotationPage(annotation));
+            return true;
+        }
         PDFObjectFactory factory;
         factory.beginDictionary();
         factory.beginDictionaryItem("Q");
@@ -5745,6 +5808,10 @@ bool PDFWidgetAnnotationManager::startInlineTextEditing(PDFObjectReference annot
         default:
             break;
     }
+    if (freeTextAnnotation->isVertical())
+    {
+        alignment = Qt::AlignHCenter;
+    }
     QTextEdit* editor = createInlineTextEditor(textColor, backgroundColor, alignment);
 
     m_inlineTextEditing = InlineTextEditing();
@@ -5755,10 +5822,12 @@ bool PDFWidgetAnnotationManager::startInlineTextEditing(PDFObjectReference annot
     m_inlineTextEditing.fontFamily = PDFDocumentBuilder::decodeFreeTextFontName(appearance.getFontName());
     m_inlineTextEditing.fontSize = appearance.getFontSize() > 0.0 ? appearance.getFontSize() : PDFFreeTextStyle().fontSize;
     m_inlineTextEditing.originalText = freeTextAnnotation->getContents();
+    m_inlineTextEditing.isVertical = freeTextAnnotation->isVertical();
 
     editor->setPlainText(m_inlineTextEditing.originalText);
     editor->moveCursor(QTextCursor::End);
     editor->installEventFilter(this);
+    connect(editor, &QTextEdit::textChanged, this, &PDFWidgetAnnotationManager::updateVerticalInlineText);
     connect(editor, &QTextEdit::textChanged, this, &PDFWidgetAnnotationManager::updateInlineTextEditorGeometry);
 
     updateInlineTextEditorGeometry();
@@ -5788,10 +5857,22 @@ void PDFWidgetAnnotationManager::setNewInlineTextStyle(const PDFFreeTextStyle& s
     palette.setColor(QPalette::Text, style.textColor.isValid() ? style.textColor : QColor(Qt::black));
     editor->setPalette(palette);
 
-    const Qt::Alignment alignment = Qt::Alignment(style.textAlignment) & Qt::AlignHorizontal_Mask;
+    const Qt::Alignment alignment = style.vertical ? Qt::AlignHCenter : Qt::Alignment(style.textAlignment) & Qt::AlignHorizontal_Mask;
     QTextOption textOption = editor->document()->defaultTextOption();
     textOption.setAlignment(alignment ? alignment : Qt::AlignLeft);
     editor->document()->setDefaultTextOption(textOption);
+
+    // The letters typed so far are stacked, or put on one line again
+    if (m_inlineTextEditing.isVertical != style.vertical)
+    {
+        m_inlineTextEditing.isVertical = style.vertical;
+        const QString text = style.vertical ? PDFDocumentBuilder::createVerticalFreeText(editor->toPlainText()) : PDFDocumentBuilder::removeVerticalFreeTextBreaks(editor->toPlainText());
+        {
+            const QSignalBlocker blocker(editor);
+            editor->setPlainText(text);
+        }
+        editor->moveCursor(QTextCursor::End);
+    }
 
     updateInlineTextEditorGeometry();
 }
@@ -5819,7 +5900,7 @@ bool PDFWidgetAnnotationManager::startNewInlineTextEditing(PDFInteger pageIndex,
     }
 
     QTextEdit* editor = createInlineTextEditor(style.textColor.isValid() ? style.textColor : QColor(Qt::black), style.backgroundColor,
-                                               Qt::Alignment(style.textAlignment) & Qt::AlignHorizontal_Mask);
+                                               style.vertical ? Qt::AlignHCenter : Qt::Alignment(style.textAlignment) & Qt::AlignHorizontal_Mask);
 
     m_inlineTextEditing = InlineTextEditing();
     m_inlineTextEditing.editor = editor;
@@ -5828,9 +5909,11 @@ bool PDFWidgetAnnotationManager::startNewInlineTextEditing(PDFInteger pageIndex,
     m_inlineTextEditing.fontFamily = style.fontFamily;
     m_inlineTextEditing.fontSize = style.fontSize > 0.0 ? style.fontSize : PDFFreeTextStyle().fontSize;
     m_inlineTextEditing.isNew = true;
+    m_inlineTextEditing.isVertical = style.vertical;
     m_inlineTextEditing.newStyle = style;
 
     editor->installEventFilter(this);
+    connect(editor, &QTextEdit::textChanged, this, &PDFWidgetAnnotationManager::updateVerticalInlineText);
     connect(editor, &QTextEdit::textChanged, this, &PDFWidgetAnnotationManager::updateInlineTextEditorGeometry);
 
     updateInlineTextEditorGeometry();
@@ -5859,6 +5942,42 @@ QTextEdit* PDFWidgetAnnotationManager::createInlineTextEditor(const QColor& text
     textOption.setAlignment(alignment ? alignment : Qt::AlignLeft);
     editor->document()->setDefaultTextOption(textOption);
     return editor;
+}
+
+void PDFWidgetAnnotationManager::updateVerticalInlineText()
+{
+    QTextEdit* editor = m_inlineTextEditing.editor;
+    if (!editor || !m_inlineTextEditing.isVertical)
+    {
+        return;
+    }
+
+    const QString text = editor->toPlainText();
+    const QString verticalText = PDFDocumentBuilder::createVerticalFreeText(text);
+    if (text == verticalText)
+    {
+        return;
+    }
+
+    // The cursor stays after the same letter (the line breaks are not letters)
+    const int cursorPosition = editor->textCursor().position();
+    const qsizetype lettersBefore = PDFDocumentBuilder::removeVerticalFreeTextBreaks(text.left(cursorPosition)).size();
+    {
+        const QSignalBlocker blocker(editor);
+        editor->setPlainText(verticalText);
+    }
+
+    qsizetype position = 0;
+    for (qsizetype letters = 0; position < verticalText.size() && letters < lettersBefore; ++position)
+    {
+        if (verticalText[position] != QLatin1Char('\n'))
+        {
+            ++letters;
+        }
+    }
+    QTextCursor cursor = editor->textCursor();
+    cursor.setPosition(int(position));
+    editor->setTextCursor(cursor);
 }
 
 void PDFWidgetAnnotationManager::updateInlineTextEditorGeometry()
@@ -6010,7 +6129,7 @@ void PDFWidgetAnnotationManager::finishInlineTextEditing(bool apply)
     }
     else
     {
-        builder->setAnnotationContents(editing.annotation, text);
+        builder->setAnnotationContents(editing.annotation, editing.isVertical ? PDFDocumentBuilder::createVerticalFreeText(text) : text);
         builder->updateAnnotationAppearanceStreams(editing.annotation);
         // inkpage: the size of the text box is kept, it grows only if the text does not fit
         fitInlineText(builder, editing.annotation, editing.pageIndex, true);

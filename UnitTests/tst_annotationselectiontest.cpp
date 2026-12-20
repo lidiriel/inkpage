@@ -142,6 +142,7 @@ private slots:
     void editDialogKeepsInlineTextSize();
     void doubleClickEditsInlineTextInPlace();
     void newInlineTextIsTypedInPlace();
+    void verticalInlineText();
     void fontOfSelectedInlineTextIsChanged();
     void replyMenuEntryOpensPopup();
     void pastedTextBecomesInlineText();
@@ -2831,6 +2832,74 @@ void AnnotationSelectionTest::fontOfSelectedInlineTextIsChanged()
     QCOMPARE(rectangle.left(), 50.0);
     QCOMPARE(rectangle.bottom(), 220.0);
     QCOMPARE(PDFAnnotation::parse(&fixture.document->getStorage(), square)->getRectangle(), QRectF(50, 50, 60, 40));
+}
+
+void AnnotationSelectionTest::verticalInlineText()
+{
+    // inkpage: the letters of a vertical text are stacked (crossword), a letter with its
+    // accent is one letter, a space is an empty line
+    QCOMPARE(PDFDocumentBuilder::createVerticalFreeText("MOTS"), QString("M\nO\nT\nS"));
+    QCOMPARE(PDFDocumentBuilder::createVerticalFreeText("M\nO TS"), QString("M\nO\n \nT\nS"));
+    QCOMPARE(PDFDocumentBuilder::createVerticalFreeText(QString::fromUtf8("e\u0301t\u00e9")), QString::fromUtf8("e\u0301\nt\n\u00e9"));
+    QCOMPARE(PDFDocumentBuilder::removeVerticalFreeTextBreaks("M\nO\r\nT"), QString("MOT"));
+
+    PDFDocumentBuilder builder;
+    builder.appendPage(QRectF(0, 0, 300, 300));
+    SelectionFixture fixture(builder.build());
+    PDFFreeTextStyle style;
+    style.fontSize = 12.0;
+    style.vertical = true;
+
+    // The editor stacks the letters while they are typed, centered; the cursor stays after
+    // the typed letter
+    QVERIFY(fixture.annotations.startNewInlineTextEditing(0, QRectF(50, 200, 20, 20), style));
+    QTextEdit* editor = fixture.annotations.getInlineTextEditor();
+    QVERIFY(editor);
+    QCOMPARE(editor->document()->defaultTextOption().alignment() & Qt::AlignHorizontal_Mask, Qt::Alignment(Qt::AlignHCenter));
+    QTest::keyClicks(editor, "MOS");
+    QCOMPARE(editor->toPlainText(), QString("M\nO\nS"));
+    QTest::keyClick(editor, Qt::Key_Left);
+    QTest::keyClicks(editor, "T");
+    QCOMPARE(editor->toPlainText(), QString("M\nO\nT\nS"));
+    fixture.annotations.finishInlineTextEditing(true);
+    QCOMPARE(fixture.modificationCount, 1);
+
+    // The text of the annotation has the line breaks (other readers show it vertical), the
+    // private entry marks it as vertical; the box is tall and narrow
+    const PDFObjectReference text = fixture.pageAnnotations().back();
+    QCOMPARE(fixture.contents(text), QString("M\nO\nT\nS"));
+    const PDFAnnotationPtr parsed = PDFAnnotation::parse(&fixture.document->getStorage(), text);
+    const PDFFreeTextAnnotation* freeText = dynamic_cast<const PDFFreeTextAnnotation*>(parsed.data());
+    QVERIFY(freeText && freeText->isVertical());
+    QCOMPARE(freeText->getJustification(), PDFFreeTextAnnotation::Justification::Centered);
+    const QRectF rectangle = PDFAnnotationManipulator::getFreeTextRectangle(&fixture.document->getStorage(), text).normalized();
+    QVERIFY(rectangle.height() > 2.0 * rectangle.width());
+
+    // A letter added in place is stacked too
+    QVERIFY(fixture.annotations.startInlineTextEditing(text, 0));
+    QTest::keyClicks(fixture.annotations.getInlineTextEditor(), "!");
+    fixture.annotations.finishInlineTextEditing(true);
+    QCOMPARE(fixture.contents(text), QString("M\nO\nT\nS\n!"));
+
+    // The annotation window shows the text as one line and stacks it again
+    PDFAnnotationProperties properties = PDFAnnotationManipulator::getProperties(&fixture.document->getStorage(), text);
+    QVERIFY(properties.vertical);
+    QCOMPARE(properties.text, QString("MOTS!"));
+    properties.text = "MOT";
+    {
+        PDFDocumentBuilder modifier(fixture.document.get());
+        QVERIFY(PDFAnnotationManipulator::setProperties(&modifier, text, properties));
+        QCOMPARE(PDFAnnotation::parse(modifier.getStorage(), text)->getContents(), QString("M\nO\nT"));
+
+        // ...or makes it horizontal
+        properties.vertical = false;
+        properties.alignment = Qt::AlignLeft;
+        QVERIFY(PDFAnnotationManipulator::setProperties(&modifier, text, properties));
+        const PDFAnnotationPtr horizontal = PDFAnnotation::parse(modifier.getStorage(), text);
+        QCOMPARE(horizontal->getContents(), QString("MOT"));
+        QVERIFY(!static_cast<const PDFFreeTextAnnotation*>(horizontal.data())->isVertical());
+        QCOMPARE(static_cast<const PDFFreeTextAnnotation*>(horizontal.data())->getJustification(), PDFFreeTextAnnotation::Justification::Left);
+    }
 }
 
 void AnnotationSelectionTest::newInlineTextIsTypedInPlace()

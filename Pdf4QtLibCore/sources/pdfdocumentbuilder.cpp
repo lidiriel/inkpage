@@ -31,6 +31,7 @@
 #include "pdfannotationmanipulator.h"
 
 #include <QBuffer>
+#include <QTextBoundaryFinder>
 #include <QFontMetricsF>
 #include <QPainter>
 #include <QPdfWriter>
@@ -228,6 +229,29 @@ QByteArray PDFDocumentBuilder::normalizeFreeTextFontName(QString fontName)
     }
 
     return result.isEmpty() ? QByteArray("Helvetica") : result;
+}
+
+QString PDFDocumentBuilder::createVerticalFreeText(const QString& text)
+{
+    // A letter can be made of several characters (a letter and its accent)
+    const QString line = removeVerticalFreeTextBreaks(text);
+    QStringList letters;
+    QTextBoundaryFinder finder(QTextBoundaryFinder::Grapheme, line);
+    qsizetype start = 0;
+    while (finder.toNextBoundary() != -1)
+    {
+        letters << line.mid(start, finder.position() - start);
+        start = finder.position();
+    }
+    return letters.join(QLatin1Char('\n'));
+}
+
+QString PDFDocumentBuilder::removeVerticalFreeTextBreaks(const QString& text)
+{
+    QString line = text;
+    line.remove(QLatin1Char('\r'));
+    line.remove(QLatin1Char('\n'));
+    return line;
 }
 
 QString PDFDocumentBuilder::decodeFreeTextFontName(QByteArray fontName)
@@ -4558,8 +4582,16 @@ PDFObjectReference PDFDocumentBuilder::createAnnotationFreeText(PDFObjectReferen
                                                                 bool autoResizeToContents,
                                                                 PDFReal padding)
 {
+    // inkpage: a vertical text has a line break after each letter, centered
+    PDFFreeTextStyle textStyle = style;
+    if (style.vertical)
+    {
+        contents = createVerticalFreeText(contents);
+        textStyle.textAlignment = Qt::AlignHCenter | (style.textAlignment & Qt::AlignVertical_Mask);
+    }
+
     PDFObjectFactory objectBuilder;
-    const QRectF finalRectangle = autoResizeToContents ? resizeFreeTextRectangleToContents(rectangle, contents, style, padding) : rectangle;
+    const QRectF finalRectangle = autoResizeToContents ? resizeFreeTextRectangleToContents(rectangle, contents, textStyle, padding) : rectangle;
 
     objectBuilder.beginDictionary();
     objectBuilder.beginDictionaryItem("Type");
@@ -4593,11 +4625,17 @@ PDFObjectReference PDFDocumentBuilder::createAnnotationFreeText(PDFObjectReferen
     objectBuilder << subject;
     objectBuilder.endDictionaryItem();
     objectBuilder.beginDictionaryItem("Q");
-    objectBuilder << WrapFreeTextAlignment(style.textAlignment);
+    objectBuilder << WrapFreeTextAlignment(textStyle.textAlignment);
     objectBuilder.endDictionaryItem();
     objectBuilder.beginDictionaryItem("DA");
-    objectBuilder << WrapString(createFreeTextDefaultAppearance(style));
+    objectBuilder << WrapString(createFreeTextDefaultAppearance(textStyle));
     objectBuilder.endDictionaryItem();
+    if (style.vertical)
+    {
+        objectBuilder.beginDictionaryItem(FREE_TEXT_VERTICAL_KEY);
+        objectBuilder << true;
+        objectBuilder.endDictionaryItem();
+    }
     if (style.backgroundColor.isValid())
     {
         // inkpage: background of the text box

@@ -2611,6 +2611,11 @@ PDFAnnotationProperties PDFAnnotationManipulator::getProperties(const PDFObjectS
         properties.fontFamily = PDFDocumentBuilder::decodeFreeTextFontName(appearance.getFontName());
         properties.fontSize = appearance.getFontSize() > 0.0 ? appearance.getFontSize() : defaultStyle.fontSize;
         properties.textColor = appearance.getFontColor().isValid() ? appearance.getFontColor() : defaultStyle.textColor;
+        properties.vertical = freeText->isVertical();
+        if (properties.vertical)
+        {
+            properties.text = PDFDocumentBuilder::removeVerticalFreeTextBreaks(properties.text);
+        }
 
         switch (freeText->getJustification())
         {
@@ -2661,10 +2666,20 @@ bool PDFAnnotationManipulator::setProperties(PDFDocumentBuilder* builder, PDFObj
     PDFObjectFactory factory;
     factory.beginDictionary();
 
-    if (supported.testAnyFlags(PDFAnnotationProperties::Text | PDFAnnotationProperties::Comment) && properties.text != current.text)
+    // inkpage: a vertical inline text has a line break after each letter, it is centered
+    const bool isVertical = supported.testFlag(PDFAnnotationProperties::Text) && properties.vertical;
+    if (supported.testAnyFlags(PDFAnnotationProperties::Text | PDFAnnotationProperties::Comment) && (properties.text != current.text || isVertical != current.vertical))
     {
         factory.beginDictionaryItem("Contents");
-        factory << properties.text;
+        factory << (isVertical ? PDFDocumentBuilder::createVerticalFreeText(properties.text) : properties.text);
+        factory.endDictionaryItem();
+        hasEntries = true;
+    }
+
+    if (supported.testFlag(PDFAnnotationProperties::Text) && isVertical != current.vertical)
+    {
+        factory.beginDictionaryItem(PDFDocumentBuilder::FREE_TEXT_VERTICAL_KEY);
+        factory << isVertical;
         factory.endDictionaryItem();
         hasEntries = true;
     }
@@ -2688,7 +2703,7 @@ bool PDFAnnotationManipulator::setProperties(PDFDocumentBuilder* builder, PDFObj
             hasEntries = true;
         }
 
-        const Qt::Alignment alignment = properties.alignment & Qt::AlignHorizontal_Mask;
+        const Qt::Alignment alignment = isVertical ? Qt::AlignHCenter : (properties.alignment & Qt::AlignHorizontal_Mask);
         if (alignment != (current.alignment & Qt::AlignHorizontal_Mask))
         {
             factory.beginDictionaryItem("Q");
