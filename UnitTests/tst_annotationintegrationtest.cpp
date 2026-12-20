@@ -29,6 +29,7 @@
 #include "pdfdrawspacecontroller.h"
 #include "pdfwidgetannotation.h"
 #include "pdfwidgettool.h"
+#include "pdfadvancedtools.h"
 #include "pdfcms.h"
 #include "pdfprogress.h"
 
@@ -80,6 +81,7 @@ private slots:
     void outlineItemDeleteHasShortcut();
     void fillOfSelectedAnnotations();
     void backgroundOfInlineText();
+    void styleOfSelectedInlineTextIsRemembered();
     void lineStyleOfSelectedStrokes();
     void dashedStrokeIsDrawnByRenderers();
     void filledPolylineIsFilled();
@@ -635,6 +637,57 @@ void AnnotationIntegrationTest::backgroundOfInlineText()
     // The color of the text is not changed
     const PDFDictionary* dictionary = fixture.document->getDictionaryFromObject(fixture.document->getObjectByReference(yellow));
     QCOMPARE(PDFDocumentBuilder::getDefaultFreeTextAppearance(dictionary).getFontColor().rgb(), QColor(Qt::red).rgb());
+}
+
+void AnnotationIntegrationTest::styleOfSelectedInlineTextIsRemembered()
+{
+    PDFDocumentBuilder builder;
+    const PDFObjectReference page = builder.appendPage(QRectF(0, 0, 300, 300));
+    PDFFreeTextStyle style;
+    style.backgroundColor = Qt::white;
+    const PDFObjectReference text = builder.createAnnotationFreeText(page, QRectF(20, 20, 100, 30), "Title", QString(), "Text", style, false);
+    const PDFObjectReference square = builder.createAnnotationSquare(page, QRectF(20, 100, 40, 40), 1.0, QColor(), Qt::blue, "Title", QString(), QString());
+    IntegrationFixture fixture(builder.build());
+
+    const QString styleId = PDFAnnotationStyleSettings::STYLE_INLINE_TEXT;
+    PDFAnnotationStyleSettings::setStyle(styleId, PDFCreateFreeTextTool::createDefaultStyle());
+    auto storedStyle = [&styleId]() { return PDFAnnotationStyleSettings::getStyle(styleId, PDFCreateFreeTextTool::createDefaultStyle()); };
+
+    pdfviewer::PDFAnnotationStyleToolBar toolBar(nullptr);
+    toolBar.setAnnotationManager(&fixture.annotations);
+    toolBar.show();
+
+    // A plain click (an earlier Ctrl + click of a test leaves the modifier in QGuiApplication)
+    auto clickRed = [&toolBar]()
+    {
+        QTest::mouseClick(toolBar.widgetForAction(toolBar.findChild<QAction*>("actionStyleColor6")), Qt::LeftButton, Qt::NoModifier);
+    };
+
+    // A change of another annotation is not the style of the inline text
+    fixture.annotations.setSelectedAnnotations({ square });
+    clickRed();
+    QCOMPARE(storedStyle(), PDFCreateFreeTextTool::createDefaultStyle());
+
+    // The changes of the selected inline text (text color, background, alignment) are the
+    // style of the next inline text
+    fixture.annotations.setSelectedAnnotations({ text });
+    clickRed();
+    QCOMPARE(storedStyle().strokeColor, QColor(255, 0, 0));
+    QVERIFY(storedStyle().fillColor.isValid());
+    toolBar.findChild<QAction*>("actionStyleFill")->trigger();
+    QVERIFY(!storedStyle().fillColor.isValid());
+    toolBar.findChild<QAction*>("actionStyleAlignRight")->trigger();
+    QCOMPARE(storedStyle().textAlignment, int(Qt::AlignRight));
+
+    // The style manager of the tool takes it when the tool is chosen
+    fixture.annotations.clearSelection();
+    PDFAnnotationStyleManager manager(nullptr, PDFAnnotationStyleManager::StrokeColor | PDFAnnotationStyleManager::FillColor | PDFAnnotationStyleManager::Font,
+                                      PDFCreateFreeTextTool::createDefaultStyle(), styleId);
+    manager.activateStyle();
+    QCOMPARE(manager.getStyle().strokeColor, QColor(255, 0, 0));
+    QVERIFY(!manager.getStyle().fillColor.isValid());
+    QCOMPARE(manager.getStyle().textAlignment, int(Qt::AlignRight));
+    manager.deactivateStyle();
 }
 
 void AnnotationIntegrationTest::lineStyleOfSelectedStrokes()

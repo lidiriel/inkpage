@@ -24,6 +24,7 @@
 #include <QPointer>
 
 #include <array>
+#include <functional>
 
 class QActionGroup;
 
@@ -128,6 +129,10 @@ private:
     QIcon createColorBarIcon(const QString& iconFileName, const QColor& color) const;
     void onColorTriggered(const QColor& color);
     bool hasSelection() const;
+
+    /// inkpage: a change of the selected inline texts is also the style of the next
+    /// inline text (stored style of the inline text tool, reloaded when the tool is chosen)
+    void rememberInlineTextStyle(const std::function<void(pdf::PDFAnnotationStyle&)>& change);
 
     QPointer<pdf::PDFWidgetAnnotationManager> m_annotationManager;
     QActionGroup* m_colorGroup;

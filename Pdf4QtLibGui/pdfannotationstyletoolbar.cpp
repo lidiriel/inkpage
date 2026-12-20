@@ -16,6 +16,7 @@
 
 #include "pdfannotationstyletoolbar.h"
 #include "pdfwidgetannotation.h"
+#include "pdfadvancedtools.h"
 #include "pdfwidgetutils.h"
 #include "pdffontdialog.h"
 
@@ -250,6 +251,7 @@ void PDFAnnotationStyleToolBar::applyColor(const QColor& color)
     }
     else if (hasSelection())
     {
+        rememberInlineTextStyle([color](pdf::PDFAnnotationStyle& style) { style.strokeColor = color; });
         m_annotationManager->setSelectedAnnotationsColor(color);
     }
 
@@ -266,6 +268,7 @@ void PDFAnnotationStyleToolBar::applyFill(bool enabled)
     }
     else if (hasSelection())
     {
+        rememberInlineTextStyle([enabled](pdf::PDFAnnotationStyle& style) { style.fillColor = enabled ? QColor(Qt::white) : QColor(); });
         m_annotationManager->setSelectedAnnotationsFillColor([enabled](const pdf::PDFAnnotation* annotation)
         {
             return enabled ? getFillColor(annotation) : QColor();
@@ -280,6 +283,7 @@ void PDFAnnotationStyleToolBar::applyFillColor(const QColor& color)
     pdf::PDFAnnotationStyleManager* manager = pdf::PDFAnnotationStyleHub::getInstance()->getActiveManager();
     if (color.isValid() && !manager && hasSelection() && m_annotationManager->canFillSelectedAnnotations())
     {
+        rememberInlineTextStyle([color](pdf::PDFAnnotationStyle& style) { style.fillColor = color; });
         m_annotationManager->setSelectedAnnotationsFillColor([color](const pdf::PDFAnnotation*) { return color; });
         updateActions();
         return;
@@ -350,6 +354,11 @@ void PDFAnnotationStyleToolBar::applyFont(const QString& fontFamily, pdf::PDFRea
     }
     else if (!manager && hasSelection())
     {
+        rememberInlineTextStyle([&fontFamily, fontSize](pdf::PDFAnnotationStyle& style)
+        {
+            style.fontFamily = fontFamily;
+            style.fontSize = fontSize;
+        });
         m_annotationManager->setSelectedAnnotationsFont(fontFamily, fontSize);
     }
 
@@ -425,6 +434,7 @@ void PDFAnnotationStyleToolBar::applyAlignment(Qt::Alignment alignment)
     }
     else if (!manager && hasSelection())
     {
+        rememberInlineTextStyle([alignment](pdf::PDFAnnotationStyle& style) { style.textAlignment = int(alignment); });
         m_annotationManager->setSelectedAnnotationsAlignment(alignment);
     }
 
@@ -629,6 +639,20 @@ QIcon PDFAnnotationStyleToolBar::createColorBarIcon(const QString& iconFileName,
 bool PDFAnnotationStyleToolBar::hasSelection() const
 {
     return m_annotationManager && m_annotationManager->hasSelection();
+}
+
+void PDFAnnotationStyleToolBar::rememberInlineTextStyle(const std::function<void(pdf::PDFAnnotationStyle&)>& change)
+{
+    // The selection holds an inline text, when the font of an inline text can be read
+    if (!m_annotationManager || !m_annotationManager->getSelectedInlineTextFont(nullptr, nullptr))
+    {
+        return;
+    }
+
+    const QString styleId = pdf::PDFAnnotationStyleSettings::STYLE_INLINE_TEXT;
+    pdf::PDFAnnotationStyle style = pdf::PDFAnnotationStyleSettings::getStyle(styleId, pdf::PDFCreateFreeTextTool::createDefaultStyle());
+    change(style);
+    pdf::PDFAnnotationStyleSettings::setStyle(styleId, style);
 }
 
 }   // namespace pdfviewer
