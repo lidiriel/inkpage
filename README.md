@@ -134,6 +134,24 @@ Predictive Text > Enable Predictive Text.
   languages of PDF4QT (Czech, Korean, Russian, Turkish, Chinese) translate
   the PDF4QT parts only.
 
+### Plugins
+
+Some functions are plugins, loaded from `lib/inkpage/plugins`. Each one can be
+turned off in Tools > Options > Plugins (the change applies at the next
+start).
+
+| Plugin | Menu | What it does | Origin |
+| ------ | ---- | ------------ | ------ |
+| Editor | Edit > Editor (Ctrl+Shift+E) | Edits the page content itself: texts, images, shapes and freehand drawings of the page | PDF4QT |
+| Object Inspector | Tools > Object Inspector | Explores the internal structure of the document: objects, decompressed streams, images, statistics; objects can be modified directly | PDF4QT |
+| Predictive Text | Tools > Predictive Text | Word completion while an inline text is typed, off by default (see [Predictive text](#predictive-text-tools-menu)) | inkpage |
+| Redact | Tools > Redact | Marks rectangles, texts or pages, then creates a redacted document: the content under the marks is removed from the file | PDF4QT |
+| Scanner | Tools > Scanner | Scans pages with a SANE scanner (USB or network) and appends them to the document or creates a new one; network scanners are searched in the background | PDF4QT, extended by inkpage |
+| Signature | Tools > Signature | Signs the document electronically (a drawn signature) or digitally with a certificate; certificates manager | PDF4QT |
+
+The Scanner plugin is built only when SANE (`libsane-dev`) is found; the
+Debian package always contains it.
+
 ### From PDF4QT
 
 Form filling, digital signatures (sign, validate, certificates), encryption
