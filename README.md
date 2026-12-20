@@ -105,6 +105,27 @@ handwritten notes can be hidden in one click.
   the scanned pages (straighten, split, crop), Put OCR Text in a Layer for
   files recognized by another program (OCRmyPDF).
 
+### Predictive text (Tools menu)
+
+Word completion while an inline text is typed, off by default: Tools >
+Predictive Text > Enable Predictive Text.
+
+- After 3 letters, a list under the word shows the most frequent words
+  starting with them (6 visible, 30 by scrolling). **Enter** puts the
+  highlighted word in the text (Undo removes it), **Up/Down** and **Page
+  Up/Down** move the highlight, **Alt+1...Alt+9** pick a visible word, a
+  click picks it too, **Esc** closes the list (a second Esc validates the
+  text). With no list shown, the keys do what they always do.
+- French and English word lists; French completes elided words (`l'arb`:
+  `l'arbre`) and moves the verb forms agreeing with the subject first
+  (`nous mang`: `mangeons`, `j'ai mang`: `mangé`, `il faut mang`: `manger`).
+- Tools > Predictive Text > Settings...: language (the language of the
+  interface by default), letters typed before the suggestions, number of
+  words, key putting the word in the text (Enter, Tab or both).
+- Ported from Predictive Writer (https://github.com/lidiriel/predictwriter),
+  a LibreOffice extension by the same author; not available for vertical
+  text yet.
+
 ### Interface
 
 - Toolbars at the top or on the right side of the window (View > Toolbar
@@ -145,6 +166,11 @@ The shortcuts can be changed in Tools > Options > Shortcuts.
 | Page Geometry | Ctrl+Shift+R |
 | Options | Ctrl+K |
 | Edit page content (Editor) | Ctrl+Shift+E |
+
+While the word list of Predictive Text is shown, Enter (or the key chosen in
+its settings) puts the highlighted word in the text, Up/Down and Page
+Up/Down move the highlight, Alt+1...Alt+9 pick a word and Esc closes the
+list.
 
 While the page content is edited, the Editor tools have one-letter
 shortcuts (T text, F freehand, R rectangle, L line...), shown in the Edit >
@@ -316,7 +342,7 @@ changelog or in the metainfo.
 | `Pdf4QtLibWidgets/` | Page widget, annotation tools, page content editor |
 | `Pdf4QtLibGui/` | Application shell: main window, program controller, sidebar, dialogs, toolbars |
 | `Pdf4QtOcrTesseract/` | Adapter of the Tesseract engine |
-| `Pdf4QtEditorPlugins/` | Plugins: Editor, ObjectInspector, Signature, Redact, Scanner |
+| `Pdf4QtEditorPlugins/` | Plugins: Editor, ObjectInspector, Signature, Redact, Scanner, PredictiveText (with its word lists in `data/`) |
 | `InkPage/` | The application (`main.cpp`) |
 | `UnitTests/` | QtTest programs, one per area |
 | `translations/` | `PDF4QT_<language>.ts` files |
@@ -367,7 +393,9 @@ conformance notes) are the documents of PDF4QT 1.7.0.0, kept for reference.
 ## 7. Roadmap
 
 - Translations: Czech, then the other languages.
-- Predictive text while typing an inline text (word completion).
+- Predictive text: prediction from the previous words (n-gram model, as in
+  Predictive Writer), next word after a space, German and Spanish word
+  lists, word frequencies for English.
 - Remove the functions of the PDF4QT libraries that inkpage does not use.
 
 ## 8. History of the fork
@@ -417,6 +445,14 @@ Background) are the page backgrounds of Xournal++
 (https://github.com/xournalpp/xournalpp, GPL-2.0-or-later), drawn with the
 same sizes, colors and algorithms (`src/core/view/background`). The erasers
 and the Insert Vertical Space tool follow the behaviour of Xournal++.
+
+The word lists of Predictive Text come from Predictive Writer: the French
+word forms and grammar tags are generated from the Hunspell dictionary
+"Dictionnaires Français Dicollecte" (Grammalecte, MPL-2.0), the English
+ones from the Hunspell en_US dictionary (SCOWL licence); the French word
+frequencies come from FrequencyWords by Hermit Dave (OpenSubtitles 2018)
+and the scores of the elided pairs from French Wikipedia, both CC BY-SA
+4.0. Details in `3rdparty_licenses/wordlists_notice.txt`.
 
 ### Licence
 
@@ -469,6 +505,7 @@ are included, inkpage as a whole is distributed under the GPL version 3.
 | Leptonica, http://www.leptonica.org/ (OCR) | BSD-2-Clause |
 | Tesseract language models, https://github.com/tesseract-ocr/tessdata_fast (OCR) | Apache-2.0 |
 | SANE, http://www.sane-project.org/ (Scanner plugin) | GPL-2.0+ with an exception for the backends |
+| Word lists of Predictive Text (data files, see above) | MPL-2.0, SCOWL licence, CC BY-SA 4.0 |
 
 ### Disclaimer
 
