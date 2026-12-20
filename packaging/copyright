@@ -48,6 +48,27 @@ License: BSL-1.0
 Comment: Clipper2, https://github.com/AngusJohnson/Clipper2, built from source
  and installed in /usr/lib/<triplet>/inkpage.
 
+Files: Pdf4QtEditorPlugins/PredictiveTextPlugin/data/fr_FR.*
+       usr/share/inkpage/predictive/fr_FR.*
+Copyright: 2007-2018 Dicollecte contributors
+           Hermit Dave (FrequencyWords), OpenSubtitles
+           French Wikipedia contributors
+           2026 Ludovic Mercier
+License: MPL-2.0 and CC-BY-SA-4.0
+Comment: Word lists of the Predictive Text plugin, from Predictive Writer
+ (https://github.com/lidiriel/predictwriter). The word forms and grammar tags
+ come from the Hunspell dictionary "Dictionnaires Français Dicollecte"
+ (MPL-2.0); the frequencies (FrequencyWords, OpenSubtitles 2018) and the
+ scores of the elided pairs (French Wikipedia) are CC-BY-SA-4.0. Details in
+ /usr/share/inkpage/licenses/wordlists_notice.txt.
+
+Files: Pdf4QtEditorPlugins/PredictiveTextPlugin/data/en_US.*
+       usr/share/inkpage/predictive/en_US.*
+Copyright: 2000-2011 Kevin Atkinson and the other SCOWL authors
+License: SCOWL
+Comment: English word forms of the Predictive Text plugin, generated from the
+ Hunspell en_US dictionary (SCOWL, http://wordlist.aspell.net).
+
 License: GPL-3+
  This program is free software: you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -80,6 +101,23 @@ License: CC-BY
  provided that appropriate credit is given, a link to the license is
  provided and changes are indicated. The author does not state a version
  of the license.
+
+License: MPL-2.0
+ On Debian systems, the complete text of the Mozilla Public License 2.0 can be
+ found in "/usr/share/common-licenses/MPL-2.0".
+
+License: SCOWL
+ Permission to use, copy, modify, distribute and sell these word lists, the
+ associated scripts, the output created from the scripts, and its
+ documentation for any purpose is hereby granted without fee, provided that
+ the above copyright notice appears in all copies and that both that
+ copyright notice and this permission notice appear in supporting
+ documentation. Kevin Atkinson makes no representations about the suitability
+ of this array for any purpose. It is provided "as is" without express or
+ implied warranty.
+ .
+ The copyright notices of the word lists included in SCOWL are in
+ /usr/share/inkpage/licenses/wordlists_SCOWL.txt.
 
 License: CC0-1.0
  On Debian systems, the complete text of the Creative Commons CC0 1.0

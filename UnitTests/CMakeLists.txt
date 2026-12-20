@@ -183,6 +183,25 @@ set_target_properties(UnitTestsScannedPdfBuilder PROPERTIES
 add_test(UnitTestsScannedPdfBuilder "${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}/UnitTestsScannedPdfBuilder")
 set_tests_properties(UnitTestsScannedPdfBuilder PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# The engine of the Predictive Text plugin is compiled into the test, with the word lists of the source tree
+set(PREDICTIVE_TEXT_DIR ${CMAKE_SOURCE_DIR}/Pdf4QtEditorPlugins/PredictiveTextPlugin)
+add_executable(UnitTestsPredictiveText
+	tst_predictivetexttest.cpp
+	${PREDICTIVE_TEXT_DIR}/predictiveengine.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivegrammar.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivekeymap.cpp
+	${PREDICTIVE_TEXT_DIR}/predictivewordlist.cpp
+)
+
+target_include_directories(UnitTestsPredictiveText PRIVATE ${PREDICTIVE_TEXT_DIR})
+target_compile_definitions(UnitTestsPredictiveText PRIVATE PREDICTIVE_TEXT_DATA_DIR="${PREDICTIVE_TEXT_DIR}/data")
+target_link_libraries(UnitTestsPredictiveText PRIVATE Qt6::Core Qt6::Test)
+
+set_target_properties(UnitTestsPredictiveText PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}
+)
+add_test(UnitTestsPredictiveText "${CMAKE_BINARY_DIR}/${PDF4QT_INSTALL_BIN_DIR}/UnitTestsPredictiveText")
+
 add_executable(UnitTestsMeasure
 	tst_measuretest.cpp
 )
