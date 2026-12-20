@@ -18,8 +18,9 @@
       written as an invisible, searchable text layer.
     </p>
     <p>
-      Plugins add an object inspector, digital signatures, redaction and
-      scanning of paper documents. The toolbars can be placed at the top or
+      Plugins add an object inspector, digital signatures, redaction,
+      scanning of paper documents and word completion while a text is typed
+      (French and English). The toolbars can be placed at the top or
       on the right side of the window.
     </p>
   </description>
@@ -33,6 +34,7 @@
   <content_rating type="oars-1.1"/>
   <launchable type="desktop-id">io.github.inkpage.desktop</launchable>
   <releases>
+    <release version="0.8.0" date="2026-12-20"/>
     <release version="0.7.0" date="2026-12-20"/>
     <release version="0.6.0" date="2026-12-19"/>
     <release version="0.5.0" date="2026-12-06"/>

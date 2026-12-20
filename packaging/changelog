@@ -1,3 +1,21 @@
+inkpage (0.8.0) unstable; urgency=medium
+
+  * Predictive Text plugin (Tools > Predictive Text, off by default): while
+    an inline text is typed, a list under the word shows the most frequent
+    words starting with the typed letters. Enter puts the highlighted word
+    in the text, Up/Down and Page Up/Down move the highlight, Alt+1...Alt+9
+    pick a word, Esc closes the list. French and English word lists; in
+    French, elided words are completed (l'arb: l'arbre) and the verb forms
+    agreeing with the subject come first (nous mang: mangeons). Settings:
+    language, letters typed before the suggestions, number of words, key
+    putting the word in the text. Ported from the LibreOffice extension
+    Predictive Writer; the word lists are installed in
+    /usr/share/inkpage/predictive.
+  * Translations of the new strings into French, Spanish and German.
+  * README: list of the plugins.
+
+ -- Ludovic Mercier <ludovic@scilink.net>  Sun, 20 Dec 2026 19:30:02 +0100
+
 inkpage (0.7.0) unstable; urgency=medium
 
   * Vertical inline text: the letters are stacked one below the other, as
