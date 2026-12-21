@@ -24,6 +24,7 @@ class QLabel;
 class QLineEdit;
 class QMenu;
 class QTimer;
+class QToolButton;
 
 namespace pdf
 {
@@ -34,7 +35,8 @@ namespace pdfviewer
 {
 
 /// Search field of the menu bar: the text typed in it is searched in the document.
-/// The lens at the left of the field opens a menu with the options of the search.
+/// The lens at the left of the field opens a menu with the options of the search,
+/// the arrows at its right go to the previous and to the next result.
 class PDFSearchField : public QWidget
 {
     Q_OBJECT
@@ -49,7 +51,8 @@ public:
     /// \param findTool Find tool
     void setFindTool(pdf::PDFFindTextTool* findTool);
 
-    /// Adds actions to the menu of the lens
+    /// Adds actions to the menu of the lens. The actions Find Previous and Find Next
+    /// are also used by the arrow buttons.
     /// \param actions Actions
     void addMenuActions(const QList<QAction*>& actions);
 
@@ -68,8 +71,21 @@ private:
     void search();
     void goToNextResult(bool isBackward);
 
+    /// Creates an arrow button at the right of the field
+    /// \param objectName Object name of the button
+    /// \param arrowType Arrow displayed by the button
+    /// \param isBackward Go to the previous result, instead of the next one
+    QToolButton* createResultButton(const QString& objectName, Qt::ArrowType arrowType, bool isBackward);
+
+    /// The button is enabled and has the help text (with the shortcut) as the action
+    /// \param button Button
+    /// \param action Action followed by the button
+    void connectResultButton(QToolButton* button, QAction* action);
+
     QLineEdit* m_edit;
     QLabel* m_resultLabel;
+    QToolButton* m_previousButton;
+    QToolButton* m_nextButton;
     QMenu* m_menu;
     QAction* m_caseSensitiveAction;
     QAction* m_wholeWordsAction;

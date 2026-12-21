@@ -1953,10 +1953,28 @@ void EditorMainWindowTest::searchField()
     QVERIFY(edit && label);
     QVERIFY(edit->isVisible());
 
+    // The arrow buttons are at the right of the field: previous, then next result
+    QToolButton* previousButton = window.findChild<QToolButton*>("searchFieldPreviousButton");
+    QToolButton* nextButton = window.findChild<QToolButton*>("searchFieldNextButton");
+    QVERIFY(previousButton && nextButton);
+    QCOMPARE(previousButton->arrowType(), Qt::UpArrow);
+    QCOMPARE(nextButton->arrowType(), Qt::DownArrow);
+    QVERIFY(previousButton->isVisible() && nextButton->isVisible());
+    QVERIFY(edit->geometry().right() < previousButton->x());
+    QVERIFY(previousButton->geometry().right() < nextButton->x());
+    QVERIFY(window.menuBar()->rect().contains(QRect(nextButton->mapTo(window.menuBar(), QPoint(0, 0)), nextButton->size())));
+    for (const auto& [button, actionName] : { std::make_pair(previousButton, "actionFindPrevious"), std::make_pair(nextButton, "actionFindNext") })
+    {
+        const QKeySequence shortcut = window.findChild<QAction*>(actionName)->shortcut();
+        QVERIFY(!shortcut.isEmpty());
+        QVERIFY2(button->toolTip().contains(shortcut.toString(QKeySequence::NativeText)), qPrintable(button->toolTip()));
+    }
+
     // Without a document, nothing is searched
     QTest::keyClicks(edit, "a");
     QTest::keyClick(edit, Qt::Key_Return);
     QVERIFY(!label->isVisible());
+    QVERIFY(!previousButton->isEnabled() && !nextButton->isEnabled());
     edit->clear();
 
     PDFProgramController* controller = window.getProgramController();
@@ -1977,6 +1995,19 @@ void EditorMainWindowTest::searchField()
     QCOMPARE(label->text(), QString("2/3"));
     QTest::keyClick(edit, Qt::Key_Return, Qt::ShiftModifier);
     QCOMPARE(label->text(), QString("1/3"));
+
+    // Arrow buttons, from the last result to the first one and back; the field keeps the focus
+    edit->setFocus();
+    QVERIFY(previousButton->isEnabled() && nextButton->isEnabled());
+    QTest::mouseClick(nextButton, Qt::LeftButton);
+    QCOMPARE(label->text(), QString("2/3"));
+    QTest::mouseClick(previousButton, Qt::LeftButton);
+    QCOMPARE(label->text(), QString("1/3"));
+    QTest::mouseClick(previousButton, Qt::LeftButton);
+    QCOMPARE(label->text(), QString("3/3"));
+    QTest::mouseClick(nextButton, Qt::LeftButton);
+    QCOMPARE(label->text(), QString("1/3"));
+    QCOMPARE(window.focusWidget(), edit);
 
     // Options of the menu of the lens
     QVERIFY(window.findChild<QAction*>("actionSearchMenu"));
@@ -2001,6 +2032,7 @@ void EditorMainWindowTest::searchField()
     // Another tool ends the search, Ctrl+F starts it again
     controller->getToolManager()->setActiveTool(nullptr);
     QVERIFY(!label->isVisible());
+    QVERIFY(!previousButton->isEnabled() && !nextButton->isEnabled());
     find->trigger();
     QTRY_COMPARE(label->text(), QString("1/3"));
     QVERIFY(label->isVisible());
@@ -2008,6 +2040,7 @@ void EditorMainWindowTest::searchField()
     // No result
     edit->setText("absent");
     QTRY_COMPARE(label->text(), QString("0/0"));
+    QVERIFY(!previousButton->isEnabled() && !nextButton->isEnabled());
 
     // Escape ends the search
     QTest::keyClick(edit, Qt::Key_Escape);

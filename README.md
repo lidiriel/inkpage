@@ -92,7 +92,8 @@ handwritten notes can be hidden in one click.
   a column of buttons.
 - Page navigation (first page, page number, number of pages, last page) at
   the bottom left of the window, zoom at the bottom right.
-- Search field in the menu bar (Ctrl+F), advanced search (Ctrl+Shift+F),
+- Search field in the menu bar (Ctrl+F) with two arrow buttons (previous and
+  next result), advanced search (Ctrl+Shift+F),
   Help > Find Action to run any command by its name.
 
 ### OCR (Edit menu)

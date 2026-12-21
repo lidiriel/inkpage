@@ -25,6 +25,7 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QTimer>
+#include <QToolButton>
 
 namespace pdfviewer
 {
@@ -33,6 +34,8 @@ PDFSearchField::PDFSearchField(QWidget* parent) :
     BaseClass(parent),
     m_edit(new QLineEdit(this)),
     m_resultLabel(new QLabel(this)),
+    m_previousButton(nullptr),
+    m_nextButton(nullptr),
     m_menu(new QMenu(this)),
     m_caseSensitiveAction(nullptr),
     m_wholeWordsAction(nullptr),
@@ -64,6 +67,12 @@ PDFSearchField::PDFSearchField(QWidget* parent) :
     m_edit->setClearButtonEnabled(true);
     m_edit->setFixedWidth(pdf::PDFWidgetUtils::scaleDPI_x(this, DEFAULT_WIDTH));
     m_edit->installEventFilter(this);
+
+    m_previousButton = createResultButton("searchFieldPreviousButton", Qt::UpArrow, true);
+    m_nextButton = createResultButton("searchFieldNextButton", Qt::DownArrow, false);
+    layout->setSpacing(pdf::PDFWidgetUtils::scaleDPI_x(this, 2));
+    layout->addWidget(m_previousButton);
+    layout->addWidget(m_nextButton);
 
     m_caseSensitiveAction = m_menu->addAction(tr("&Case Sensitive"));
     m_caseSensitiveAction->setObjectName("actionSearchCaseSensitive");
@@ -116,12 +125,43 @@ void PDFSearchField::addMenuActions(const QList<QAction*>& actions)
         if (action->objectName() == "actionFindPrevious")
         {
             m_previousAction = action;
+            connectResultButton(m_previousButton, action);
         }
         else if (action->objectName() == "actionFindNext")
         {
             m_nextAction = action;
+            connectResultButton(m_nextButton, action);
         }
     }
+}
+
+QToolButton* PDFSearchField::createResultButton(const QString& objectName, Qt::ArrowType arrowType, bool isBackward)
+{
+    QToolButton* button = new QToolButton(this);
+    button->setObjectName(objectName);
+    button->setArrowType(arrowType);
+    button->setAutoRaise(true);
+    button->setEnabled(false);
+
+    // The keyboard focus stays in the field, and the menu bar is not made higher
+    button->setFocusPolicy(Qt::NoFocus);
+    const int size = m_edit->sizeHint().height();
+    button->setFixedSize(size, size);
+
+    connect(button, &QToolButton::clicked, this, [this, isBackward]() { goToNextResult(isBackward); });
+    return button;
+}
+
+void PDFSearchField::connectResultButton(QToolButton* button, QAction* action)
+{
+    auto updateButton = [button, action]()
+    {
+        const QString shortcut = action->shortcut().toString(QKeySequence::NativeText);
+        button->setEnabled(action->isEnabled());
+        button->setToolTip(shortcut.isEmpty() ? action->toolTip() : QString("%1 (%2)").arg(action->toolTip(), shortcut));
+    };
+    connect(action, &QAction::changed, button, updateButton);
+    updateButton();
 }
 
 bool PDFSearchField::eventFilter(QObject* watched, QEvent* event)
