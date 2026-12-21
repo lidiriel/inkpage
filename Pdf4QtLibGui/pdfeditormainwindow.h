@@ -137,14 +137,18 @@ private:
     /// Places the zoom actions and the zoom spin box at the right side of the status bar
     void initializeStatusBarZoom();
 
-    /// Replaces the title of the sidebar by a small toolbar with the navigation
-    /// actions, followed by the float and close buttons of the dock widget
+    /// Places the page navigation (document start, page number, page count, document
+    /// end) and the messages at the left side of the status bar
+    void initializeStatusBarNavigation();
+
+    /// Replaces the title of the sidebar by a small toolbar with the
+    /// collapse, float and close buttons
     void initializeSidebarTitleBar();
 
     /// Copies the state of the page number spin box of the navigation toolbar
-    /// (current page, page count) to the one in the title bar of the sidebar
-    void updateSidebarPageNumber();
-    void onSidebarPageEntered();
+    /// (current page, page count) to the page field of the status bar
+    void updateStatusBarPageNumber();
+    void onStatusBarPageEntered();
 
     /// Collapses the sidebar (only the buttons of its pages are shown), or expands it
     void setSidebarCollapsed(bool collapsed);
@@ -178,8 +182,8 @@ private:
     QDockWidget* m_advancedFindDockWidget;
     QSpinBox* m_pageNumberSpinBox;
     QLabel* m_pageNumberLabel;
-    QLineEdit* m_sidebarPageEdit;
-    QLabel* m_sidebarPageCountLabel;
+    QLineEdit* m_statusBarPageEdit;
+    QLabel* m_statusBarPageCountLabel;
     QAction* m_sidebarCollapseAction;
     int m_sidebarExpandedWidth;
     QDoubleSpinBox* m_pageZoomSpinBox;

@@ -90,6 +90,8 @@ handwritten notes can be hidden in one click.
   the Pages menu or a thumbnail), thumbnails, layers, attachments,
   signatures, list of the notes by page and author. It can be collapsed to
   a column of buttons.
+- Page navigation (first page, page number, number of pages, last page) at
+  the bottom left of the window, zoom at the bottom right.
 - Search field in the menu bar (Ctrl+F), advanced search (Ctrl+Shift+F),
   Help > Find Action to run any command by its name.
 

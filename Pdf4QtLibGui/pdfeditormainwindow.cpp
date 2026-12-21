@@ -99,8 +99,8 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_advancedFindDockWidget(nullptr),
     m_pageNumberSpinBox(nullptr),
     m_pageNumberLabel(nullptr),
-    m_sidebarPageEdit(nullptr),
-    m_sidebarPageCountLabel(nullptr),
+    m_statusBarPageEdit(nullptr),
+    m_statusBarPageCountLabel(nullptr),
     m_sidebarCollapseAction(nullptr),
     m_sidebarExpandedWidth(0),
     m_pageZoomSpinBox(nullptr),
@@ -287,6 +287,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     m_pageZoomSpinBox->setAlignment(Qt::AlignVCenter | Qt::AlignRight);
     connect(m_pageZoomSpinBox, &QDoubleSpinBox::editingFinished, this, &PDFEditorMainWindow::onPageZoomSpinboxEditingFinished);
     initializeStatusBarZoom();
+    initializeStatusBarNavigation();
 
     // Tools: the text selection tools are grouped in one button, it shows the last
     // used one (also after a restart)
@@ -547,7 +548,7 @@ void PDFEditorMainWindow::updateUI(bool fullUpdate)
     }
 
     m_pageZoomSpinBox->setValue(m_programController->getPdfWidget()->getDrawWidgetProxy()->getZoom() * 100);
-    updateSidebarPageNumber();
+    updateStatusBarPageNumber();
 }
 
 QMenu* PDFEditorMainWindow::addToolMenu(QString name, pdf::PDFPlugin::PluginMenuLocation location)
@@ -897,6 +898,57 @@ void PDFEditorMainWindow::initializeStatusBarZoom()
     statusBar()->addPermanentWidget(zoomWidget);
 }
 
+void PDFEditorMainWindow::initializeStatusBarNavigation()
+{
+    // Page navigation at the bottom left. QStatusBar hides its normal (left) widgets while
+    // a temporary message is shown, and shows no message at the right of a permanent widget.
+    // So this widget is permanent, it takes the free width and shows the messages itself.
+    QWidget* navigationWidget = new QWidget(this);
+    navigationWidget->setObjectName("statusBarNavigationWidget");
+    QHBoxLayout* layout = new QHBoxLayout(navigationWidget);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(pdf::PDFWidgetUtils::scaleDPI_x(navigationWidget, 2));
+
+    const QSize iconSize = pdf::PDFWidgetUtils::scaleDPI(this, QSize(16, 16));
+    auto addButton = [navigationWidget, layout, iconSize](QAction* action)
+    {
+        QToolButton* button = new QToolButton(navigationWidget);
+        button->setDefaultAction(action);
+        button->setAutoRaise(true);
+        button->setIconSize(iconSize);
+        layout->addWidget(button);
+    };
+
+    addButton(ui->actionGoToDocumentStart);
+
+    // The page number is a simple field followed by the count of pages, as in Evince
+    m_statusBarPageEdit = new QLineEdit(navigationWidget);
+    m_statusBarPageEdit->setObjectName("statusBarPageEdit");
+    m_statusBarPageEdit->setFixedWidth(m_statusBarPageEdit->fontMetrics().horizontalAdvance("99999") + pdf::PDFWidgetUtils::scaleDPI_x(m_statusBarPageEdit, 16));
+    m_statusBarPageEdit->setAlignment(Qt::AlignCenter);
+    m_statusBarPageEdit->setToolTip(tr("Page number"));
+    connect(m_statusBarPageEdit, &QLineEdit::returnPressed, this, &PDFEditorMainWindow::onStatusBarPageEntered);
+    connect(m_statusBarPageEdit, &QLineEdit::editingFinished, this, &PDFEditorMainWindow::updateStatusBarPageNumber);
+    layout->addWidget(m_statusBarPageEdit);
+    m_statusBarPageCountLabel = new QLabel(navigationWidget);
+    m_statusBarPageCountLabel->setObjectName("statusBarPageCountLabel");
+    layout->addWidget(m_statusBarPageCountLabel);
+
+    addButton(ui->actionGoToDocumentEnd);
+
+    // A long message is cut, it does not enlarge the window
+    QLabel* messageLabel = new QLabel(navigationWidget);
+    messageLabel->setObjectName("statusBarMessageLabel");
+    messageLabel->setTextFormat(Qt::PlainText);
+    messageLabel->setIndent(pdf::PDFWidgetUtils::scaleDPI_x(messageLabel, 8));
+    messageLabel->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    connect(statusBar(), &QStatusBar::messageChanged, messageLabel, &QLabel::setText);
+    layout->addWidget(messageLabel, 1);
+
+    statusBar()->insertPermanentWidget(0, navigationWidget, 1);
+    updateStatusBarPageNumber();
+}
+
 void PDFEditorMainWindow::initializeSidebarTitleBar()
 {
     // The mouse events not used by the buttons are passed to the dock widget, so it can be dragged
@@ -926,22 +978,6 @@ void PDFEditorMainWindow::initializeSidebarTitleBar()
     connect(m_sidebarWidget, &PDFSidebarWidget::pageButtonsWidthChanged, this, [this]() { updateSidebarCollapsedWidth(); });
 
     addButton(m_sidebarCollapseAction)->setObjectName("sidebarCollapseButton");
-    addButton(ui->actionGoToDocumentStart);
-
-    // The page number is a simple field followed by the count of pages, as in Evince
-    m_sidebarPageEdit = new QLineEdit(titleBar);
-    m_sidebarPageEdit->setObjectName("sidebarPageEdit");
-    m_sidebarPageEdit->setFixedWidth(m_sidebarPageEdit->fontMetrics().horizontalAdvance("99999") + pdf::PDFWidgetUtils::scaleDPI_x(m_sidebarPageEdit, 16));
-    m_sidebarPageEdit->setAlignment(Qt::AlignCenter);
-    m_sidebarPageEdit->setToolTip(tr("Page number"));
-    connect(m_sidebarPageEdit, &QLineEdit::returnPressed, this, &PDFEditorMainWindow::onSidebarPageEntered);
-    connect(m_sidebarPageEdit, &QLineEdit::editingFinished, this, &PDFEditorMainWindow::updateSidebarPageNumber);
-    layout->addWidget(m_sidebarPageEdit);
-    m_sidebarPageCountLabel = new QLabel(titleBar);
-    m_sidebarPageCountLabel->setObjectName("sidebarPageCountLabel");
-    layout->addWidget(m_sidebarPageCountLabel);
-    addButton(ui->actionGoToDocumentEnd);
-
     layout->addStretch();
 
     QAction* floatAction = new QAction(style()->standardIcon(QStyle::SP_TitleBarNormalButton), tr("Detach the sidebar"), titleBar);
@@ -956,7 +992,6 @@ void PDFEditorMainWindow::initializeSidebarTitleBar()
     connect(closeAction, &QAction::triggered, m_sidebarDockWidget, &QDockWidget::close);
 
     m_sidebarDockWidget->setTitleBarWidget(titleBar);
-    updateSidebarPageNumber();
 
     QSettings settings(QSettings::IniFormat, QSettings::UserScope, QCoreApplication::organizationName(), QCoreApplication::applicationName());
     m_sidebarExpandedWidth = settings.value(SIDEBAR_EXPANDED_WIDTH_KEY, 0).toInt();
@@ -1014,31 +1049,26 @@ void PDFEditorMainWindow::updateSidebarCollapsedWidth()
     m_sidebarDockWidget->setMaximumWidth(collapsed ? m_sidebarWidget->getPageButtonsWidth() : QWIDGETSIZE_MAX);
 }
 
-void PDFEditorMainWindow::onSidebarPageEntered()
+void PDFEditorMainWindow::onStatusBarPageEntered()
 {
     bool isNumber = false;
-    const int pageNumber = m_sidebarPageEdit->text().trimmed().toInt(&isNumber);
-    if (isNumber && m_sidebarPageEdit->isEnabled())
+    const int pageNumber = m_statusBarPageEdit->text().trimmed().toInt(&isNumber);
+    if (isNumber && m_statusBarPageEdit->isEnabled())
     {
         const int page = qBound(m_pageNumberSpinBox->minimum(), pageNumber, m_pageNumberSpinBox->maximum());
         m_programController->getPdfWidget()->getDrawWidgetProxy()->goToPage(page - 1);
     }
 
-    updateSidebarPageNumber();
+    updateStatusBarPageNumber();
     m_programController->getPdfWidget()->setFocus();
 }
 
-void PDFEditorMainWindow::updateSidebarPageNumber()
+void PDFEditorMainWindow::updateStatusBarPageNumber()
 {
-    if (!m_sidebarPageEdit)
-    {
-        return;
-    }
-
     const bool isEnabled = m_pageNumberSpinBox->isEnabled();
-    m_sidebarPageEdit->setEnabled(isEnabled);
-    m_sidebarPageEdit->setText(isEnabled ? QString::number(m_pageNumberSpinBox->value()) : QString());
-    m_sidebarPageCountLabel->setText(isEnabled ? tr(" of %1 ").arg(m_pageNumberSpinBox->maximum()) : QString());
+    m_statusBarPageEdit->setEnabled(isEnabled);
+    m_statusBarPageEdit->setText(isEnabled ? QString::number(m_pageNumberSpinBox->value()) : QString());
+    m_statusBarPageCountLabel->setText(isEnabled ? tr(" of %1 ").arg(m_pageNumberSpinBox->maximum()) : QString());
 }
 
 void PDFEditorMainWindow::initializeStatusBarAction()

@@ -102,7 +102,8 @@ private slots:
     void statusBarVisibilityIsRemembered();
     void zoomIsInStatusBar();
     void navigationToolBar();
-    void sidebarTitleBarHasNavigation();
+    void navigationIsInStatusBar();
+    void sidebarTitleBar();
     void stickyNoteIsInInsertToolBar();
     void shapesAreGroupedInInsertToolBar();
     void erasersAreGroupedInInsertToolBar();
@@ -238,58 +239,48 @@ void EditorMainWindowTest::navigationToolBar()
     QVERIFY(!mainToolBar->actions().contains(window.findChild<QAction*>("actionGoToNextPage")));
 }
 
-void EditorMainWindowTest::sidebarTitleBarHasNavigation()
+void EditorMainWindowTest::navigationIsInStatusBar()
 {
     PDFEditorMainWindow window;
-    QDockWidget* sidebar = window.findChild<QDockWidget*>("SidebarDockWidget");
-    QVERIFY(sidebar);
-    QWidget* titleBar = sidebar->titleBarWidget();
-    QVERIFY(titleBar);
-    QCOMPARE(titleBar->objectName(), QString("SidebarTitleBar"));
+    QWidget* navigationWidget = window.statusBar()->findChild<QWidget*>("statusBarNavigationWidget");
+    QVERIFY(navigationWidget);
+    QLineEdit* pageEdit = navigationWidget->findChild<QLineEdit*>("statusBarPageEdit");
+    QLabel* pageCountLabel = navigationWidget->findChild<QLabel*>("statusBarPageCountLabel");
+    QLabel* messageLabel = navigationWidget->findChild<QLabel*>("statusBarMessageLabel");
+    QVERIFY(pageEdit && pageCountLabel && messageLabel);
 
-    // Collapse button, the page number between the document start and end, then float and close
-    QLineEdit* pageEdit = titleBar->findChild<QLineEdit*>("sidebarPageEdit");
-    QLabel* pageCountLabel = titleBar->findChild<QLabel*>("sidebarPageCountLabel");
-    QVERIFY(pageEdit);
-    QVERIFY(pageCountLabel);
+    // The page number between the document start and end, then the messages
     QStringList names;
-    for (int i = 0; i < titleBar->layout()->count(); ++i)
+    for (int i = 0; i < navigationWidget->layout()->count(); ++i)
     {
-        if (QWidget* widget = titleBar->layout()->itemAt(i)->widget())
-        {
-            QToolButton* button = qobject_cast<QToolButton*>(widget);
-            names << (button ? button->defaultAction()->objectName() : widget->objectName());
-        }
+        QWidget* widget = navigationWidget->layout()->itemAt(i)->widget();
+        QVERIFY(widget);
+        QToolButton* button = qobject_cast<QToolButton*>(widget);
+        names << (button ? button->defaultAction()->objectName() : widget->objectName());
     }
-    QCOMPARE(names, (QStringList{ "actionSidebarCollapse", "actionGoToDocumentStart", "sidebarPageEdit", "sidebarPageCountLabel", "actionGoToDocumentEnd", "actionSidebarFloat", "actionSidebarClose" }));
-
-    // Each button of the title bar and of the pages of the sidebar has a help text
-    for (QToolButton* button : sidebar->findChildren<QToolButton*>())
-    {
-        if (button->isVisibleTo(sidebar) || button->objectName().endsWith("Button"))
-        {
-            QVERIFY2(!button->toolTip().isEmpty(), qPrintable(button->objectName()));
-        }
-    }
-    for (const char* name : { "outlineButton", "thumbnailsButton", "optionalContentButton", "attachmentsButton", "signaturesButton", "notesButton" })
-    {
-        QToolButton* button = sidebar->findChild<QToolButton*>(name);
-        QVERIFY2(button, name);
-        QVERIFY2(button->toolTip().startsWith(button->text() + " - "), name);
-    }
+    QCOMPARE(names, (QStringList{ "actionGoToDocumentStart", "statusBarPageEdit", "statusBarPageCountLabel", "actionGoToDocumentEnd", "statusBarMessageLabel" }));
     QVERIFY(!pageEdit->isEnabled());
     QVERIFY(pageCountLabel->text().isEmpty());
 
-    // The buttons of the title bar replace the float and close buttons of the dock widget
+    // At the left, the zoom is at the right
+    window.resize(1000, 700);
     window.show();
-    sidebar->show();
     QVERIFY(QTest::qWaitForWindowExposed(&window));
-    titleBar->findChild<QAction*>("actionSidebarFloat")->trigger();
-    QVERIFY(sidebar->isFloating());
-    titleBar->findChild<QAction*>("actionSidebarFloat")->trigger();
-    QVERIFY(!sidebar->isFloating());
-    titleBar->findChild<QAction*>("actionSidebarClose")->trigger();
-    QVERIFY(!sidebar->isVisible());
+    QWidget* zoomWidget = window.statusBar()->findChild<QWidget*>("statusBarZoomWidget");
+    QVERIFY(zoomWidget);
+    QVERIFY(navigationWidget->x() < 20);
+    QVERIFY(navigationWidget->geometry().right() < zoomWidget->x());
+
+    // The navigation stays visible while a message is shown, a long one does not enlarge the window
+    window.statusBar()->showMessage(QString("message ").repeated(200));
+    QCoreApplication::processEvents();
+    QVERIFY(pageEdit->isVisible());
+    QVERIFY(messageLabel->isVisible());
+    QVERIFY(messageLabel->width() > 100);
+    QCOMPARE(messageLabel->text(), window.statusBar()->currentMessage());
+    QCOMPARE(window.width(), 1000);
+    window.statusBar()->clearMessage();
+    QVERIFY(messageLabel->text().isEmpty());
 
     // Current page and page count of a document with three pages
     QTemporaryDir directory;
@@ -315,7 +306,7 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
     window.findChild<QAction*>("actionGoToDocumentEnd")->trigger();
     QTRY_COMPARE(pageEdit->text(), QString("3"));
 
-    // A page entered in the sidebar is shown, and the navigation toolbar follows
+    // A page entered in the status bar is shown, and the navigation toolbar follows
     pageEdit->setText("2");
     QTest::keyClick(pageEdit, Qt::Key_Return);
     QTRY_COMPARE(toolBarSpinBox->value(), 2);
@@ -329,6 +320,71 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
     QTest::keyClick(pageEdit, Qt::Key_Return);
     QCOMPARE(pageEdit->text(), QString("3"));
 
+    // Closed before its destruction, as in the application (the window is active)
+    window.close();
+}
+
+void EditorMainWindowTest::sidebarTitleBar()
+{
+    PDFEditorMainWindow window;
+    QDockWidget* sidebar = window.findChild<QDockWidget*>("SidebarDockWidget");
+    QVERIFY(sidebar);
+    QWidget* titleBar = sidebar->titleBarWidget();
+    QVERIFY(titleBar);
+    QCOMPARE(titleBar->objectName(), QString("SidebarTitleBar"));
+
+    // Collapse button, then float and close (the page navigation is in the status bar)
+    QStringList names;
+    for (int i = 0; i < titleBar->layout()->count(); ++i)
+    {
+        if (QWidget* widget = titleBar->layout()->itemAt(i)->widget())
+        {
+            QToolButton* button = qobject_cast<QToolButton*>(widget);
+            names << (button ? button->defaultAction()->objectName() : widget->objectName());
+        }
+    }
+    QCOMPARE(names, (QStringList{ "actionSidebarCollapse", "actionSidebarFloat", "actionSidebarClose" }));
+
+    // Each button of the title bar and of the pages of the sidebar has a help text
+    for (QToolButton* button : sidebar->findChildren<QToolButton*>())
+    {
+        if (button->isVisibleTo(sidebar) || button->objectName().endsWith("Button"))
+        {
+            QVERIFY2(!button->toolTip().isEmpty(), qPrintable(button->objectName()));
+        }
+    }
+    for (const char* name : { "outlineButton", "thumbnailsButton", "optionalContentButton", "attachmentsButton", "signaturesButton", "notesButton" })
+    {
+        QToolButton* button = sidebar->findChild<QToolButton*>(name);
+        QVERIFY2(button, name);
+        QVERIFY2(button->toolTip().startsWith(button->text() + " - "), name);
+    }
+
+    // The buttons of the title bar replace the float and close buttons of the dock widget
+    window.show();
+    sidebar->show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    titleBar->findChild<QAction*>("actionSidebarFloat")->trigger();
+    QVERIFY(sidebar->isFloating());
+    titleBar->findChild<QAction*>("actionSidebarFloat")->trigger();
+    QVERIFY(!sidebar->isFloating());
+    titleBar->findChild<QAction*>("actionSidebarClose")->trigger();
+    QVERIFY(!sidebar->isVisible());
+
+    // The thumbnails need a document with a page
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    const QString fileName = directory.filePath("page.pdf");
+    {
+        pdf::PDFDocumentBuilder builder;
+        builder.appendPage(QRectF(0, 0, 595, 842));
+        const pdf::PDFDocument document = builder.build();
+        pdf::PDFDocumentWriter writer(nullptr);
+        QVERIFY(writer.write(fileName, &document, false));
+    }
+    window.getProgramController()->openDocument(fileName);
+    QTRY_VERIFY(window.getProgramController()->getDocument());
+
     // The collapsed sidebar shows the buttons of its pages only
     PDFSidebarWidget* sidebarWidget = window.findChild<PDFSidebarWidget*>();
     sidebar->show();
@@ -339,7 +395,6 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
     QVERIFY(collapseAction);
     collapseAction->trigger();
     QVERIFY(sidebarWidget->isCollapsed());
-    QVERIFY(!pageEdit->isVisible());
     QTRY_COMPARE(sidebar->width(), sidebarWidget->getPageButtonsWidth());
     QVERIFY(sidebar->width() < expandedWidth);
 
@@ -368,7 +423,6 @@ void EditorMainWindowTest::sidebarTitleBarHasNavigation()
     thumbnailsButton->click();
     QVERIFY(!sidebarWidget->isCollapsed());
     QCOMPARE(sidebarWidget->getCurrentPage(), PDFSidebarWidget::Thumbnails);
-    QVERIFY(pageEdit->isVisible());
     QTRY_COMPARE(sidebar->width(), expandedWidth);
     checkCollapseButton();
 
