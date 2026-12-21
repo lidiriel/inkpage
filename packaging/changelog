@@ -1,3 +1,13 @@
+inkpage (0.8.1) unstable; urgency=medium
+
+  * Page navigation (first page, page number, number of pages, last page)
+    at the bottom left of the window, in the status bar; it is no longer in
+    the title bar of the sidebar. The status messages are shown after it.
+  * Search field of the menu bar: two arrow buttons go to the previous and
+    to the next result.
+
+ -- Ludovic Mercier <ludovic@scilink.net>  Mon, 21 Dec 2026 21:36:13 +0100
+
 inkpage (0.8.0) unstable; urgency=medium
 
   * Predictive Text plugin (Tools > Predictive Text, off by default): while
